@@ -1,128 +1,140 @@
 ---
+tipo: metodo
+importancia: media
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Input Compreensível]]"
+proximo: "[[Sentence Mining]]"
+relacionados:
+  - "[[Diagnóstico de Nível]]"
+  - "[[Ler Documentação]]"
+tags:
+  - ingles/tecnicas
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Leitura Extensiva
 
-**Quanto focar: 📌 importante.** É uma das melhores formas de input, principalmente pra quem vai ler documentação. Entenda a ideia e encaixe na rotina.
+> [!abstract] Por que isso importa
+> No trabalho de dev, você lê inglês o dia inteiro: documentação, issues, mensagens de erro, a discussão de um PR. Quem lê traduzindo frase por frase leva o triplo do tempo e cansa na metade. A leitura extensiva é o treino que faz você ler inglês como lê português, e de quebra é a forma mais barata de ganhar vocabulário.
 
-**⏱️ Quanto tempo: cerca de 30 min no primeiro dia, depois 6 dias de uns 20 min.** No primeiro dia: 10 min de leitura e 5 min no Me teste, mais 10 min pra preparar o desafio. O projeto maior do fim do desafio fica fora dessa conta.
-
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Lembra das leituras de inglês da escola? Um texto difícil, uma lista de perguntas no fim, e o dicionário aberto do lado. Cada linha tinha três palavras desconhecidas. Você levava uma aula inteira pra entender um parágrafo, e saía com a certeza de que ler em inglês é um sofrimento.
-
-Existe outro jeito de ler, e ele é quase o contrário. A **leitura extensiva** é ler **muito**, **rápido** e **por prazer**, em textos onde você conhece quase todas as palavras, uns 98% delas. Sem dicionário, sem parar, como você lê em português.
-
-À primeira vista, parece "fácil demais pra ensinar". Se eu já conheço quase tudo, o que vou aprender? Mas é justamente o volume de texto fácil que fixa as estruturas e o vocabulário, e que ensina você a ler **sem traduzir na cabeça**. É a forma mais rápida que existe de ganhar vocabulário, e esta nota explica por quê. Ela é uma aplicação direta do [[Input Compreensível]].
+**Ao final, você consegue:**
+- diferenciar leitura extensiva de intensiva e saber quando usar cada uma;
+- escolher um livro no seu nível contando as palavras desconhecidas de uma página;
+- manter uma meta diária de páginas sem dicionário até terminar um livro inteiro.
 
 ## Dois jeitos de ler
 
-Existem duas leituras, e elas servem pra coisas diferentes:
+Lembra das leituras de inglês da escola? Texto difícil, perguntas no fim e dicionário do lado. Uma aula inteira pra um parágrafo. Isso é **leitura intensiva**, e ela tem seu lugar. Mas a fluência vem da outra, que é quase o contrário.
 
 | | Extensiva | Intensiva |
 |---|---|---|
-| Texto | fácil (você conhece ~98% das palavras) | difícil |
+| Texto | fácil: você conhece quase todas as palavras | difícil |
 | Ritmo | rápido, sem parar | devagar, analisando cada frase |
 | Dicionário | quase nunca | o tempo todo |
 | Objetivo | volume, fluidez, vocabulário | entender um trecho específico |
 | Quanto | a maior parte da leitura | um pouco, de vez em quando |
 
-A escola ensinou quase só a intensiva, e é por isso que tanta gente associa ler em inglês com sofrimento. A extensiva é outra experiência: parece ler em português, só que mais devagar no começo.
+A **leitura extensiva** é ler **muito**, **rápido** e **por prazer**, em texto fácil, sem dicionário. É uma aplicação direta do [[Input Compreensível]].
 
-E por que ela funciona tão bem? Pense no que acontece com as palavras enquanto você lê um livro inteiro. Cada palavra que você **já conhece** aparece de novo, e de novo, em frases diferentes, e vai se fixando cada vez mais. E as poucas palavras **novas** aparecem várias vezes ao longo do livro, cada vez num contexto um pouco diferente. Na primeira vez, você não sabe o que ela é. Na terceira, já desconfia. Na quinta, entende, sem nunca ter aberto o dicionário. Foi exatamente assim que você aprendeu a maioria das palavras que conhece em português: lendo, e não decorando listas.
+Por que texto fácil ensina? Porque, num livro inteiro, as poucas palavras novas aparecem várias vezes, cada vez num contexto um pouco diferente. Veja uma palavra que todo dev encontra:
+
+- *This method is **deprecated**.* (Este método está... ?)
+- *Use the new API instead of the **deprecated** one.* (Use a API nova em vez da... antiga?)
+- ***Deprecated** features will be removed in the next major version.* (Recursos **obsoletos** serão removidos na próxima versão principal.)
+
+Na primeira vez, você não sabe. Na segunda, desconfia. Na terceira, entendeu, sem abrir o dicionário. Foi assim que você aprendeu a maioria das palavras que conhece em português: lendo, não decorando listas.
 
 ## As regras do jogo
 
-A leitura extensiva tem cinco regras, e cada uma tem um porquê.
+O texto tem que ser **fácil**: no máximo duas ou três palavras desconhecidas por página. Mais que isso, troque de livro, porque você voltou pra leitura intensiva sem perceber. Na dúvida, faça o teste de uma página do [[Diagnóstico de Nível]].
 
-O texto tem que ser **fácil**: no máximo duas ou três palavras desconhecidas por página. Mais que isso, troque de livro, porque você voltou pra leitura intensiva sem perceber. A meta é **muito**, e se mede em **páginas**, não em profundidade: um livro por mês já muda o seu nível. Tem que ser **por prazer**: achou o livro chato? Largue e pegue outro, sem culpa nenhuma. Você só vai ler todo dia se gostar do que está lendo. **Sem dicionário**: deduza pelo contexto, e só pare pra procurar se a palavra aparecer várias vezes e travar a história. E **sem tradução na cabeça**: se você precisa traduzir frase por frase pra entender, o texto está difícil demais.
+A meta é **muito**, e se mede em **páginas**. Tem que ser **por prazer**: livro chato, largue e pegue outro, sem culpa. **Sem dicionário**: deduza pelo contexto e só procure a palavra que aparecer várias vezes e travar a história. E **sem tradução na cabeça**: se você precisa traduzir frase por frase, o texto está difícil demais.
 
-Duas tentações pra resistir. A primeira é **achar que texto fácil não ensina**. Ler uma coisa que você entende quase toda parece perda de tempo. Mas é exatamente esse volume que fixa a língua. O texto difícil, que parece mais "produtivo", ensina menos, porque você passa mais tempo decifrando do que lendo.
+> [!warning] Erro comum
+> Marcar todas as palavras novas pra procurar depois. Isso transforma a leitura numa caça ao tesouro e mata o prazer. Marque só as que se **repetem** e travam a leitura; essas viram frases no [[Sentence Mining]]. O resto, o próprio volume resolve.
 
-A segunda é **marcar todas as palavras novas**, pra procurar depois. Isso transforma a leitura numa caça ao tesouro e quebra o prazer. Marque só as que se **repetem** e travam a leitura. O resto, o próprio volume resolve.
-
-## O que ler
+## O que ler, e quanto
 
 | Nível | Material |
 |---|---|
 | A1 a B1 | **graded readers**: livros adaptados por nível (Penguin Readers, Oxford Bookworms, Cambridge) |
-| B1 a B2 | livros juvenis (*Harry Potter*, *Percy Jackson*), webcomics, Reddit sobre os seus hobbies |
+| B1 a B2 | livros juvenis (*Harry Potter*, *Percy Jackson*), webcomics, fóruns sobre os seus hobbies |
 | B2 em diante | qualquer livro, blogs técnicos, newsletters |
 
-Os **graded readers** são a grande ferramenta do começo. São histórias completas, com começo, meio e fim, escritas com um vocabulário limitado de propósito, e marcadas por nível. Você pega o do seu nível, e consegue ler um livro inteiro sem dicionário. A sensação de terminar o primeiro é inesquecível.
+Os **graded readers** são a grande ferramenta do começo. São histórias completas, escritas com vocabulário limitado de propósito e marcadas por nível. Você pega a do seu nível e lê um livro inteiro sem dicionário.
 
-E um truque que funciona muito bem: leia em inglês um livro que você **já leu em português**. Você já sabe a história, então o contexto faz metade do trabalho, e você entende muito mais do que esperava.
+Um truque que funciona muito bem: leia em inglês um livro que você **já leu em português**. Você conhece a história, o contexto faz metade do trabalho, e você entende muito mais do que esperava.
 
-O erro mais comum aqui é **começar pelo livro que você sempre quis ler**, aquele romance enorme, original, sem adaptação. Se ele for difícil demais, a leitura vira intensiva, e você larga no capítulo dois, desanimado. Comece **abaixo** do seu nível, e vá subindo. O livro dos sonhos vai estar esperando quando você chegar lá.
+Quinze a vinte minutos por dia valem mais que uma tarde por semana. E o que mais importa é **terminar livros**: cada um terminado dá uma sensação de progresso que capítulo solto nunca dá.
 
-Sobre quanto e quando: não precisa ser muito por dia. Quinze a vinte minutos todo dia valem mais que uma tarde inteira por semana. Ler antes de dormir é um ótimo gatilho pro hábito. E o mais importante de tudo é **terminar livros**: cada livro terminado dá uma sensação de progresso que um capítulo solto nunca dá.
+> [!warning] Erro comum
+> Começar pelo livro que você sempre quis ler, o romance original, sem adaptação. Se ele for difícil demais, a leitura vira intensiva e você larga no capítulo dois. Comece **abaixo** do seu nível e vá subindo: o livro dos sonhos espera.
 
-## O essencial
+## Resumo
 
-1. Extensiva: muito texto fácil, rápido, por prazer, sem dicionário. É ela que dá fluência.
-2. No máximo 2 ou 3 palavras novas por página. Mais que isso, troque de livro.
-3. Texto fácil ensina: o volume fixa o que você conhece e revela o que é novo.
-4. Comece com graded readers, ou um livro que já leu em português. Sempre um pouco abaixo do seu nível.
-5. Livro chato? Largue. O que importa é ler todo dia e terminar livros.
+- Extensiva é muito texto fácil, rápido, por prazer, sem dicionário. É ela que dá fluidez.
+- No máximo 2 ou 3 palavras novas por página. Mais que isso, troque de livro.
+- Texto fácil ensina: as palavras novas se repetem em contextos diferentes até ficarem claras.
+- Comece com graded readers ou um livro que já leu em português, um pouco abaixo do seu nível.
+- Livro chato? Largue. O que importa é ler todo dia e terminar livros.
 
-## Agora é com você
+## Como aplicar esta semana
 
-Leia 30 páginas em uma semana. Abra uma página de um *graded reader* do seu nível (ou um pouco abaixo) e conte as palavras desconhecidas; se passar de três, desça um nível. Leia cinco páginas por dia, sem dicionário. E anote só as palavras que apareceram três ou mais vezes e que você ainda não entendeu: elas viram frases no [[Sentence Mining]]. Você terminou quando tiver lido as 30 páginas, e pelo menos uma delas sem parar nenhuma vez.
+**Desafio (20 min hoje, depois 15 min por dia).** Leia 30 páginas nesta semana. Hoje, escolha um *graded reader* do seu nível, ou um pouco abaixo, ou um livro que você já leu em português. Faça o teste de uma página: se passar de três palavras desconhecidas, desça um nível. Nos dias seguintes, leia cinco páginas por dia, sem dicionário. Anote só as palavras que apareceram três vezes ou mais e que você ainda não entendeu.
 
-Depois, o projeto que muda a sua relação com o inglês: **terminar um livro inteiro.** As 30 páginas mostram o método; o livro inteiro é o primeiro de muitos. Escolha um no seu nível (um *graded reader*, ou um que você já leu em português) e defina uma meta de páginas por dia que caiba até num dia ruim, como cinco. Registre aqui embaixo cada sessão: a data, as páginas, e uma frase sobre o que aconteceu na história. E leia até o fim, sem dicionário. Você terminou quando ler a última página. Se quiser ir além, escolha um livro de algo que você ama (fantasia, RPG, um livro baseado num jogo), e quando terminar, escreva cinco linhas em inglês sobre ele e corrija com o [[Output com Correção]].
+> [!todo] Pronto quando
+> - você leu 30 páginas em até sete dias;
+> - pelo menos uma sessão foi do começo ao fim sem parar;
+> - você tem uma lista curta (zero a cinco) de palavras que se repetiram e travaram.
 
-Daqui, siga pro [[Sentence Mining]] e pra [[Ler Documentação]].
+> [!tip]- Dica
+> Se a leitura está cansando, o problema quase sempre é o nível, não você. Volte um nível e veja a diferença: a leitura extensiva tem que parecer fácil, quase fácil demais.
 
----
+> [!success]- Solução
+> Um exemplo de semana, de alguém em A2/B1:
+> - Livro: um *graded reader* nível 3 de uma coleção conhecida. Teste da primeira página: duas palavras novas.
+> - Dias 1 a 6: cinco páginas por dia, à noite, antes de dormir. Um dia ficou na versão mínima (duas páginas).
+> - Palavras que se repetiram: *whisper* (sussurrar) e *suddenly* (de repente). As duas viraram cartões, com a frase do livro.
+>
+> O erro mais comum é parar a cada palavra nova "só pra conferir". Se você conferiu mais de três por página, o livro está acima do seu nível.
 
-## 🧠 Me teste
+**Depois da semana:** siga no mesmo ritmo até a última página. As 30 páginas mostram o método; o livro inteiro terminado é o que muda a sua relação com o inglês. Quando terminar, escreva cinco linhas em inglês sobre ele e corrija com o [[Output com Correção]].
+
+## Me teste
 
 > [!question]- Qual a diferença entre leitura extensiva e intensiva?
-> Extensiva: muito texto fácil, rápido, por prazer, sem dicionário. Intensiva: pouco texto difícil, devagar, analisando cada parte.
-
-> [!question]- Quantas palavras desconhecidas por página indicam o nível certo para leitura extensiva?
-> No máximo 2–3 por página (algo como 98% das palavras conhecidas).
+> Extensiva é muito texto fácil, rápido, por prazer e sem dicionário. Intensiva é pouco texto difícil, devagar, analisando cada parte.
 
 > [!question]- O que são *graded readers*?
-> Livros adaptados para cada nível de inglês, com vocabulário e gramática controlados.
+> Livros adaptados pra cada nível de inglês, com vocabulário e gramática controlados, que permitem ler uma história inteira sem dicionário.
 
 > [!question]- Quando vale parar pra procurar uma palavra?
-> Quando ela se repete várias vezes e impede de entender a história. O resto o contexto e o volume resolvem.
+> Quando ela se repete várias vezes e impede de entender a história. As outras, o contexto e o volume resolvem.
 
 > [!question]- Por que texto fácil ensina, se você já conhece quase tudo?
-> Porque o volume fixa as palavras que você conhece, e as novas aparecem várias vezes em contextos diferentes até ficarem claras.
+> Porque o volume fixa as palavras que você já conhece, e as novas aparecem várias vezes em contextos diferentes, até ficarem claras sem dicionário.
 
-> [!question]+ Qual a diferença entre leitura extensiva e intensiva?
-> - a) Extensiva é ler muito, fácil e sem parar; intensiva é ler pouco, devagar, analisando
-> - b) Extensiva é ler livros longos; intensiva, artigos curtos
-> - c) Extensiva é ler em voz alta
-> - d) Não há diferença
+> [!question]+ Você começou um livro original que sempre quis ler, e precisa do dicionário em toda página. O que fazer?
+> - a) Insistir, porque texto difícil ensina mais
+> - b) Guardar esse livro e pegar um mais fácil, ou um que já leu em português
+> - c) Continuar e procurar todas as palavras, pra não perder nada
+> - d) Ler só os diálogos, que são mais fáceis
 >
 > > [!check]- Resposta
-> > **a)** Na extensiva o foco é volume e prazer, quase sem dicionário. Na intensiva você destrincha cada frase. As duas servem, mas a fluência vem da extensiva.
+> > **b)** Com dicionário em toda página, a leitura virou intensiva, e você vai largar no capítulo dois. A a) é a crença que mais atrapalha: texto difícil parece mais produtivo, mas você passa mais tempo decifrando do que lendo.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Pergunta | Resposta |
 |---|---|
-| Quanto deve ser fácil? | ≤ 2–3 palavras novas por página |
-| Quanto ler? | 5–10 páginas por dia |
-| Livro chato? | Largue |
-| Palavra nova? | Deduza; só procure se repetir |
+| Quão fácil? | até 2 ou 3 palavras novas por página |
+| Quanto ler? | 5 a 10 páginas por dia |
+| Livro chato? | largue |
+| Palavra nova? | deduza; só procure se repetir e travar |
 
-**Pra ler:** a [Extensive Reading Foundation](https://erfoundation.org/) tem um guia da técnica e listas de *graded readers* por nível. As três coleções mais conhecidas são a Penguin Readers, a Oxford Bookworms e a Cambridge English Readers; qualquer uma serve pra começar.
+## Conexões
 
-## Minhas anotações
-
-**Livros que li (título, nível, páginas):**
-- 
-
-**O que me confundiu / onde eu errei:**
--
+**Antes:** [[Input Compreensível]] · **Depois:** [[Sentence Mining]] · **Relacionados:** [[Diagnóstico de Nível]] · [[Ler Documentação]]

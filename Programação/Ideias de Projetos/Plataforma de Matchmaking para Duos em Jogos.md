@@ -1,52 +1,118 @@
+---
+tipo: projeto
+importancia: alta
+tempo: 10 semanas (1h por dia)
+revisao: 45 min
+pre-requisitos:
+  - "[[Gerenciador de Tarefas no Terminal]]"
+  - "[[Async e Await]]"
+relacionados:
+  - "[[Site de Roadmap para o Vault de Estudos]]"
+tags:
+  - programacao/projetos
+---
+
 # Plataforma de Matchmaking para Duos em Jogos
 
-Criar uma plataforma no estilo “Tinder de duos” para jogadores encontrarem parceiros compatíveis em League of Legends, Valorant, Fortnite, Apex Legends e outros jogos.
+> [!abstract] Por que isso importa
+> Este é o projeto dos Estágios 4 e 5 do [[Roadmap]], e o mais importante do seu portfólio pra primeira vaga. Uma vaga júnior de TypeScript pede exatamente isto: uma tela em React conversando com uma API REST, banco relacional, login seguro e o sistema no ar com deploy automático. Um projeto completo e publicado, sobre um tema que você conhece, rende uma conversa de entrevista muito melhor que um clone de tutorial.
 
-O usuário informa seus jogos, rank, função, região, idioma, horários e estilo de jogo. A plataforma sugere perfis parecidos ou complementares. Quando os dois demonstram interesse, acontece o match e eles podem conversar.
+## O que você vai construir
 
-## Funcionalidades
+Um "Tinder de duos": jogadores de League of Legends, Valorant e outros jogos encontram parceiros compatíveis. O usuário cria um perfil por jogo (rank, função, região, idioma, horários e estilo: casual, ranqueada ou competitivo), busca outros jogadores com filtros e curte quem interessa. Quando os dois se curtem, dá **match**, e cada um passa a ver o nick do Discord do outro pra combinar a partida.
 
-- Perfil com jogos, rank e nickname;
-- Filtros por jogo, região, idioma e horário;
-- Preferência por casual, ranqueada ou competitivo;
-- Sistema de curtidas e matches;
-- Chat entre jogadores;
-- Avaliação após as partidas;
-- Denúncia e bloqueio;
-- Status de disponibilidade;
-- Compatibilidade entre os perfis.
+A busca é uma requisição comum à sua API:
 
-## Diferencial
+```http
+GET /jogadores?jogo=valorant&regiao=br&estilo=ranqueada&pagina=1
+Authorization: Bearer eyJhbGciOi...
+```
 
-Encontrar parceiros considerando não apenas o jogo, mas também horários, objetivos, comunicação e estilo de jogo.
+```json
+{
+  "pagina": 1,
+  "total": 42,
+  "itens": [
+    { "id": 7, "nick": "Sova_do_Sul", "rank": "Ouro 2", "funcao": "iniciador", "horarios": ["noite"] }
+  ]
+}
+```
 
-## Funcionalidades Futuras
+O projeto tem duas partes que andam juntas. O **front-end** é um app React (Vite) com as telas de login, cadastro, meu perfil, busca e matches. O **back-end** é uma API em Node com Express ou Fastify, PostgreSQL e Prisma. As duas ficam no mesmo repositório, em `web/` e `api/`.
 
-- Integração com Riot Games, Steam e Discord;
-- Busca por trios e equipes;
-- Convite automático para lobby;
-- Sistema de reputação;
-- Eventos e torneios;
-- Aplicativo mobile.
+## Requisitos
 
-## Tópicos que entram aqui
+**Obrigatórios (MVP, Estágio 4)**
+- [ ] cadastro e login com e-mail e senha; a senha é guardada como hash, nunca em texto
+- [ ] rotas protegidas por JWT: sem token, `401`; mexer no perfil de outra pessoa, `403`
+- [ ] perfil por jogo, com criar, ver, editar e apagar
+- [ ] busca de jogadores com filtros (jogo, região, idioma, estilo) e paginação
+- [ ] curtir um jogador; curtida recíproca vira match; curtir duas vezes não duplica
+- [ ] lista "Meus matches" com o nick do Discord de cada um
+- [ ] toda entrada validada com Zod, com erro `400` e mensagem clara
+- [ ] front-end responsivo, usável no celular
+- [ ] seed que cria 30 jogadores de exemplo, pra demonstrar sem cadastrar ninguém
 
-Estes tópicos do [[Roadmap]] têm 🧩 lá: é aqui, no projeto dos Estágios 4 e 5, que eles saem da teoria. Estude a nota, faça o desafio dela e depois traga pra cá.
+**Obrigatórios (no ar, Estágio 5)**
+- [ ] API e banco sobem com `docker compose up`
+- [ ] push na `main` roda os testes no GitHub Actions e, se passarem, faz o deploy
+- [ ] rota `/health` e logs estruturados que você consegue ler quando algo quebra
 
-- **HTTP e APIs:** [[HTTP]], [[REST]], [[Headers]], [[Status Codes]], [[JWT]], [[Refresh Token]], [[CORS]], [[WebSockets]], [[Rate Limiting]]
-- **Serialização:** [[JSON]]
-- **Front-end:** [[HTML Semântico]], [[CSS Básico]], [[Flexbox e Grid]], [[Tailwind CSS]], [[Design Responsivo]], [[Fetch API]], [[Vite]], [[React]], [[Componentes e Props]], [[Estado e Hooks]], [[Formulários no React]], [[TanStack Query]], [[Roteamento no Front-end]]
-- **Construindo uma API:** [[Servidor HTTP com Node.js]], [[Rotas e Controllers]], [[Organização de Pastas de um Projeto]], [[Middlewares]], [[Validação com Zod]], [[Tratamento de Erros na API]], [[Variáveis de Ambiente]], [[Paginação e Filtros]], [[Logs Estruturados]]
-- **Banco de Dados:** [[SQL]], [[PostgreSQL]], [[CRUD]], [[JOIN]], [[Índices]], [[Constraints]], [[Chave Primária]], [[Chave Estrangeira]], [[Modelagem e Diagrama ER]], [[Transações]], [[ORM]], [[Prisma]], [[Migrations]], [[Seeds]], [[Problema N+1]]
-- **Segurança:** [[SQL Injection]], [[XSS]], [[Hash de Senha (bcrypt e Argon2)]], [[Autenticação]], [[Autorização]], [[Gestão de Secrets]]
-- **DevOps:** [[Docker]], [[Dockerfile]], [[Docker Compose]], [[Volumes]], [[CI/CD]], [[GitHub Actions]], [[Deploy]], [[Deploy em PaaS]], [[Ambientes (dev, staging, prod)]], [[Domínio e DNS na Prática]], [[Health Check]], [[Rollback]]
-- **Observabilidade:** [[Logs Centralizados]], [[Rastreamento de Erros]], [[Monitoramento]]
-- **Engenharia de Software:** [[User Stories]], [[Backlog]], [[Kanban]], [[ADR (Architecture Decision Record)]]
+**Extras (se sobrar tempo)**
+- [ ] chat em tempo real entre quem deu match (WebSockets), no lugar do nick do Discord
+- [ ] bloquear e denunciar jogador
+- [ ] status "disponível agora" e avaliação depois da partida
+- [ ] nota de compatibilidade (horários em comum, funções que se completam) ordenando a busca
+- [ ] refresh token e limite de tentativas de login
+- [ ] domínio próprio
 
-## Próximos Passos
+Fora do escopo, mesmo como extra: integração com Riot, Steam ou Discord, trios e times, torneios, app mobile. São ótimas ideias, mas cada uma é um projeto inteiro.
 
-- [ ] Criar cadastro e perfil;
-- [ ] Implementar filtros;
-- [ ] Criar curtidas e matches;
-- [ ] Adicionar chat;
-- [ ] Testar com jogadores de League of Legends e Valorant.
+## Etapas
+
+### Etapa 1: planejar antes de codar
+Escreva de 8 a 12 histórias de usuário ("Como jogador, quero filtrar por região pra achar gente com ping bom"), coloque num quadro Kanban no GitHub Projects e desenhe o diagrama ER: `usuarios`, `perfis_jogo`, `curtidas`. Registre a escolha da stack num ADR curto. Usa: [[User Stories]], [[Backlog]], [[Kanban]], [[Modelagem e Diagrama ER]], [[ADR (Architecture Decision Record)]].
+**Pronta quando:** o quadro tem as histórias em ordem de prioridade e o diagrama ER está no README.
+
+### Etapa 2: API e banco
+Suba o PostgreSQL com Docker Compose, crie as tabelas com migrations do Prisma e escreva o seed. Separe rotas, controllers e acesso ao banco em pastas. Usa: [[Servidor HTTP com Node.js]], [[Rotas e Controllers]], [[Organização de Pastas de um Projeto]], [[PostgreSQL]], [[SQL]], [[ORM]], [[Prisma]], [[Migrations]], [[Seeds]], [[Chave Primária]], [[Chave Estrangeira]], [[Constraints]], [[Variáveis de Ambiente]], [[Docker Compose]].
+**Pronta quando:** `npx prisma migrate dev` e o seed rodam do zero, e `GET /jogadores` devolve os 30 jogadores em JSON.
+
+### Etapa 3: cadastro e login
+Cadastro com hash da senha (bcrypt ou Argon2), login que devolve um JWT e um middleware que confere o token. Erros passam por um tratador central com o status certo. Usa: [[Autenticação]], [[Autorização]], [[Hash de Senha (bcrypt e Argon2)]], [[JWT]], [[Middlewares]], [[Validação com Zod]], [[Tratamento de Erros na API]], [[Status Codes]], [[Headers]], [[HTTP]].
+**Pronta quando:** sem token a rota protegida devolve `401`, e no banco a senha aparece só como hash.
+
+### Etapa 4: perfil e busca
+CRUD do perfil de jogo e a busca com filtros e paginação. Crie índices nas colunas filtradas e traga o usuário junto do perfil numa consulta só. Usa: [[REST]], [[CRUD]], [[Paginação e Filtros]], [[JOIN]], [[Índices]], [[Problema N+1]], [[SQL Injection]].
+**Pronta quando:** a busca combina os quatro filtros, devolve 20 por página, e editar o perfil de outro usuário devolve `403`.
+
+### Etapa 5: curtidas e match
+Tabela `curtidas` com restrição única no par (quem curtiu, quem foi curtido). Ao curtir, grave a curtida e confira se existe a recíproca dentro de uma transação. Aqui começam os testes: escreva testes de integração do login e da curtida, que são as regras que não podem quebrar. Usa: [[Transações]], [[Constraints]], [[Testes de Integração]], [[Vitest]], [[Supertest]].
+**Pronta quando:** A curte B e B curte A, os dois veem o outro em "Meus matches", curtir de novo não cria linha duplicada, e um teste automatizado prova as três coisas.
+
+### Etapa 6: o front-end
+Telas de login, cadastro, perfil, busca e matches. Os dados vêm da API com TanStack Query; o token vai no header `Authorization`. Configure o CORS na API pra aceitar só a origem do seu front. Usa: [[Vite]], [[React]], [[Componentes e Props]], [[Estado e Hooks]], [[Formulários no React]], [[TanStack Query]], [[Roteamento no Front-end]], [[Fetch API]], [[JSON]], [[HTML Semântico]], [[CSS Básico]], [[Flexbox e Grid]], [[Tailwind CSS]], [[Design Responsivo]], [[CORS]], [[XSS]].
+**Pronta quando:** dá pra cadastrar, montar o perfil, buscar, curtir e ver o match pelo navegador, inclusive no celular.
+
+### Etapa 7: colocar no ar (Estágio 5)
+Escreva o Dockerfile da API, um workflow que roda os testes a cada push e faz o deploy numa plataforma PaaS, com os segredos fora do código. Adicione `/health`, logs estruturados e um serviço de rastreamento de erros. Usa: [[Docker]], [[Dockerfile]], [[Volumes]], [[CI/CD]], [[GitHub Actions]], [[Deploy]], [[Deploy em PaaS]], [[Ambientes (dev, staging, prod)]], [[Gestão de Secrets]], [[Health Check]], [[Logs Estruturados]], [[Logs Centralizados]], [[Rastreamento de Erros]], [[Monitoramento]], [[Rollback]].
+**Pronta quando:** um push na `main` com teste quebrado não chega a produção, um push correto chega sozinho, e a URL pública está no README.
+
+### Etapa 8: extras
+Um de cada vez, cada um numa branch com PR. Usa: [[WebSockets]], [[Refresh Token]], [[Rate Limiting]], [[Domínio e DNS na Prática]].
+**Pronta quando:** cada extra feito está no ar e listado no README.
+
+## Pronto quando
+
+> [!todo] Pronto quando
+> - todos os requisitos obrigatórios funcionam na URL pública;
+> - um amigo consegue se cadastrar, achar você na busca e dar match sem a sua ajuda;
+> - o deploy acontece sozinho a cada push na `main` e para quando um teste falha.
+
+## Como mostrar no portfólio
+
+No README, coloque: o que é em uma frase, o link do site no ar, um GIF do fluxo "buscar, curtir, dar match", o diagrama ER, como rodar local com `docker compose up` e uma seção "Decisões" com três porquês: por que JWT, por que a transação na curtida, por que aqueles índices. Deixe um usuário de demonstração com a senha no README, pra quem avalia não precisar se cadastrar. Numa entrevista, conte o caminho de uma requisição: o clique no React, o middleware, a validação, a consulta e a resposta. É a pergunta que mais aparece pra vaga júnior full stack.
+
+## Conexões
+
+**Tópicos usados:** [[React]] · [[REST]] · [[PostgreSQL]] · [[Prisma]] · [[JWT]] · [[Validação com Zod]] · [[Docker]] · [[GitHub Actions]] · **Relacionados:** [[Gerenciador de Tarefas no Terminal]] · [[Site de Roadmap para o Vault de Estudos]]

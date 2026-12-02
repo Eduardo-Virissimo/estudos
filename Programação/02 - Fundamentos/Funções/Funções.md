@@ -1,279 +1,320 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h30
+revisao: 20 min
+pre-requisitos:
+  - "[[Estruturas Condicionais]]"
+  - "[[Estruturas de Repetição]]"
+proximo: "[[Escopo]]"
+relacionados:
+  - "[[Funções Puras]]"
+  - "[[Higher Order Functions]]"
+  - "[[Modularização]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
+tags:
+  - programacao/fundamentos
+nivel: escrito
 revisado:
 ---
 
 # Funções
 
-**Quanto focar: 🔥 essencial.** São o tijolo de qualquer programa. Domine parâmetros, retorno e funções pequenas que fazem uma coisa só.
+> [!abstract] Por que isso importa
+> Num PR, o comentário mais comum de quem revisa não é "isso está errado", é "essa função faz coisa demais" ou "por que esse cálculo está copiado em três lugares?". Funções pequenas, com nome claro, que recebem o que precisam e devolvem um resultado, são o que torna código testável e fácil de mudar. E "qual a diferença entre `return` e `console.log`?" é pergunta de quem avalia se você entende o básico.
 
-**⏱️ Quanto tempo: cerca de 1h30.** Uns 25 min de leitura, 10 min no Me teste e 1h no desafio. O projeto maior do fim do desafio fica fora dessa conta.
-
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3.
-
-Imagine uma receita de bolo. Você não reescreve a receita inteira toda vez que vai fazer um bolo. Ela está escrita num lugar, num caderno, e você só diz: "faz aquela receita, com estes ingredientes". Se um dia descobrir que fica melhor com menos açúcar, você corrige o caderno uma vez, e todos os bolos seguintes saem certos.
-
-Uma **função** é exatamente isso: um pedaço de código com nome, que você escreve uma vez e usa quantas vezes quiser. Ela recebe dados (os **parâmetros**), faz um trabalho, e **devolve** um resultado.
-
-É a ferramenta mais básica pra organizar um programa. Sem funções, o mesmo cálculo aparece copiado em cinco lugares; um dia ele muda, você esquece de mudar em um, e esse é o bug. Com funções, você tem várias peças pequenas, cada uma com uma tarefa e um nome que diz qual é. E em TypeScript, você ainda declara o que entra e o que sai, e o editor avisa quando alguém usa a função errado.
-
-Esta nota pressupõe que você já viu [[Estruturas Condicionais]] e [[Estruturas de Repetição]].
+**Ao final, você consegue:**
+- escrever funções tipadas que devolvem um valor (em vez de só mostrar), nas formas `function` e arrow;
+- separar regra (função pura) de efeito (tela, arquivo, rede) num programa pequeno;
+- trocar uma lista longa de parâmetros por um objeto e passar uma função como argumento pra outra.
 
 ## Definir e chamar
 
+Imagine o cálculo do total de um pedido copiado em cinco lugares do sistema. Um dia o frete muda, você atualiza quatro e esquece um: esse é o bug. Uma **função** é um pedaço de código com nome, escrito uma vez e usado quantas vezes quiser. Ela recebe dados (os **parâmetros**), faz um trabalho e **devolve** um resultado.
+
 ```ts
-function somar(a: number, b: number): number {
-  return a + b;
+function calcularTotal(subtotal: number, frete: number): number {
+  return subtotal + frete;
 }
 
-const total = somar(2, 3);   // 5
-const outro = somar(10, 20); // 30
+const total = calcularTotal(100, 20);  // 120
+const outro = calcularTotal(250, 0);   // 250
 ```
 
-Leia a primeira linha por partes. `function somar` dá o nome. `(a: number, b: number)` são os **parâmetros**: os "buracos" que a função espera receber, cada um com o seu tipo. O `: number` depois do parêntese é o **tipo do retorno**, o que a função promete devolver. E `return a + b` entrega o resultado pra quem chamou.
+Leia por partes. `function calcularTotal` dá o nome. `(subtotal: number, frete: number)` são os **parâmetros**: os "buracos" que a função espera, cada um com o seu tipo. O `: number` depois do parêntese é o **tipo do retorno**, o que ela promete devolver. E o `return` entrega o resultado pra quem chamou.
 
-Na chamada `somar(2, 3)`, o `2` e o `3` são os **argumentos**: os valores de verdade que entram nos buracos. Parâmetro é o nome na definição; argumento é o valor na chamada. Parece um detalhe de vocabulário, mas aparece o tempo todo em mensagens de erro, como "Expected 2 arguments, but got 1".
+Na chamada, `100` e `20` são os **argumentos**: os valores de verdade que entram nos buracos. Parâmetro é o nome na definição; argumento é o valor na chamada. Isso aparece direto em mensagem de erro: `Expected 2 arguments, but got 1` quer dizer que você passou um valor só.
 
-E tem um erro que confunde na primeira vez: escrever `const x = somar`, sem parênteses. Isso não chama a função. Isso guarda **a própria função** dentro de `x`. Quem chama são os parênteses. Se um dia aparecer `[Function: somar]` no console onde você esperava um número, foi isso.
+> [!warning] Erro comum
+> Esquecer os parênteses: `const x = calcularTotal` não chama a função, guarda **a própria função** em `x`. Quem chama são os parênteses. Se aparecer `[Function: calcularTotal]` no console onde você esperava um número, foi isso.
 
 ## Devolver não é mostrar
 
-Se tem um conceito nesta nota que vale ler duas vezes, é este. Ele é o erro mais comum de quem está começando. Compare:
+Se um conceito desta nota vale ler duas vezes, é este:
 
 ```ts
 function media(a: number, b: number) {
-  console.log((a + b) / 2); // ❌ só mostra na tela
+  console.log((a + b) / 2); // só mostra na tela
 }
 
 function media2(a: number, b: number): number {
-  return (a + b) / 2;       // ✅ devolve o valor
+  return (a + b) / 2;       // devolve o valor
 }
 
 const m1 = media(4, 6);   // aparece 5 na tela, mas m1 é undefined
 const m2 = media2(4, 6);  // m2 é 5, e você faz o que quiser com ele
 ```
 
-O `console.log` **mostra** um valor, pra você ver. Mas a função em si não devolve nada: pra quem chamou, o resultado é `undefined`. Já o `return` **entrega** o valor pra quem chamou, que pode guardar, somar, comparar, mostrar ou mandar pra outra função.
+O `console.log` **mostra** um valor pra você ver, mas a função não devolve nada: pra quem chamou, o resultado é `undefined`. O `return` **entrega** o valor, que quem chamou pode guardar, somar, comparar ou mandar pra outra função. Pense numa calculadora: o `console.log` é o visor; o `return` é o número, que você continua usando.
 
-Pense numa calculadora. O `console.log` é o visor: você vê o número, mas não consegue fazer conta com o visor. O `return` é o número em si, que você pode continuar usando.
+Daí sai a regra: **a função calcula e devolve; quem chamou decide se mostra**. Assim a mesma `media2` serve pra tela, pra um arquivo ou pra uma resposta de API.
 
-Daí sai uma regra que vai te acompanhar sempre: **a função calcula e devolve; quem chamou decide se mostra.** Assim a mesma `media2` serve pra mostrar na tela, salvar num arquivo, ou usar dentro de outra conta.
+Dois detalhes. O `return` **encerra** a função na hora: o que vem depois não roda (é isso que faz as guard clauses de [[Estruturas Condicionais]] funcionarem). E função sem `return` devolve `undefined`.
 
-Dois detalhes sobre o `return`. Primeiro, ele **encerra** a função na hora: o que vem depois dele não roda (é isso que faz o retorno antecipado das [[Estruturas Condicionais]] funcionar). Segundo, se você esquecer o `return`, a função devolve `undefined`, e o erro só aparece longe dali, num "Cannot read properties of undefined" que não diz nada sobre a causa. A proteção é declarar o tipo do retorno (`: number`): aí o TypeScript reclama na hora se você esquecer.
+> [!warning] Erro comum
+> Esquecer o `return` num caminho da função. O erro aparece longe dali, num `Cannot read properties of undefined` que não diz nada sobre a causa. A proteção é **declarar o tipo do retorno** (`: number`): com ele, o TypeScript acusa na hora `Function lacks ending return statement and return type does not include 'undefined'`.
 
 ## A forma curta: arrow function
 
-Existe um jeito mais curto de escrever funções, muito usado em JavaScript e TypeScript: a **arrow function** (função flecha, por causa do `=>`).
+Existe um jeito mais curto, muito usado em TypeScript: a **arrow function** (função flecha, por causa do `=>`).
 
 ```ts
 // as duas fazem a mesma coisa
 function dobrar(n: number): number {
   return n * 2;
 }
-const dobrar2 = (n: number): number => n * 2;
-```
+const dobrar2 = (n: number): number => n * 2; // o que vem depois da => já é o retorno
 
-Na versão de uma linha, o que vem depois da `=>` **já é** o retorno, sem escrever `return`. Isso se chama retorno implícito. Quando a função precisa de mais de uma linha, você abre chaves, e aí volta a precisar do `return`:
-
-```ts
-const saudacao = (nome: string) => {
+// com mais de uma linha, abre chaves e volta a precisar de return
+const saudacao = (nome: string): string => {
   const texto = `Olá, ${nome}`;
   return texto;
 };
 ```
 
-E é exatamente aqui que mora um erro silencioso: `n => { n * 2 }` devolve `undefined`. Com chaves, o corpo virou um bloco normal, e bloco precisa de `return`. Nada quebra, nenhum erro aparece, só um `undefined` onde você esperava o dobro.
+Na versão de uma linha, o retorno é **implícito**. Com chaves, o corpo vira um bloco normal, e bloco precisa de `return`.
 
-Quando usar cada forma? `function` pras funções "principais" do programa, com nome e algumas linhas. Arrow pras funções curtinhas, principalmente as que você passa pra outras funções, como em `lista.map(n => n * 2)`, que aparece mais adiante.
+Quando usar cada uma? `function` pras funções principais do programa, com nome e algumas linhas. Arrow pras curtinhas, principalmente as que você passa pra outras funções, como em `lista.map((n) => n * 2)`.
+
+> [!warning] Erro comum
+> `(n) => { n * 2 }` devolve `undefined`. As chaves transformaram o corpo num bloco, e o bloco não tem `return`. Nada quebra, nenhum erro aparece: só um `undefined` onde você esperava o dobro. Ou tire as chaves, ou escreva o `return`.
 
 ## Funções puras e efeitos colaterais
 
-Toda função cai em um de dois grupos, e aprender a separar os dois muda a qualidade do seu código.
+Toda função cai em um de dois grupos, e separar os dois muda a qualidade do seu código.
 
-Uma função **pura** só olha pro que recebeu e só devolve um resultado. Pra mesma entrada, dá sempre a mesma saída, e não mexe em nada fora dela. `somar(2, 3)` é sempre 5: hoje, amanhã, em qualquer computador.
-
-Uma função com **efeito colateral** faz alguma coisa no mundo além de devolver um valor: mostra na tela, escreve um arquivo, chama uma API, altera uma variável de fora, lê a hora atual.
+Uma função **pura** só olha pro que recebeu e só devolve um resultado. Pra mesma entrada, dá sempre a mesma saída, e não mexe em nada fora dela. Uma função com **efeito colateral** faz algo no mundo: mostra na tela, escreve arquivo, chama uma API, altera uma variável de fora, lê a hora atual.
 
 ```ts
-// pura: só calcula
+import { writeFileSync } from "node:fs";
+
+type Pedido = { id: number; total: number };
+
+// Pura: só calcula. calcularDesconto(100, 10) é sempre 90.
 function calcularDesconto(preco: number, porcentagem: number): number {
   return preco * (1 - porcentagem / 100);
 }
 
-// efeito colateral: mexe no mundo
-function salvarPedido(pedido: Pedido) {
-  fs.writeFileSync("pedido.json", JSON.stringify(pedido));
+// Efeito colateral: mexe no mundo (escreve um arquivo)
+function salvarPedido(pedido: Pedido): void {
+  writeFileSync("pedido.json", JSON.stringify(pedido));
 }
 ```
 
-Um programa sem efeito nenhum não serve pra nada: em algum momento você precisa mostrar um resultado ou salvar alguma coisa. A ideia não é eliminar os efeitos. É **separar**. Deixe os cálculos e as regras em funções puras, e os efeitos nas bordas do programa: num `main` que lê a entrada, chama as funções puras, e mostra a saída.
+Programa sem efeito nenhum não serve pra nada. A ideia não é eliminar os efeitos, é **separar**: regras e cálculos em funções puras, efeitos nas bordas (num `main` que lê a entrada, chama as puras e mostra a saída). Função pura é fácil de **testar** (chama e confere, sem arquivo nem internet) e de **entender** (tudo o que ela usa está nos parâmetros). A nota [[Funções Puras]] aprofunda.
 
-Por que vale o esforço? Função pura é fácil de **testar** (chama com um valor e confere o resultado, sem precisar de arquivo, internet ou tela) e fácil de **entender** (tudo o que ela usa está nos parâmetros). Quando aparece um bug, você sabe que ele está na conta ou na borda, e não espalhado no meio.
+> [!warning] Erro comum
+> O efeito colateral escondido. Se a função recebe uma lista e faz `lista.push(item)`, ela altera a lista **de quem chamou**, que não faz ideia de que ela mudou. Pra manter a função pura, devolva uma cópia nova: `[...lista, item]` (ou `{ ...objeto, nome: "x" }` pra objetos).
 
-Existe um efeito colateral que se esconde muito bem. Se a função recebe um objeto ou uma lista e faz `opcoes.nome = "x"` ou `lista.push(item)`, ela está alterando o objeto **de quem chamou**. Quem chamou não tem a menor ideia de que a lista dele mudou. Pra manter a função pura, devolva uma cópia nova: `{ ...opcoes, nome: "x" }` ou `[...lista, item]`.
+## Parâmetros que podem faltar, e parâmetros demais
 
-## Parâmetros que podem faltar
-
-Nem todo parâmetro precisa ser passado sempre. Dá pra dar um **valor padrão**, usado quando ninguém passa nada, ou marcar como **opcional** com `?`:
+Nem todo parâmetro precisa vir sempre. Dá pra dar um **valor padrão** ou marcar como **opcional** com `?`:
 
 ```ts
-function cumprimentar(nome: string, saudacao = "Olá", emoji?: string): string {
-  return `${saudacao}, ${nome}${emoji ?? ""}`;
+function cumprimentar(nome: string, saudacao = "Olá", pontuacao?: string): string {
+  return `${saudacao}, ${nome}${pontuacao ?? ""}`; // ?? troca undefined por ""
 }
 
-cumprimentar("Ana");              // "Olá, Ana"
-cumprimentar("Ana", "Oi", "👋");  // "Oi, Ana👋"
+cumprimentar("Ana");             // "Olá, Ana"
+cumprimentar("Ana", "Oi", "!");  // "Oi, Ana!"
 ```
 
-O `saudacao = "Olá"` usa "Olá" se você não passar nada. O `emoji?: string` pode simplesmente não vir, e aí ele vale `undefined` (por isso o `?? ""`, que troca o `undefined` por um texto vazio). Os opcionais ficam sempre **no fim** da lista, porque não dá pra pular o do meio.
+`saudacao = "Olá"` usa "Olá" se nada vier. `pontuacao?` pode não vir, e aí vale `undefined`. Opcionais ficam **no fim** da lista, porque não dá pra pular o do meio.
 
-E quando os parâmetros começam a se acumular, tente adivinhar o que esta chamada faz:
+Quando os parâmetros se acumulam, tente adivinhar o que esta chamada faz:
 
 ```ts
 criarUsuario("Ana", 20, true, false); // true o quê? false o quê?
 ```
 
-Não dá. Agora compare com a versão que recebe um objeto:
+Não dá. Compare com a versão que recebe um objeto:
 
 ```ts
-function criarUsuario(opcoes: { nome: string; idade: number; admin?: boolean; ativo?: boolean }) {
+type OpcoesUsuario = { nome: string; idade: number; admin?: boolean; ativo?: boolean };
+
+function criarUsuario(opcoes: OpcoesUsuario) {
   // ...
 }
 
 criarUsuario({ nome: "Ana", idade: 20, admin: true, ativo: false });
 ```
 
-Cada valor vem com o nome do lado, a ordem deixa de importar, e os opcionais podem ficar de fora. A regra prática: **mais de 3 parâmetros, ou algum booleano solto, vira objeto.**
+Cada valor vem com o nome do lado, a ordem deixa de importar e os opcionais ficam de fora. A regra prática: **mais de 3 parâmetros, ou algum booleano solto, vira objeto**.
 
-## Uma função, uma tarefa
+## Uma função, uma tarefa, e funções como valor
 
-Um sinal claro de que uma função está fazendo coisa demais é o nome precisar de um "e": `lerEValidarESalvar`. Divida em três. Olhe um exemplo de duas funções pequenas trabalhando juntas:
-
-```ts
-function calcularXp(minutos: number, dificuldade: "fácil" | "média" | "difícil"): number {
-  const multiplicador = { fácil: 1, média: 1.5, difícil: 2 }[dificuldade];
-  return Math.round(minutos * multiplicador);
-}
-
-function formatarXp(xp: number): string {
-  return `${xp.toLocaleString("pt-BR")} XP`;
-}
-
-console.log(formatarXp(calcularXp(90, "difícil"))); // "180 XP"
-```
-
-Uma calcula, a outra formata. Dá pra testar cada uma sozinha. E se amanhã o XP precisar aparecer de outro jeito, só a `formatarXp` muda.
-
-## Funções que recebem funções
-
-Aqui o JavaScript tem um poder que nem toda linguagem tem: uma função é um **valor** como qualquer outro. Dá pra guardar numa variável, e dá pra **passar pra outra função**. A função que você passa se chama **callback** ("chamar de volta"): você entrega, e a outra função chama quando precisar.
+Um sinal de que a função faz coisa demais é o nome precisar de um "e": `lerEValidarESalvar`. Divida em três. Veja duas funções pequenas trabalhando juntas:
 
 ```ts
-function repetir(vezes: number, acao: (i: number) => void) {
-  for (let i = 0; i < vezes; i++) acao(i);
+function aplicarCupom(total: number, cupom: number): number {
+  return Math.max(total - cupom, 0); // nunca fica negativo
 }
 
-repetir(3, (i) => console.log(`volta ${i}`));
-// volta 0, volta 1, volta 2
+function formatarPreco(valor: number): string {
+  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+console.log(formatarPreco(aplicarCupom(180, 30))); // "R$ 150,00"
 ```
 
-A `repetir` sabe **quantas vezes** fazer; você diz **o quê** fazer. E você já usa isso sem perceber: em `lista.map(n => n * 2)`, a arrow `n => n * 2` é um callback que o `map` chama pra cada item. É a base do `map`, do `filter`, dos eventos de clique e das [[Promises]]. A nota [[Higher Order Functions]] aprofunda.
+Uma calcula, a outra formata. Dá pra testar cada uma sozinha, e se o preço precisar aparecer de outro jeito, só `formatarPreco` muda.
 
-Por fim, um truque pra quando você quer devolver mais de uma coisa. Uma função só tem um `return`, mas ele pode devolver um objeto com várias coisas dentro, e quem chamou "desmonta" com desestruturação:
+Em JavaScript, uma função é um **valor** como qualquer outro: dá pra guardar numa variável e **passar pra outra função**. A função que você passa se chama **callback**: você entrega, e a outra chama quando precisar.
 
 ```ts
-function estatisticas(numeros: number[]) {
-  const soma = numeros.reduce((acc, n) => acc + n, 0);
-  return { soma, media: soma / numeros.length };
+function repetir(vezes: number, acao: (i: number) => void): void {
+  for (let i = 0; i < vezes; i++) acao(i); // chama o callback a cada volta
 }
 
-const { soma, media } = estatisticas([1, 2, 3]); // soma = 6, media = 2
+repetir(3, (i) => console.log(`tentativa ${i + 1}`)); // tentativa 1, 2, 3
 ```
 
-## O essencial
+`repetir` sabe **quantas vezes**; você diz **o quê**. Você já usa isso em `lista.map((n) => n * 2)`: a arrow é um callback que o `map` chama pra cada item. É a base do `map`, do `filter`, dos eventos de clique e das [[Promises]]. A nota [[Higher Order Functions]] vai a fundo.
 
-1. Parâmetro é o nome na definição; argumento é o valor na chamada. Sem parênteses, não chama.
-2. `return` devolve; `console.log` só mostra. A função calcula e devolve, quem chamou decide se mostra.
-3. Arrow com chaves precisa de `return`; sem chaves, o retorno é implícito.
-4. Deixe as regras em funções puras e os efeitos (tela, arquivo, rede) nas bordas.
-5. Mais de 3 parâmetros ou booleano solto: use um objeto.
+> [!info]- Aprofundamento: devolver mais de uma coisa
+> Uma função tem um `return` só, mas ele pode devolver um objeto, que quem chamou desmonta com desestruturação:
+> ```ts
+> function estatisticas(valores: number[]) {
+>   const soma = valores.reduce((acc, v) => acc + v, 0);
+>   return { soma, media: soma / valores.length };
+> }
+> const { soma, media } = estatisticas([10, 20, 30]); // soma = 60, media = 20
+> ```
 
-## Agora é com você
+## Resumo
 
-Monte uma pequena biblioteca de funções de texto em 📁 `Programação/Práticas/Funções/`, sem usar os métodos prontos equivalentes. Escreva `contarVogais(texto)`, `inverter(texto)` (com laço, sem `.reverse()`), `ehPalindromo(texto)` (reusando `inverter`, ignorando maiúsculas e espaços), e por fim `resumo(texto)`, que devolve `{ letras, vogais, palindromo }` usando as três (as `letras` não contam espaços). Você terminou quando `resumo("Ame a ema")` devolver `{ letras: 7, vogais: 5, palindromo: true }`, nenhuma função tiver `console.log` dentro, e todas tiverem o tipo do retorno declarado.
+- `return` devolve; `console.log` só mostra. A função calcula e devolve, quem chamou decide se mostra.
+- Parâmetro é o nome na definição; argumento é o valor na chamada. Sem parênteses, não chama.
+- Arrow com chaves precisa de `return`; sem chaves, o retorno é implícito.
+- Regras em funções puras, efeitos (tela, arquivo, rede) nas bordas; não altere a lista de quem chamou.
+- Mais de 3 parâmetros ou booleano solto: receba um objeto.
 
-Depois, comece o projeto do Estágio 1, o [[Gerenciador de Tarefas no Terminal]], pelo coração dele: **as regras do programa como funções puras**, sem terminal nem arquivo ainda. É o tópico "pura × efeito colateral" na prática. Em 📁 `Programação/Práticas/Funções/tarefas/` (que depois vira o repositório 📦 `tarefas`, em [[Configurando um Projeto TypeScript]]), crie um tipo `Tarefa` com `id`, `titulo` e `concluida`. Escreva `adicionar(tarefas, titulo)`, que **devolve uma lista nova** sem alterar a original, e da mesma forma `concluir(tarefas, id)` e `remover(tarefas, id)`. Escreva um `formatar(tarefas)` que devolve o texto pronto pra mostrar (`[x] 1. Estudar`). E um `main` que chama tudo, sendo o único lugar com `console.log`. Você terminou quando o `main` adicionar 3 tarefas, concluir uma, remover outra e mostrar a lista certa. Se quiser ir além, faça o `adicionar` recusar título vazio ou repetido, e crie um `estatisticas(tarefas)` com total, concluídas e porcentagem.
+## Pratique
 
-Daqui, o próximo passo é o [[Escopo]], e depois [[Recursão]], [[Modularização]] e [[Funções Puras]].
+**Desafio (40 min).** O time precisa de utilitários de texto pra validar campos de um formulário. Em `~/lab/funcoes/texto.ts`, escreva, sem usar os métodos prontos equivalentes:
 
----
+- `contarVogais(texto)`: quantas vogais tem (considere só `aeiou`, sem acento);
+- `inverter(texto)`: com laço, sem `.reverse()`;
+- `ehPalindromo(texto)`: reusando `inverter`, ignorando maiúsculas e espaços;
+- `resumo(texto)`: devolve `{ letras, vogais, palindromo }` usando as três (`letras` não conta espaços).
 
-## 🧠 Me teste
+Um `main` no fim chama `resumo` e é o único lugar com `console.log`.
 
-> [!question]- Qual a diferença entre parâmetro e argumento?
-> Parâmetro é o nome na definição da função (`a` em `function f(a)`); argumento é o valor passado na chamada (`5` em `f(5)`).
+> [!todo] Pronto quando
+> - `resumo("Ame a ema")` devolve `{ letras: 7, vogais: 5, palindromo: true }`;
+> - nenhuma função além do `main` tem `console.log`;
+> - todas têm o tipo do retorno declarado e `npx tsx texto.ts` roda sem erro.
+
+> [!tip]- Dica
+> Pra inverter, percorra o texto do último índice (`texto.length - 1`) até o 0, juntando cada letra numa string nova. No palíndromo, normalize antes: `.toLowerCase()` e `.replaceAll(" ", "")`.
+
+> [!success]- Solução
+> ```ts
+> function contarVogais(texto: string): number {
+>   let total = 0;
+>   for (const letra of texto.toLowerCase()) {
+>     if ("aeiou".includes(letra)) total++;
+>   }
+>   return total;
+> }
+>
+> function inverter(texto: string): string {
+>   let invertido = "";
+>   for (let i = texto.length - 1; i >= 0; i--) invertido += texto[i];
+>   return invertido;
+> }
+>
+> function ehPalindromo(texto: string): boolean {
+>   const limpo = texto.toLowerCase().replaceAll(" ", ""); // normaliza
+>   return limpo === inverter(limpo);                      // reusa inverter
+> }
+>
+> function resumo(texto: string): { letras: number; vogais: number; palindromo: boolean } {
+>   return {
+>     letras: texto.replaceAll(" ", "").length,
+>     vogais: contarVogais(texto),
+>     palindromo: ehPalindromo(texto),
+>   };
+> }
+>
+> function main(): void {
+>   console.log(resumo("Ame a ema")); // o único efeito do programa
+> }
+>
+> main();
+> ```
+> Funciona porque cada função faz uma coisa e devolve o resultado, e só o `main` mostra. O erro mais comum é colocar `console.log` dentro de `inverter` e depois não conseguir reusá-la no `ehPalindromo`.
+
+No [[Gerenciador de Tarefas no Terminal]], a etapa 2 é este tópico na prática: `adicionar`, `concluir` e `remover` como funções puras que recebem a lista e **devolvem uma lista nova**, sem tocar em terminal nem arquivo.
+
+## Me teste
 
 > [!question]- Qual a diferença entre `return` e `console.log` dentro de uma função?
-> `return` devolve o valor pra quem chamou (dá pra reusar); `console.log` só mostra na tela e a função devolve `undefined`.
+> `return` devolve o valor pra quem chamou, que pode guardar e reusar. `console.log` só mostra na tela; se a função não tiver `return`, quem chamou recebe `undefined`.
 
-> [!question]- Por que `n => { n * 2 }` retorna `undefined`?
-> Com chaves, a arrow function precisa de `return` explícito. Sem chaves (`n => n * 2`) o retorno é implícito.
+> [!question]- Qual a diferença entre parâmetro e argumento?
+> Parâmetro é o nome na definição (`subtotal` em `function calcularTotal(subtotal: number)`). Argumento é o valor passado na chamada (`100` em `calcularTotal(100, 20)`).
+
+> [!question]- Por que `lista.push(item)` dentro de uma função é um efeito colateral escondido, e como evitar?
+> Porque altera a lista de quem chamou, sem ele saber. Pra manter a função pura, devolva uma lista nova: `return [...lista, item];`.
 
 > [!question]- Quando trocar vários parâmetros por um objeto?
-> Quando são mais de 3 ou quando há booleanos soltos: `f({ nome, admin: true })` diz o que cada valor significa.
+> Quando são mais de 3 ou quando há booleanos soltos, como `criarUsuario("Ana", 20, true, false)`. Com objeto, cada valor vem com o nome do lado e a ordem deixa de importar.
 
-> [!question]- O que é uma função pura?
-> Uma função que, pra mesma entrada, sempre dá a mesma saída e não altera nada fora dela.
-
-> [!question]- Por que `lista.push(item)` dentro de uma função é um efeito colateral escondido?
-> Porque altera a lista de quem chamou. Pra manter a função pura, devolva `[...lista, item]`.
-
-> [!question]- O que é um callback?
-> Uma função passada como argumento pra outra função, que a chama depois (ex: a função dentro de `lista.map(...)`).
-
-> [!question]+ Qual destas arrow functions retorna `undefined` em vez do dobro?
-> - a) `n => n * 2`
+> [!question]+ Qual destas arrow functions devolve `undefined` em vez do dobro?
+> - a) `(n) => n * 2`
 > - b) `(n) => (n * 2)`
-> - c) `n => { n * 2 }`
-> - d) `n => { return n * 2 }`
+> - c) `(n) => { return n * 2; }`
+> - d) `(n) => { n * 2 }`
 >
 > > [!check]- Resposta
-> > **c)** Com chaves, o corpo é um bloco e precisa de `return` explícito. Sem chaves (ou com parênteses), o retorno é implícito.
+> > **d)** Com chaves, o corpo é um bloco e precisa de `return`. A b) parece igual, mas parênteses não criam bloco: o retorno continua implícito.
 
-> [!question]+ Qual destas funções é **pura**?
-> - a) `const soma = (a, b) => a + b`
-> - b) `const agora = () => Date.now()`
-> - c) `const add = (lista, x) => { lista.push(x); return lista }`
-> - d) `const log = (m) => console.log(m)`
+> [!question]+ Qual destas funções é pura?
+> - a) `const agora = () => Date.now()`
+> - b) `const soma = (a: number, b: number) => a + b`
+> - c) `const add = (lista: number[], x: number) => { lista.push(x); return lista; }`
+> - d) `const log = (m: string) => console.log(m)`
 >
 > > [!check]- Resposta
-> > **a)** Mesma entrada, mesma saída, sem mexer em nada fora. `Date.now()` muda a cada chamada, `push` altera a lista de quem chamou e `console.log` mexe na tela.
+> > **b)** Mesma entrada, mesma saída, sem mexer em nada fora. A c) é a pegadinha: ela devolve um valor, mas o `push` altera a lista de quem chamou. `Date.now()` muda a cada chamada e `console.log` mexe na tela.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | O que faz |
 |---|---|
-| `function f(a: T): R { return x }` | Declaração |
-| `const f = (a: T): R => x` | Arrow, retorno implícito |
-| `(a = 10)` | Valor padrão |
+| `function f(a: T): R { return x; }` | Declara uma função |
+| `const f = (a: T): R => x` | Arrow com retorno implícito |
+| `(a = 10)` | Parâmetro com valor padrão |
 | `(a?: T)` | Parâmetro opcional |
-| `return { x, y }` | Devolver vários valores |
-| `const { x, y } = f()` | Desestruturar o retorno |
+| `(opcoes: { nome: string })` | Parâmetros nomeados, num objeto |
 | `(cb: (n: number) => void)` | Parâmetro que é uma função |
+| `return [...lista, item]` | Devolve cópia, sem alterar a original |
 
-**Pra ler:** o [capítulo 3 do Eloquent JavaScript](https://eloquentjavascript.net/03_functions.html), gratuito, explica funções com calma, do básico até escopo, pilha de chamadas e recursão, e termina com exercícios. É a melhor leitura depois desta nota. O vídeo [Higher-order functions, do Fun Fun Function](https://www.youtube.com/watch?v=BMUiFMZr7vk), é curto e divertido sobre passar função pra função. Pra consultar detalhes, o [guia de funções do MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Functions) em português, e a parte de [funções do TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/functions.html), pra tipar callbacks e parâmetros opcionais.
+- [MDN: Funções](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Functions): o guia oficial em português, de declaração a arrow functions.
+- [TypeScript Handbook: More on Functions](https://www.typescriptlang.org/docs/handbook/2/functions.html): como tipar callbacks, parâmetros opcionais e retornos.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Estruturas Condicionais]], [[Estruturas de Repetição]] · **Depois:** [[Escopo]] · **Relacionados:** [[Funções Puras]], [[Higher Order Functions]], [[Modularização]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

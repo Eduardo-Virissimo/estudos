@@ -1,76 +1,86 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Verbo To Be]]"
+proximo: "[[There Is e There Are]]"
+relacionados:
+  - "[[Presente Simples]]"
+  - "[[Se Apresentar]]"
+tags:
+  - ingles/base
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Pronomes e Possessivos
 
-**Quanto focar: 🔥 essencial.** Estão em quase toda frase. Domine, porque erro aqui aparece o tempo todo.
+> [!abstract] Por que isso importa
+> Na daily, você conta que a Maria está bloqueada: *Maria can't log in, she lost his password.* O time fica confuso: a senha de quem? De algum homem? Você quis dizer "a senha dela", mas pensou em português. Pronomes estão em quase toda frase de reunião, de PR e de documentação, e errar o dono da coisa muda o sentido inteiro.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 10 min de leitura, 25 min nos exercícios, 5 min no Me teste e 25 min no desafio.
+**Ao final, você consegue:**
+- escolher entre *his*, *her*, *its* e *their* pelo dono, sem errar com coisa masculina ou feminina;
+- usar a forma certa de cada pronome (*I*, *me*, *my*, *mine*) conforme o lugar na frase;
+- escrever *its* e *it's* (e *your/you're*, *their/they're*) sem errar no apóstrofo.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
+## Quatro formas pra cada pessoa
 
-**Onde praticar:** 🏋️ os exercícios da nota · 🧪 o desafio de "Agora é com você".
+Cada pessoa tem quatro formas em inglês, e a escolha depende do papel dela na frase:
 
-Você está contando pra um colega que a Maria perdeu o celular, e diz: *Maria lost his phone.* Ele te olha confuso: o celular de quem? De algum homem? Você quis dizer "o celular dela", mas pensou como em português: "o celular" é masculino, então saiu *his*. O erro parece pequeno, e muda completamente quem é o dono da coisa.
+| Quem faz | Quem recebe | De quem é + nome | De quem é, sozinho |
+|---|---|---|---|
+| I | me | my | mine |
+| you | you | your | yours |
+| he | him | his | his |
+| she | her | her | hers |
+| it | it | its | (não se usa) |
+| we | us | our | ours |
+| they | them | their | theirs |
 
-Os pronomes do inglês são uma tabela pequena, que se aprende rápido. Cada pessoa tem quatro formas: quem **faz** a ação (*I*), quem **recebe** (*me*), **de quem é**, antes de um nome (*my code*), e **de quem é**, sozinho (*it's mine*). O problema de quem fala português não está na tabela: está na escolha entre *his* e *her*.
-
-Em português, o possessivo concorda com o **objeto**: "o carro dele", "a casa dela". Em inglês, ele concorda com o **dono**: o carro da Maria é *her car*, porque a dona é ela, não importa se "carro" é masculino. Entender isso é o centro desta nota. E como ela é o ponto de partida da gramática, não precisa de nada antes.
-
-## As quatro formas
-
-| Quem faz (sujeito) | Quem recebe (objeto) | De quem é + nome | De quem é (sozinho) | A si mesmo |
-|---|---|---|---|---|
-| I | me | my | mine | myself |
-| you | you | your | yours | yourself |
-| he | him | his | his | himself |
-| she | her | her | hers | herself |
-| it | it | its | — | itself |
-| we | us | our | ours | ourselves |
-| they | them | their | theirs | themselves |
-
-A tabela parece grande, mas ela responde a duas perguntas simples. A primeira: **a pessoa faz a ação, ou recebe?** O sujeito, quem faz, vem **antes** do verbo. O objeto, quem recebe, vem **depois** do verbo, ou depois de uma preposição:
+A tabela responde a duas perguntas. A primeira: **a pessoa faz a ação ou recebe?** Quem faz (o sujeito) vem **antes** do verbo. Quem recebe (o objeto) vem **depois** do verbo ou de uma preposição:
 
 - ***She** called **me**.* (ela me ligou)
-- *Send it to **them**.* · *This is for **us**.* · *Can you help **him**?*
+- *Can you help **him**?* (você pode ajudá-lo?)
+- *Send the link to **them**.* (mande o link pra eles)
 
-A segunda: **o possessivo vem antes de um nome, ou sozinho?** O da terceira coluna vai antes de um nome: *my laptop*. O da quarta fica sozinho, ocupando o lugar do nome:
+A segunda: **o possessivo vem antes de um nome, ou sozinho?** O *my* acompanha um nome; o *mine* ocupa o lugar dele:
 
-- *This is **my** laptop.* → *This laptop is **mine**.*
-- *Is this **your** pen?* → *Is this **yours**?*
-- *Our code is cleaner than **theirs**.*
+- *This is **my** laptop.* → *This laptop is **mine**.* (este laptop é meu)
+- *Our code is cleaner than **theirs**.* (o nosso código é mais limpo que o deles)
 
-Duas diferenças em relação ao português pegam muita gente. A primeira é o **sujeito sumido**. Em português, "chegou" basta: o verbo já diz quem foi. Em inglês, **sempre tem sujeito**: ***He** arrived*, ***It** arrived*. Nunca só *Arrived*.
+> [!warning] Erro comum
+> Sumir com o sujeito. Em português, "chegou" basta, porque o verbo já diz quem foi. Em inglês **sempre tem sujeito**: ***It** arrived*, ***It's** very important*. *Is very important* é o erro clássico de brasileiro.
 
-A segunda é o *Me and John went...*. Na fala informal é muito comum, até entre nativos, mas como sujeito, o padrão é ***John and I** went...*, com o *I* (quem faz) e a outra pessoa primeiro, por educação.
+Na fala informal, até nativos dizem *Me and John went...*. Como sujeito, o padrão é ***John and I** went...*: o *I* porque é quem faz, e a outra pessoa primeiro, por educação.
 
 ## His ou her: pergunte quem é o dono
 
-Agora a ideia mais importante da nota. Em português, o possessivo concorda com a **coisa possuída**: "o carro" é masculino, "a casa" é feminino, e por isso é "o carro dele" e "a casa dela". Em inglês, o possessivo concorda com o **dono** da coisa:
+Esta é a ideia mais importante da nota. Em português, o possessivo concorda com a **coisa**: "o carro dele", "a casa dela". Em inglês, ele concorda com o **dono**:
 
 - *João and **his** sister* (a irmã **dele**: o dono é o João)
 - *Maria and **her** brother* (o irmão **dela**: a dona é a Maria)
-- *The app and **its** settings* (as configurações **dele**: o dono é o app, uma coisa)
+- *The app and **its** settings* (as configurações **do app**: o dono é uma coisa)
+- *The developers and **their** PRs* (os PRs **deles**)
 
-Repare no primeiro exemplo: a irmã é feminina, mas o possessivo é *his*, porque ela é irmã **do João**. É exatamente o contrário do que o instinto do português pede.
+Repare no primeiro: a irmã é feminina, mas o possessivo é *his*, porque ela é irmã **do João**. É o contrário do que o instinto do português pede. A pergunta que resolve todos os casos é uma só: **de quem é?** Homem, *his*. Mulher, *her*. Coisa, *its*. Mais de um, *their*. Na cena do começo, a senha é da Maria: ***her** password*.
 
-A pergunta que resolve todos os casos é sempre a mesma: **de quem é?** Se é de um homem, *his*. De uma mulher, *her*. De uma coisa, *its*. De várias pessoas ou coisas, *their*. Volte à história do começo: o celular é da Maria, então é ***her** phone*.
+O possessivo não tem plural: *her cars* (os carros dela), nunca "hers cars".
 
-E um detalhe: o possessivo não tem plural. *Her cars*, os carros dela; nunca "hers cars".
+Quando o dono é uma **pessoa** com nome, o inglês usa o ***'s***:
 
-Pra dizer de quem é uma coisa, quando o dono é uma **pessoa**, o inglês usa o ***'s***, e não o *of*:
-
-- *my father's car* (o carro do meu pai)
 - *Ana's laptop* (o laptop da Ana)
+- *my manager's feedback* (o feedback do meu gerente)
 
-O *of* fica pras coisas: *the end **of** the file*, *the name **of** the function*. Por isso, um *the car of my father* até se entende, mas soa traduzido do português. O natural é ***my father's car***.
+O *of* fica pras coisas: *the end **of** the file*, *the name **of** the function*. *The car of my father* se entende, mas soa traduzido; o natural é ***my father's car***.
 
-## Its, it's, e o apóstrofo que esconde um verbo
+> [!warning] Erro comum
+> Escolher pelo gênero da coisa: *Maria lost his phone* porque "o celular" é masculino. O dono é a Maria, então é ***her** phone*.
 
-Estes três pares soam iguais quando falados, e confundem na escrita até os próprios nativos:
+## O apóstrofo que esconde um verbo
+
+Estes pares soam iguais na fala e confundem na escrita até os nativos:
 
 | Possessivo (de quem é) | Com apóstrofo (verbo escondido) |
 |---|---|
@@ -78,178 +88,134 @@ Estes três pares soam iguais quando falados, e confundem na escrita até os pr�
 | ***your*** (seu) | ***you're*** = *you are* |
 | ***their*** (deles) | ***they're*** = *they are* |
 
-O teste que resolve todos os casos de uma vez: **dá pra trocar por "it is" (ou "you are", ou "they are")?** Se dá, tem apóstrofo. Porque o apóstrofo, nesses casos, **sempre esconde um verbo**.
+O teste que resolve: **dá pra trocar por *it is* (ou *you are*, *they are*)?** Se dá, tem apóstrofo. Nesses pares, o apóstrofo **sempre esconde um verbo**.
 
-- *The app saves **its** data.* → "saves it is data"? Não faz sentido. Então é ***its***.
-- ***It's** working.* → "it is working". Faz sentido. Então é ***it's***.
+- *The app saves **its** data.* → "saves it is data"? Não faz sentido. Então é *its*.
+- ***It's** working.* → "it is working". Faz sentido. Então é *it's*.
 
-O erro mais comum de escrita em inglês, de nativos e de estrangeiros, é justamente *The app saves it's data*. O possessivo de uma coisa é ***its***, **sem** apóstrofo. Pode parecer estranho, porque o *'s* geralmente indica posse (*Ana's laptop*), mas com os pronomes é diferente: nenhum possessivo de pronome tem apóstrofo (*his*, *hers*, *its*, *ours*, *theirs*).
+Parece estranho, porque o *'s* costuma indicar posse (*Ana's laptop*). Com pronome é diferente: **nenhum possessivo de pronome tem apóstrofo** (*his*, *hers*, *its*, *ours*, *theirs*).
 
-## They, pra uma pessoa só
+> [!warning] Erro comum
+> *The app saves it's data* é um dos erros de escrita mais comuns em inglês, em PR, README e comentário de código. O possessivo de coisa é ***its***, sem apóstrofo.
 
-Quando você não sabe, ou não importa, o gênero de uma pessoa, o inglês usa ***they***, mesmo sendo uma pessoa só:
+## They pra uma pessoa só
 
-*If a user forgets **their** password, **they** can reset it.*
+Quando você não sabe, ou não importa, o gênero de alguém, o inglês usa ***they***, mesmo sendo uma pessoa só:
 
-É o padrão em documentação e em interfaces, onde "o usuário" pode ser qualquer pessoa. Em português, a gente costuma usar o masculino ("se o usuário esquecer a senha dele"); em inglês, o *they* é o natural, e soa completamente normal.
+*If a user forgets **their** password, **they** can reset it.* (se um usuário esquecer a senha, ele pode redefini-la)
 
-E uma curiosidade sobre o corpo: o inglês usa o possessivo com partes do corpo, onde o português usa o artigo. *I wash **my** hands*, "lavo **as** mãos". *She broke **her** arm*, "ela quebrou **o** braço".
+É o padrão em documentação e interface, onde "o usuário" pode ser qualquer pessoa. Em português a gente costuma usar o masculino; em inglês, o *they* é o natural, e o verbo fica no plural (*they **are***, *they **can***).
 
-## O essencial
+## Resumo
 
-1. Quatro formas: sujeito (*I*), objeto (*me*), possessivo com nome (*my*), possessivo sozinho (*mine*).
-2. Sempre tem sujeito em inglês: *He arrived*, nunca só *Arrived*.
-3. *His* ou *her* pelo **dono**, não pela coisa: o celular da Maria é *her phone*.
-4. Posse de pessoa com *'s*: *my father's car*.
-5. *Its* é possessivo; *it's* é *it is*. O apóstrofo esconde um verbo.
+- *His* ou *her* se decide pelo **dono**, não pela coisa: a senha da Maria é *her password*.
+- Cada pessoa tem quatro formas: quem faz (*I*), quem recebe (*me*), de quem é + nome (*my*), de quem é sozinho (*mine*).
+- Inglês sempre tem sujeito: *It's important*, nunca *Is important*.
+- Posse de pessoa com *'s* (*Ana's laptop*); de coisa, com *of* (*the end of the file*).
+- *Its* é possessivo; *it's* é *it is*. Se dá pra trocar por *it is*, tem apóstrofo.
 
-## Exercícios
+## Pratique
 
-> Escreva as respostas (no papel ou em "Minhas anotações") **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a explicação lá em cima e refaça o bloco amanhã.
+### Exercícios
 
-#### 1. Sujeito ou objeto?
+Escreva as respostas **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a seção daquele assunto e refaça o bloco amanhã.
 
-1. ___ (eu) work from home.
+**1. Sujeito ou objeto?**
+1. ___ (ela) sent ___ (nós) the link.
 2. Can you call ___ (eu) later?
-3. ___ (ela) sent ___ (nós) the link.
-4. I don't know ___ (eles).
-5. This message is for ___ (ele).
-6. ___ (nós) love ___ (isso).
-7. Tell ___ (ela) the truth.
-8. ___ (eles) helped ___ (eu) a lot.
+3. I don't know ___ (eles).
+4. This message is for ___ (ele).
+5. ___ (eles) helped ___ (eu) a lot.
 
 > [!success]- Gabarito
-> 1. I · 2. me · 3. She / us · 4. them · 5. him · 6. We / it · 7. her · 8. They / me
+> 1. She / us · 2. me · 3. them · 4. him · 5. They / me
 
-#### 2. his, her, its, their, our
-
+**2. his, her, its, their ou our?**
 1. Pedro forgot ___ password.
 2. Ana is talking to ___ manager.
 3. The library updated ___ documentation.
-4. The developers pushed ___ changes.
-5. My brother and I sold ___ old car.
-6. Carla's son loves ___ dog.
-7. The company changed ___ logo.
-8. A user can delete ___ account.
+4. My brother and I sold ___ old car.
+5. Carla's son loves ___ dog.
+6. A user can delete ___ account.
 
 > [!success]- Gabarito
-> 1. his · 2. her · 3. its · 4. their · 5. our · 6. his (o dono do cachorro é o filho) · 7. its · 8. their
+> 1. his · 2. her · 3. its · 4. our · 5. his (o dono do cachorro é o filho) · 6. their
 
-#### 3. Possessivo sozinho
-
-Reescreva sem repetir o nome. Exemplo: *This is my laptop.* → *This laptop is mine.*
-
-1. This is your coffee.
-2. These are our tickets.
-3. That is her idea.
-4. Those are their bags.
-5. This is his phone.
-
-> [!success]- Gabarito
-> 1. This coffee is yours. · 2. These tickets are ours. · 3. That idea is hers. · 4. Those bags are theirs. · 5. This phone is his.
-
-#### 4. its/it's, your/you're, their/they're/there
-
+**3. its/it's, your/you're, their/they're:**
 1. ___ a good idea.
 2. The app crashed because ___ cache was full.
-3. Is this ___ computer?
-4. ___ late again!
-5. ___ working on the bug.
-6. Put the file over ___.
-7. The users lost ___ data.
+3. Is this ___ laptop?
+4. ___ working on the bug.
+5. The users lost ___ data.
 
 > [!success]- Gabarito
-> 1. It's · 2. its · 3. your · 4. You're · 5. They're · 6. there · 7. their
+> 1. It's · 2. its · 3. your · 4. They're (ou *You're*) · 5. their
 
-#### 5. Corrija o erro
-
-1. Maria lost his phone.
-2. The car of my mother is red.
-3. Me and my friend are learning English.
-4. Is very important for I.
-5. This book is my.
-6. The dog is eating it's food.
+**4. Corrija o erro:** *Maria lost his phone.* · *The car of my mother is red.* · *Is very important for I.* · *This book is my.* · *The dog is eating it's food.*
 
 > [!success]- Gabarito
-> 1. Maria lost her phone.
-> 2. My mother's car is red.
-> 3. My friend and I are learning English.
-> 4. It's very important for me.
-> 5. This book is mine.
-> 6. The dog is eating its food.
+> *Maria lost her phone.* · *My mother's car is red.* · *It's very important for me.* · *This book is mine.* · *The dog is eating its food.*
 
-#### 6. Traduza
+### Desafio
 
-1. O projeto dele é melhor que o meu.
-2. Ela me ajudou com o código dela.
-3. O app perdeu as configurações dele.
-4. Esse computador é seu?
-5. Nós vimos eles ontem.
+**Desafio (25 min).** Você vai apresentar o seu time numa reunião com gente de fora. Escolha três pessoas (colegas, amigos ou devs conhecidos) e escreva três frases sobre cada uma: o que ela faz e alguma coisa que é dela (*Her favorite language is...*, *His project...*). Use pelo menos uma vez *his*, *her*, *their*, *mine* e o *'s*. Termine com uma frase de documentação sobre "o usuário" usando *they* e *their*.
 
-> [!success]- Gabarito
-> 1. His project is better than mine.
-> 2. She helped me with her code.
-> 3. The app lost its settings.
-> 4. Is this computer yours? (ou *Is this your computer?*)
-> 5. We saw them yesterday.
+> [!todo] Pronto quando
+> - as nove frases têm sujeito explícito e cada *his/her* foi conferido pela pergunta "de quem é?";
+> - aparecem *his*, *her*, *their*, *mine* e um *'s* pelo menos uma vez;
+> - nenhum *it's* está no lugar de *its* (teste do *it is* feito em cada um).
 
-## Agora é com você
+> [!tip]- Dica
+> Escreva primeiro, confira depois. Na revisão, sublinhe cada possessivo e, ao lado, escreva o nome do dono. Se o dono é mulher e está *his*, achou o erro.
 
-Use os pronomes falando de pessoas reais. Escolha três pessoas (da família, amigos, ou alguém famoso da programação) e escreva três frases sobre cada uma: o que ela faz, e alguma coisa que é **dela** (*Her favorite language is...*). Use pelo menos uma vez *his*, *her*, *their*, *mine* e o *'s*. Depois, leia em voz alta, e marque um ✓ em cada *his* e *her*, conferindo: o dono está certo? Você terminou quando tiver nove frases sem nenhum erro de *his/her*, conferidas pela regra do dono.
+> [!success]- Solução
+> *Ana is a backend developer. Her favorite language is Go. She reviews my PRs, and her comments are always clear.*
+> *Lucas works on the mobile app. His tests are the best on the team. Lucas's sister is a designer, and he often asks her for help.*
+> *Bia and Rafa run the infra. Their pipeline deploys every Friday. The old laptop on the desk is mine, not theirs.*
+> *If a user forgets their password, they can reset it on the login page.*
+>
+> Repare em *Lucas's sister*: o *'s* é de posse, e *her* depois volta pra irmã, que é mulher. O erro mais comum é trocar *her comments* por *his comments* pensando em "comentários" como masculino.
 
-Daqui, siga pro [[Verbo To Be]], pro [[Presente Simples]] e pro [[Se Apresentar]].
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Como escolher entre *his* e *her*?
-> Pelo **dono**, não pela coisa: o carro da Maria é *her car*; a irmã do João é *his sister*.
-
-> [!question]- Qual a diferença entre *its* e *it's*?
-> *Its* = possessivo de coisa (dele/dela). *It's* = *it is* / *it has*. Se dá pra trocar por "it is", tem apóstrofo.
-
-> [!question]- Como se diz "o carro do meu pai"?
-> *My father's car.* Para pessoas, usa-se *'s*; *of* é mais para coisas.
+> Pelo dono, não pela coisa. O carro da Maria é *her car*; a irmã do João é *his sister*, mesmo sendo uma mulher.
 
 > [!question]- Qual a diferença entre *my* e *mine*?
-> *My* vem antes de um nome (*my code*). *Mine* fica sozinho (*the code is mine*).
+> *My* vem antes de um nome (*my code*). *Mine* fica sozinho, no lugar do nome (*the code is mine*).
 
-> [!question]- Por que documentação usa *they* para "o usuário"?
-> *They* singular é o pronome neutro do inglês, usado quando o gênero não é conhecido ou não importa.
+> [!question]- Por que a documentação usa *they* para "o usuário"?
+> Porque *they* singular é o pronome neutro do inglês, usado quando o gênero da pessoa não é conhecido ou não importa: *If a user forgets their password, they can reset it.*
+
+> [!question]- Como se diz "o laptop da Ana" e por que não com *of*?
+> *Ana's laptop.* Quando o dono é uma pessoa, o natural é o *'s*. O *of* é para coisas: *the end of the file*.
 
 > [!question]+ Qual frase está certa?
 > - a) *The app saves it's data locally.*
-> - b) *The app saves its data locally.*
-> - c) *The app saves its' data locally.*
+> - b) *The app saves its' data locally.*
+> - c) *The app saves its data locally.*
 > - d) *The app saves her data locally.*
 >
 > > [!check]- Resposta
-> > **b)** *Its* (sem apóstrofo) é possessivo: "seu/dela/dele" pra coisas. *It's* é sempre *it is* ou *it has*.
+> > **c)** *Its*, sem apóstrofo, é o possessivo de coisa. A a) é o erro mais comum: *it's* sempre é *it is* ou *it has*, e "saves it is data" não faz sentido.
 
-> [!question]+ Como se diz "o carro do meu pai"?
-> - a) *the car of my father*
-> - b) *my father's car*
-> - c) *my father car*
-> - d) *the my father's car*
+> [!question]+ "A Maria perdeu o celular dela." Qual é a tradução certa?
+> - a) *Maria lost his phone.*
+> - b) *Maria lost her phone.*
+> - c) *Maria lost hers phone.*
+> - d) *Maria lost the phone of her.*
 >
 > > [!check]- Resposta
-> > **b)** Posse de pessoa usa *'s*: dono + *'s* + coisa. *The car of my father* se entende, mas soa traduzido.
+> > **b)** A dona é a Maria, então *her*. A a) escolhe pelo gênero de "celular", como em português. A c) usa a forma de ficar sozinho (*hers*) antes de um nome.
 
----
+## Consulta rápida
 
-## Pra consultar depois
-
-| Sujeito | Objeto | Possessivo + nome | Sozinho |
+| Quem faz | Quem recebe | De quem é + nome | Sozinho |
 |---|---|---|---|
-| I · you · he · she · it · we · they | me · you · him · her · it · us · them | my · your · his · her · its · our · their | mine · yours · his · hers · — · ours · theirs |
+| I · you · he · she · it · we · they | me · you · him · her · it · us · them | my · your · his · her · its · our · their | mine · yours · his · hers · ours · theirs |
 
-**Pra ler:** a gramática A1-A2 do [British Council](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar) tem páginas sobre pronomes e possessivos, com exercícios corrigidos na hora. E a [gramática do Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/) cobre os casos mais específicos, como o *they* singular.
+- [Cambridge Dictionary: Grammar](https://dictionary.cambridge.org/grammar/british-grammar/): procure "pronouns" para os casos mais específicos, como o *they* singular e os reflexivos (*myself*, *itself*).
 
-## Minhas anotações
+## Conexões
 
-**Minhas respostas dos exercícios / onde errei:**
-- 
-
-**O que me confundiu:**
--
+**Antes:** [[Verbo To Be]] · **Depois:** [[There Is e There Are]] · **Relacionados:** [[Presente Simples]], [[Se Apresentar]]

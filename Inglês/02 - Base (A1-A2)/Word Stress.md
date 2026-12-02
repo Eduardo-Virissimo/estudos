@@ -1,183 +1,161 @@
 ---
+tipo: nota
+importancia: media
+tempo: 55 min
+revisao: 15 min
+pre-requisitos:
+  - "[[Sons do Inglês e IPA]]"
+proximo: "[[Verbo To Be]]"
+relacionados:
+  - "[[Shadowing]]"
+  - "[[Connected Speech]]"
+tags:
+  - ingles/base
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Word Stress
 
-**Quanto focar: 📌 importante.** Errar a sílaba forte atrapalha mais que errar um som. Entenda a ideia e confira no dicionário quando aprender palavra nova.
+> [!abstract] Por que isso importa
+> Numa reunião, você diz que é "de-ve-LÓ-per", com a força onde o português poria, e a pessoa pede pra repetir. Todos os sons estão certos; a força é que está na sílaba errada. O ouvido de quem fala inglês reconhece a palavra pelo ritmo, então errar a sílaba forte atrapalha mais que errar um som. Acertar as vinte palavras técnicas que você fala toda semana muda como você é entendido numa call.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 10 min de leitura, 20 min nos exercícios, 5 min no Me teste e 45 min no desafio.
+**Ao final, você consegue:**
+- achar a sílaba forte de qualquer palavra pelo símbolo ˈ do dicionário;
+- acertar a maioria das palavras técnicas pelos padrões de sufixo (*-tion*, *-ic*, *-ity*, *-logy*);
+- mudar a força entre substantivo e verbo: **UP**date (uma atualização) e up**DATE** (atualizar).
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
+## A sílaba forte manda no ritmo
 
-**Onde praticar:** 🏋️ os exercícios da nota · 🧪 o desafio de "Agora é com você".
+O **word stress** é a sílaba forte da palavra: de-**VEL**-op, **COM**-pa-ny, ho-**TEL**. Em português também existe ("ca-**FÉ**"), mas as outras sílabas continuam claras.
 
-Numa reunião, você explica que é *developer*, e fala "de-ve-LÓ-per", com a força na terceira sílaba, como faria em português. A pessoa do outro lado pede pra você repetir. Você repete, do mesmo jeito, e ela continua sem entender. Todos os sons estão certos: o *d*, o *v*, o *p*. O problema é outro, e é invisível pra quem fala português: a força está na sílaba errada.
+Em inglês, a sílaba forte fica **longa, alta e clara**, e as fracas **encolhem** pro schwa, aquele "â" fraquinho que você viu em [[Sons do Inglês e IPA]]. Veja *comfortable*:
 
-Isso é o **word stress**: a sílaba **forte** de uma palavra. de-**VEL**-op, **COM**-pa-ny, ho-**TEL**. Em inglês, essa sílaba é mais longa, mais alta e mais clara que as outras, e as outras **encolhem**, quase somem. E isso importa muito mais do que parece. Errar a sílaba forte confunde mais do que errar um som, porque o ouvido de quem fala inglês reconhece as palavras pelo **ritmo**.
+- escrita: com-for-ta-ble
+- fala: "**CÂMF**-tâ-bou" (a forte domina, as outras quase somem)
 
-O inglês não tem acento gráfico pra te ajudar (não existe um "devéloper" escrito), mas tem **padrões** que acertam a maioria das palavras. E pras outras, o dicionário marca a sílaba forte com um símbolo, o **ˈ**. Ajuda ter passado pelos [[Sons do Inglês e IPA]], principalmente pela parte do schwa.
+O exemplo mostra por que o ritmo do inglês parece um batuque: **forte**-fraco-fraco. Um nativo entende *developer* com um *v* imperfeito; ele se perde é com a força no lugar errado.
 
-## Por que a sílaba forte importa tanto
-
-Em português, a sílaba forte também existe: "ca-**FÉ**", "**CA**-sa". Mas as outras sílabas continuam claras. Você pronuncia cada vogal de "ca-sa" com o mesmo cuidado, só uma com um pouco mais de força.
-
-Em inglês, é diferente. A sílaba forte fica **longa, alta e clara**, e as fracas **encolhem**, viram aquele som fraquinho do schwa, quase um sopro ([[Sons do Inglês e IPA]]). Olhe o *comfortable*: ele não é "com-for-tá-bel". É "**CÂMF**-tâ-bou". A sílaba forte domina, e as outras quase desaparecem.
-
-Por isso, o ritmo do inglês parece um batuque: **forte**-fraco-fraco-**forte**-fraco. E é exatamente por esse ritmo que o ouvido de um nativo reconhece as palavras, antes até de prestar atenção nos sons. Se você coloca a força na sílaba errada, a palavra fica irreconhecível, mesmo com todos os sons certinhos. Um nativo entende *developer* com um *v* imperfeito; ele se perde é com o "deve-LÓ-per" do começo.
-
-E o erro mais comum, que dá ao inglês de brasileiro aquele sotaque reconhecível, é **falar todas as sílabas cheias**, pronunciando cada vogal com clareza, como em português. Deixe as fracas encolherem. Parece preguiça, mas é como o inglês soa.
+> [!warning] Erro comum
+> Falar todas as sílabas cheias, cada vogal com o mesmo cuidado, como em português. É o que mais dá sotaque. Deixe as fracas encolherem: parece preguiça, mas é como o inglês soa.
 
 ## Como o dicionário mostra
 
-O dicionário marca a sílaba forte com um símbolo, o **ˈ**, colocado logo **antes** dela:
+O inglês não tem acento gráfico, mas o dicionário marca a sílaba forte com o símbolo **ˈ**, colocado **antes** dela:
 
 *developer* = /dɪˈveləpər/ → de-**VEL**-o-per
 
-Às vezes aparece também um **ˌ**, embaixo, que marca uma sílaba com uma força secundária, mais fraca que a principal: /ˌɪnfərˈmeɪʃən/ (in-for-**MA**-tion).
+Às vezes aparece também um **ˌ**, embaixo, marcando uma força secundária, mais fraca que a principal: *information* = /ˌɪnfərˈmeɪʃən/ → in-for-**MA**-tion.
 
-Os padrões da próxima seção acertam a maioria das palavras, mas não todas. Por isso, a regra de ouro: **palavra importante, que você vai usar muito? Confira o ˈ no dicionário.**
+Os padrões da próxima seção acertam a maioria das palavras, mas não todas. A regra de ouro: **palavra que você vai usar muito, confira o ˈ no dicionário**.
 
 ## Os padrões que acertam a maioria
 
 | Padrão | Força em | Exemplos |
 |---|---|---|
-| Substantivo ou adjetivo de 2 sílabas | 1ª | **TA**ble, **HAP**py, **SER**ver, **MO**bile |
-| Verbo de 2 sílabas | 2ª | re**LAX**, de**CIDE**, de**PLOY**, in**STALL** |
-| Sufixo *-tion*, *-sion* | a sílaba antes | infor**MA**tion, de**CI**sion, documen**TA**tion |
-| Sufixo *-ic*, *-ical* | a sílaba antes | auto**MA**tic, **TECH**nical, e**LEC**tric |
-| Sufixo *-ity* | a sílaba antes | se**CU**rity, com**MU**nity, a**VAIL**ability |
-| Sufixo *-logy*, *-graphy* | a sílaba antes | tech**NO**logy, pho**TO**graphy |
-| Sufixo *-eer*, *-ee*, *-ese* | o próprio sufixo | engi**NEER**, employ**EE**, Portu**GUESE** |
-| Substantivo composto | a 1ª parte | **KEY**board, **PASS**word, **FRAME**work, **DA**tabase, **WEB**site |
+| Substantivo ou adjetivo de 2 sílabas | 1ª | **SER**ver, **MO**bile, **HAP**py |
+| Verbo de 2 sílabas | 2ª | de**PLOY**, in**STALL**, de**CIDE** |
+| *-tion*, *-sion* | a sílaba antes | infor**MA**tion, de**CI**sion |
+| *-ic* | a sílaba antes | auto**MA**tic, e**LEC**tric |
+| *-ity* | a sílaba antes | se**CU**rity, com**MU**nity, availa**BIL**ity |
+| *-logy*, *-graphy* | a sílaba antes | tech**NO**logy, pho**TO**graphy |
+| *-eer*, *-ee* | o próprio sufixo | engi**NEER**, employ**EE** |
+| Substantivo composto | a 1ª parte | **KEY**board, **PASS**word, **FRAME**work, **DA**tabase |
 
-Se for guardar um padrão só, guarde o dos **sufixos**. O *-tion*, o *-ic*, o *-ity* e o *-logy* jogam a força pra sílaba **logo antes** deles. É uma regra quase infalível, e ela resolve, de uma vez, um monte de palavras técnicas: *information*, *documentation*, *automatic*, *security*, *technology*.
+Se for guardar um padrão só, guarde o dos **sufixos**: *-tion*, *-ic*, *-ity* e *-logy* jogam a força pra sílaba **logo antes** deles. Ele resolve de uma vez um monte de palavras técnicas: *documentation*, *automatic*, *security*, *technology*.
 
-E existe um caso curioso, que pega muita gente: **a mesma palavra** muda de sílaba forte quando muda de classe. Quando é substantivo, a força fica na primeira sílaba. Quando é verbo, na segunda.
+A mesma palavra também pode mudar de força quando muda de classe. Substantivo na 1ª sílaba, verbo na 2ª:
 
 | Substantivo | Verbo |
 |---|---|
+| an **UP**date (uma atualização) | to up**DATE** (atualizar) |
 | a **RE**cord (um registro) | to re**CORD** (gravar) |
 | an **OB**ject (um objeto) | to ob**JECT** (se opor) |
-| an **UP**date (uma atualização) | to up**DATE** (atualizar) |
-| a **PRE**sent (um presente) | to pre**SENT** (apresentar) |
-| an **IN**crease (um aumento) | to in**CREASE** (aumentar) |
 | an **EX**port (uma exportação) | to ex**PORT** (exportar) |
 
-Então *Let's **RE**cord the meeting* soa errado: "gravar" é verbo, e o certo é *re**CORD***. E *There's a new **UP**date* está certo, porque ali é um substantivo.
+Então *Let's re**CORD** the meeting* (verbo, "vamos gravar") e *There's a new **UP**date* (substantivo, "tem uma atualização").
 
-Outra armadilha são as palavras que **parecem** português, e por isso a gente acentua como em português. *Hotel* é ho-**TEL**, e não "**RÔ**-tel". *Chocolate* é **CHOC**-late, com só duas sílabas na fala. *Category* é **CAT**-e-go-ry.
+> [!warning] Erro comum
+> Acentuar como em português as palavras que parecem português. *Hotel* é ho-**TEL**, não "**RÔ**-tel". *Category* é **CAT**-e-go-ry, não "cate-GÓ-ri". *Chocolate* é **CHOC**-late, com só duas sílabas na fala.
 
 ## As palavras técnicas que brasileiro erra
 
-Pra quem programa, estas são as que mais importam, porque você vai falar elas toda semana numa reunião de trabalho:
+Estas você vai falar toda semana numa reunião de trabalho:
 
 | Palavra | Certo | Erro comum |
 |---|---|---|
-| develop / developer | de-**VEL**-op(-er) | "devê-LÓP" |
+| developer | de-**VEL**-op-er | "deve-LÓ-per" |
 | parameter | pa-**RAM**-e-ter | "para-MÍ-ter" |
-| architecture | **AR**-chi-tec-ture | "arqui-tê-TÚ-ra" |
+| architecture | **AR**-chi-tec-ture | "arqui-tec-TÚ-ra" |
 | algorithm | **AL**-go-rithm | "algo-RÍT-mo" |
 | component | com-**PO**-nent | "compo-NÊNT" |
-| category | **CAT**-e-go-ry | "cate-GÓ-ri" |
 | interface | **IN**-ter-face | "inter-FÊIS" |
 | variable | **VAR**-i-a-ble | "vari-Ê-bou" |
 | repository | re-**POS**-i-to-ry | "reposi-TÓ-ri" |
 | analysis | a-**NAL**-y-sis | "anali-SÍS" |
-| comfortable | **COM**-fort-a-ble | "comfor-TÊI-bou" |
-| hotel / event | ho-**TEL** / e-**VENT** | "RÔ-tel" / "Í-vent" |
 
-Vale treinar uma por uma, com o áudio do dicionário. São poucas, e corrigir elas muda muito a forma como você é entendido numa reunião.
+São poucas. Ouça cada uma no dicionário e repita junto: corrigir essas nove já muda muito.
 
-## O essencial
+## Resumo
 
-1. A sílaba forte é longa, alta e clara; as outras encolhem pro schwa.
-2. O nativo reconhece as palavras pelo ritmo. Força no lugar errado deixa a palavra irreconhecível.
-3. No dicionário, o ˈ vem antes da sílaba forte.
-4. *-tion*, *-ic*, *-ity*, *-logy*: a força cai na sílaba logo antes.
-5. Substantivo na 1ª, verbo na 2ª: **RE**cord / re**CORD**, **UP**date / up**DATE**.
+- A sílaba forte é longa, alta e clara; as outras encolhem pro schwa.
+- O nativo reconhece a palavra pelo ritmo: força no lugar errado deixa a palavra irreconhecível.
+- No dicionário, o ˈ vem antes da sílaba forte.
+- *-tion*, *-ic*, *-ity*, *-logy*: a força cai na sílaba logo antes.
+- Substantivo na 1ª, verbo na 2ª: **UP**date / up**DATE**, **RE**cord / re**CORD**.
 
-## Exercícios
+## Pratique
 
-> Faça **em voz alta**. Escreva as respostas antes de abrir o gabarito. Errou 3 ou mais num bloco? Releia a tabela e a explicação lá em cima e refaça amanhã.
+### Exercícios
 
-#### 1. Marque a sílaba forte (escreva em MAIÚSCULA)
+Faça **em voz alta**. Escreva as respostas antes de abrir o gabarito. Errou 3 ou mais num bloco? Releia a tabela daquele assunto e refaça amanhã.
 
-1. computer · 2. Internet · 3. deploy · 4. password · 5. engineer · 6. technology · 7. information · 8. security · 9. framework · 10. Japan · 11. Canada · 12. Brazil
+**1. Marque a sílaba forte (em maiúscula):** computer · deploy · password · engineer · technology · information · security · framework · Japan · Canada
 
 > [!success]- Gabarito
-> 1. com**PU**ter · 2. **IN**ternet · 3. de**PLOY** · 4. **PASS**word · 5. engi**NEER** · 6. tech**NO**logy · 7. infor**MA**tion · 8. se**CU**rity · 9. **FRAME**work · 10. Ja**PAN** · 11. **CAN**ada · 12. Bra**ZIL**
+> com**PU**ter · de**PLOY** · **PASS**word · engi**NEER** · tech**NO**logy · infor**MA**tion · se**CU**rity · **FRAME**work · Ja**PAN** · **CAN**ada
 
-#### 2. Substantivo ou verbo? Marque a força
-
+**2. Substantivo ou verbo? Marque a força.**
 1. We need to **record** the meeting.
 2. I broke the **record**.
 3. Please **update** the docs.
 4. There's a new **update**.
-5. I **object**! (protesto!)
-6. This **object** has three properties.
-7. Let me **present** the project.
-8. It was a **present** from my mother.
+5. This **object** has three properties.
 
 > [!success]- Gabarito
-> 1. re**CORD** (verbo) · 2. **RE**cord (subst.) · 3. up**DATE** (verbo) · 4. **UP**date (subst.) · 5. ob**JECT** (verbo) · 6. **OB**ject (subst.) · 7. pre**SENT** (verbo) · 8. **PRE**sent (subst.)
+> 1. re**CORD** (verbo) · 2. **RE**cord (subst.) · 3. up**DATE** (verbo) · 4. **UP**date (subst.) · 5. **OB**ject (subst.)
 
-#### 3. Aplique a regra do sufixo
-
-1. automatic · 2. community · 3. documentation · 4. photography · 5. electric · 6. decision · 7. availability · 8. biology
+**3. Aplique a regra do sufixo:** automatic · community · documentation · photography · decision · availability
 
 > [!success]- Gabarito
-> 1. auto**MA**tic (-ic) · 2. com**MU**nity (-ity) · 3. documen**TA**tion (-tion) · 4. pho**TO**graphy (-graphy) · 5. e**LEC**tric (-ic) · 6. de**CI**sion (-sion) · 7. availa**BIL**ity (-ity) · 8. bi**O**logy (-logy)
+> auto**MA**tic · com**MU**nity · documen**TA**tion · pho**TO**graphy · de**CI**sion · availa**BIL**ity
 
-#### 4. Termos técnicos: qual está certo?
+### Desafio
 
-1. (a) para-MÍ-ter (b) pa-RAM-e-ter
-2. (a) AL-go-rithm (b) al-go-RITHM
-3. (a) com-PO-nent (b) COM-po-nent
-4. (a) de-VEL-op-er (b) de-ve-LOP-er
-5. (a) AR-chi-tec-ture (b) ar-chi-TEC-ture
-6. (a) IN-ter-face (b) in-ter-FACE
+**Desafio (30 min).** Monte a sua lista das 15 palavras técnicas que **você** mais fala: *deploy*, *component*, *database*, *repository* e por aí vai. Chute a sílaba forte de cada uma, confira o ˈ no Cambridge Dictionary e repita junto com o áudio as que você errou. Depois grave você explicando um projeto seu em um minuto, usando pelo menos oito delas.
 
-> [!success]- Gabarito
-> 1. (b) · 2. (a) · 3. (a) · 4. (a) · 5. (a) · 6. (a)
+> [!todo] Pronto quando
+> - as 15 palavras têm a sílaba forte marcada, conferida no dicionário;
+> - você acerta a força das 15 em voz alta sem olhar a lista;
+> - a gravação usa pelo menos oito delas com a força no lugar certo.
 
-#### 5. Dicionário: confira o ˈ
+> [!tip]- Dica
+> Antes de ir ao dicionário, aplique os padrões: composto na 1ª parte (*database*, *framework*), verbo de 2 sílabas na 2ª (*deploy*), sufixo joga pra sílaba antes (*documentation*). Marque quais o padrão acertou e quais não.
 
-Procure no dicionário e marque a sílaba forte. Antes de procurar, chute.
+> [!success]- Solução
+> Uma lista típica: **DA**tabase · de**PLOY** · com**PO**nent · re**POS**itory · **IN**terface · **VAR**iable · pa**RAM**eter · **AL**gorithm · **AR**chitecture · **FRAME**work · **SER**ver · documen**TA**tion · authenti**CA**tion · de**PEN**dency · **CON**text.
+> Repare que *authentication* e *documentation* seguem o padrão do *-tion*: a força cai logo antes dele, mesmo em palavra comprida. O erro mais comum é marcar certo no papel e falar errado na gravação: treine em voz alta até a força sair sozinha.
 
-1. analyze · 2. analysis · 3. repository · 4. variable · 5. category · 6. comfortable · 7. vegetable · 8. chocolate
-
-> [!success]- Gabarito
-> 1. **AN**alyze · 2. a**NAL**ysis · 3. re**POS**itory · 4. **VAR**iable · 5. **CAT**egory · 6. **COM**fortable (≈ 3 sílabas: "CÂMF-tâ-bou") · 7. **VEG**etable (≈ 3 sílabas: "VÉDJ-tâ-bou") · 8. **CHOC**olate (≈ 2 sílabas: "TCHÓK-lât")
->
-> Repare em 6, 7 e 8: as sílabas fracas **somem** na fala.
-
-## Agora é com você
-
-Acerte a pronúncia das 20 palavras técnicas que **você** mais usa. Liste 20 palavras de programação que você fala toda semana: *deploy*, *component*, *database*, *repository*, e por aí vai. Chute a sílaba forte de cada uma, e depois confira no dicionário. Pras que você errou, ouça três exemplos no [YouGlish](https://youglish.com/) e repita junto (como no [[Shadowing]]). Por fim, grave você explicando o seu projeto em um minuto, usando dez delas. Você terminou quando acertar a sílaba forte das 20 sem olhar, e a gravação soar no ritmo certo.
-
-Daqui, siga pro [[Shadowing]] e pro [[Connected Speech]], no B2, que leva o ritmo da palavra pro ritmo da frase inteira.
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Como o dicionário mostra a sílaba forte?
-> Com o símbolo **ˈ** antes da sílaba: /dɪˈveləpər/ = de-**VEL**-o-per.
-
-> [!question]- Qual a diferença de força entre *record* substantivo e verbo?
-> Substantivo na 1ª sílaba (**RE**cord); verbo na 2ª (re**CORD**). Vale para *update, object, present, export*.
+> Com o símbolo ˈ antes dela: /dɪˈveləpər/ = de-**VEL**-o-per.
 
 > [!question]- Onde cai a força em palavras com *-tion* e *-ity*?
 > Na sílaba logo antes do sufixo: infor**MA**tion, se**CU**rity.
 
-> [!question]- Como se pronuncia *parameter* e *algorithm*?
-> pa-**RAM**-e-ter; **AL**-go-rithm.
-
 > [!question]- Por que errar o word stress atrapalha mais que errar um som?
-> Porque o nativo reconhece palavras pelo ritmo (sílaba forte + fracas reduzidas). Com a força no lugar errado, a palavra fica irreconhecível.
+> Porque o nativo reconhece a palavra pelo ritmo (a sílaba forte e as fracas encolhidas). Com a força no lugar errado, a palavra fica irreconhecível, mesmo com os sons certos.
 
 > [!question]+ Onde cai a força em *information*?
 > - a) **IN**-for-ma-tion
@@ -186,36 +164,29 @@ Daqui, siga pro [[Shadowing]] e pro [[Connected Speech]], no B2, que leva o ritm
 > - d) in-for-ma-**TION**
 >
 > > [!check]- Resposta
-> > **c)** Palavras com *-tion* têm a força na sílaba **antes** do *-tion*. Com *-ity* também: com-mu-**NI**-ty.
+> > **c)** Com *-tion*, a força cai na sílaba logo antes. A a) confunde a força secundária (o ˌ do *in*) com a principal.
 
-> [!question]+ Como se fala *record* (o verbo, "gravar")?
-> - a) **RE**-cord
-> - b) re-**CORD**
-> - c) Igual ao substantivo
-> - d) re-cor-**DE**
+> [!question]+ Como se fala *record* no sentido de "gravar"?
+> - a) **RE**-cord, igual ao substantivo
+> - b) re-cor-**DE**
+> - c) **RE**-cor-de, como em português
+> - d) re-**CORD**
 >
 > > [!check]- Resposta
-> > **b)** Em pares assim, o substantivo tem força na primeira sílaba (**RE**-cord) e o verbo na segunda (re-**CORD**).
+> > **d)** Em pares assim, o verbo tem a força na 2ª sílaba (re**CORD**) e o substantivo na 1ª (**RE**cord). A a) é o erro mais comum: usar a forma do substantivo pro verbo.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Padrão | Exemplo |
 |---|---|
-| Subst. de 2 sílabas → 1ª | **SER**ver |
-| Verbo de 2 sílabas → 2ª | de**PLOY** |
-| Subst. × verbo | **UP**date / up**DATE** |
-| -tion, -ic, -ity, -logy → antes | infor**MA**tion, auto**MA**tic |
-| Composto → 1ª parte | **KEY**board |
-| Técnicos | de**VEL**op · pa**RAM**eter · **AL**gorithm · com**PO**nent · **AR**chitecture |
+| Substantivo de 2 sílabas: 1ª | **SER**ver |
+| Verbo de 2 sílabas: 2ª | de**PLOY** |
+| Substantivo × verbo | **UP**date / up**DATE** |
+| *-tion*, *-ic*, *-ity*, *-logy*: a sílaba antes | infor**MA**tion, auto**MA**tic |
+| Composto: 1ª parte | **KEY**board |
 
-**Pra ouvir:** o [Cambridge Dictionary](https://dictionary.cambridge.org/) mostra o IPA com o ˈ e tem o áudio de cada palavra. O [YouGlish](https://youglish.com/) deixa você ouvir a palavra sendo dita por devs de verdade, em palestras e vídeos. E a parte de [pronúncia da BBC Learning English](https://www.bbc.co.uk/learningenglish/english/features/pronunciation) tem vídeos curtos sobre word stress.
+- [Cambridge Dictionary](https://dictionary.cambridge.org/): mostra o IPA com o ˈ e tem o áudio de cada palavra, US e UK.
 
-## Minhas anotações
+## Conexões
 
-**Palavras técnicas que eu falava errado:**
-- 
-
-**Minha lista das 20:**
--
+**Antes:** [[Sons do Inglês e IPA]] · **Depois:** [[Verbo To Be]] · **Relacionados:** [[Shadowing]], [[Connected Speech]]

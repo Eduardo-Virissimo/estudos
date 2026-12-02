@@ -607,6 +607,8 @@ ${estagios
   .join("\n")}`;
 }
 
+const IMPORTANCIA: Record<string, string> = { alta: "alta", media: "média", baixa: "baixa" };
+
 function paginaDeNota(p: Pagina, html: string) {
   const { anterior, proxima } = vizinhos.get(p) ?? {};
   const href = (alvo: Pagina) => urlSegura(relativo(p.saida, alvo.saida));
@@ -615,7 +617,9 @@ function paginaDeNota(p: Pagina, html: string) {
   const meta = [
     trilha.length ? trilha.map((t) => escapar(semPrefixo(t))).join(" › ") : "",
     total > 1 && n > 0 ? `capítulo ${n} de ${total}` : "",
-    `${minutosDeLeitura(p.md)} min de leitura`,
+    // Modelo novo: importância e tempo vêm das propriedades; sem tempo, estima a leitura.
+    IMPORTANCIA[p.campos.importancia ?? ""] ? `importância ${IMPORTANCIA[p.campos.importancia ?? ""]}` : "",
+    p.campos.tempo ? `estudar ${escapar(p.campos.tempo)}` : `${minutosDeLeitura(p.md)} min de leitura`,
   ].filter(Boolean);
   // O primeiro "# Título" da nota vira a capa do capítulo (e sai do corpo pra não repetir).
   let corpoNota = html.replace(/^\s*<h1 id="[^"]*">[\s\S]*?<\/h1>\n?/, "");

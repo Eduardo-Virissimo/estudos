@@ -13,7 +13,7 @@ export interface XPConfig {
 }
 
 export interface Settings {
-  /** Abre a ficha do herói quando o Obsidian inicia. */
+  /** Abre o painel de estudo quando o Obsidian inicia. */
   abrirAoIniciar: boolean;
   /** Pasta onde ficam as notas do diário (YYYY-MM-DD.md). */
   pastaDiario: string;

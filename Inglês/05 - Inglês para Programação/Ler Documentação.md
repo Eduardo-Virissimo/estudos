@@ -1,146 +1,166 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 50 min
+revisao: 15 min
+pre-requisitos:
+  - "[[Vocabulário Técnico]]"
+proximo: "[[Inglês em Commits, Issues e PRs]]"
+relacionados:
+  - "[[Siglas Técnicas]]"
+  - "[[Leitura Extensiva]]"
+  - "[[Sentence Mining]]"
+tags:
+  - ingles/programacao
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Ler Documentação
 
-**Quanto focar: 🔥 essencial.** É a habilidade de inglês que mais te deixa independente como dev. Pratique toda semana.
+> [!abstract] Por que isso importa
+> No primeiro mês de trabalho, alguém te passa uma tarefa com uma biblioteca que você nunca usou, e a única fonte confiável é a documentação oficial, em inglês. Quem resolve pela doc não depende de tutorial desatualizado nem de perguntar tudo pro time. E documentação é o inglês **mais fácil** que existe: frases curtas, vocabulário repetitivo e um assunto que você já entende. O difícil não é o inglês, é saber onde olhar.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 15 min de leitura, 5 min no Me teste e 30 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
-
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Muita gente que trava numa conversa em inglês lê documentação técnica sem esforço nenhum. Parece contraditório, mas tem explicação. A documentação é o inglês **mais fácil** que existe: frases curtas, um vocabulário muito repetitivo (a mesma meia dúzia de palavras aparece em todo lugar), e um assunto que você já entende. Se você sabe o que é uma função, entende *This function returns a string* mesmo sem conhecer metade das palavras.
-
-Então o problema de ler documentação raramente é o inglês. É outro: a página tem dezenas de seções, você abre a primeira, começa a ler de cima pra baixo, e meia hora depois ainda não achou o que procurava. O segredo não é ler tudo. É **saber onde olhar**.
-
-E quase toda documentação tem a mesma estrutura, em qualquer ferramenta: Getting Started, Guides, API Reference, e assim por diante. Quando você conhece esse mapa, pula direto pra parte que resolve o seu problema. É disso que esta nota trata. Ajuda ter passado pela [[Leitura Extensiva]] e pelo [[Vocabulário Técnico]].
+**Ao final, você consegue:**
+- ir direto à seção certa de uma documentação (Getting Started, Guides, API Reference, Changelog) conforme a sua dúvida;
+- ler a entrada de uma função na API Reference: assinatura, parâmetros, valor padrão e retorno;
+- reconhecer as palavras que mudam o sentido do texto: *deprecated*, *default*, *e.g.* e *i.e.*
 
 ## O mapa de toda documentação
 
-| Seção | Pra que serve | Quando ir |
+Quase toda documentação tem as mesmas seções, em qualquer ferramenta. Cada uma responde a uma pergunta diferente:
+
+| Seção | Responde | Quando ir |
 |---|---|---|
-| **Getting Started / Quickstart** | instalar e rodar o primeiro exemplo | o primeiro contato |
-| **Tutorial** | construir algo, passo a passo | aprendendo do zero |
-| **Guides / How-to** | resolver uma tarefa específica ("How to deploy") | você sabe o que quer fazer |
-| **Concepts / Explanation** | entender **como funciona** por dentro | você quer o porquê |
-| **API Reference** | cada função ou classe, com parâmetros e retorno | você já sabe o nome da coisa |
-| **Changelog / Release notes** | o que mudou em cada versão | algo quebrou depois de atualizar |
-| **FAQ / Troubleshooting** | os erros comuns | deu erro |
+| **Getting Started / Quickstart** | como instalo e rodo o primeiro exemplo? | primeiro contato |
+| **Tutorial** | como construo algo do zero, passo a passo? | aprendendo a ferramenta |
+| **Guides / How-to** | como faço esta tarefa? ("How to deploy") | você sabe o que quer fazer |
+| **Concepts / Explanation** | como isso funciona por dentro? | você quer o porquê |
+| **API Reference** | o que esta função recebe e devolve? | você já sabe o nome da coisa |
+| **Changelog / Release notes** | o que mudou em cada versão? | algo quebrou depois de atualizar |
+| **FAQ / Troubleshooting** | por que deu este erro? | deu erro |
 
-Cada seção responde a uma pergunta diferente, e saber qual é a sua pergunta já te leva ao lugar certo. Está começando com a ferramenta? **Getting Started**. Sabe o que quer fazer ("como faço login com essa biblioteca?")? **Guides**. Já sabe o nome da função e só quer conferir os parâmetros? **API Reference**. Algo parou de funcionar depois de atualizar uma versão? O **Changelog** quase sempre explica, na parte de *breaking changes*.
+Na prática: sabe o que quer fazer ("como faço login com essa biblioteca?"), vá em **Guides**. Já sabe o nome da função e quer conferir um parâmetro, **API Reference**. Atualizou uma dependência e algo parou, abra o **Changelog** e procure *breaking changes* (mudanças que quebram compatibilidade).
 
-Dois erros desperdiçam muito tempo. O primeiro é **ler de cima a baixo**, como um livro. Ninguém faz isso, nem quem escreveu a documentação. Use o `Ctrl + F` e a barra de busca da própria documentação, e vá direto ao que precisa.
-
-O segundo é **ignorar a versão**. Muitas documentações têm um seletor de versão no topo da página, e um exemplo da versão mais nova pode simplesmente não funcionar na versão que você tem instalada. Antes de passar uma hora tentando entender por que o exemplo não funciona, confira a versão.
+> [!warning] Erro comum
+> Ler de cima a baixo, como um livro. Nem quem escreveu a doc faz isso. Use a busca da própria documentação (ou `Ctrl + F` na página) e vá direto ao que precisa. E **confira a versão**: muitas docs têm um seletor de versão no topo, e um exemplo da versão mais nova pode não funcionar na que está instalada no projeto.
 
 ## Lendo uma API Reference
 
-A API Reference é a seção mais consultada, e ela descreve cada função num formato quase sempre igual:
+A API Reference descreve cada função num formato quase sempre igual. Veja a entrada real do `readFile` na documentação do Node.js (resumida):
 
+```text
+fsPromises.readFile(path[, options])
+
+  path     <string> | <Buffer> | <URL> | <FileHandle>  filename or FileHandle
+  options  <Object> | <string>
+    encoding  <string> | <null>  Default: null
+    flag      <string>           Default: 'r'
+  Returns: <Promise>  Fulfills with the contents of the file.
+
+If no encoding is specified, the data is returned as a <Buffer> object.
+Otherwise, the data will be a string.
 ```
-fetch(resource, options?) → Promise<Response>
 
-Parameters
-  resource   A string or URL object.
-  options    Optional. An object containing custom settings.
+Lendo por partes:
 
-Return value
-  A Promise that resolves to a Response object.
+- A **primeira linha** é a assinatura: o nome e o que a função recebe. Os colchetes em `[, options]` querem dizer **opcional** (em outras docs aparece um `?` ou a palavra *Optional*).
+- Cada **parâmetro** vem com os tipos aceitos (`<string> | <URL>`: um ou outro) e, quando existe, o ***Default***: o valor usado se você não passar nada.
+- ***Returns*** diz o que volta. *Fulfills with* é o vocabulário de [[Promises]]: "resolve com o conteúdo do arquivo".
 
-Exceptions
-  TypeError  Thrown if the URL is invalid.
-```
+E o parágrafo de baixo responde uma dúvida real. Por que `readFile("tarefas.json")` devolve um monte de bytes em vez de texto? Porque o `encoding` tem *Default: null*, e sem encoding vem um `Buffer`. Passando `"utf-8"`, vem string. A resposta estava numa frase de dez palavras.
 
-Lendo por partes. A **primeira linha** é a assinatura: o nome, o que a função recebe, e o que devolve, exatamente como uma função em TypeScript. Em **Parameters**, está o que você passa; o `?` ou a palavra *Optional* querem dizer que aquele parâmetro não é obrigatório. Em **Return value**, o que a função devolve. Em **Exceptions** (ou *Throws*), os erros que ela pode lançar. E quase sempre tem um **Example** no fim.
+> [!tip] Leia o exemplo primeiro
+> Quase toda entrada termina com um **Example**. Muitas vezes ele responde a sua dúvida inteira em cinco linhas de código; a descrição serve depois, pra conferir os detalhes.
 
-E uma dica que economiza muito tempo: **leia o exemplo primeiro.** Muitas vezes ele já responde a sua dúvida inteira, num bloco de código de cinco linhas. As descrições servem depois, pra conferir os detalhes.
-
-## As palavras que mais aparecem
+## As palavras que mudam o sentido
 
 | Palavra | Quer dizer |
 |---|---|
-| *deprecated* | obsoleto: ainda funciona, mas vai ser removido. Troque pela alternativa indicada. |
+| *deprecated* | obsoleto: ainda funciona, mas vai ser removido |
 | *optional* / *required* | opcional / obrigatório |
 | *default* | o valor padrão, se você não passar nada |
 | *returns* / *throws* | devolve / lança (um erro) |
 | *note* / *warning* / *caveat* | observação / cuidado / ressalva |
-| *e.g.* | por exemplo (dá exemplos, pode haver outros) |
-| *i.e.* | ou seja (explica exatamente o que veio antes) |
+| *e.g.* | por exemplo (pode haver outros) |
+| *i.e.* | ou seja (é exatamente isso) |
 | *under the hood* | por baixo dos panos, internamente |
 
-Duas delas merecem uma atenção especial.
+***Deprecated*** não quer dizer quebrado. A função ainda funciona, mas os autores avisam que ela vai sair numa versão futura, e quase sempre dizem o que usar no lugar. No Node, por exemplo, `new Buffer()` é *deprecated* e a doc indica `Buffer.from()`. Em código novo, use sempre a alternativa.
 
-O ***deprecated*** não quer dizer que está quebrado. A função ainda funciona perfeitamente, mas os criadores estão avisando que ela vai sair numa versão futura. E a documentação quase sempre diz o que usar no lugar. Se você está começando um código novo, não use a função *deprecated*: use a alternativa, e evite ter que reescrever tudo daqui a um ano.
+***e.g.*** e ***i.e.*** confundem até nativo. *Databases, e.g. PostgreSQL* diz que o PostgreSQL é **um** exemplo, e existem outros. *The default branch, i.e. `main`* diz que é exatamente a `main`, e mais nenhuma.
 
-E o ***e.g.*** e o ***i.e.***, duas abreviações do latim que confundem até os nativos. O *e.g.* traz **exemplos**: "databases, *e.g.* PostgreSQL" quer dizer que o PostgreSQL é **um** exemplo, e que existem outros. O *i.e.* **explica**, define exatamente o que veio antes: "the main branch, *i.e.* `main`" quer dizer que é exatamente essa, a `main`, e mais nenhuma.
+> [!warning] Erro comum
+> Jogar a página inteira num tradutor. Você perde o treino de leitura, que é o que deixa a doc mais fácil com o tempo, e o tradutor erra os termos técnicos: *thread* vira "linha", *build* vira "construção". Traduza só a frase que travou, e tente o contexto antes. Cada página lida em inglês é [[Input Compreensível]] num assunto que você domina.
 
-## Não traduza a página inteira
+## Resumo
 
-Jogar a página inteira num tradutor parece o jeito mais rápido. E tem dois problemas. O primeiro é que você perde o hábito de ler, que é justamente o que faz a leitura ficar mais fácil com o tempo. O segundo é que o tradutor **erra os termos técnicos**: o *thread* vira "linha", o *build* vira "construção", e a tradução fica mais confusa que o original. Traduza só a frase que realmente travou, e mesmo assim, tente primeiro pelo contexto.
+- Não leia de cima a baixo: escolha a seção pela pergunta (Guides pra tarefa, API Reference pra função, Changelog pra "quebrou depois de atualizar").
+- Na API Reference: assinatura, parâmetros com *Default*, *Returns*. Leia o exemplo primeiro.
+- Colchetes ou `?` na assinatura = parâmetro opcional.
+- *Deprecated* = ainda funciona, mas vai sair; use a alternativa indicada.
+- *e.g.* = por exemplo; *i.e.* = ou seja. E confira a versão da doc.
 
-E pense assim: cada página de documentação lida em inglês é um treino de leitura num assunto que você domina. É o melhor tipo de [[Input Compreensível]] que existe pra quem programa.
+## Pratique
 
-## O essencial
+**Desafio (35 min).** Resolva três dúvidas reais só com documentação oficial em inglês, sem tradutor e sem tutorial:
 
-1. Documentação é o inglês mais fácil: frases curtas, vocabulário repetitivo, assunto conhecido.
-2. Não leia de cima a baixo. Use o mapa: Getting Started, Guides, API Reference, Changelog.
-3. Na API Reference: assinatura, Parameters, Return value, Exceptions. Leia o exemplo primeiro.
-4. *Deprecated* = ainda funciona, mas vai sair. Use a alternativa.
-5. *e.g.* = por exemplo; *i.e.* = ou seja. Confira a versão da documentação.
+1. Node.js (nodejs.org/docs): como listar os arquivos de uma pasta usando a API de Promises do `fs`?
+2. Git (git-scm.com/docs): como desfazer o último commit mantendo as mudanças nos arquivos?
+3. MDN: o que `Array.prototype.find()` devolve quando nenhum item combina?
 
-## Agora é com você
+Pra cada uma, anote: em que seção achou, quanto tempo levou e as palavras novas (essas vão pro [[Sentence Mining]]).
 
-Resolva uma dúvida real usando só a documentação em inglês. Escolha uma ferramenta que você usa (o Git, o Node.js, o Python), e escreva uma pergunta de verdade, como "como desfazer o último commit?". Ache a resposta na documentação oficial **sem** tradutor e sem Google, usando o mapa da primeira seção. E anote: em qual seção você achou, quanto tempo levou, e quais palavras eram novas (essas vão pro [[Sentence Mining]]). Você terminou quando achar a resposta em menos de cinco minutos, sem traduzir a página.
+> [!todo] Pronto quando
+> - as três respostas estão anotadas, cada uma com o link da página onde você achou;
+> - cada dúvida levou menos de cinco minutos;
+> - você tem uma lista com as palavras novas que apareceram.
 
-Depois, um projeto em que a documentação é a sua única professora: **construir algo pequeno do zero, só com a doc em inglês.** Escolha algo novo pra você, que tenha uma boa documentação oficial: um bot de Discord ([discord.js](https://discordjs.guide)), ou um plugin "Hello world" pro Obsidian ([docs.obsidian.md](https://docs.obsidian.md)). A regra é rígida: só a documentação oficial em inglês, com o Getting Started, os Guides e a API Reference. Sem tutorial em português e sem tradutor. Faça funcionar: o bot responder um comando, ou o plugin mostrar um aviso. E leve as palavras novas pro [[Sentence Mining]]. Você terminou quando funcionar, e você souber dizer em que página da documentação estava cada coisa que usou. Se quiser ir além, resolva pelo menos uma dúvida pela **API Reference**, e não pelo guia; e, se achar um erro na documentação, abra uma issue em inglês no repositório dela.
+> [!tip]- Dica
+> As três estão na API Reference, não em tutoriais: busque pelo nome da coisa (`readdir`, `git reset`, `find`). Na página do Git, os exemplos ficam no fim, na seção *EXAMPLES*.
 
-Daqui, siga pro [[Inglês em Commits, Issues e PRs]].
+> [!success]- Solução
+> 1. `fsPromises.readdir(path[, options])` em *File system*: *Returns: <Promise> Fulfills with an array of the names of the files in the directory*. Em código: `const nomes = await readdir("./src");` (com `import { readdir } from "node:fs/promises"`).
+> 2. Na página `git-reset`: `git reset --soft HEAD~1` desfaz o commit e deixa as mudanças preparadas (*staged*). Se o commit já foi pro remoto e outras pessoas usam a branch, prefira `git revert HEAD`, que cria um commit desfazendo o anterior sem reescrever o histórico.
+> 3. Na MDN, seção *Return value*: *The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned.* Ou seja, `undefined`.
+>
+> O erro mais comum é parar no primeiro resultado de busca do Google, que costuma ser um blog de outra versão. Comece sempre pelo site oficial.
 
----
+Pra ir além: construa algo pequeno e novo pra você só com a doc oficial, como um plugin "Hello world" pro Obsidian a partir de docs.obsidian.md, e no fim saiba dizer em que página estava cada coisa que usou.
 
-## 🧠 Me teste
+## Me teste
 
-> [!question]- Você já sabe o nome da função e quer saber os parâmetros. Qual seção abrir?
-> A **API Reference**.
-
-> [!question]- O que significa *deprecated*?
-> Obsoleto: ainda funciona, mas será removido no futuro. Evite usar.
+> [!question]- Você já sabe o nome da função e quer conferir os parâmetros. Qual seção abrir?
+> A **API Reference**. Ela tem uma entrada por função, com assinatura, parâmetros, valor padrão e retorno.
 
 > [!question]- Algo quebrou depois de atualizar uma biblioteca. Onde olhar primeiro?
-> No **Changelog / Release notes**, que lista o que mudou em cada versão (procure *breaking changes*).
+> No **Changelog** (ou *Release notes*), procurando *breaking changes* na versão para a qual você atualizou.
 
-> [!question]- Qual a diferença entre *e.g.* e *i.e.*?
-> *e.g.* = por exemplo; *i.e.* = ou seja / isto é.
+> [!question]- O que querem dizer os colchetes em `readFile(path[, options])`?
+> Que `options` é opcional: dá pra chamar só `readFile(path)`. Outras docs marcam isso com `?` ou com a palavra *Optional*.
 
-> [!question]- Por que não traduzir a página inteira?
-> Porque você perde o hábito de ler, e o tradutor erra os termos técnicos (*thread*, *build*).
+> [!question]- Por que `readFile("tarefas.json")` sem encoding devolve um `Buffer`, e não texto?
+> Porque a doc diz que o `encoding` tem *Default: null*, e sem encoding o retorno é um `Buffer`. Passando `"utf-8"`, vem string.
 
 > [!question]+ Uma função aparece como *deprecated*. O que isso significa?
 > - a) Está com bug e não funciona
-> - b) Ainda funciona, mas vai ser removida: troque pela alternativa indicada
-> - c) Foi removida da biblioteca
-> - d) É experimental
+> - b) Foi removida da biblioteca
+> - c) Ainda funciona, mas vai ser removida: use a alternativa indicada
+> - d) É experimental e pode mudar
 >
 > > [!check]- Resposta
-> > **b)** *Deprecated* = desencorajada, com remoção prevista numa versão futura. A doc quase sempre diz o que usar no lugar.
+> > **c)** *Deprecated* é desencorajada, com remoção prevista numa versão futura, e a doc quase sempre diz o que usar no lugar. A a) é a confusão mais comum: ela ainda funciona hoje.
 
-> [!question]+ Qual a diferença entre *e.g.* e *i.e.*?
-> - a) *e.g.* = por exemplo; *i.e.* = ou seja
-> - b) *e.g.* = ou seja; *i.e.* = por exemplo
-> - c) São sinônimos
-> - d) *e.g.* = etc.; *i.e.* = isto é, no fim da frase
+> [!question]+ Em *Supports SQL databases, e.g. PostgreSQL*, o que o *e.g.* indica?
+> - a) Que PostgreSQL é um exemplo, e há outros bancos suportados
+> - b) Que PostgreSQL é o único banco suportado
+> - c) Que PostgreSQL é o banco padrão
+> - d) Que o suporte a PostgreSQL é experimental
 >
 > > [!check]- Resposta
-> > **a)** *e.g.* traz **exemplos** (pode haver outros). *i.e.* **explica** ou define exatamente o que veio antes.
+> > **a)** *e.g.* traz **exemplos**. Se fosse o único, a doc usaria *i.e.* ("ou seja"), que define exatamente o que veio antes.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Quero... | Vá em |
 |---|---|
@@ -151,12 +171,9 @@ Daqui, siga pro [[Inglês em Commits, Issues e PRs]].
 | Atualizei e quebrou | Changelog |
 | Deu erro | Troubleshooting / FAQ |
 
-**Pra ler:** o [MDN Web Docs](https://developer.mozilla.org/) é um exemplo de documentação muito bem organizada, e um ótimo lugar pra treinar o mapa. E o [Diátaxis](https://diataxis.fr/) explica o modelo (tutorial, how-to, reference, explanation) que muitas documentações seguem; entender ele faz você achar as coisas mais rápido em qualquer lugar.
+- [MDN Web Docs](https://developer.mozilla.org/): a documentação de JavaScript e web mais bem organizada que existe, ótima pra treinar o mapa.
+- [Node.js Docs](https://nodejs.org/docs/latest/api/): a API Reference oficial do Node, no formato do exemplo do `readFile`.
 
-## Minhas anotações
+## Conexões
 
-**Dúvida que resolvi pela documentação (ferramenta, seção, tempo):**
-- 
-
-**Palavras novas:**
--
+**Antes:** [[Vocabulário Técnico]] · **Depois:** [[Inglês em Commits, Issues e PRs]] · **Relacionados:** [[Siglas Técnicas]], [[Leitura Extensiva]], [[Sentence Mining]]

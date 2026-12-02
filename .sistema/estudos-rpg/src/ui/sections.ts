@@ -10,6 +10,7 @@ import type { Ctx } from "./context.ts";
 import { barra, botao, icone, ornamento, painel, vazio } from "./dom.ts";
 
 const NOME_NIVEL = { escrito: "escrito", praticado: "praticado", projeto: "em projeto" } as const;
+const NOME_IMPORTANCIA = { alta: "alta", media: "média", baixa: "baixa" } as const;
 const RARIDADE = { comum: "Comum", raro: "Raro", epico: "Épico", lendario: "Lendário" } as const;
 
 function md(ctx: Ctx, el: HTMLElement, texto: string, origem: string) {
@@ -75,9 +76,9 @@ export function ficha(root: HTMLElement, ctx: Ctx) {
     const a = atributo("clock", `${prog.minutosSemana}/${settings.metaSemanalMin}`, "min na semana", ok ? "ok" : "meta", !prog.minutosSemana, `Meta semanal: ${prog.minutosSemana} de ${settings.metaSemanalMin} min · hoje ${prog.minutosHoje} min`);
     barra(a, prog.minutosSemana / settings.metaSemanalMin, "erpg-barra is-meta", "Meta semanal de minutos");
   }
-  atributo("scroll-text", prog.contagemNivel.escrito, "escritas", "escrito", !prog.contagemNivel.escrito);
+  atributo("pen-line", prog.contagemNivel.escrito, "escritas", "escrito", !prog.contagemNivel.escrito);
   atributo("hammer", prog.contagemNivel.praticado, "praticadas", "praticado", !prog.contagemNivel.praticado);
-  atributo("castle", prog.contagemNivel.projeto, "em projeto", "projeto", !prog.contagemNivel.projeto);
+  atributo("folder-kanban", prog.contagemNivel.projeto, "em projeto", "projeto", !prog.contagemNivel.projeto);
 
   medalhas(sec, ctx);
   sessao(sec.createDiv({ cls: "erpg-ficha-acao" }), ctx);
@@ -120,13 +121,14 @@ function medalhas(parent: HTMLElement, ctx: Ctx) {
   m.style.setProperty("--p", `${prox ? Math.round((prox.atual / prox.meta) * 100) : 100}%`);
   icone(m, prox?.icone ?? "crown");
   const info = box.createDiv({ cls: "erpg-medalhas-info" });
-  info.createDiv({ cls: "erpg-rotulo", text: `Conquistas ${ok}/${total}` });
   if (prox) {
     const linha = info.createDiv({ cls: "erpg-linha" });
     linha.createSpan({ cls: "erpg-medalhas-nome", text: prox.nome });
     barra(linha, prox.atual / prox.meta, "erpg-barra", `Progresso de ${prox.nome}`);
     linha.createSpan({ cls: "erpg-num", text: `${prox.atual}/${prox.meta}` });
   } else info.createDiv({ cls: "erpg-medalhas-nome", text: "Todas conquistadas!" });
+  // O total vem embaixo, como meta (não como rótulo em cima do nome).
+  info.createDiv({ cls: "erpg-meta", text: `${ok} de ${total} conquistas` });
 }
 
 /** A conquista não obtida mais perto da meta (empate: a de raridade mais baixa, que é mais fácil). */
@@ -262,16 +264,17 @@ export function revisao(root: HTMLElement, ctx: Ctx) {
 
     const origem = corpo.createEl("button", { cls: "erpg-origem", text: n.label, attr: { "aria-label": `Abrir a nota ${n.label}` } });
     origem.addEventListener("click", (ev) => ctx.acoes.abrirNota(n.caminho, ev.ctrlKey || ev.metaKey));
+    // Posição da pergunta vai na linha de meta (não como rótulo em cima da pergunta).
+    const i = Math.min(estado.perguntaIdx, Math.max(0, perguntas.length - 1));
+    const qual = perguntas.length ? ` · pergunta ${i + 1} de ${perguntas.length}` : "";
     corpo.createDiv(atual.revisado
-      ? { cls: "erpg-meta", text: `caixa ${atual.caixa} · revisada ${relativo(atual.revisado, snap.hoje)}`, attr: { title: dicaCaixa(atual.caixa, settings.intervalos) } }
-      : { cls: "erpg-meta", text: "primeira revisão" });
+      ? { cls: "erpg-meta", text: `caixa ${atual.caixa} · revisada ${relativo(atual.revisado, snap.hoje)}${qual}`, attr: { title: dicaCaixa(atual.caixa, settings.intervalos) } }
+      : { cls: "erpg-meta", text: `primeira revisão${qual}` });
 
     if (perguntas.length) {
-      const i = Math.min(estado.perguntaIdx, perguntas.length - 1);
       const p = perguntas[i]!;
       const area = corpo.createDiv({ cls: "erpg-rola erpg-cartao" });
-      area.createDiv({ cls: "erpg-subtitulo", text: `Pergunta ${i + 1} de ${perguntas.length}` });
-      md(ctx, area.createDiv({ cls: "erpg-pergunta" }), p.pergunta, n.caminho);
+      md(ctx,area.createDiv({ cls: "erpg-pergunta" }), p.pergunta, n.caminho);
       if (p.alternativas?.length) alternativas(area, ctx, p.alternativas, p.correta, n.caminho);
       if (estado.mostrarResposta) {
         const resp = area.createDiv({ cls: "erpg-resposta" });
@@ -410,17 +413,28 @@ export function topico(parent: HTMLElement, ctx: Ctx, trilha: string, tp: Topico
   icone(chk, "check");
   chk.addEventListener("click", () => ctx.acoes.alternarTopico(trilha, tp));
   const corpo = card.createEl("button", { cls: "erpg-topico-corpo", attr: { "aria-label": tp.caminho ? `Abrir ${tp.label}` : `Criar a nota ${tp.label}` } });
-  if (contexto) corpo.createDiv({ cls: "erpg-meta is-ouro", text: contexto });
   const nome = corpo.createDiv({ cls: "erpg-topico-nome", text: tp.label });
   if (!tp.caminho) nome.createSpan({ cls: "erpg-selo-novo", text: "sem nota" });
+  // Onde o tópico mora (na busca) vem logo abaixo do nome, não como rótulo em cima.
+  if (contexto) corpo.createDiv({ cls: "erpg-meta is-ouro", text: contexto });
   if (tp.desc) corpo.createDiv({ cls: "erpg-topico-desc", text: tp.desc });
   const nota = tp.caminho ? ctx.snap.notas.find((n) => n.caminho === tp.caminho) : undefined;
   if (nota) {
     // Rodapé do card: o nível da nota e, se a nota tiver, quanto tempo leva estudar e quanto leva só rever.
     const pe = corpo.createDiv({ cls: "erpg-topico-pe" });
+    const imp = nota.importancia ?? tp.importancia;
+    if (imp) pe.createSpan({ cls: `erpg-imp is-${imp}`, text: NOME_IMPORTANCIA[imp], attr: { title: `Importância ${NOME_IMPORTANCIA[imp]} pra primeira vaga` } });
     pe.createSpan({ cls: `erpg-nivel is-${nota.nivel}`, text: NOME_NIVEL[nota.nivel] });
-    if (nota.tempo) pe.createSpan({ cls: "erpg-tempo", text: `⏱️ ${nota.tempo}`, attr: { title: `Estudar ${nota.label} do zero: ${nota.tempo}` } });
-    if (nota.tempoRever) pe.createSpan({ cls: "erpg-tempo is-rever", text: `🔁 rever ${nota.tempoRever}`, attr: { title: `Já estudou ${nota.label}? Pra rever: ${nota.tempoRever}` } });
+    const tempo = (cls: string, ic: string, texto: string, dica: string) => {
+      const t = pe.createSpan({ cls, attr: { title: dica } });
+      icone(t, ic);
+      t.createSpan({ text: texto });
+    };
+    if (nota.tempo) tempo("erpg-tempo", "timer", nota.tempo, `Estudar ${nota.label} do zero: ${nota.tempo}`);
+    if (nota.tempoRever) tempo("erpg-tempo is-rever", "repeat", `rever ${nota.tempoRever}`, `Já estudou ${nota.label}? Pra rever: ${nota.tempoRever}`);
+  } else if (tp.importancia) {
+    // Tópico ainda sem nota: a importância vem da própria linha da trilha.
+    corpo.createDiv({ cls: "erpg-topico-pe" }).createSpan({ cls: `erpg-imp is-${tp.importancia}`, text: NOME_IMPORTANCIA[tp.importancia] });
   }
   corpo.addEventListener("click", (ev) => ctx.acoes.abrirNota(tp.caminho ?? tp.alvo, ev.ctrlKey || ev.metaKey));
 }

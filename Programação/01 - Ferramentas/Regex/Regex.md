@@ -1,242 +1,232 @@
 ---
-nivel: escrito
-foco: importante
+tipo: nota
+importancia: media
+tempo: 50 min
+revisao: 15 min
+pre-requisitos:
+  - "[[Strings]]"
+proximo: "[[SSH]]"
+relacionados:
+  - "[[Bash]]"
+  - "[[VS Code]]"
+  - "[[PowerShell]]"
 projeto:
   - "[[Site de Roadmap para o Vault de Estudos]]"
+tags:
+  - programacao/ferramentas
+nivel: escrito
 revisado:
 ---
 
 # Regex
 
-**Quanto focar: 📌 importante.** Aparece em validação, busca no editor e tratamento de texto. Entenda o básico (classes, quantificadores, grupos) e consulte o resto quando precisar.
+> [!abstract] Por que isso importa
+> Um dia o time decide trocar o formato das datas de `2026-10-27` pra `27/10/2026` em trezentos arquivos. Outro dia, um formulário aceita `abc88000-000xyz` como CEP válido e o bug chega em produção. Nos dois casos a ferramenta é a regex: uma linha resolve a troca em massa, e duas âncoras esquecidas explicam o bug. Ela aparece em validação, no "buscar e substituir" do editor, no `grep` do terminal e em pergunta de entrevista.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 20 min de leitura, 15 min no Me teste e 45 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- escrever uma regex que valida um campo inteiro, como CEP ou hora, sem deixar passar lixo em volta;
+- reorganizar textos em massa com grupos de captura e `$1`, no código e no VS Code;
+- usar regex em JavaScript com `test`, `replace` e `matchAll` sem cair nas pegadinhas das flags.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Um padrão se monta como uma frase
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Site de Roadmap para o Vault de Estudos]], projeto do Estágio 5.
+**Regex** (expressão regular) é uma mini-linguagem pra descrever **padrões de texto**. Você não procura "88000-000", procura "qualquer coisa que pareça um CEP". Pra montar um padrão, diga em voz alta o que quer: "do começo, cinco dígitos, um hífen, três dígitos, e acabou".
 
-Você tem um formulário com um campo de CEP e precisa checar se o que a pessoa digitou parece mesmo um CEP. Ou tem 300 arquivos onde as datas estão como `2026-10-27` e precisa trocar todas pra `27/10/2026`. Ou quer achar, num log enorme, todas as linhas com um número de pedido. Em nenhum desses casos você está procurando um **texto exato**. Você está procurando **qualquer coisa que se pareça com um padrão**.
-
-É pra isso que existe a **regex** (expressão regular): uma mini-linguagem pra descrever padrões de texto. Com ela você busca, valida e substitui em massa, no código, no editor e no terminal.
-
-E sim, à primeira vista ela parece um gato que andou no teclado. Mas tem um segredo: um padrão de regex se monta como uma frase. Pro CEP `88000-000`, você diria: "do começo, cinco dígitos, um hífen, três dígitos, e acabou". Em regex:
-
-```regex
+```text
 ^\d{5}-\d{3}$
+^        do começo
+\d{5}    cinco dígitos
+-        um hífen (letras e símbolos comuns casam com eles mesmos)
+\d{3}    três dígitos
+$        e acabou
 ```
 
-Cada pedaço é uma tradução direta daquela frase. E quase tudo o que você vai fazer no dia a dia cabe em **quatro peças**: as que dizem **que tipo** de caractere, as que dizem **quantas vezes**, as que marcam **começo e fim**, e as que **capturam** pedaços. Vamos uma por uma.
+Quase tudo do dia a dia cabe em **quatro peças**: que tipo de caractere, quantas vezes, começo e fim, e captura. Deixe o [regex101.com](https://regex101.com) aberto enquanto lê: ele explica cada pedaço do padrão e mostra o que casou.
 
-Uma dica antes de começar: deixe o [regex101.com](https://regex101.com) aberto enquanto lê. Ele explica cada parte do padrão em tempo real e mostra o que casou.
+## Que tipo e quantas vezes
 
-## Que tipo de caractere
-
-Letras e números comuns casam com eles mesmos: `abc` encontra "abc". A primeira peça, as **classes**, servem pra dizer "um caractere **deste tipo**", sem dizer qual:
+As **classes** dizem "um caractere deste tipo", sem dizer qual:
 
 ```text
-\d       um dígito (0 a 9)            \D  qualquer coisa que NÃO seja dígito
-\w       letra, número ou _           \W  o oposto
-\s       espaço, tab ou quebra        \S  o oposto
-.        QUALQUER caractere (menos quebra de linha)
-[abc]    a, b ou c
-[a-z]    qualquer letra minúscula
-[^0-9]   qualquer coisa que NÃO seja dígito (o ^ dentro dos colchetes inverte)
+\d      um dígito (0 a 9)             \D   qualquer coisa que NÃO seja dígito
+\w      letra, número ou _            \W   o oposto
+\s      espaço, tab ou quebra         \S   o oposto
+.       QUALQUER caractere (menos quebra de linha)
+[abc]   a, b ou c            [a-z]   uma letra minúscula
+[^0-9]  qualquer coisa que NÃO seja dígito (o ^ dentro dos colchetes inverte)
 ```
 
-Repare no padrão das letras: minúscula é a classe, maiúscula é o contrário dela.
-
-O ponto merece atenção, porque ele engana todo mundo. Você quer achar `site.com` e escreve exatamente isso. Funciona... mas também acha "siteXcom", porque o `.` não é um ponto, é "**qualquer caractere**". Pra dizer "um ponto de verdade", você **escapa** com uma barra: `site\.com`. O mesmo vale pra todos os símbolos que têm significado especial na regex: `\(`, `\$`, `\?`, `\+`.
-
-## Quantas vezes
-
-A segunda peça vem logo depois de um caractere ou classe e diz **quantas vezes** ele aparece:
+Logo depois de um caractere ou classe vem o **quantificador**, que diz quantas vezes ele aparece:
 
 ```text
-*      zero ou mais
-+      um ou mais
-?      zero ou um (ou seja, opcional)
-{3}    exatamente 3
-{2,5}  de 2 a 5
++       um ou mais            *       zero ou mais
+?       zero ou um (opcional) {3}     exatamente 3      {2,5}   de 2 a 5
 ```
 
-Então `\d{5}` é "cinco dígitos", `\d+` é "um ou mais dígitos", e `-?` é "um hífen, se tiver".
+Então `\d+` é "um ou mais dígitos" e `-?` é "um hífen, se tiver".
 
-Os quantificadores têm uma personalidade que você precisa conhecer: eles são **gulosos**. O `.*` ("qualquer coisa, quantas vezes for") tenta pegar **o máximo possível**. Olhe o que acontece neste texto:
+> [!warning] Erro comum
+> O ponto. Você quer achar `site.com`, escreve `site.com`, e também casa `siteXcom`: o `.` é "qualquer caractere". Pra um ponto de verdade, **escape** com barra: `site\.com`. O mesmo vale pros outros símbolos especiais: `\(`, `\$`, `\?`, `\+`, `\[`.
 
-```text
-<b>um</b> e <b>dois</b>
+E os quantificadores são **gulosos**: pegam o máximo possível. Em `<b>um</b> e <b>dois</b>`, o padrão `<b>.*</b>` casa o texto **inteiro**, do primeiro `<b>` ao último `</b>`. Com um `?` depois, a versão **preguiçosa** para na primeira chance: `<b>.*?</b>` casa `<b>um</b>` e `<b>dois</b>` separados.
+
+> [!warning] Erro comum
+> Achar que `\w` pega qualquer letra. Em JavaScript, `\w` é só `[A-Za-z0-9_]`: não casa `ç` nem `é`, então `/^\w+$/` recusa "João". Pra nomes em português, use `\p{L}` (qualquer letra, de qualquer idioma) com a flag `u`: `/^\p{L}+$/u`.
+
+## Validar é diferente de buscar
+
+As **âncoras** não casam caractere nenhum: marcam **posições**. `^` é o início, `$` é o fim, `\b` é a borda de uma palavra. E aqui está o erro de validação mais comum que existe:
+
+```js
+/\d{5}-\d{3}/.test("abc88000-000xyz");    // true: achou um CEP no meio do texto
+/^\d{5}-\d{3}$/.test("abc88000-000xyz");  // false: o texto INTEIRO não é um CEP
+/^\d{5}-\d{3}$/.test("88000-000");        // true
 ```
 
-Você quer pegar cada trecho em negrito e escreve `<b>.*</b>`. Mas o resultado é o texto **inteiro**, do primeiro `<b>` até o último `</b>`, porque o `.*` foi comendo tudo até onde dava. Pra ele parar na primeira oportunidade, use a versão **preguiçosa**, com um `?` depois: `<b>.*?</b>` casa `<b>um</b>` e `<b>dois</b>` separadamente.
+Sem âncoras, a regex procura o padrão **em qualquer lugar**. Pra buscar num log, é isso que você quer. Pra **validar** um campo, você quer que o texto todo seja o padrão: toda regex de validação começa com `^` e termina com `$`.
 
-## Começo e fim
-
-A terceira peça são as **âncoras**. Elas não casam nenhum caractere: marcam **posições**.
-
-```text
-^    início do texto (ou da linha)
-$    fim do texto (ou da linha)
-\b   borda de palavra
-```
-
-Parece um detalhe, mas este é o erro mais comum de validação com regex, e por isso é a coisa mais importante desta nota. Olhe:
-
-```javascript
-/\d{5}-\d{3}/.test("abc88000-000xyz");    // true  😱
-/^\d{5}-\d{3}$/.test("abc88000-000xyz");  // false ✅
-```
-
-Sem as âncoras, a regex procura o padrão **em qualquer lugar** do texto, e "abc88000-000xyz" tem um CEP ali no meio. Pra buscar, isso é o que você quer. Mas pra **validar** um campo, você quer que o texto **inteiro** seja o padrão. Toda regex de validação começa com `^` e termina com `$`.
+E o `\b` resolve outra busca clássica: `\bnome\b` acha a variável `nome`, mas não o `nome` dentro de `sobrenome`.
 
 ## Capturar e reorganizar
 
-A quarta peça são os parênteses, que fazem duas coisas: **agrupam** (pra aplicar um quantificador a vários caracteres de uma vez) e **capturam** (guardam o pedaço que casou, pra você usar depois).
+Os **parênteses** agrupam (pra aplicar um quantificador a vários caracteres) e **capturam** (guardam o pedaço que casou, pra usar depois). Cada par vira um grupo numerado, da esquerda pra direita.
 
-```text
-(abc)     agrupa e captura
-(?:abc)   agrupa SEM capturar
-a|b       a OU b
+```js
+const texto = "Entrega em 2026-10-27, revisão em 2026-11-03";
+const br = texto.replace(/(\d{4})-(\d{2})-(\d{2})/g, "$3/$2/$1");
+// $1 = ano, $2 = mês, $3 = dia; o g troca todas, não só a primeira
+console.log(br); // "Entrega em 27/10/2026, revisão em 03/11/2026"
 ```
 
-É aqui que a regex fica poderosa de verdade. Lembra das datas `2026-10-27` que precisavam virar `27/10/2026`?
+Na substituição, você monta os pedaços na ordem que quiser. O mesmo funciona no VS Code: `Ctrl + Shift + H` abre o substituir em todos os arquivos; ligue o botão `.*` (ou `Alt + R`), coloque o padrão em cima e `$3/$2/$1` embaixo. É a migração dos trezentos arquivos, em segundos.
 
-```javascript
-const texto = "Entrega em 2026-10-27";
-const resultado = texto.replace(/(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1");
-console.log(resultado); // "Entrega em 27/10/2026"
+Duas variações: `a|b` é "a **ou** b", e `(?:...)` agrupa **sem** capturar, pra quando você só precisa do agrupamento. Em `^(?:\d{3}\.){2}\d{3}$`, o grupo repete "três dígitos e um ponto" duas vezes, sem virar `$1`.
+
+## Regex no JavaScript
+
+Escreva a regex entre barras, com as **flags** depois: `i` ignora maiúsculas e minúsculas, `g` pega todas as ocorrências, `m` faz `^` e `$` valerem pra cada linha, `u` liga o suporte completo a Unicode. Os três métodos que você mais vai usar:
+
+```js
+/^\d{5}-\d{3}$/.test(cep);                   // validar: devolve true ou false
+texto.replace(/\s+/g, " ");                  // substituir: troca qualquer sequência de espaços por um
+for (const m of log.matchAll(/pedido #(\d+)/g)) {
+  console.log(m[1]);                         // extrair: m[0] é o trecho inteiro, m[1] o grupo 1
+}
 ```
 
-Cada par de parênteses vira um grupo numerado, na ordem em que aparece: `$1` é o ano, `$2` o mês, `$3` o dia. Na substituição, você monta os pedaços na ordem que quiser. E isso funciona também no "substituir" do [[VS Code]], em milhares de arquivos de uma vez. É o tipo de coisa que economiza uma tarde inteira.
+> [!warning] Erro comum
+> Esquecer o `g` no `matchAll` dá `TypeError: String.prototype.matchAll called with a non-global RegExp argument`. E o contrário também morde: uma regex **com** `g` guardada numa constante e usada várias vezes no `.test()` lembra onde parou (a propriedade `lastIndex`) e alterna `true` e `false` pro mesmo texto. Pra validar, não use `g`.
 
-O `(?:...)` existe pra quando você só precisa dos parênteses pra agrupar, sem guardar o pedaço. Por exemplo, `(?:ab)+` pra "ab repetido", quando você não vai usar o "ab" depois.
+Se precisar montar a regex a partir de uma string, com `new RegExp("\\d+")`, a barra vai **dobrada**, porque a string também usa `\`. Na forma entre barras (`/\d+/`), não.
 
-## Usando de verdade
+E um conselho de método: **não escreva o padrão inteiro de uma vez**. Comece pelo pedaço mais simples, teste no regex101, e vá acrescentando. Regex que nasce pronta nasce errada.
 
-No JavaScript, a regex se escreve entre barras, e depois da barra final vêm as **flags**, que mudam o comportamento:
+> [!info]- Aprofundamento: por que não validar e-mail com regex complicada
+> Um padrão simples como `^[^\s@]+@[^\s@]+\.[^\s@]+$` ("algo, arroba, algo, ponto, algo, sem espaços") pega os erros de digitação reais. As regras completas de e-mail são tão complexas que nenhuma regex razoável cobre todas. Na prática, valide o básico e mande um e-mail de confirmação: é o único jeito de saber se o endereço existe.
 
-```javascript
-const cep = /^\d{5}-\d{3}$/;
-cep.test("88000-000");  // true
-cep.test("8800-0000");  // false
+## Resumo
+
+- Pra **validar**, sempre `^` no começo e `$` no fim; sem eles, a regex aceita o padrão no meio de qualquer lixo.
+- Quatro peças: classes (`\d`, `[a-z]`, `.`), quantificadores (`+`, `*`, `?`, `{n}`), âncoras (`^`, `$`, `\b`) e grupos (`( )`).
+- O `.` é qualquer caractere (ponto de verdade é `\.`), e `.*` é guloso (`.*?` para no primeiro).
+- Grupos viram `$1`, `$2` na substituição, no código e no VS Code.
+- `g` pra substituir e extrair tudo; sem `g` pra validar com `.test()`.
+
+## Pratique
+
+**Desafio (35 min).** Escreva um contador de perguntas pro seu vault, em `~/lab/regex/contar.ts`. Ele recebe uma pasta, lê todos os `.md` dela (subpastas incluídas) e mostra uma tabela com cada nota, quantas perguntas do Me teste ela tem (linhas que começam com `> [!question]-` ou `> [!question]+`) e o valor da propriedade `tempo:`. Ordene da que tem mais perguntas pra que tem menos e, no fim, liste as notas com menos de 3 perguntas.
+
+```bash
+npx tsx contar.ts "/c/Users/voce/Documents/Obsidian Vault/estudos/Programação"
 ```
 
-```text
-i   ignora maiúsculas e minúsculas
-g   global: todas as ocorrências, não só a primeira
-m   multilinha: ^ e $ valem pra cada linha
-```
+> [!todo] Pronto quando
+> - a tabela mostra nota, número de perguntas e tempo, ordenada do maior pro menor;
+> - as alternativas da múltipla escolha e o `> > [!check]` não entram na contagem;
+> - uma nota sem `tempo:` aparece com `-` em vez de quebrar o script.
 
-Se você precisar montar a regex a partir de uma string, com `new RegExp("\\d+")`, a barra tem que ser **dobrada**, porque a própria string também usa `\` pra coisas especiais. Com a forma literal (`/\d+/`), não precisa. Esse detalhe causa muita confusão quando alguém copia uma regex de um lugar pro outro.
+> [!tip]- Dica
+> `readdir(pasta, { recursive: true })` devolve os caminhos de todas as subpastas. Uma regex com `^` e a flag `m` olha linha por linha; com `g`, o `matchAll` acha todas. Pra propriedade, uma regex **sem** `g` e o `match`, que devolve `null` quando não acha.
 
-No VS Code, aperte `Ctrl + F` e clique no ícone `.*` (ou `Alt + R`) pra buscar e substituir com regex.
+> [!success]- Solução
+> ```ts
+> // contar.ts — rode com: npx tsx contar.ts <pasta>
+> import { readdir, readFile } from "node:fs/promises";
+> import path from "node:path";
+>
+> const pasta = process.argv[2] ?? ".";
+> const PERGUNTA = /^> \[!question\][+-] /gm; // começo de linha, "> [!question]", + ou -, espaço
+> const TEMPO = /^tempo: (.+)$/m;             // sem g: só a primeira; o grupo pega o valor
+>
+> const arquivos = (await readdir(pasta, { recursive: true })).filter((f) => f.endsWith(".md"));
+> const linhas: { nota: string; perguntas: number; tempo: string }[] = [];
+>
+> for (const arq of arquivos) {
+>   const texto = await readFile(path.join(pasta, arq), "utf-8");
+>   linhas.push({
+>     nota: path.basename(arq, ".md"),
+>     perguntas: [...texto.matchAll(PERGUNTA)].length,
+>     tempo: texto.match(TEMPO)?.[1]?.trim() ?? "-", // null quando não acha: vira "-"
+>   });
+> }
+>
+> linhas.sort((a, b) => b.perguntas - a.perguntas);
+> console.table(linhas);
+> console.log("Com menos de 3 perguntas:", linhas.filter((l) => l.perguntas < 3).map((l) => l.nota));
+> ```
+> O `^` com a flag `m` garante que só conta linhas que **começam** com `> [!question]`, por isso o `> > [!check]` fica de fora. Quando a nota não tem `tempo:`, o `match` devolve `null` e o `?.` transforma isso em `-` sem quebrar. O erro mais comum é esquecer de escapar os colchetes: sem a barra, `[!question]` vira uma classe ("um caractere entre `!`, `q`, `u`...") e a contagem dá zero.
 
-E um conselho de método: **não escreva o padrão inteiro de uma vez.** Comece com o pedaço mais simples, teste, e vá acrescentando. Uma validação simples de e-mail, montada aos poucos, fica assim:
+No [[Site de Roadmap para o Vault de Estudos]], o parser de Markdown da Fase 2 vai ler linhas como `- [x] [[Terminal]]` com uma regex deste tipo: `/^- \[( |x)\] \[\[([^\]|]+)/gm`, em que o grupo 1 diz se o tópico está feito e o grupo 2 traz o nome dele.
 
-```regex
-^[\w.+-]+@[\w-]+\.[\w.-]+$
-```
-
-Lendo como frase: "do começo, letras, pontos, mais ou hífens; um arroba; um nome; um ponto; o resto; e fim". Ela é boa pra aprender, mas e-mail de verdade tem regras tão complicadas que, na prática, o melhor é validar o básico e mandar um e-mail de confirmação.
-
-Uma curiosidade pra fechar: a teoria por trás das expressões regulares vem do matemático Stephen Kleene, nos anos 1950. Ken Thompson levou a ideia pras ferramentas do Unix, e o `grep` do terminal ganhou esse nome por causa de um comando de editor: `g/re/p`, *global / regular expression / print*.
-
-## O essencial
-
-1. Quatro peças: classes (`\d`, `[a-z]`, `.`), quantificadores (`+`, `*`, `?`, `{n}`), âncoras (`^`, `$`) e grupos (`( )`).
-2. Pra validar, sempre `^` no começo e `$` no fim.
-3. O `.` é qualquer caractere; pra um ponto de verdade, `\.`.
-4. `.*` é guloso; `.*?` para no primeiro.
-5. Grupos viram `$1`, `$2`... na substituição.
-
-## Agora é com você
-
-No regex101, escreva um padrão pra cada item: um telefone no formato `(48) 99999-9999`, uma placa de carro antiga `ABC-1234`, uma hora `HH:MM` de 00:00 a 23:59, todas as palavras que começam com maiúscula, e uma URL que começa com `http://` ou `https://`.
-
-Depois, um projeto que conversa com o seu próprio vault: o **caçador de perguntas**. É exatamente o que o plugin Estudos RPG faz por baixo dos panos, e agora você faz a sua versão. Escreva um script (PowerShell com `Select-String`, ou Node) que lê todos os `.md` do vault, usa uma regex pra extrair o título de cada `> [!question]- ...`, e lista quantas perguntas cada nota tem, da maior pra menor. A parte difícil vem depois: outra regex que acha sobras de template, como `[NOME DO TÓPICO]`, **sem** pegar `[[wikilinks]]` nem `[links](url)`. Você terminou quando o total de perguntas que o seu script conta bater com o que a Ficha do herói mostra. Se quiser ir além, capture também a resposta (as linhas `> ` logo abaixo) com grupos, e compare a sua regex com a do plugin em `.sistema/estudos-rpg/src/domain/parse.ts`: o que a dele trata que a sua não trata?
-
-O próximo passo é o [[Bash]], onde `grep` e regex andam sempre juntos.
-
----
-
-## 🧠 Me teste
-
-> [!question]- Qual a diferença entre `.*` e `.*?`?
-> `.*` é **guloso**: casa o máximo possível. `.*?` é **preguiçoso**: casa o mínimo. Em `<b>um</b> e <b>dois</b>`, `<b>.*</b>` pega tudo de uma vez; `<b>.*?</b>` pega cada trecho.
+## Me teste
 
 > [!question]- Por que `^\d{5}-\d{3}$` precisa do `^` e do `$`?
-> Sem as âncoras, o padrão casaria um CEP no meio de qualquer texto (`abc88000-000xyz`). Com elas, a string **inteira** precisa ser o CEP.
+> Sem as âncoras, a regex aceita um CEP no meio de qualquer texto, como `abc88000-000xyz`. Com elas, o texto inteiro precisa ser o CEP, que é o que uma validação quer.
 
-> [!question]- Como casar um ponto literal, tipo em `site.com`?
-> Escapando: `\.`. O `.` sozinho casa *qualquer* caractere.
+> [!question]- Como trocar todas as datas `2026-10-27` por `27/10/2026` num texto?
+> `texto.replace(/(\d{4})-(\d{2})-(\d{2})/g, "$3/$2/$1")`. Cada parêntese captura um pedaço (ano, mês, dia), a substituição remonta na ordem nova, e o `g` troca todas as ocorrências.
 
-> [!question]- O que `(?:abc)` faz de diferente de `(abc)`?
-> Agrupa **sem capturar**: serve pra aplicar quantificador ou `|`, mas não vira `$1` na substituição.
+> [!question]- Escreva um padrão pra hora `HH:MM`, de 00:00 a 23:59.
+> `^([01]\d|2[0-3]):[0-5]\d$`. As horas são "0 ou 1 seguido de qualquer dígito" ou "2 seguido de 0 a 3"; os minutos são "0 a 5 seguido de qualquer dígito".
 
-> [!question]- Escreva um padrão para hora `HH:MM` de 00:00 a 23:59.
-> `^([01]\d|2[0-3]):[0-5]\d$`
-
-> [!question]- `\d`
-> qualquer dígito (0-9)
-
-> [!question]- `\w`
-> letra, número ou `_`
-
-> [!question]- `\s`
-> espaço em branco (espaço, tab, quebra de linha)
-
-> [!question]- `+` vs `*`
-> `+` = um ou mais · `*` = zero ou mais
-
-> [!question]- `[^0-9]`
-> qualquer caractere que **não** seja dígito
-
-> [!question]- `\b`
-> limite de palavra
-
-> [!question]- Flag `i`
-> ignora maiúsculas/minúsculas
+> [!question]- Por que `/^\w+$/` recusa o nome "João"?
+> Porque em JavaScript `\w` é só `[A-Za-z0-9_]`, sem letras acentuadas. Use `/^\p{L}+$/u`, que aceita qualquer letra com a flag `u`.
 
 > [!question]+ No texto `<b>um</b> e <b>dois</b>`, o que `<b>.*</b>` casa?
 > - a) `<b>um</b>`
-> - b) `<b>um</b> e <b>dois</b>` inteiro
-> - c) `um` e `dois` separados
+> - b) `um` e `dois`, separados
+> - c) `<b>um</b> e <b>dois</b>`, inteiro
 > - d) Nada, porque `.` não casa `<`
 >
 > > [!check]- Resposta
-> > **b)** `.*` é **guloso**: pega o máximo possível e vai até o último `</b>`. Pra parar no primeiro, use o preguiçoso `.*?`.
+> > **c)** O `.*` é guloso: pega o máximo possível e vai até o último `</b>`. A a) é o que a versão preguiçosa `<b>.*?</b>` faria na primeira ocorrência.
 
-> [!question]+ Qual padrão casa **só** a string `site.com`, e não `siteXcom`?
-> - a) `site.com`
-> - b) `site\.com`
-> - c) `site[.]*com`
+> [!question]+ Qual padrão casa `site.com` mas **não** `siteXcom`?
+> - a) `site\.com`
+> - b) `site.com`
+> - c) `site.*com`
 > - d) `site?com`
 >
 > > [!check]- Resposta
-> > **b)** O `.` sozinho casa qualquer caractere, então `site.com` também casa `siteXcom`. Escapado (`\.`) vira ponto literal.
+> > **a)** Escapado, o `\.` é um ponto literal. A b) é a armadilha: o `.` sozinho casa qualquer caractere, inclusive o `X`.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | O que faz |
 |---|---|
-| `.` | Qualquer caractere |
-| `\d` / `\w` / `\s` | Dígito / letra-número-_ / espaço |
+| `.` | Qualquer caractere (menos quebra de linha) |
+| `\d` / `\w` / `\s` | Dígito / letra-número-_ (sem acento) / espaço |
 | `[a-z]` / `[^0-9]` | Um caractere da lista / fora da lista |
 | `^` / `$` / `\b` | Início / fim / borda de palavra |
-| `*` `+` `?` | Zero ou mais / um ou mais / opcional |
+| `*` / `+` / `?` | Zero ou mais / um ou mais / opcional |
 | `{n}` / `{n,m}` | Exatamente n / de n a m |
-| `( )` / `(?: )` | Grupo que captura / que não captura |
-| `\|` | Ou |
 | `.*?` | Versão preguiçosa |
+| `( )` / `(?: )` / `a\|b` | Grupo que captura / que não captura / ou |
+| `$1`, `$2` | Grupos na substituição |
+| flags `g` `i` `m` `u` | Todas / sem caixa / por linha / Unicode |
 
-**Pra ler:** o [RegexOne](https://regexone.com) ensina com lições interativas curtas, ótimo pra fixar as quatro peças. O [guia de expressões regulares do MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_expressions) é a referência pro JavaScript. E se um dia você quiser ir fundo, *Mastering Regular Expressions*, de Jeffrey Friedl, é o livro definitivo.
+- [MDN: Expressões regulares](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Regular_expressions): o guia oficial pro JavaScript, em português, com todos os métodos e flags.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Strings]] · **Depois:** [[SSH]] · **Relacionados:** [[Bash]], [[VS Code]], [[PowerShell]] · **Projeto:** [[Site de Roadmap para o Vault de Estudos]]

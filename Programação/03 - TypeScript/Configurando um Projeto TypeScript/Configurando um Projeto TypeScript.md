@@ -1,45 +1,50 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Node.js]]"
+  - "[[Gerenciador de Pacotes]]"
+proximo: "[[Tipos Básicos do TypeScript]]"
+relacionados:
+  - "[[Módulos ES (import e export)]]"
+  - "[[Linter]]"
+  - "[[Git Básico]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
+tags:
+  - programacao/typescript
+nivel: escrito
 revisado:
 ---
 
 # Configurando um Projeto TypeScript
 
-**Quanto focar: 🔥 essencial.** Você vai criar projeto do zero várias vezes. Pratique até montar um sem tutorial aberto.
+> [!abstract] Por que isso importa
+> No primeiro dia num time, você clona o repositório e roda `npm install`, `npm run dev` e `npm run check`. Num teste técnico para casa, você cria o projeto do zero, e quem avalia olha o `tsconfig.json` e o `.gitignore` antes de ler uma linha do código. Saber montar um projeto sem tutorial aberto, e entender o que cada comando confere, é o que evita o clássico "rodou na minha máquina, mas a CI quebrou".
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 20 min de leitura, 5 min no Me teste e 45 min no desafio.
+**Ao final, você consegue:**
+- criar um projeto TypeScript do zero, com `package.json`, `tsconfig.json`, `src/` e `.gitignore`, sem consultar tutorial;
+- escolher entre `tsx`, `tsc --noEmit` e `tsc` sabendo qual confere os tipos e qual gera JavaScript;
+- explicar por que `strict: true` fica ligado e o que vai ou não vai pro Git.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Montando o projeto do zero
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3.
-
-Até aqui, você criava um `teste.ts` em qualquer pasta e rodava com `npx tsx teste.ts`. Funciona pra experimentar. Mas quando o programa cresce pra vários arquivos, ganha dependências, precisa ir pro Git e rodar em outro computador, o arquivo solto não basta mais. Você precisa de um **projeto**.
-
-Um projeto TypeScript de verdade é uma pasta organizada com quatro coisas: o `package.json` (o nome, os comandos e as dependências), o `tsconfig.json` (as regras do compilador), a pasta `src/` com o código, e o `.gitignore`. Montar isso parece burocracia na primeira vez. Mas você faz uma vez, guarda como modelo, e reusa pra sempre.
-
-E tem duas ideias nesta nota que valem mais que todo o resto. A primeira: existem **três jeitos de rodar** um projeto TypeScript, e **só dois deles conferem os tipos**. Confundir isso é como achar que o código está certo só porque rodou. A segunda: ligue o **`strict: true`** desde o primeiro dia. Ajuda já conhecer o [[Node.js]], o [[Gerenciador de Pacotes]] e o [[Terminal]].
-
-## Montando o projeto
-
-A sequência inteira, do zero:
+Um `teste.ts` solto rodado com `npx tsx teste.ts` serve pra experimentar. Quando o código ganha vários arquivos, dependências e precisa rodar no computador de outra pessoa, ele vira um **projeto**. O exemplo desta nota é o começo do [[Gerenciador de Tarefas no Terminal]]:
 
 ```bash
 mkdir tarefas && cd tarefas
+git init                                      # versionar desde o começo
 npm init -y                                   # cria o package.json
 npm install -D typescript tsx @types/node     # -D = só pra desenvolvimento
 npx tsc --init                                # cria o tsconfig.json
 mkdir src
-git init                                      # versionar desde o começo
 ```
 
-Três pacotes foram instalados, e cada um tem um papel. O **`typescript`** traz o compilador, o `tsc`, que confere os tipos e gera JavaScript. O **`tsx`** roda arquivos `.ts` direto, rápido, sem gerar nada. E o **`@types/node`** traz os tipos do próprio Node (`process`, `fs` e companhia), pra o editor e o compilador saberem que essas coisas existem.
+Cada pacote tem um papel. O **`typescript`** traz o compilador `tsc`, que confere os tipos e gera JavaScript. O **`tsx`** roda arquivos `.ts` direto, rápido, sem gerar nada. O **`@types/node`** traz os tipos do próprio Node (`process`, `fs`), pra o editor saber que eles existem.
 
-Esse último merece uma nota: se um dia aparecer `Cannot find name 'process'`, é porque faltou o `@types/node`. Sem ele, o TypeScript simplesmente não sabe que o `process` existe.
-
-O `-D` instala tudo como **dependência de desenvolvimento**: coisas que você usa pra programar, mas que o programa não precisa pra rodar (o [[Gerenciador de Pacotes]] explica a diferença). O `package.json` fica assim:
+O `-D` instala como **dependência de desenvolvimento**: coisas que você usa pra programar, mas que o programa não precisa pra rodar (o [[Gerenciador de Pacotes]] detalha a diferença). Depois, edite o `package.json` pra ficar assim:
 
 ```json
 {
@@ -60,51 +65,14 @@ O `-D` instala tudo como **dependência de desenvolvimento**: coisas que você u
 }
 ```
 
-O `"type": "module"` liga o `import` e `export` modernos ([[Módulos ES (import e export)]]). E os `scripts` são atalhos que você roda com `npm run dev`, `npm run check` e `npm run build` (o `start` dispensa o `run`). A estrutura final fica assim:
+O `"type": "module"` liga o `import`/`export` moderno ([[Módulos ES (import e export)]]). Os `scripts` são atalhos: `npm run dev` roda e recarrega quando você salva, `npm run check` confere os tipos, `npm run build` gera o JavaScript e `npm start` (que dispensa o `run`) roda o JavaScript gerado.
 
-```text
-tarefas/
-├── src/
-│   └── main.ts
-├── dist/              ← gerado, fora do Git
-├── node_modules/      ← gerado, fora do Git
-├── .gitignore
-├── package.json
-├── package-lock.json  ← vai pro Git (trava as versões)
-└── tsconfig.json
-```
+> [!warning] Erro comum
+> `Cannot find name 'process'. Do you need to install type definitions for node?` Faltou o `@types/node`. Sem ele, o TypeScript não sabe que `process`, `fs` e companhia existem. Instale com `npm install -D @types/node`.
 
-## Rodou não quer dizer que está certo
+## O tsconfig e a opção que mais importa
 
-Esta é a parte que mais confunde, e a mais importante da nota. Existem três comandos, e eles fazem coisas bem diferentes:
-
-| Comando | Confere tipos? | Gera `.js`? | Quando usar |
-|---|---|---|---|
-| `npx tsx src/main.ts` | ❌ | ❌ | desenvolvendo, pela rapidez |
-| `npx tsc --noEmit` | ✅ | ❌ | antes do commit e na CI |
-| `npx tsc` | ✅ | ✅ (em `dist/`) | build pra produção |
-
-O `tsx` é rápido justamente porque **não confere nada**. Ele só apaga os tipos do código e executa o que sobra. Ou seja: um erro de tipo roda "normalmente", e só quebra quando aquela linha específica é executada. Olhe:
-
-```ts
-// src/main.ts
-const tarefas = ["Estudar", "Treinar"];
-const primeira = tarefas[5];
-console.log(primeira.toUpperCase());
-```
-
-```bash
-npm run dev     # roda e explode: Cannot read properties of undefined
-npm run check   # error TS18048: 'primeira' is possibly 'undefined'.
-```
-
-O `check` avisou **antes** de rodar, apontando a linha e o motivo: a posição 5 pode não existir. A correção seria algo como `primeira?.toUpperCase() ?? "Não existe tarefa 6"`.
-
-Então o fluxo do dia a dia fica assim: `npm run dev` enquanto você programa (e o editor vai mostrando os erros em vermelho), e `npm run check` antes de cada commit. Nunca confie no `tsx` pra dizer que os tipos estão certos. Ele não foi feito pra isso.
-
-## O tsconfig e a opção que importa
-
-O `tsc --init` gera um `tsconfig.json` gigante, com dezenas de opções comentadas. Você pode apagar quase tudo. Esta é uma base enxuta e moderna pra projetos Node:
+O `tsconfig.json` é a lista de regras do compilador. Troque o que o `tsc --init` gerou por esta base enxuta pra projetos Node:
 
 ```json
 {
@@ -124,13 +92,48 @@ O `tsc --init` gera um `tsconfig.json` gigante, com dezenas de opções comentad
 }
 ```
 
-Duas opções aí fazem toda a diferença. O **`strict: true`** liga todas as checagens importantes de uma vez, inclusive a que obriga você a tratar [[null e undefined|null e undefined]]. Sem ela, o TypeScript deixa passar boa parte dos bugs que ele existe justamente pra pegar. E o **`noUncheckedIndexedAccess`** faz `lista[0]` ter o tipo `T | undefined`, porque o índice pode não existir. Foi ela que pegou o erro do exemplo anterior.
+Duas opções fazem a diferença. **`strict: true`** liga de uma vez todas as checagens importantes, inclusive a que obriga você a tratar [[null e undefined]]. Sem ela, o TypeScript deixa passar boa parte dos bugs que ele existe pra pegar. **`noUncheckedIndexedAccess`** faz `lista[0]` ter o tipo `T | undefined`, porque aquele índice pode não existir.
 
-As outras são mais de encanamento. O `rootDir` e o `outDir` dizem que o código fica em `src/` e o JavaScript gerado vai pra `dist/`. O `module: NodeNext` segue as regras de módulos do Node. E o `sourceMap` faz os erros apontarem pra linha do seu `.ts`, e não do `.js` gerado.
+O resto é encanamento. `rootDir` e `outDir` dizem que o código fica em `src/` e o JavaScript gerado vai pra `dist/`. `module: NodeNext` segue as regras de módulos do Node. `skipLibCheck` pula a checagem dos tipos das bibliotecas (só deixa o build mais rápido). `sourceMap` faz os erros apontarem pra linha do seu `.ts`, e não do `.js` gerado.
 
-Vai chegar um dia em que o `strict` vai te irritar, apontando erro atrás de erro, e dá vontade de desligar "pra parar de reclamar". Não faça isso. Os erros continuam existindo; você só para de vê-los. E eles voltam, rodando, na pior hora.
+> [!warning] Erro comum
+> Desligar o `strict` "pra parar de reclamar". Os erros continuam lá; você só para de vê-los, e eles aparecem rodando, em produção, na pior hora. Se o `strict` aponta muita coisa, corrija aos poucos, mas mantenha ligado.
 
-Um detalhe que estranha no começo: com `module: NodeNext`, os imports entre seus arquivos precisam da extensão **`.js`**, mesmo o arquivo sendo `.ts`. Fica `import { x } from "./tarefas.js"`. Parece errado, mas é assim mesmo, e o porquê está em [[Módulos ES (import e export)]].
+Um detalhe que estranha no começo: com `NodeNext`, os imports entre os seus arquivos levam a extensão **`.js`**, mesmo o arquivo sendo `.ts`: `import { carregar } from "./armazenamento.js"`. É assim mesmo, porque o import aponta pro arquivo que vai existir depois de compilado. O motivo completo está em [[Módulos ES (import e export)]].
+
+## Rodou não quer dizer que está certo
+
+Esta é a ideia mais importante da nota. Existem três comandos, e só dois deles conferem os tipos:
+
+| Comando | Confere tipos? | Gera `.js`? | Quando usar |
+|---|---|---|---|
+| `npm run dev` (`tsx`) | não | não | enquanto programa, pela rapidez |
+| `npm run check` (`tsc --noEmit`) | sim | não | antes do commit e na CI |
+| `npm run build` (`tsc`) | sim | sim, em `dist/` | pra gerar a versão de produção |
+
+O `tsx` é rápido justamente porque **não confere nada**: ele apaga os tipos e executa o que sobra. Um erro de tipo só aparece quando aquela linha roda, e às vezes nem isso. Veja:
+
+```ts
+// src/main.ts
+const tarefas = ["Estudar", "Treinar"];
+const sexta = tarefas[5];             // a posição 5 não existe
+console.log(sexta.toUpperCase());
+```
+
+```bash
+npm run dev
+# TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+
+npm run check
+# src/main.ts:3:13 - error TS18048: 'sexta' is possibly 'undefined'.
+```
+
+O `dev` só descobriu o problema quando a linha explodiu. O `check` avisou **antes** de rodar, com o arquivo, a linha e o motivo. A correção é tratar o caso: `console.log(sexta?.toUpperCase() ?? "Não existe tarefa 6")`.
+
+O fluxo do dia a dia fica assim: `npm run dev` enquanto programa (o editor vai sublinhando os erros em vermelho) e `npm run check` antes de cada commit. Em times, a CI roda o `check` em todo PR, então o erro que você não viu localmente aparece lá, com o seu nome.
+
+> [!info]- Aprofundamento: o Node rodando `.ts` direto
+> As versões recentes do Node já executam arquivos `.ts` direto (`node src/main.ts`). Funciona do mesmo jeito que o `tsx`: apaga os tipos e roda, **sem conferir** nada. Ele também recusa algumas sintaxes que só existem no TypeScript, como `enum`. Pra conferir os tipos, continua sendo o `tsc`.
 
 ## O que vai pro Git
 
@@ -142,77 +145,112 @@ dist/
 .env
 ```
 
-O `node_modules/` tem centenas de megabytes e se recria inteiro com `npm install`. O `dist/` se recria com `npm run build`. E o `.env`, que guarda senhas e chaves, **nunca** vai pro Git.
+O `node_modules/` tem centenas de megabytes e se recria inteiro com `npm install`. O `dist/` se recria com `npm run build`. O `.env` guarda senhas e chaves, e **nunca** vai pro Git.
 
-Já o `package-lock.json` **vai**: ele trava as versões exatas de cada pacote, pra que você, um colega e a CI instalem exatamente a mesma coisa.
+Já o **`package-lock.json` vai**: ele trava a versão exata de cada pacote, pra que você, um colega e a CI instalem exatamente a mesma coisa. A estrutura final:
 
-Faça isso **antes** do primeiro commit. Commitar o `node_modules` sem querer coloca centenas de megabytes no histórico do repositório, e tirar de lá depois é bem mais difícil do que parece. Um `git status` que não mostra o `node_modules` é o sinal de que está tudo certo.
+```text
+tarefas/
+├── src/
+│   └── main.ts
+├── dist/              (gerado, fora do Git)
+├── node_modules/      (gerado, fora do Git)
+├── .gitignore
+├── package.json
+├── package-lock.json  (vai pro Git)
+└── tsconfig.json
+```
 
-## O essencial
+> [!warning] Erro comum
+> Fazer o primeiro commit antes de criar o `.gitignore`. O `node_modules` entra no histórico, e mesmo que você apague depois, ele continua pesando no repositório. Antes do `git commit`, rode `git status`: se o `node_modules` não aparece na lista, está tudo certo.
 
-1. Um projeto tem `package.json`, `tsconfig.json`, `src/` e `.gitignore`.
-2. `tsx` roda sem conferir tipos; `tsc --noEmit` só confere; `tsc` confere e gera o `dist/`.
-3. `npm run dev` enquanto programa, `npm run check` antes de cada commit.
-4. `strict: true` sempre ligado, e `noUncheckedIndexedAccess` também.
-5. `node_modules`, `dist` e `.env` ficam fora do Git; o `package-lock.json` vai.
+## Resumo
 
-## Agora é com você
+- `tsx` roda sem conferir tipos; `tsc --noEmit` só confere; `tsc` confere e gera o `dist/`. Rodou não quer dizer que está certo.
+- Um projeto tem `package.json`, `tsconfig.json`, `src/` e `.gitignore`.
+- `npm run dev` enquanto programa, `npm run check` antes de cada commit.
+- `strict: true` e `noUncheckedIndexedAccess` sempre ligados.
+- `node_modules`, `dist` e `.env` ficam fora do Git; o `package-lock.json` vai.
 
-Crie um **projeto modelo**, o `modelo-ts`, que você vai copiar pra começar todos os próximos. Siga o passo a passo, configure o `tsconfig.json` acima e os quatro scripts. Escreva um `src/main.ts` com um erro de tipo de propósito e confirme a diferença: o `dev` roda, o `check` acusa. Depois corrija, rode o `build`, rode o `start`, e abra o `dist/main.js` gerado pra ver no que o seu TypeScript se transformou. Por fim, faça o primeiro commit com o `.gitignore` certo. Você terminou quando o `npm run check` passar sem erros, o `npm start` rodar o JavaScript compilado, e o repositório não tiver `node_modules` nem `dist`.
+## Pratique
 
-Daqui, siga pros [[Tipos Básicos do TypeScript]] e pros [[Módulos ES (import e export)]], e depois volte ao modelo pra adicionar o [[Linter]] e o [[Formatter]].
+**Desafio (45 min).** Crie em `~/lab/modelo-ts` um **projeto modelo**, que você vai copiar pra começar todos os próximos. Monte do zero, sem olhar esta nota: `git init`, `package.json` com os quatro scripts, o `tsconfig.json` enxuto e o `.gitignore`. Escreva um `src/main.ts` com o erro do `tarefas[5]` de propósito e confirme a diferença entre `dev` e `check`. Depois corrija, rode `build`, rode `start` e abra o `dist/main.js` pra ver no que o seu TypeScript se transformou. Termine com o primeiro commit.
 
----
+> [!todo] Pronto quando
+> - com o erro, `npm run dev` explode rodando e `npm run check` acusa `TS18048` sem rodar;
+> - depois da correção, `npm run check` termina sem erro e `npm start` roda o `dist/main.js`;
+> - `git ls-files` lista `package-lock.json` e não lista nada de `node_modules/` nem `dist/`.
 
-## 🧠 Me teste
+> [!tip]- Dica
+> Se o `npm start` disser que não acha `dist/main.js`, confira o `rootDir`, o `outDir` e se você rodou o `build` antes. Se o `check` não acusar o `tarefas[5]`, falta o `noUncheckedIndexedAccess`.
+
+> [!success]- Solução
+> ```bash
+> mkdir -p ~/lab/modelo-ts && cd ~/lab/modelo-ts
+> git init
+> npm init -y
+> npm install -D typescript tsx @types/node
+> npx tsc --init          # depois troque o conteúdo pelo tsconfig enxuto
+> mkdir src
+> printf 'node_modules/\ndist/\n.env\n' > .gitignore
+> # edite o package.json: "type": "module" e os scripts dev, check, build, start
+> npm run check           # com o erro: TS18048
+> # corrija o main.ts com ?. e ??
+> npm run check && npm run build && npm start
+> git status              # node_modules e dist não aparecem
+> git add . && git commit -m "chore: projeto modelo TypeScript"
+> ```
+> Funciona porque o `.gitignore` existe antes do `git add .`, e o `build` gera o `dist/` que o `start` espera. O erro mais comum é rodar o `npm start` antes do `build`: o `dist/` ainda não existe, e o Node responde `Cannot find module`.
+
+No [[Gerenciador de Tarefas no Terminal]], a Etapa 1 é exatamente este desafio: o projeto pronto, com `npm run check` passando e o primeiro commit no GitHub.
+
+## Me teste
 
 > [!question]- Qual a diferença entre `tsx`, `tsc --noEmit` e `tsc`?
-> `tsx` executa o TS direto sem checar tipos; `tsc --noEmit` só checa tipos; `tsc` checa e gera os `.js` na pasta de saída.
+> O `tsx` executa o TypeScript direto, sem conferir tipos. O `tsc --noEmit` só confere os tipos, sem gerar arquivo. O `tsc` confere e gera os `.js` na pasta de saída (`dist/`).
 
-> [!question]- O que faz `strict: true` no tsconfig?
-> Liga o conjunto de checagens rigorosas do TypeScript, incluindo tratar `null`/`undefined` (strictNullChecks). Deve ficar sempre ligado.
-
-> [!question]- Pra que serve o `-D` no `npm install -D typescript`?
-> Instala como dependência de desenvolvimento (`devDependencies`): usada pra construir, não pra rodar em produção.
-
-> [!question]- O que vai e o que não vai pro Git num projeto TS?
-> Vai: `src/`, `package.json`, `package-lock.json`, `tsconfig.json`. Não vai: `node_modules/`, `dist/`, `.env`.
-
-> [!question]- O que faz `noUncheckedIndexedAccess`?
-> Faz `lista[i]` ter tipo `T | undefined`, obrigando a tratar o caso de o índice não existir.
+> [!question]- O que o `noUncheckedIndexedAccess` muda em `lista[3]`?
+> O tipo passa a ser `T | undefined`, porque o índice pode não existir. Isso obriga você a tratar o caso antes de usar o valor, com `?.`, `??` ou um `if`.
 
 > [!question]- Apareceu `Cannot find name 'process'`. O que falta?
-> O pacote `@types/node`, com os tipos do Node.
+> O pacote `@types/node`, com os tipos do Node. Instale com `npm install -D @types/node`.
 
-> [!question]+ Qual comando **só checa os tipos**, sem gerar nenhum arquivo?
-> - a) `tsx main.ts`
+> [!question]- Por que o `package-lock.json` vai pro Git, e o `node_modules` não?
+> O `package-lock.json` é pequeno e trava as versões exatas, pra todo mundo instalar o mesmo. O `node_modules` é enorme e se recria a partir dele com `npm install`.
+
+> [!question]+ Qual comando **só confere os tipos**, sem gerar nenhum arquivo?
+> - a) `tsx src/main.ts`
 > - b) `tsc`
 > - c) `tsc --noEmit`
-> - d) `node main.ts`
+> - d) `node dist/main.js`
 >
 > > [!check]- Resposta
-> > **c)** `tsx` roda sem checar tipos. `tsc` checa e gera `.js` no `outDir`. `tsc --noEmit` só checa: ideal pra CI e pra antes de commitar.
+> > **c)** O `--noEmit` manda o `tsc` conferir e não gerar nada, ideal pra CI e antes do commit. A confusão mais comum é a a): o `tsx` roda, mas não confere tipo nenhum.
 
----
+> [!question]+ `npm run dev` rodou sem erro nenhum. O que dá pra concluir?
+> - a) Que não há erro de tipo no projeto
+> - b) Que o build de produção vai funcionar
+> - c) Que a CI vai passar
+> - d) Só que o código executou; erros de tipo podem continuar lá
+>
+> > [!check]- Resposta
+> > **d)** O `tsx` apaga os tipos sem conferir, então um erro de tipo só aparece se aquela linha explodir rodando. A a) é a armadilha clássica: quem confere é o `npm run check`.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
 | `npm init -y` | Cria o `package.json` |
-| `npm i -D typescript tsx @types/node` | Instala as ferramentas |
+| `npm install -D typescript tsx @types/node` | Instala as ferramentas |
 | `npx tsc --init` | Cria o `tsconfig.json` |
-| `npm run dev` | Roda com recarga (`tsx watch`) |
-| `npm run check` | Confere os tipos |
-| `npm run build` | Gera o `dist/` |
+| `npm run dev` | Roda e recarrega (`tsx watch`) |
+| `npm run check` | Confere os tipos (`tsc --noEmit`) |
+| `npm run build` | Gera o `dist/` (`tsc`) |
 | `npm start` | Roda o JavaScript gerado |
 
-**Pra ler:** o [TSConfig Cheat Sheet do Total TypeScript](https://www.totaltypescript.com/tsconfig-cheat-sheet) diz, em uma página, qual configuração usar pra cada tipo de projeto, e explica o porquê de cada opção. A [referência oficial do tsconfig](https://www.typescriptlang.org/tsconfig) tem cada opção explicada com exemplo. E a [documentação do tsx](https://tsx.is/) é curta e direta.
+- [Referência do tsconfig](https://www.typescriptlang.org/tsconfig): cada opção explicada, com exemplo e valor padrão.
+- [Documentação do tsx](https://tsx.is/): curta e direta, mostra o modo `watch` e as limitações.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Node.js]], [[Gerenciador de Pacotes]] · **Depois:** [[Tipos Básicos do TypeScript]] · **Relacionados:** [[Módulos ES (import e export)]], [[Linter]], [[Git Básico]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

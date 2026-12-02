@@ -47,24 +47,21 @@ src/
     indexer.ts         descobre as notas e monta o Snapshot
     writer.ts          toda escrita no vault (segura)
   ui/                INTERFACE
-    view.ts            a aba "Ficha do herói" e suas ações
+    view.ts            a aba "Painel de estudo" e suas ações
     sections.ts        cada seção da ficha (topo + sessão, próximos passos, revisão, atividade, trilhas em abas)
     topicosModal.ts    janela com os tópicos de uma região e a busca
     conquistasModal.ts janela com todas as conquistas e o progresso
-    dom.ts             botões, painéis, barras
-    pixel.ts           ícones em pixel art (Pixel Icon Library/HackerNoon, 24×24): mapa nome → SVG
-    svgPath.ts         converte o SVG do ícone em caminhos (testado em test/icones.test.ts)
-    nitidez.ts         tamanho do pixel do ícone para ficar nítido em qualquer zoom
+    dom.ts             botões, painéis, barras, ícones (Lucide, o conjunto do Obsidian)
+    notas.ts           ajuda o visual das notas: cor do caderno na aba e números das seções (h2)
     settingsTab.ts     tela de configurações
 test/domain.test.ts  testes das regras do jogo
-test/icones.test.ts  testes do conversor de ícones (roda em todos os SVGs da biblioteca)
-styles.css           tema "pixel moderno" (paleta de console, fonte Jersey 15)
+styles.css           visual "grade suíça em linho" (o mesmo do snippet Configs/obsidian/snippets/estudos-visual.css)
 ```
 
 Fluxo: **vault muda → `Indexer` monta um `Snapshot` → `progress.ts` calcula XP/conquistas → a view redesenha.**
 
 ### Adicionar uma conquista
-Uma linha em `CONQUISTAS` (`src/domain/progress.ts`): id, ícone (um nome de `src/ui/pixel.ts`; se não existir lá, usa o [lucide](https://lucide.dev/icons)), nome, descrição e `progresso` (devolve `[atual, meta]`).
+Uma linha em `CONQUISTAS` (`src/domain/progress.ts`): id, ícone (um nome do [Lucide](https://lucide.dev/icons)), nome, descrição e `progresso` (devolve `[atual, meta]`).
 
 ### Adicionar uma seção na ficha
 Escreva uma função em `src/ui/sections.ts` e chame em `FichaView.desenhar()` (`src/ui/view.ts`).

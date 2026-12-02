@@ -1,203 +1,214 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Terminal]]"
+proximo: "[[Gerenciador de Pacotes]]"
+relacionados:
+  - "[[Formatter]]"
+  - "[[Linter]]"
+  - "[[Git Básico]]"
+tags:
+  - programacao/ferramentas
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # VS Code
 
-**Quanto focar: 🔥 essencial.** É onde você vai passar o dia. Atalhos, busca, terminal integrado e debugger economizam horas por semana, então vale dominar.
+> [!abstract] Por que isso importa
+> Numa vaga júnior, é bem provável que você faça pair programming com alguém do time no primeiro mês, e a pessoa vai reparar em como você usa o editor. Abrir arquivos pelo nome, renomear uma função no projeto inteiro sem quebrar nada e parar o código num breakpoint em vez de espalhar `console.log` são coisas pequenas que economizam horas por semana e mostram que você sabe trabalhar.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 15 min de leitura, 15 min no Me teste e 20 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- abrir arquivos, achar comandos e renomear símbolos só pelo teclado;
+- configurar um projeto com `.vscode/settings.json` pra que o time inteiro formate igual;
+- pausar um programa Node num breakpoint e inspecionar as variáveis pra achar um bug.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Um atalho pra achar todos os outros
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Se você decorar um único atalho, que seja o da **Command Palette**: `Ctrl + Shift + P` (no macOS, `Cmd + Shift + P`). Ela abre uma caixa onde você escreve **o que quer fazer**: "format document", "toggle word wrap", "change language mode". Quase tudo que o VS Code faz está ali, e você não precisa saber em qual menu.
 
-Observe alguém experiente programando no VS Code e repare numa coisa: a pessoa quase não usa o mouse. Abre arquivos sem procurar nas pastas, renomeia uma função no projeto inteiro de uma vez, edita dez linhas ao mesmo tempo. Parece que ela conhece centenas de atalhos. Na verdade, ela conhece uns cinco muito bem, e sabe como achar o resto.
+E tem um bônus: do lado de cada comando, a Palette mostra **o atalho dele**. É assim que se aprende atalho sem decorar lista: você usa um comando pela Palette algumas vezes, vê o atalho ali do lado, e um dia passa a usar direto.
 
-O **VS Code** é o editor de código mais usado do mundo: gratuito, leve, e que cresce conforme você instala **extensões**, uma pra cada linguagem e ferramenta. E a diferença entre quem "usa" e quem "voa" nele não é saber tudo. É dominar poucas coisas: a **Command Palette**, que dá acesso a qualquer comando, um punhado de atalhos, o **multi-cursor**, e a diferença entre as configurações do **usuário** e as do **projeto**.
+## Os atalhos que pagam o aluguel
 
-## O único atalho que você precisa decorar
-
-Se você só aprender um atalho do VS Code, que seja este:
-
-```text
-Ctrl + Shift + P   (Windows/Linux)
-Cmd  + Shift + P   (macOS)
-```
-
-Ele abre a **Command Palette**: uma caixa onde você escreve, em palavras, **o que quer fazer**. "format document", "change language mode", "toggle word wrap". Praticamente tudo o que o VS Code sabe fazer está ali. Você não precisa saber em qual menu fica cada coisa, nem lembrar o atalho: digita o que quer, e ela acha.
-
-E tem um bônus que pouca gente percebe: do lado de cada comando, a Palette mostra **o atalho dele**. É assim que se aprende atalho sem decorar lista nenhuma. Você usa um comando pela Palette algumas vezes, vê o atalho ali do lado, e um dia, sem perceber, passa a usar direto.
-
-## Cinco atalhos e um superpoder
-
-Estes cinco já te deixam muito mais rápido:
+Estes cobrem a maior parte do dia (no macOS, troque `Ctrl` por `Cmd`):
 
 | Atalho | O que faz |
 |---|---|
-| `Ctrl + P` | abre um arquivo pelo nome (digite só um pedaço) |
-| `Ctrl + Shift + P` | a Command Palette |
-| `Ctrl + D` | seleciona a próxima ocorrência da palavra (repita pra pegar mais) |
-| `` Ctrl + ` `` | abre e fecha o terminal integrado |
-| `F2` | renomeia uma variável ou função no projeto inteiro, sem errar nenhuma |
+| `Ctrl + P` | Abre um arquivo pelo nome (digite só um pedaço: `cli` acha `src/cli.ts`) |
+| `` Ctrl + ` `` | Abre e fecha o terminal integrado, já na pasta do projeto |
+| `F12` | Vai pra definição da função ou variável sob o cursor |
+| `F2` | Renomeia um símbolo no projeto inteiro |
+| `Ctrl + D` | Seleciona a próxima ocorrência da palavra (repita pra pegar mais) |
+| `Ctrl + Shift + F` | Procura um texto em todos os arquivos |
 
-O `F2` merece um comentário. Renomear com "buscar e substituir" é perigoso: se você renomeia `nome` pra `nomeCompleto`, o substituir também muda `sobrenome` pra `sobrenomeCompleto`. O `F2` entende o código e muda **só aquela variável**, em todos os arquivos onde ela é usada.
+O `F2` merece atenção. Renomear com "buscar e substituir" é perigoso: trocar `nome` por `nomeCompleto` também transforma `sobrenome` em `sobrenomeCompleto`. O `F2` **entende o código**: muda só aquele símbolo, em todos os arquivos que o usam, e atualiza os `import`.
 
-E o superpoder: o **multi-cursor**. `Alt + Clique` coloca cursores extras na tela, e tudo o que você digita sai em todos ao mesmo tempo. Com `Ctrl + D` repetido, você seleciona cada ocorrência de uma palavra e edita todas juntas. Na primeira vez que você transforma uma lista de vinte linhas em vinte linhas de código em dez segundos, nunca mais esquece.
+E o superpoder: o **multi-cursor**. `Alt + Clique` põe cursores extras, e o que você digita sai em todos ao mesmo tempo. Com `Ctrl + D` repetido, você seleciona cada ocorrência de uma palavra e edita todas juntas.
 
-Juntando tudo, um dia de estudo fica assim: `Ctrl + P` pra abrir o arquivo, `` Ctrl + ` `` pra abrir o terminal e rodar o projeto, `F5` pra depurar com breakpoints, e `Ctrl + Shift + G` pra revisar as mudanças e fazer o commit.
+```text
+Antes (5 linhas coladas de uma planilha):   Depois (10 segundos de multi-cursor):
+ana                                          "ana",
+bruno                                        "bruno",
+carla                                        "carla",
+```
 
-E um conselho: **não tente decorar todos os atalhos.** Ninguém usa todos. Pratique esses cinco até virarem automáticos, e depois acrescente um por vez, quando sentir falta.
+Selecione as linhas, aperte `Shift + Alt + I` (um cursor no fim de cada linha selecionada), digite `",`, aperte `Home` e digite `"`. O que o exemplo mostrou: edição repetitiva em muitas linhas é trabalho de segundos, não de minutos.
 
-## As suas preferências e as do projeto
+Não tente decorar todos os atalhos. Pratique esses até virarem automáticos e acrescente um por vez, quando sentir falta.
 
-Aqui está a parte que mais confunde, e que mais importa quando você começa a trabalhar em projetos com outras pessoas. O VS Code tem **dois níveis** de configuração.
+## Configuração sua e configuração do projeto
 
-As configurações de **usuário** (*User*) valem pra **todos** os projetos que você abrir. É onde vão as coisas de gosto pessoal: tamanho da fonte, tema, se o minimapa aparece.
+O VS Code tem **dois níveis** de configuração, e entender isso evita muita briga em PR.
 
-As configurações de **projeto** (*Workspace*) valem **só pro projeto** aberto, e ficam num arquivo `.vscode/settings.json` dentro da pasta dele. É onde vão as regras do projeto: indentação de 2 espaços, qual formatador usar. Quando os dois níveis definem a mesma coisa, **o do projeto ganha**. E como esse arquivo fica dentro da pasta, ele pode ir pro Git, e todo mundo do time trabalha com as mesmas regras.
+As de **usuário** (*User*) valem pra todos os projetos que você abrir. Ali vai o gosto pessoal: tema, tamanho da fonte, minimapa. As de **projeto** (*Workspace*) ficam em `.vscode/settings.json` dentro da pasta do projeto e valem só ali. Quando os dois definem a mesma coisa, **o do projeto ganha**. E como o arquivo está na pasta, ele vai pro Git, e o time inteiro trabalha com as mesmas regras.
 
-Isso tem uma consequência prática: abra sempre **a pasta do projeto** (`File > Open Folder`, ou `code .` no terminal), não arquivos soltos. É assim que o VS Code sabe qual configuração de projeto usar.
-
-Uma boa configuração inicial de usuário fica assim (`Ctrl + Shift + P` → "Preferences: Open User Settings (JSON)"):
-
-```json
+```jsonc
+// .vscode/settings.json — vai pro repositório
 {
-    "editor.formatOnSave": true,
-    "editor.tabSize": 4,
-    "editor.wordWrap": "on",
-    "files.autoSave": "afterDelay",
-    "editor.minimap.enabled": false,
-    "editor.bracketPairColorization.enabled": true,
-    "terminal.integrated.fontSize": 14
+  "editor.formatOnSave": true,                           // formata toda vez que salva
+  "editor.defaultFormatter": "esbenp.prettier-vscode",   // o formatador é o Prettier
+  "files.autoSave": "onFocusChange"                      // salva ao trocar de arquivo ou janela
 }
 ```
 
-Dessas, a que mais muda o seu dia é o `formatOnSave`: o código se arruma sozinho toda vez que você salva. A nota do [[Formatter]] explica o porquê.
+Ao lado dele, um `.vscode/extensions.json` faz o VS Code **sugerir** as extensões do projeto pra quem abrir a pasta:
+
+```json
+{ "recommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"] }
+```
+
+Pra isso funcionar, abra sempre **a pasta do projeto** (`File > Open Folder`, ou `code .` no terminal), não um arquivo solto. É pela pasta que o VS Code acha o `.vscode`. Pra editar as suas configurações de usuário em JSON, use a Palette: "Preferences: Open User Settings (JSON)".
+
+> [!warning] Erro comum
+> Ligar `editor.formatOnSave` junto com `"files.autoSave": "afterDelay"`. O VS Code **não formata** arquivos salvos pelo autosave com atraso, e você fica achando que o Prettier quebrou. Use `onFocusChange` (ou deixe o autosave desligado e salve com `Ctrl + S`). A configuração completa do Prettier está na nota do [[Formatter]].
+
+## Depurar em vez de espalhar console.log
+
+O `console.log` funciona, mas te obriga a adivinhar o que imprimir, rodar de novo, apagar depois. O **debugger** para o programa numa linha e mostra **todas** as variáveis naquele momento.
+
+O jeito mais simples com Node: abra a Palette e rode "Debug: JavaScript Debug Terminal". Ele abre um terminal especial, e qualquer `node` (ou `npx tsx`) rodado ali para nos seus breakpoints.
+
+```js
+// total.js — deveria mostrar 230
+const itens = [
+  { nome: "Teclado", preco: 150 },
+  { nome: "Mouse", preco: "80" },  // veio de um formulário, como texto
+];
+let total = 0;
+for (const item of itens) {
+  total += item.preco;             // clique à esquerda do número desta linha (ou F9)
+}
+console.log(total);                // mostra 15080
+```
+
+Com o breakpoint na linha do `+=`, rode `node total.js` no Debug Terminal. O programa para ali, e o painel **Variables** mostra `total` e `item`. Aperte `F5` pra continuar até a próxima parada, `F10` pra executar uma linha. Na segunda volta, você vê `total` virar `"15080"`, com aspas: `150 + "80"` concatenou texto em vez de somar.
+
+O que o exemplo mostrou: o debugger responde "qual era o valor aqui?" sem você editar o código. A correção é converter na entrada: `total += Number(item.preco)`.
 
 ## Extensões, sem exagero
 
-O VS Code começa enxuto e cresce com extensões (`Ctrl + Shift + X`). Pra quase todo projeto JavaScript e TypeScript, quatro valem a pena: **ESLint**, que aponta bugs prováveis ([[Linter]]); **Prettier**, que formata ([[Formatter]]); **Error Lens**, que escreve os erros na própria linha em vez de esconder num sublinhado; e **GitLens**, que mostra quem mudou cada linha e quando.
+O VS Code começa enxuto e cresce com extensões (`Ctrl + Shift + X`). Pra JavaScript e TypeScript, quatro valem quase sempre: **ESLint**, que aponta bugs prováveis ([[Linter]]); **Prettier**, que formata ([[Formatter]]); **Error Lens**, que escreve o erro na própria linha em vez de esconder num sublinhado; e **GitLens**, que mostra quem mudou cada linha e quando. O Git em si já vem embutido: `Ctrl + Shift + G` mostra o que mudou e faz o commit (a nota de [[Git Básico]] explica o que acontece por trás).
 
-O problema é que extensão vicia, e um dia o editor fica lento. Quase sempre a culpa é de extensão demais. Desative as que você não usa, e se não descobrir qual é a culpada, rode `Help > Start Extension Bisect`: ele vai desligando metade das extensões de cada vez, até achar a responsável.
+Editor ficou lento? Quase sempre é extensão demais. Rode "Developer: Show Running Extensions" pela Palette pra ver quem pesa, ou "Help: Start Extension Bisect", que desliga metade das extensões por vez até achar a culpada. Se você trabalha com stacks diferentes, os **Profiles** guardam conjuntos separados de extensões e configurações (um "TypeScript", outro "Python") e você troca conforme o projeto.
 
-Pra não precisar escolher, existem os **Profiles**: conjuntos separados de extensões e configurações. Um perfil "TypeScript", outro "Python", e você troca conforme o projeto. Cada um carrega só o que precisa.
+> [!warning] Erro comum
+> `code .` no terminal responde "command not found". O VS Code não está no PATH. No Windows, reinstale marcando "Add to PATH"; no macOS, rode "Shell Command: Install 'code' command in PATH" pela Palette. Depois, feche e abra o terminal.
 
-## Abrindo pelo terminal
+## Resumo
 
-O jeito mais rápido de abrir um projeto é pelo próprio terminal:
+- `Ctrl + Shift + P` acha qualquer comando e mostra o atalho dele de brinde.
+- `Ctrl + P` abre arquivo, `F12` vai pra definição, `F2` renomeia com segurança, `Ctrl + D` e `Alt + Clique` editam várias ocorrências.
+- `.vscode/settings.json` é a configuração do projeto: ganha da sua, vai pro Git e alinha o time.
+- Breakpoint + JavaScript Debug Terminal mostram o valor de tudo, sem `console.log`.
+- Abra a pasta, não o arquivo solto. Editor lento: extensão demais.
 
-```bash
-cd meu-projeto
-code .        # o ponto quer dizer "esta pasta"
-```
+## Pratique
 
-Se o terminal responder que `code` não é reconhecido, é porque o VS Code não está no PATH. No Windows, reinstale marcando a opção "Add to PATH". No macOS, rode "Shell Command: Install 'code' command in PATH" pela Command Palette. Depois, feche e abra o terminal de novo.
+**Desafio (30 min).** Monte um projeto de treino em `~/lab/editor`, do jeito que um time configuraria. Abra a pasta com `code .`, crie `.vscode/settings.json` com formatação ao salvar pelo Prettier e `.vscode/extensions.json` recomendando Prettier e ESLint. Crie o `total.js` da nota, escrito bem bagunçado (tudo numa linha, espaços sobrando), salve e veja ele se arrumar. Depois ache o bug com breakpoint, sem usar `console.log`, e corrija. Por fim, renomeie `itens` pra `carrinho` com `F2`.
 
-Uma curiosidade: o VS Code foi lançado pela Microsoft em 2015, feito com Electron, que é tecnologia de site empacotada como programa. Ele é um **editor**, não uma **IDE** completa como o IntelliJ ou o Visual Studio: não vem com tudo pronto, começa leve e você monta o que precisa. É por isso que ele abre rápido e serve pra qualquer linguagem.
+> [!todo] Pronto quando
+> - salvar o `total.js` bagunçado deixa o código formatado sozinho;
+> - você viu no painel Variables o momento em que `total` vira texto;
+> - `node total.js` mostra `230`, e o `F2` trocou todas as ocorrências de `itens` de uma vez;
+> - você fez tudo sem sair do VS Code (o terminal integrado conta).
 
-## O essencial
+> [!tip]- Dica
+> Se salvar não formata, confira três coisas: a extensão Prettier está instalada, o `files.autoSave` não é `afterDelay`, e você abriu a **pasta** `~/lab/editor`, não só o arquivo. O Debug Terminal fica na Palette, procurando por "JavaScript Debug Terminal".
 
-1. `Ctrl + Shift + P` faz qualquer coisa, e ensina os atalhos de brinde.
-2. `Ctrl + P`, `Ctrl + D`, `` Ctrl + ` `` e `F2` cobrem a maior parte do dia.
-3. Configuração de usuário vale pra tudo; a de projeto (`.vscode/settings.json`) vale só ali, ganha da outra e vai pro Git.
-4. Abra a pasta, não o arquivo solto. Editor lento: extensão demais.
+> [!success]- Solução
+> ```jsonc
+> // ~/lab/editor/.vscode/settings.json
+> {
+>   "editor.formatOnSave": true,
+>   "editor.defaultFormatter": "esbenp.prettier-vscode",
+>   "files.autoSave": "onFocusChange"
+> }
+> ```
+> ```json
+> // ~/lab/editor/.vscode/extensions.json
+> { "recommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"] }
+> ```
+> ```js
+> // total.js corrigido
+> const carrinho = [
+>   { nome: "Teclado", preco: 150 },
+>   { nome: "Mouse", preco: "80" },
+> ];
+> let total = 0;
+> for (const item of carrinho) {
+>   total += Number(item.preco); // converte texto em número antes de somar
+> }
+> console.log(total); // 230
+> ```
+> A configuração funciona porque fica na pasta do projeto e ganha das suas preferências. O erro mais comum é abrir só o arquivo (`code total.js`): o VS Code não acha o `.vscode` e nada do que você configurou vale.
 
-## Agora é com você
+## Me teste
 
-Abra uma pasta vazia, instale o Prettier e o GitLens, ligue o `editor.formatOnSave`, e crie um `index.js` com o código mais bagunçado que conseguir. Salve e veja ele se arrumar. Depois abra o terminal integrado e rode `node index.js`. Você terminou quando fizer tudo isso sem sair do VS Code.
+> [!question]- Por que usar `F2` em vez de buscar e substituir pra renomear uma função?
+> O `F2` entende o código e muda só aquele símbolo, em todos os arquivos que o usam, inclusive nos `import`. O substituir troca qualquer texto parecido, como `nome` dentro de `sobrenome`.
 
-O projeto desta nota é deixar o **VS Code pronto pro Estágio 1**, configurado pra TypeScript, com erros aparecendo na linha, formatação ao salvar e Git na barra lateral. Você já fez:
+> [!question]- Você ligou `editor.formatOnSave` mas o arquivo não formata quando é salvo sozinho. O que checar?
+> Se o `files.autoSave` está como `afterDelay`: nesse modo o VS Code não formata. Troque por `onFocusChange`. Confira também se há um formatador definido (`editor.defaultFormatter`) e a extensão instalada.
 
-- [x] Extensões: ESLint, Prettier, Error Lens e GitLens
-- [x] `settings.json` com `editor.formatOnSave`, `editor.defaultFormatter` = Prettier e `files.autoSave` = `onFocusChange`
-- [x] Um perfil (Profiles) chamado "TypeScript" só com essas extensões
-- [x] Usar sem mouse: `Ctrl + P` (abrir arquivo), `Ctrl + Shift + P` (comandos), `F2` (renomear), `F12` (ir pra definição), `` Ctrl + ` `` (terminal)
-
-Se quiser ir além, crie um snippet seu (por exemplo, `main` virando a estrutura de uma `async function main()` com `.catch`), configure o `F5` pra depurar um `.ts` com `tsx`, e ligue o Settings Sync pra levar as configurações pra qualquer computador.
-
-Daqui, os próximos passos são o [[Linter]] e o [[Formatter]].
-
----
-
-## 🧠 Me teste
-
-> [!question]- Qual a diferença entre settings de User e de Workspace?
-> **User** vale pra tudo. **Workspace** fica em `.vscode/settings.json`, vale só pro projeto e tem prioridade.
+> [!question]- Como pausar um script Node numa linha pra ver o valor das variáveis?
+> Marque um breakpoint clicando à esquerda do número da linha (ou `F9`), abra o "JavaScript Debug Terminal" pela Palette e rode o script ali. O programa para na linha e o painel Variables mostra os valores; `F5` continua e `F10` avança uma linha.
 
 > [!question]- `code .` não é reconhecido no terminal. Como resolver?
-> Command Palette → *Shell Command: Install 'code' command in PATH* (macOS) ou reinstalar marcando "Adicionar ao PATH" (Windows). Reabra o terminal.
+> O VS Code não está no PATH. No Windows, reinstale marcando "Add to PATH"; no macOS, rode "Shell Command: Install 'code' command in PATH" pela Palette. Depois, reabra o terminal.
 
-> [!question]- Como editar várias linhas ao mesmo tempo?
-> Multi-cursor: `Alt + Click`, `Ctrl + D` (próxima ocorrência) ou `Ctrl + Alt + ↑/↓`.
-
-> [!question]- Por que usar `F2` em vez de buscar e substituir pra renomear?
-> O `F2` entende o código e muda só aquele símbolo; o substituir troca qualquer texto parecido (`nome` dentro de `sobrenome`).
-
-> [!question]- Pra que servem os Profiles?
-> Conjuntos separados de extensões e configurações (ex.: um perfil pra web, outro pra Python).
-
-> [!question]- O editor ficou lento. O que investigar?
-> Extensões (*Developer: Show Running Extensions* ou *Extension Bisect*) e pastas enormes indexadas (`files.exclude`, `search.exclude`).
-
-> [!question]- Command Palette
-> `Ctrl + Shift + P`
-
-> [!question]- Abrir arquivo por nome
-> `Ctrl + P`
-
-> [!question]- Selecionar a próxima ocorrência
-> `Ctrl + D`
-
-> [!question]- Terminal integrado
-> `` Ctrl + ` ``
-
-> [!question]- Mover linha pra cima/baixo
-> `Alt + ↑/↓`
-
-> [!question]- Renomear símbolo em todo o projeto
-> `F2`
-
-> [!question]+ Você quer que **só este projeto** use 2 espaços de indentação. Onde configurar?
-> - a) Settings de User
-> - b) Settings de Workspace (`.vscode/settings.json`)
-> - c) Num Profile novo
-> - d) Na extensão do Prettier, globalmente
+> [!question]+ Você quer que **só este projeto** use o Prettier ao salvar, pro time inteiro. Onde configurar?
+> - a) Nas configurações de usuário (User)
+> - b) Num Profile novo
+> - c) Em `.vscode/settings.json`, dentro da pasta do projeto
+> - d) Nas configurações da extensão do Prettier, globalmente
 >
 > > [!check]- Resposta
-> > **b)** Workspace vale só pra pasta aberta e pode ir pro Git, então o time todo usa igual. User vale pra todos os projetos.
+> > **c)** O `.vscode/settings.json` vale só pra aquela pasta, ganha das configurações de usuário e vai pro Git, então todo mundo do time recebe. A a) é a confusão comum: User vale pra todos os seus projetos e fica só no seu computador.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Atalho (Windows/Linux) | O que faz |
 |---|---|
-| `Ctrl + P` | Abre arquivo pelo nome |
 | `Ctrl + Shift + P` | Command Palette |
-| `` Ctrl + ` `` | Abre/fecha o terminal integrado |
-| `Ctrl + B` | Mostra/esconde a barra lateral |
-| `Ctrl + D` | Seleciona a próxima ocorrência |
-| `Alt + ↑ / ↓` | Move a linha |
-| `Shift + Alt + ↓` | Duplica a linha |
-| `Ctrl + /` | Comenta/descomenta |
-| `F2` | Renomeia o símbolo no projeto inteiro |
-| `F12` | Vai pra definição |
+| `Ctrl + P` | Abre arquivo pelo nome |
+| `` Ctrl + ` `` | Terminal integrado |
+| `Ctrl + Shift + F` | Procura em todos os arquivos |
+| `Ctrl + Shift + G` / `Ctrl + Shift + X` | Painel do Git / extensões |
+| `F12` / `Shift + F12` | Vai pra definição / mostra onde é usado |
+| `F2` | Renomeia o símbolo no projeto |
+| `Ctrl + D` / `Alt + Clique` | Próxima ocorrência / cursor extra |
+| `Shift + Alt + I` | Cursor no fim de cada linha selecionada |
+| `Alt + ↑ / ↓` / `Shift + Alt + ↓` | Move a linha / duplica a linha |
+| `Ctrl + /` | Comenta ou descomenta |
+| `F9` / `F5` / `F10` | Breakpoint / continua / avança uma linha |
 
-**Pra ler:** a [documentação oficial](https://code.visualstudio.com/docs) tem vídeos curtos de introdução que valem muito. O [PDF de atalhos pra Windows](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf) é ótimo pra imprimir e deixar do lado do teclado por uma semana. E o [Marketplace](https://marketplace.visualstudio.com/vscode) é onde você procura extensões.
+- [Documentação do VS Code](https://code.visualstudio.com/docs): a seção "Getting Started" tem vídeos curtos que valem muito, e a de "Debugging" mostra todos os jeitos de depurar.
+- [Atalhos de teclado pra Windows (PDF)](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf): imprima e deixe do lado do teclado por uma semana.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
-
-**Checklist de progresso:**
-- [x] Instalar o VS Code e a extensão do seu primeiro idioma de programação
-- [x] Configurar `settings.json` com formatação ao salvar
-- [x] Aprender a usar o debugger (`launch.json`)
-- [x] Explorar o Remote - SSH para editar arquivos em servidores
+**Antes:** [[Terminal]] · **Depois:** [[Gerenciador de Pacotes]] · **Relacionados:** [[Formatter]], [[Linter]], [[Git Básico]]

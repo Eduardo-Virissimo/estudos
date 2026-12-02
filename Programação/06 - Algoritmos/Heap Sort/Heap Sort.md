@@ -1,28 +1,42 @@
 ---
+tipo: nota
+importancia: baixa
+tempo: 40 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Heap (Estrutura de Dados)]]"
+  - "[[Merge Sort]]"
+proximo: "[[Ordenações sem Comparação (Counting, Radix)]]"
+relacionados:
+  - "[[Quick Sort]]"
+  - "[[Ordenações Simples (Bubble, Selection, Insertion)]]"
+tags:
+  - programacao/algoritmos
 nivel: escrito
-foco: bom saber
 revisado:
 ---
 
 # Heap Sort
 
-**Quanto focar: 💤 bom saber.** Pouco usado na prática e pouco cobrado. Conheça a ideia; se entendeu o Heap, já está bom.
+> [!abstract] Por que isso importa
+> Você quase nunca vai escrever um heap sort no trabalho. Mas numa entrevista, quando perguntam "qual ordenação é O(n log n) no pior caso e não usa memória extra?", ele é a resposta. E entender como ele funciona fecha o assunto de [[Heap (Estrutura de Dados)|heap]]: é a prova de que o heap cabe dentro de um array comum.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 5 min no Me teste e 40 min no desafio.
+**Ao final, você consegue:**
+- explicar as duas fases do heap sort: montar o max-heap e extrair o maior repetidamente;
+- implementar a operação de descer um elemento num max-heap guardado em array;
+- comparar heap sort, merge sort e quick sort em pior caso, memória e estabilidade.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## A ideia: um selection sort com a estrutura certa
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Se você fez o desafio do heap, já ordenou com ele: inseriu números num min-heap e extraiu um por um, e eles saíram em ordem. Funciona, mas usa um heap separado, com memória extra do tamanho da lista.
 
-Se você fez o desafio do [[Heap (Estrutura de Dados)|heap]], já escreveu um heap sort sem perceber: inseriu mil números num min-heap, extraiu um por um, e eles saíram em ordem. Isso é ordenar com um heap. Funciona, é O(n log n), e tem um defeito: usa um heap separado, com memória extra do tamanho da lista.
+O **heap sort** faz o mesmo truque **dentro do próprio array**. Ele transforma o array num **max-heap** (o maior no topo, em `a[0]`), troca o topo com o último elemento (o maior foi pro fim, no lugar certo), conserta o heap no que sobrou e repete. O array vai ficando ordenado da direita pra esquerda.
 
-O **heap sort** de verdade faz o mesmo truque **dentro do próprio array**, sem memória extra nenhuma. Ele transforma o array num max-heap (o maior no topo), troca o topo com o último elemento (o maior foi pro fim, no lugar certo), "conserta" o heap no que sobrou, e repete. A cada rodada, o maior que restava vai pro fim, e o array vai ficando ordenado da direita pra esquerda.
-
-Ele é o único dos rápidos que junta as duas garantias que os outros dividem: **O(n log n) no pior caso**, como o [[Merge Sort]], e **sem memória extra**, como o [[Quick Sort]]. Na prática é mais lento que os dois (pula muito pela memória) e não é estável, então você raramente vai escolhê-lo. Mas ele é a melhor prova de que o heap é uma estrutura poderosa, e a nota é curta.
+É a mesma ideia do selection sort, de [[Ordenações Simples (Bubble, Selection, Insertion)]]: escolher o maior e mandar pro fim. A diferença é que o heap acha o maior em O(log n), e não em O(n).
 
 ## A peça: descer um elemento
 
-Tudo no heap sort usa uma operação só, a mesma "descida" do `extrair` do heap: um elemento desce trocando com o **maior** dos filhos (agora é max-heap) até ficar maior que os dois. A diferença é que ela recebe até onde o heap vai, porque o fim do array vai sendo ocupado pelos já ordenados:
+Num heap guardado em array, os filhos do índice `i` estão em `2i + 1` e `2i + 2`. Tudo no heap sort usa uma operação só: um elemento **desce**, trocando com o maior dos filhos, até ficar maior que os dois. Ela recebe até onde o heap vai, porque o fim do array vai sendo ocupado pelos já ordenados.
 
 ```ts
 function descer(a: number[], i: number, tamanho: number): void {
@@ -32,26 +46,17 @@ function descer(a: number[], i: number, tamanho: number): void {
     let maior = i;
     if (esq < tamanho && a[esq] > a[maior]) maior = esq;
     if (dir < tamanho && a[dir] > a[maior]) maior = dir;
-    if (maior === i) return;
+    if (maior === i) return;            // já é maior que os filhos: parou
     [a[i], a[maior]] = [a[maior], a[i]];
-    i = maior;
+    i = maior;                          // continua descendo de onde chegou
   }
 }
-```
 
-## As duas fases
-
-**Fase 1: transformar o array num heap.** Você poderia inserir um por um, mas existe um jeito mais rápido: começar do último nó que tem filhos e ir até a raiz, chamando `descer` em cada um. As folhas (a metade final do array) já são heaps de um elemento, então não precisam de nada.
-
-**Fase 2: tirar o maior, repetidamente.** O maior está em `a[0]`. Troque com o último do heap, encolha o heap em um, e desça o novo topo.
-
-```ts
 function heapSort(a: number[]): number[] {
   const n = a.length;
-  // fase 1: do último pai até a raiz
+  // fase 1: monta o max-heap, do último pai até a raiz
   for (let i = Math.floor(n / 2) - 1; i >= 0; i--) descer(a, i, n);
-
-  // fase 2: o maior vai pro fim, o heap encolhe
+  // fase 2: o maior vai pro fim e o heap encolhe
   for (let fim = n - 1; fim > 0; fim--) {
     [a[0], a[fim]] = [a[fim], a[0]];
     descer(a, 0, fim);
@@ -59,6 +64,8 @@ function heapSort(a: number[]): number[] {
   return a;
 }
 ```
+
+Na fase 1, as folhas (a metade final do array) já são heaps de um elemento, por isso o laço começa no último pai. Na fase 2, cada volta tira o maior e encolhe o heap em um:
 
 ```text
 [5, 2, 4, 6, 1, 3]
@@ -70,80 +77,117 @@ troca  →  [1, 3, 4, 2 | 5, 6]
           [1, 2, 3, 4, 5, 6]
 ```
 
-A barra `|` separa o heap (à esquerda, encolhendo) da parte já ordenada (à direita, crescendo). É o mesmo desenho do [[Ordenações Simples (Bubble, Selection, Insertion)|selection sort]] (escolher o maior e mandar pro fim), só que o heap acha o maior em O(log n) em vez de O(n). Pode-se dizer que o heap sort é um selection sort com a estrutura certa.
+A barra separa o heap, que encolhe à esquerda, da parte ordenada, que cresce à direita.
 
-## Por que n log n, e uma surpresa
+> [!warning] Erro comum
+> Chamar `descer(a, 0, n)` na fase 2 em vez de `descer(a, 0, fim)`. O elemento desce pra dentro da parte já ordenada e bagunça o fim do array. O tamanho do heap tem que encolher a cada volta.
 
-A fase 2 faz n descidas, cada uma O(log n): O(n log n). A fase 1 parece também O(n log n) (n/2 descidas), mas tem uma surpresa: ela é **O(n)**. A maioria dos nós está perto das folhas e desce pouquíssimo; só a raiz desce log n andares. Somando tudo, dá no máximo uns 2n trocas. Você não precisa saber provar, mas vale saber que montar um heap a partir de um array é linear, porque isso aparece em entrevista.
+## Onde ele ganha e onde perde
 
-| | Heap Sort |
-|---|---|
-| Tempo (todos os casos) | O(n log n) |
-| Montar o heap | O(n) |
-| Memória extra | O(1) |
-| Estável | não |
-| Na prática | mais lento que quick e merge |
+A fase 2 faz n descidas de O(log n): **O(n log n)**. A fase 1 parece custar o mesmo, mas é **O(n)**: a maioria dos nós está perto das folhas e desce pouquíssimo, e só a raiz desce log n andares. Somando tudo, são menos de n trocas. Vale saber, porque "montar um heap a partir de um array é linear" aparece em entrevista.
 
-Por que ele não é estável? A troca do topo com o último joga elementos de um lado pro outro do array sem respeitar a ordem dos iguais. E por que é mais lento na prática? Porque `2i + 1` pula pra posições distantes da memória a cada nível, e o processador não consegue antecipar. É uma boa lembrança de que o Big-O não é tudo.
+| | Merge | Quick | Heap |
+|---|---|---|---|
+| Pior caso | O(n log n) | O(n²) | O(n log n) |
+| Memória extra | O(n) | O(log n) | O(1) |
+| Estável | sim | não | não |
+| Na prática | rápido | o mais rápido | mais lento |
 
-Onde ele aparece de verdade é como **plano B**: o *introsort* (o `std::sort` do C++) começa com quick sort e, se perceber que a recursão está ficando funda demais (sinal de pivôs ruins), troca pro heap sort, que garante O(n log n).
+Ele é o único que junta **pior caso garantido** com **memória O(1)**. Então por que é o mais lento? Porque `2i + 1` pula pra posições distantes da memória a cada nível, e o processador não consegue antecipar o próximo acesso. E não é estável: a troca do topo com o fim joga elementos de um lado pro outro sem respeitar a ordem dos iguais.
 
-## O essencial
+Onde ele aparece de verdade é como **plano B**: o *introsort*, usado no `std::sort` do C++ nas implementações mais comuns, começa com quick sort e troca pro heap sort se a recursão ficar funda demais.
 
-1. Heap sort: monte um max-heap no próprio array e, repetidamente, troque o topo com o fim e desça.
-2. Montar o heap de baixo pra cima é O(n); as n extrações são O(n log n).
-3. Único rápido que junta O(n log n) garantido com O(1) de memória extra.
-4. Não é estável e é mais lento na prática que quick e merge sort.
-5. É um selection sort com heap: achar o maior custa O(log n) em vez de O(n).
+## Resumo
 
-## Agora é com você
+- Heap sort: monte um max-heap no próprio array e, repetidamente, troque o topo com o fim e desça.
+- Montar o heap de baixo pra cima é O(n); as n extrações custam O(n log n).
+- É o único rápido que junta O(n log n) garantido com O(1) de memória extra.
+- Não é estável e, na prática, é mais lento que o quick e o merge sort.
 
-Escreva o `heapSort` em 📦 `estruturas-do-zero/src/ordenacoes.ts` ([[Estruturas de Dados do Zero]]) e complete a tabela de comparações do README com ele: agora você tem seis ordenações, três entradas e números de verdade pra todas. Embaixo da tabela, escreva um parágrafo com as suas palavras: qual você escolheria pra cada situação (dados quase ordenados, memória curta, precisa ser estável, pior caso garantido) e por quê. Esse parágrafo é a prova de que você entendeu ordenação, mais do que qualquer código.
+## Pratique
 
-Daqui, siga pra [[Ordenações sem Comparação (Counting, Radix)]], ou pule direto pra [[DFS (Busca em Profundidade)]].
+**Desafio (25 min).** Em `~/lab/ordenacao/heap.ts`, escreva o `heapSort` da nota sem olhar e prove que ele funciona: compare com `toSorted` em 200 arrays aleatórios, incluindo os casos de borda (vazio, um item, todos iguais, negativos). Depois confira a afirmação da nota: conte as trocas da fase 1 com 100 mil números. Rode com `npx tsx heap.ts`.
 
----
+> [!todo] Pronto quando
+> - os 200 arrays e os casos de borda saem iguais ao `toSorted((a, b) => a - b)`;
+> - com 100 mil números, a fase 1 faz menos de 100 mil trocas;
+> - você explica, sem olhar, por que o laço da fase 1 começa em `Math.floor(n / 2) - 1`.
 
-## 🧠 Me teste
+> [!tip]- Dica
+> Pra contar, ponha um contador de trocas fora das funções, zere antes da fase 1 e leia logo depois dela. Os casos de borda pegam o erro de laço: um array vazio não pode quebrar.
+
+> [!success]- Solução
+> ```ts
+> // heap.ts — rode com: npx tsx heap.ts
+> import assert from "node:assert/strict";
+>
+> let trocas = 0;
+>
+> function descer(a: number[], i: number, tamanho: number): void {
+>   while (true) {
+>     const esq = 2 * i + 1;
+>     const dir = 2 * i + 2;
+>     let maior = i;
+>     if (esq < tamanho && a[esq] > a[maior]) maior = esq;
+>     if (dir < tamanho && a[dir] > a[maior]) maior = dir;
+>     if (maior === i) return;
+>     [a[i], a[maior]] = [a[maior], a[i]];
+>     trocas++;
+>     i = maior;
+>   }
+> }
+>
+> function montarHeap(a: number[]): void {
+>   // a partir de n/2 só tem folha, que já é um heap
+>   for (let i = Math.floor(a.length / 2) - 1; i >= 0; i--) descer(a, i, a.length);
+> }
+>
+> function heapSort(a: number[]): number[] {
+>   montarHeap(a);
+>   for (let fim = a.length - 1; fim > 0; fim--) {
+>     [a[0], a[fim]] = [a[fim], a[0]];
+>     descer(a, 0, fim);
+>   }
+>   return a;
+> }
+>
+> const crescente = (a: number, b: number) => a - b;
+> const bordas: number[][] = [[], [7], [3, 3, 3, 3], [-5, 2, -1, 0, -5]];
+> const aleatorios = Array.from({ length: 200 }, () =>
+>   Array.from({ length: Math.floor(Math.random() * 50) }, () => Math.floor(Math.random() * 200) - 100));
+> for (const arr of [...bordas, ...aleatorios]) {
+>   assert.deepEqual(heapSort([...arr]), arr.toSorted(crescente));
+> }
+>
+> const grande = Array.from({ length: 100_000 }, () => Math.random());
+> trocas = 0;
+> montarHeap(grande);
+> console.log(`fase 1: ${trocas} trocas para 100000 itens`);
+> assert.ok(trocas < 100_000);
+> console.log("tudo certo");
+> ```
+> A fase 1 começa em `Math.floor(n / 2) - 1` porque esse é o último índice com pelo menos um filho; dali pra frente só há folhas. O erro mais comum é usar `descer(a, 0, a.length)` na fase 2, o que desfaz a parte já ordenada.
+
+## Me teste
 
 > [!question]- Quais são as duas fases do heap sort?
-> Primeiro transformar o array num max-heap; depois, repetidamente, trocar o topo (o maior) com o último elemento do heap, encolher o heap e descer o novo topo.
+> Primeiro, transformar o array num max-heap. Depois, repetidamente, trocar o topo (o maior) com o último elemento do heap, encolher o heap em um e descer o novo topo.
 
 > [!question]- Por que montar o heap de baixo pra cima é O(n), e não O(n log n)?
-> Porque a maioria dos nós está perto das folhas e desce muito pouco; só os poucos nós do topo descem muitos níveis. A soma total é linear.
+> Porque a maioria dos nós está perto das folhas e desce muito pouco; só os poucos nós do topo descem muitos andares. A soma total fica linear.
 
-> [!question]- Qual a vantagem do heap sort sobre o merge sort e sobre o quick sort?
-> Sobre o merge sort: não usa memória extra. Sobre o quick sort: é O(n log n) garantido, sem pior caso O(n²).
-
-> [!question]- Por que o heap sort costuma ser mais lento na prática?
+> [!question]- Se o heap sort tem as melhores garantias, por que costuma ser mais lento na prática?
 > Porque o acesso aos filhos (`2i + 1`, `2i + 2`) salta pra posições distantes da memória, o que atrapalha o cache do processador.
 
-> [!question]+ Qual das ordenações é O(n log n) no pior caso **e** usa O(1) de memória extra?
+> [!question]+ Qual ordenação é O(n log n) no pior caso **e** usa O(1) de memória extra?
 > - a) Merge sort
 > - b) Quick sort
 > - c) Insertion sort
 > - d) Heap sort
 >
 > > [!check]- Resposta
-> > **d)** O merge sort é O(n log n) garantido, mas usa O(n) de memória. O quick sort ordena no lugar, mas tem pior caso O(n²). O insertion sort usa O(1), mas é O(n²). Só o heap sort junta as duas garantias.
+> > **d)** O merge sort tem pior caso O(n log n), mas usa O(n) de memória, e é a confusão mais comum. O quick sort ordena quase no lugar, mas tem pior caso O(n²). O insertion sort usa O(1), mas é O(n²).
 
----
+## Conexões
 
-## Pra consultar depois
-
-| | Bubble/Sel./Ins. | Merge | Quick | Heap |
-|---|---|---|---|---|
-| Médio | O(n²) | O(n log n) | O(n log n) | O(n log n) |
-| Pior | O(n²) | O(n log n) | O(n²) | O(n log n) |
-| Memória | O(1) | O(n) | O(log n) | O(1) |
-| Estável | B e I sim | sim | não | não |
-
-**Pra ver:** o capítulo de heap sort do [Hello Algo](https://www.hello-algo.com/en/chapter_sorting/heap_sort/) desenha cada troca e descida, com a árvore e o array lado a lado.
-
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Heap (Estrutura de Dados)]], [[Merge Sort]] · **Depois:** [[Ordenações sem Comparação (Counting, Radix)]] · **Relacionados:** [[Quick Sort]], [[Ordenações Simples (Bubble, Selection, Insertion)]]

@@ -4,14 +4,13 @@
 //         → a Ficha (e a barra de status) redesenham. Nada fica "salvo à parte":
 //         a verdade está sempre nas suas notas.
 
-import { MarkdownView, Notice, Plugin, TFile, addIcon, debounce } from "obsidian";
+import { MarkdownView, Notice, Plugin, TFile, debounce } from "obsidian";
 import { hojeISO, toISO } from "./domain/dates.ts";
 import { avaliarConquistas, calcularProgresso, type Conquista, type Progresso } from "./domain/progress.ts";
 import { aposEsquecer, aposLembrar, caixaMax, filaDoDia, infoRevisao, normalizarCaixa, ordenarFila } from "./domain/review.ts";
 import { NIVEIS, type Nivel, type Snapshot } from "./domain/types.ts";
 import { mergeSettings, type Settings } from "./settings.ts";
-import { pixelDoIcone } from "./ui/nitidez.ts";
-import { svgParaObsidian } from "./ui/pixel.ts";
+import { ligarVisualDasNotas } from "./ui/notas.ts";
 import { AbaConfig } from "./ui/settingsTab.ts";
 import { FichaView, ICONE_FICHA, VIEW_FICHA } from "./ui/view.ts";
 import { Indexer } from "./vault/indexer.ts";
@@ -49,9 +48,7 @@ export default class EstudosRPG extends Plugin {
     this.writer = new Writer(this.app, () => this.config);
 
     this.registerView(VIEW_FICHA, (leaf) => new FichaView(leaf, this));
-    // Troféu em pixel na barra lateral e na aba da ficha.
-    addIcon(ICONE_FICHA, svgParaObsidian("trophy") ?? "");
-    this.addRibbonIcon(ICONE_FICHA, "Abrir a ficha do herói", () => this.abrirFicha());
+    this.addRibbonIcon(ICONE_FICHA, "Abrir o painel de estudo", () => this.abrirFicha());
     this.addSettingTab(new AbaConfig(this.app, this));
     this.registrarComandos();
 
@@ -70,11 +67,8 @@ export default class EstudosRPG extends Plugin {
     // Cronômetro da sessão na barra de status (precisão de minuto basta ali).
     this.registerInterval(window.setInterval(() => { if (this.sessaoInicio) this.atualizarStatus(); }, 15_000));
 
-    // Ícones em pixel nítidos em qualquer zoom: o CSS usa --erpg-px (ver ui/nitidez.ts).
-    // Mudar o zoom (Ctrl +/-) ou levar a janela para outro monitor dispara "resize".
-    const ajustarPixel = () => document.body.style.setProperty("--erpg-px", `${pixelDoIcone(window.devicePixelRatio)}px`);
-    ajustarPixel();
-    this.registerDomEvent(window, "resize", ajustarPixel);
+    // Cor do caderno e números das seções nas notas (o CSS fica no snippet do vault).
+    ligarVisualDasNotas(this);
 
     this.app.workspace.onLayoutReady(async () => {
       await this.atualizarAgora();
@@ -83,7 +77,6 @@ export default class EstudosRPG extends Plugin {
   }
 
   override onunload() {
-    document.body.style.removeProperty("--erpg-px");
     this.ouvintes.clear();
   }
 
@@ -143,7 +136,7 @@ export default class EstudosRPG extends Plugin {
     const p = this.dados.prog;
     const sessao = this.sessaoInicio ? ` · ⏱ ${this.minutosSessao()} min` : "";
     this.statusEl.setText(`⚜ Nv ${p.nivel} · ${p.xp}/${p.xpProximo} XP${p.sequencia ? ` · 🔥${p.sequencia}` : ""}${sessao}`);
-    this.statusEl.setAttr("aria-label", "Abrir a ficha do herói");
+    this.statusEl.setAttr("aria-label", "Abrir o painel de estudo");
   }
 
   /**
@@ -252,7 +245,7 @@ export default class EstudosRPG extends Plugin {
 
   // ------------------------------------------------------------ comandos (Ctrl+P)
   private registrarComandos() {
-    this.addCommand({ id: "abrir-ficha", name: "Abrir a ficha do herói", callback: () => this.abrirFicha() });
+    this.addCommand({ id: "abrir-ficha", name: "Abrir o painel de estudo", callback: () => this.abrirFicha() });
 
     this.addCommand({
       id: "sessao", name: "Iniciar/encerrar a sessão de estudo",

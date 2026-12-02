@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-19T16:40:36.828Z",
+  "generatedAt": "2026-11-30T17:44:37.987Z",
   "title": "Design System: Estudos",
   "extensions": {
     "colorMeta": {
@@ -306,6 +306,431 @@
           "#ebd3b7",
           "#f7f3ed"
         ]
+      },
+      "obs-linho": {
+        "role": "neutral",
+        "displayName": "Linho",
+        "canonical": "#fafaf8",
+        "tonalRamp": [
+          "#171613",
+          "#2f2e29",
+          "#4a4842",
+          "#65635d",
+          "#838079",
+          "#a7a49e",
+          "#cccac5",
+          "#f0eeea"
+        ],
+        "surface": "obsidian",
+        "note": "Fundo da nota e da ficha."
+      },
+      "obs-linho-2": {
+        "role": "neutral",
+        "displayName": "Linho Escuro",
+        "canonical": "#efefec",
+        "tonalRamp": [
+          "#181610",
+          "#302e26",
+          "#4b473f",
+          "#676358",
+          "#848075",
+          "#a8a49a",
+          "#cecac2",
+          "#f1eee7"
+        ],
+        "surface": "obsidian",
+        "note": "Lateral, abas, status, trilho de barras, hover."
+      },
+      "obs-linho-3": {
+        "role": "neutral",
+        "displayName": "Linho Fundo",
+        "canonical": "#e4e4df",
+        "tonalRamp": [
+          "#19160f",
+          "#312d24",
+          "#4c473c",
+          "#686355",
+          "#868072",
+          "#aaa498",
+          "#cfcabf",
+          "#f2eee5"
+        ],
+        "surface": "obsidian",
+        "note": "Fundo secundário alternativo; campo do caderno Templates."
+      },
+      "obs-folha": {
+        "role": "neutral",
+        "displayName": "Folha",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#171614",
+          "#2f2e2b",
+          "#494844",
+          "#65635f",
+          "#82807c",
+          "#a6a4a1",
+          "#cccac7",
+          "#efeeeb"
+        ],
+        "surface": "obsidian",
+        "note": "Degrau acima: item ativo, callout, cartão, menu, busca, texto sobre cor."
+      },
+      "obs-codigo": {
+        "role": "neutral",
+        "displayName": "Papel de Código",
+        "canonical": "#f1f1ed",
+        "tonalRamp": [
+          "#181611",
+          "#302e27",
+          "#4b473f",
+          "#676359",
+          "#848076",
+          "#a8a49b",
+          "#cecac2",
+          "#f1eee7"
+        ],
+        "surface": "obsidian",
+        "note": "Fundo de bloco e de código em linha."
+      },
+      "obs-tinta": {
+        "role": "neutral",
+        "displayName": "Tinta Marrom",
+        "canonical": "#262320",
+        "tonalRamp": [
+          "#181513",
+          "#312d29",
+          "#4b4742",
+          "#68625d",
+          "#857f79",
+          "#a9a49e",
+          "#cecac5",
+          "#f2eeea"
+        ],
+        "surface": "obsidian",
+        "note": "Texto e fios de 2px."
+      },
+      "obs-tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta Média",
+        "canonical": "#5c5853",
+        "tonalRamp": [
+          "#1a1511",
+          "#322d27",
+          "#4e463f",
+          "#6a6259",
+          "#887e75",
+          "#aba39b",
+          "#d0c9c2",
+          "#f3ede7"
+        ],
+        "surface": "obsidian",
+        "note": "Texto secundário, h4-h6, operador."
+      },
+      "obs-apagado": {
+        "role": "neutral",
+        "displayName": "Apagado",
+        "canonical": "#73706a",
+        "tonalRamp": [
+          "#1a150f",
+          "#332c25",
+          "#4f463d",
+          "#6c6156",
+          "#897e73",
+          "#aca398",
+          "#d1c9c0",
+          "#f4ede5"
+        ],
+        "surface": "obsidian",
+        "note": "Concluído, placeholder, contagem zerada."
+      },
+      "obs-fio": {
+        "role": "neutral",
+        "displayName": "Fio",
+        "canonical": "#e0dfd9",
+        "tonalRamp": [
+          "#19160f",
+          "#312d24",
+          "#4c473c",
+          "#696355",
+          "#868072",
+          "#aaa498",
+          "#cfcabf",
+          "#f2eee5"
+        ],
+        "surface": "obsidian",
+        "note": "Divisórias de 1px."
+      },
+      "obs-fio-2": {
+        "role": "neutral",
+        "displayName": "Fio Forte",
+        "canonical": "#cbc9c1",
+        "tonalRamp": [
+          "#1a150d",
+          "#332d22",
+          "#4e4739",
+          "#6b6252",
+          "#887f6e",
+          "#aca495",
+          "#d1cabd",
+          "#f4eee3"
+        ],
+        "surface": "obsidian",
+        "note": "Borda de menu, barra de citação, barra de rolagem."
+      },
+      "obs-verde": {
+        "role": "primary",
+        "displayName": "Sálvia",
+        "canonical": "#4f6e3e",
+        "tonalRamp": [
+          "#0b1b03",
+          "#203415",
+          "#37502a",
+          "#506d40",
+          "#6c8b5c",
+          "#93ae85",
+          "#bbd3af",
+          "#e2f6d8"
+        ],
+        "surface": "obsidian",
+        "note": "Caderno Programação e cor padrão: botão, link, foco, nível, XP, certo."
+      },
+      "obs-verde-forte": {
+        "role": "primary",
+        "displayName": "Sálvia Forte",
+        "canonical": "#405a32",
+        "tonalRamp": [
+          "#0d1a06",
+          "#223319",
+          "#3a4f2e",
+          "#536c45",
+          "#6f8962",
+          "#95ad8a",
+          "#bdd2b3",
+          "#e3f5db"
+        ],
+        "surface": "obsidian",
+        "note": "Hover do primário, texto de tag, callout de sucesso."
+      },
+      "obs-verde-medio": {
+        "role": "primary",
+        "displayName": "Sálvia Média",
+        "canonical": "#87a573",
+        "tonalRamp": [
+          "#0d1a03",
+          "#223415",
+          "#394f2a",
+          "#526c40",
+          "#6f8a5c",
+          "#95ae85",
+          "#bdd3af",
+          "#e3f5d8"
+        ],
+        "surface": "obsidian",
+        "note": "Só o degrau do meio do calendário."
+      },
+      "obs-verde-campo": {
+        "role": "primary",
+        "displayName": "Campo Sálvia",
+        "canonical": "#b9cba9",
+        "tonalRamp": [
+          "#111909",
+          "#28321e",
+          "#404c34",
+          "#5a694c",
+          "#778668",
+          "#9caa8f",
+          "#c3cfb8",
+          "#e8f3df"
+        ],
+        "surface": "obsidian",
+        "note": "Campo do caderno, região estudada, sublinhado de link interno, seleção."
+      },
+      "obs-verde-leve": {
+        "role": "primary",
+        "displayName": "Sálvia Leve",
+        "canonical": "#e2e9d8",
+        "tonalRamp": [
+          "#141710",
+          "#2c2f26",
+          "#454a3e",
+          "#606658",
+          "#7d8374",
+          "#a2a79a",
+          "#c8cdc1",
+          "#ecf0e7"
+        ],
+        "surface": "obsidian",
+        "note": "Tag, alternativa certa, item selecionado de menu."
+      },
+      "obs-madeira": {
+        "role": "secondary",
+        "displayName": "Madeira",
+        "canonical": "#7a5638",
+        "tonalRamp": [
+          "#231103",
+          "#3f2814",
+          "#5d4129",
+          "#7d5b3f",
+          "#9c785b",
+          "#be9d84",
+          "#e1c4ae",
+          "#ffeadb"
+        ],
+        "surface": "obsidian",
+        "note": "Caderno Inglês; código em linha, palavra-chave, link externo, pergunta."
+      },
+      "obs-madeira-campo": {
+        "role": "secondary",
+        "displayName": "Campo Madeira",
+        "canonical": "#d8c3a5",
+        "tonalRamp": [
+          "#1d1406",
+          "#382c1a",
+          "#544530",
+          "#726047",
+          "#8f7d63",
+          "#b2a28a",
+          "#d7c8b4",
+          "#f9eddb"
+        ],
+        "surface": "obsidian",
+        "note": "Campo do caderno Inglês."
+      },
+      "obs-madeira-leve": {
+        "role": "secondary",
+        "displayName": "Madeira Leve",
+        "canonical": "#ede3d3",
+        "tonalRamp": [
+          "#1a150e",
+          "#322d24",
+          "#4d473c",
+          "#6a6255",
+          "#877f71",
+          "#aba397",
+          "#d0cabf",
+          "#f3eee5"
+        ],
+        "surface": "obsidian",
+        "note": "Nível projeto, conquista épica."
+      },
+      "obs-ocre": {
+        "role": "secondary",
+        "displayName": "Ocre",
+        "canonical": "#8a6420",
+        "tonalRamp": [
+          "#211300",
+          "#3f2900",
+          "#5f4106",
+          "#7f5c1d",
+          "#9e793d",
+          "#c09f6c",
+          "#e2c69b",
+          "#feecd0"
+        ],
+        "surface": "obsidian",
+        "note": "Caderno Diário; link não resolvido, atenção, dias seguidos."
+      },
+      "obs-ocre-campo": {
+        "role": "secondary",
+        "displayName": "Campo Ocre",
+        "canonical": "#e3cc94",
+        "tonalRamp": [
+          "#1e1400",
+          "#392c06",
+          "#56461a",
+          "#74612f",
+          "#927e4c",
+          "#b5a377",
+          "#d9c9a4",
+          "#faeece"
+        ],
+        "surface": "obsidian",
+        "note": "Campo do caderno Diário, realce, ponto da sessão rodando."
+      },
+      "obs-ocre-leve": {
+        "role": "secondary",
+        "displayName": "Ocre Leve",
+        "canonical": "#f2e8cf",
+        "tonalRamp": [
+          "#1a160b",
+          "#332d1f",
+          "#4e4736",
+          "#6b634e",
+          "#88806a",
+          "#aca491",
+          "#d1caba",
+          "#f4eee0"
+        ],
+        "surface": "obsidian",
+        "note": "Conquista lendária."
+      },
+      "obs-perigo": {
+        "role": "tertiary",
+        "displayName": "Tijolo",
+        "canonical": "#a2412b",
+        "tonalRamp": [
+          "#310200",
+          "#541406",
+          "#782b1a",
+          "#9e432e",
+          "#bf614b",
+          "#e08b76",
+          "#ffb6a4",
+          "#ffe9e4"
+        ],
+        "surface": "obsidian",
+        "note": "Erro, perigo, alternativa errada."
+      },
+      "obs-perigo-leve": {
+        "role": "tertiary",
+        "displayName": "Tijolo Leve",
+        "canonical": "#f3ded6",
+        "tonalRamp": [
+          "#1c1410",
+          "#362b27",
+          "#52443f",
+          "#705f59",
+          "#8e7c75",
+          "#b1a19b",
+          "#d5c7c2",
+          "#f8ece7"
+        ],
+        "surface": "obsidian",
+        "note": "Fundo da alternativa e resposta erradas."
+      },
+      "obs-h-comentario": {
+        "role": "tertiary",
+        "displayName": "Sintaxe: comentário",
+        "canonical": "#76726b",
+        "tonalRamp": [
+          "#1a150f",
+          "#332c25",
+          "#4f463d",
+          "#6b6156",
+          "#897e73",
+          "#aca398",
+          "#d1c9c0",
+          "#f4ede6"
+        ],
+        "surface": "obsidian",
+        "note": "Comentário de código, itálico."
+      },
+      "obs-h-funcao": {
+        "role": "tertiary",
+        "displayName": "Sintaxe: função",
+        "canonical": "#3f5a6e",
+        "tonalRamp": [
+          "#091822",
+          "#1e303d",
+          "#354b5b",
+          "#4d677a",
+          "#698498",
+          "#90a8ba",
+          "#b9cede",
+          "#e0f1ff"
+        ],
+        "surface": "obsidian",
+        "note": "Nome de função no código."
       }
     },
     "typographyMeta": {
@@ -340,6 +765,71 @@
       "code": {
         "displayName": "Código",
         "purpose": "Blocos e código em linha (0.82em), ligaduras desligadas."
+      },
+      "obs-titulo": {
+        "displayName": "Título da nota",
+        "purpose": "Inline title / h1, grotesca 900, alinhado à esquerda, uma vez só.",
+        "surface": "obsidian"
+      },
+      "obs-secao": {
+        "displayName": "Seção",
+        "purpose": "h2 da nota, aberto por fio de 2px em tinta.",
+        "surface": "obsidian"
+      },
+      "obs-numero-secao": {
+        "displayName": "Número da seção",
+        "purpose": "\"01\" na cor do caderno, pendurado na margem (data-erpg-n, só leitura).",
+        "surface": "obsidian"
+      },
+      "obs-subsecao": {
+        "displayName": "Subseção",
+        "purpose": "h3; h4-h6 viram rótulo em versal.",
+        "surface": "obsidian"
+      },
+      "obs-texto": {
+        "displayName": "Texto",
+        "purpose": "Corpo das notas em Literata, coluna de 36rem.",
+        "surface": "obsidian"
+      },
+      "obs-rotulo": {
+        "displayName": "Rótulo",
+        "purpose": "Título de callout e cabeçalho de tabela, versal. Nunca sobretítulo.",
+        "surface": "obsidian"
+      },
+      "obs-interface": {
+        "displayName": "Interface",
+        "purpose": "Lateral, abas, status.",
+        "surface": "obsidian"
+      },
+      "obs-codigo": {
+        "displayName": "Código",
+        "purpose": "Blocos; em linha a 0.84em.",
+        "surface": "obsidian"
+      },
+      "obs-ficha-nivel": {
+        "displayName": "Nível",
+        "purpose": "Número grande em sálvia na faixa da ficha.",
+        "surface": "obsidian"
+      },
+      "obs-ficha-titulo": {
+        "displayName": "Título da ficha",
+        "purpose": "Nome do título do estudante.",
+        "surface": "obsidian"
+      },
+      "obs-painel-titulo": {
+        "displayName": "Título de painel",
+        "purpose": "Próximos passos, Revisar, Trilhas, Atividade.",
+        "surface": "obsidian"
+      },
+      "obs-ficha-rotulo": {
+        "displayName": "Rótulo da ficha",
+        "purpose": "NV, XP, estágios; versal 800.",
+        "surface": "obsidian"
+      },
+      "obs-resposta": {
+        "displayName": "Resposta",
+        "purpose": "Resposta revelada no cartão de revisão, em Literata.",
+        "surface": "obsidian"
       }
     },
     "shadows": [
@@ -375,6 +865,244 @@
     "darkMode": {
       "none": true,
       "note": "Sempre claro (pedido do usuário, 2026-11-19): sem modo escuro; color-scheme only light."
+    },
+    "surfaces": {
+      "_note": "Extensão fora do schema v2: o DESIGN.md guarda dois mundos. Tokens sem prefixo = site; tokens com prefixo obs- = Obsidian. Um detector deve escolher o mundo pelo caminho do arquivo.",
+      "site": {
+        "title": "A Coleção de Bolso",
+        "tokenPrefix": "",
+        "paths": [
+          ".sistema/site/**"
+        ],
+        "fonts": [
+          "Source Sans 3",
+          "Source Serif 4",
+          "JetBrains Mono"
+        ],
+        "rounded": [
+          "0px"
+        ],
+        "shadows": "Só o anel de foco da busca."
+      },
+      "obsidian": {
+        "title": "Grade Suíça em Linho",
+        "designMdSection": "## Obsidian: Grade Suíça em Linho",
+        "tokenPrefix": "obs-",
+        "paths": [
+          ".sistema/estudos-rpg/**",
+          "Configs/obsidian/**",
+          "../.obsidian/snippets/**"
+        ],
+        "scopeSelectors": [
+          "body.theme-light",
+          ".erpg-host",
+          ".modal.erpg-modal"
+        ],
+        "cssVariablePrefixes": [
+          "--ev-",
+          "--caderno",
+          "--linho",
+          "--tinta",
+          "--verde",
+          "--madeira",
+          "--ocre",
+          "--fio",
+          "--folha",
+          "--perigo"
+        ],
+        "fonts": [
+          "Schibsted Grotesk",
+          "Literata",
+          "JetBrains Mono"
+        ],
+        "rounded": [
+          "2px",
+          "0px"
+        ],
+        "roundedNote": "2px em tudo que se toca; 0px em callout, bloco de código, cartão, região. --radius-m/l/xl do Obsidian presos em 3/4/6px só pro chrome nativo. Única forma redonda: ponto de 7px da sessão rodando (estado).",
+        "colors": {
+          "obs-linho": "#fafaf8",
+          "obs-linho-2": "#efefec",
+          "obs-linho-3": "#e4e4df",
+          "obs-folha": "#ffffff",
+          "obs-codigo": "#f1f1ed",
+          "obs-tinta": "#262320",
+          "obs-tinta-2": "#5c5853",
+          "obs-apagado": "#73706a",
+          "obs-fio": "#e0dfd9",
+          "obs-fio-2": "#cbc9c1",
+          "obs-verde": "#4f6e3e",
+          "obs-verde-forte": "#405a32",
+          "obs-verde-medio": "#87a573",
+          "obs-verde-campo": "#b9cba9",
+          "obs-verde-leve": "#e2e9d8",
+          "obs-madeira": "#7a5638",
+          "obs-madeira-campo": "#d8c3a5",
+          "obs-madeira-leve": "#ede3d3",
+          "obs-ocre": "#8a6420",
+          "obs-ocre-campo": "#e3cc94",
+          "obs-ocre-leve": "#f2e8cf",
+          "obs-perigo": "#a2412b",
+          "obs-perigo-leve": "#f3ded6",
+          "obs-h-comentario": "#76726b",
+          "obs-h-funcao": "#3f5a6e"
+        },
+        "cadernos": {
+          "estudos/Programação": [
+            "obs-verde",
+            "obs-verde-campo",
+            "obs-verde-leve"
+          ],
+          "estudos/Inglês": [
+            "obs-madeira",
+            "obs-madeira-campo",
+            "obs-madeira-leve"
+          ],
+          "estudos/Diário": [
+            "obs-ocre",
+            "obs-ocre-campo",
+            "obs-ocre-leve"
+          ],
+          "estudos/Templates": [
+            "obs-tinta-2",
+            "obs-linho-3",
+            "obs-linho-2"
+          ]
+        },
+        "shadows": [
+          {
+            "name": "flutuante-curta",
+            "value": "0 1px 2px rgba(42, 37, 32, 0.08), 0 2px 8px rgba(42, 37, 32, 0.06)",
+            "purpose": "--shadow-s: menus e sugestões do Obsidian (flutuam)."
+          },
+          {
+            "name": "flutuante-longa",
+            "value": "0 2px 6px rgba(42, 37, 32, 0.08), 0 12px 32px rgba(42, 37, 32, 0.12)",
+            "purpose": "--shadow-l: janelas, paleta de comandos, popovers."
+          },
+          {
+            "name": "aviso-rolagem",
+            "value": "linear-gradient(to top, rgba(42, 37, 32, 0.24), rgba(42, 37, 32, 0)) bottom / 100% 26px no-repeat scroll",
+            "purpose": "Pé do cartão de revisão quando a resposta passa da altura; não é elevação."
+          },
+          {
+            "name": "fio-aba-ativa",
+            "value": "inset 0 -2px 0 var(--ev-tinta)",
+            "purpose": "Fio de 2px sob a aba ativa (linha, não sombra)."
+          },
+          {
+            "name": "fio-campo",
+            "value": "0 2px 0 var(--caderno)",
+            "purpose": "Fio de 2px na cor forte sob o campo do caderno (linha, não sombra)."
+          }
+        ],
+        "motion": [
+          {
+            "name": "ease-saida",
+            "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "purpose": "Entrada da faixa da ficha (0.24s, 4px) e barras enchendo (0.4s)."
+          },
+          {
+            "name": "estado",
+            "value": "0.15s ease-out",
+            "purpose": "Cor de fundo e borda em hover de botão, alternativa, região, busca."
+          },
+          {
+            "name": "revelar",
+            "value": "0.18s ease-out (opacity)",
+            "purpose": "Resposta revelada."
+          },
+          {
+            "name": "respira",
+            "value": "1.6s ease-in-out infinite",
+            "purpose": "Ponto da sessão rodando."
+          },
+          {
+            "name": "reduzido",
+            "value": "animation: none; transition-duration: 0.01ms",
+            "purpose": "prefers-reduced-motion no plugin."
+          }
+        ],
+        "breakpoints": [
+          {
+            "name": "numero-na-margem",
+            "value": "container >= 58rem (view de leitura)",
+            "purpose": "Número da seção sai pra margem."
+          },
+          {
+            "name": "ficha-baixa",
+            "value": "@container erpg (max-height: 820px)"
+          },
+          {
+            "name": "ficha-estreita",
+            "value": "@container erpg (max-width: 1250px)"
+          },
+          {
+            "name": "ficha-empilhada",
+            "value": "@container erpg (max-width: 980px) or (max-height: 600px)"
+          }
+        ],
+        "darkMode": {
+          "none": true,
+          "note": "Snippet preso em body.theme-light; o mundo é só claro (pedido do usuário)."
+        },
+        "narrative": {
+          "northStar": "Grade Suíça em Linho",
+          "overview": "A nota e a ficha montadas na grade do cartaz suíço: margem com o número da seção, título enorme alinhado à esquerda, fios de 2px em tinta marrom. O bege está aqui, mas quem dá a identidade é a grade, não o \"creme com serifa e terracota\". A paleta é de encadernação: linho bege de fundo, tinta marrom quase preta, e uma cor por caderno (sálvia, madeira, ocre) usada como **campo chapado** e como **número**.\n\nQuem abre uma nota sabe de cara em que caderno está: um campo de 8px na cor do caderno colado no alto da aba, o quadrado de 12px na lateral e o número das seções na mesma cor. O texto corre numa coluna de Literata a cerca de 66 caracteres. Na ficha, o nível é um número grande em sálvia, o XP uma barra chapada, e os painéis abrem com fio de 2px em tinta, sem caixa e sem nenhum enfeite de jogo (XP e conquistas funcionam, mas parecem um painel de estudo).\n\nSempre claro: todo o snippet está preso em `body.theme-light`. A estrutura é feita de fios e campos de cor; profundidade só onde algo realmente flutua.",
+          "keyCharacteristics": [
+            "Linho bege de fundo, lateral um tom abaixo, folha clara pro que se destaca; tinta marrom, nunca preto puro.",
+            "Uma cor por caderno, decidida pela pasta de topo, em três degraus: forte (número, marcador, texto), campo (faixa chapada) e leve (fundo).",
+            "Schibsted Grotesk 800/900 em títulos e interface, Literata no texto corrido e nas respostas, JetBrains Mono no código.",
+            "Fios de 2px em tinta abrem seções e painéis; fios de 1px separam linhas.",
+            "Canto quase vivo (2px) em tudo que se toca; blocos de leitura (callout, código, região) ficam em canto vivo."
+          ],
+          "rules": [
+            {
+              "name": "The Caderno Pela Pasta Rule",
+              "body": "A cor de uma nota vem da pasta de topo, nunca da nota: o CSS lê `data-path` na lateral e `data-erpg-caminho` (posto pelo plugin) na aba e troca `--caderno`, `--caderno-campo`, `--caderno-leve`. Caderno novo = um bloco novo no bloco 2 do snippet; sem o plugin, a nota cai na sálvia.",
+              "section": "colors"
+            },
+            {
+              "name": "The Três Degraus Rule",
+              "body": "Cada cor existe em forte (texto, número, marcador, preenchimento de estado), campo (faixa chapada, região estudada) e leve (tag, resposta certa, item selecionado de menu). Nada de opacidades soltas fora desses degraus, exceto as seleções e realces de texto do Obsidian.",
+              "section": "colors"
+            },
+            {
+              "name": "The Grotesca Acha, Serifa Lê Rule",
+              "body": "Títulos, números, rótulos, botões e listas da ficha são Schibsted Grotesk; texto corrido e resposta revelada são Literata. A pergunta no callout é uma frase em grotesca 700, sem versal.",
+              "section": "typography"
+            },
+            {
+              "name": "The Número Tabular Rule (Obsidian)",
+              "body": "XP, contagens, minutos, números de seção e status usam algarismos tabulares.",
+              "section": "typography"
+            },
+            {
+              "name": "The Só Flutua Quem Flutua Rule",
+              "body": "Sombra é reservada pro que sobrepõe a página e some ao fechar. Nada fixo na página ganha sombra; se precisa destacar, ganha folha, fio de 2px ou campo de cor.",
+              "section": "elevation"
+            }
+          ],
+          "dos": [
+            "**Do** tirar toda cor do bloco 1 do snippet (`--ev-*`) e do primeiro bloco do plugin; a nota só conhece `--caderno`, `--caderno-campo` e `--caderno-leve`.",
+            "**Do** registrar caderno novo copiando um bloco do bloco 2 do snippet (pasta → cor), pra lateral e notas ao mesmo tempo.",
+            "**Do** abrir seções e painéis com fio de 2px em tinta e separar linhas com fio de 1px.",
+            "**Do** pôr o número da seção na cor do caderno, em grotesca 900 tabular, pendurado na margem quando couber.",
+            "**Do** usar 2px de canto em tudo que se toca e canto vivo nos blocos de leitura.",
+            "**Do** achatar callout dentro de callout numa seção com fio, nunca caixa dentro de caixa.",
+            "**Do** manter a ficha em tela única, com rolagem dentro dos painéis, respondendo ao tamanho da aba.",
+            "**Do** escopar tudo em `body.theme-light` (notas e interface) e em `.erpg-host` / `.erpg-modal` (plugin)."
+          ],
+          "donts": [
+            "**Don't** usar sombra em nada fixo na página; sombra só em menu, popover e janela que flutua.",
+            "**Don't** trazer de volta o visual escuro de console, pixel art, molduras de jogo ou brilho; XP e conquistas são painel de estudo.",
+            "**Don't** usar o arco-íris de pastas na lateral: cada caderno tem um quadrado da sua cor, e só.",
+            "**Don't** copiar componentes do site (faixa do topo colorida, toco de 32×4px, Source Serif 4 e Source Sans 3) no Obsidian, nem levar os tokens `obs-` pro site.",
+            "**Don't** pôr caixa dentro de caixa nem fundo colorido no corpo de um painel.",
+            "**Don't** usar gradiente decorativo; gradiente só como técnica pra desenhar um fio ou campo chapado, ou pro aviso de rolagem."
+          ]
+        }
+      }
     }
   },
   "components": [
@@ -457,6 +1185,96 @@
       "description": "Campo da folha do sumário: canto vivo, fio de 1px, foco na cor da coleção.",
       "html": "<label class=\"ds-busca\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M16 16l4 4\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input type=\"search\" placeholder=\"Buscar nas notas\"></label>",
       "css": ":host{--papel:#fbfaf7;--folha:#fff;--tinta:#1b1b1b;--tinta-2:#5c5a55;--fio:#dcd8cf;--codigo:#f1eee7;--sobre-serie:#fff;--serie:#1f5c99;--serie-fundo:var(--serie);--serie-texto:var(--serie);--serie-leve:color-mix(in oklab,var(--serie) 8%,#fbfaf7);--sans:\"Source Sans 3\",Arial,Helvetica,sans-serif;--serifa:\"Source Serif 4\",\"Times New Roman\",Times,serif;--mono:\"JetBrains Mono\",ui-monospace,Menlo,Consolas,monospace}.ds-busca{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--fio);background:var(--folha);color:var(--tinta-2)}.ds-busca:focus-within{border-color:var(--serie-texto);box-shadow:0 0 0 1px var(--serie-texto)}.ds-busca input{flex:1;min-width:0;height:48px;border:0;background:none;color:var(--tinta);font:400 17px var(--sans);outline:none}.ds-busca input::placeholder{color:var(--tinta-2)}"
+    },
+    {
+      "name": "Obsidian · Lateral com cadernos",
+      "kind": "nav",
+      "refersTo": "obs-lateral-ativa",
+      "description": "Árvore da lateral em linho escuro: caderno com quadrado de 12px na cor dele, nota ativa em folha com quadradinho de 6px.",
+      "html": "<nav class=\"ds-lat\"><div class=\"ds-cad\" style=\"--c:#4f6e3e\">Programação</div><div class=\"ds-item\">03 - TypeScript</div><div class=\"ds-item ds-ativa\">Async e Await</div><div class=\"ds-cad\" style=\"--c:#7a5638\">Inglês</div><div class=\"ds-cad\" style=\"--c:#8a6420\">Diário</div></nav>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-lat{width:240px;padding:10px 8px;background:var(--linho-2);font:400 14px/1.45 var(--ui);color:var(--tinta-2)}.ds-cad{display:flex;align-items:center;gap:10px;margin-top:6px;padding:4px 8px;color:var(--tinta);font-weight:800}.ds-cad::before{content:\"\";width:12px;height:12px;background:var(--c)}.ds-item{padding:4px 8px 4px 30px;border-radius:2px;cursor:pointer}.ds-item:hover{background:rgba(42,37,32,.06)}.ds-ativa{background:var(--folha);color:var(--tinta);font-weight:700}.ds-ativa::before{content:\"\";display:inline-block;width:6px;height:6px;margin:0 7px 2px 0;background:var(--caderno)}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Título e seção numerada",
+      "kind": "custom",
+      "refersTo": "obs-secao",
+      "description": "Campo do caderno no alto, título 900 alinhado à esquerda, h2 com fio de 2px em tinta e número da seção na margem, na cor do caderno.",
+      "html": "<article class=\"ds-nota\"><div class=\"ds-campo\"></div><div class=\"ds-col\"><h1>Async e Await</h1><p>Na nota de Promises, você aprendeu a lidar com coisas que demoram.</p><h2><span class=\"ds-n\">01</span>Do .then pro await</h2><p>Olhe a mesma função escrita dos dois jeitos.</p></div></article>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-nota{position:relative;padding:24px 16px 24px 110px;background:var(--linho);color:var(--tinta);font:400 17px/1.72 var(--texto)}.ds-campo{position:absolute;top:0;left:0;right:0;height:8px;background:var(--caderno-campo);box-shadow:0 2px 0 var(--caderno)}.ds-col{max-width:36rem}.ds-nota h1{margin:.35em 0 .45em;font:900 56px/.98 var(--ui);letter-spacing:-.035em}.ds-nota h2{position:relative;margin:2.4em 0 .6em;padding-top:.55em;border-top:2px solid var(--tinta);font:800 1.75em/1.12 var(--ui);letter-spacing:-.02em}.ds-n{position:absolute;top:.1em;right:calc(100% + 1.4rem);color:var(--caderno);font-size:2.6em;font-weight:900;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.ds-nota p{margin:0 0 1.15rem}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Callout de pergunta com resposta achatada",
+      "kind": "card",
+      "refersTo": "obs-callout",
+      "description": "Callout em folha com fio de 2px na cor do tipo; a pergunta é frase em grotesca 700; a resposta aninhada vira seção com fio, não caixa.",
+      "html": "<div class=\"ds-callout\" style=\"--cc:#7a5638\"><div class=\"ds-ct ds-q\">O que uma função async devolve?</div><div class=\"ds-callout ds-in\" style=\"--cc:#405a32\"><div class=\"ds-ct\">Resposta</div><p>Uma <code>Promise&lt;number&gt;</code>.</p></div></div>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-callout{padding:.85rem 1rem .9rem;border:1px solid var(--fio);border-top:2px solid var(--cc);background:var(--folha);color:var(--tinta);font:400 16.5px/1.65 var(--texto)}.ds-ct{color:var(--cc);font:800 12.5px/1.3 var(--ui);letter-spacing:.09em;text-transform:uppercase}.ds-q{color:var(--tinta);font-size:16.5px;font-weight:700;letter-spacing:-.005em;text-transform:none}.ds-in{margin:.8rem 0 0;padding:.85rem 0 0;border:0;border-top:2px solid var(--cc);background:none}.ds-callout p{margin:.4rem 0 0}.ds-callout code{padding:.1em .35em;border-radius:2px;background:var(--codigo);color:var(--madeira);font:400 .84em var(--mono)}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Bloco de código",
+      "kind": "custom",
+      "refersTo": "obs-codigo-bloco",
+      "description": "Papel de código, canto vivo, fio de 3px na cor-campo do caderno em cima.",
+      "html": "<pre class=\"ds-pre\"><code><span class=\"k\">async function</span> <span class=\"f\">carregar</span>() {\n  <span class=\"k\">const</span> texto = <span class=\"k\">await</span> <span class=\"f\">readFile</span>(<span class=\"s\">\"tarefas.json\"</span>); <span class=\"c\">// espera</span>\n}</code></pre>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-pre{margin:0;padding:1rem 1.15rem;border-top:3px solid var(--caderno-campo);border-radius:0;background:var(--codigo);color:var(--tinta);font:400 13.5px/1.65 var(--mono);overflow-x:auto}.ds-pre .k{color:var(--madeira)}.ds-pre .f{color:#3f5a6e}.ds-pre .s{color:var(--verde)}.ds-pre .c{color:#76726b;font-style:italic}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Tabela",
+      "kind": "custom",
+      "refersTo": "obs-rotulo",
+      "description": "Sem grade: cabeçalho em versal 800 com fio de 2px em tinta, linhas de 1px.",
+      "html": "<table class=\"ds-tab\"><thead><tr><th>Jeito</th><th>Lê como</th></tr></thead><tbody><tr><td>.then</td><td>escada</td></tr><tr><td>await</td><td>de cima pra baixo</td></tr></tbody></table>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-tab{border-collapse:collapse;background:var(--linho);color:var(--tinta);font:400 15.5px/1.6 var(--texto)}.ds-tab th,.ds-tab td{padding:.5em .9em .5em 0;border-bottom:1px solid var(--fio);text-align:left}.ds-tab th{border-bottom:2px solid var(--tinta);font:800 12px var(--ui);letter-spacing:.08em;text-transform:uppercase}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Botão primário (ficha)",
+      "kind": "button",
+      "refersTo": "obs-botao",
+      "description": "Sálvia chapada, 2px de canto, grotesca 700; hover sálvia forte.",
+      "html": "<button class=\"ds-btn\">Iniciar sessão</button>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:36px;padding:0 .95rem;border:0;border-radius:2px;background:var(--verde);color:var(--folha);font:700 14px var(--ui);cursor:pointer;transition:background-color .15s ease-out}.ds-btn:hover{background:var(--verde-forte)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--verde);outline-offset:2px}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Botão secundário com tecla",
+      "kind": "button",
+      "refersTo": "obs-botao-secundario",
+      "description": "Contorno de 1,5px em tinta, 2px de canto, tecla de atalho em mono.",
+      "html": "<button class=\"ds-btn2\">Esqueci · 1d <span class=\"ds-tecla\">2</span></button>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-btn2{display:inline-flex;align-items:center;gap:.45rem;min-height:36px;padding:0 .95rem;border:0;border-radius:2px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--tinta);color:var(--tinta);font:700 14px var(--ui);cursor:pointer;transition:background-color .15s ease-out}.ds-btn2:hover{background:var(--linho-2)}.ds-btn2:focus-visible{outline:2px solid var(--verde);outline-offset:2px}.ds-tecla{padding:0 .3rem;border:1px solid currentColor;border-radius:2px;font:400 10.5px/1.5 var(--mono);opacity:.7}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Cartão de revisão com alternativas",
+      "kind": "card",
+      "refersTo": "obs-cartao-revisao",
+      "description": "Folha com fio de 2px em tinta; alternativas com letra em quadrado; certa sálvia, errada tijolo.",
+      "html": "<div class=\"ds-cartao\"><div class=\"ds-perg\">O que uma função async devolve quando faz return 2?</div><button class=\"ds-alt\" disabled><span class=\"ds-l\">A</span>O número 2</button><button class=\"ds-alt is-certa\"><span class=\"ds-l\">B</span>Uma Promise que resolve em 2</button><button class=\"ds-alt is-errada\"><span class=\"ds-l\">C</span>undefined</button><div class=\"ds-resp\">Toda função <code>async</code> embrulha o retorno numa Promise.</div></div>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-cartao{display:flex;flex-direction:column;gap:6px;padding:.9rem 1rem 1rem;border:1px solid var(--fio);border-top:2px solid var(--tinta);background:var(--folha);color:var(--tinta);font:400 14px/1.45 var(--ui)}.ds-perg{margin-bottom:.4rem;font-size:16.5px;font-weight:600;line-height:1.4}.ds-alt{display:flex;align-items:center;gap:.7rem;min-height:40px;padding:.45rem .7rem;border:1px solid var(--fio);border-radius:2px;background:var(--linho);color:var(--tinta);font:inherit;text-align:left;cursor:pointer}.ds-alt:hover:not(:disabled){border-color:var(--tinta-2);background:var(--folha)}.ds-alt:disabled{border-color:var(--linho-2);color:var(--apagado)}.ds-l{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--tinta-2);font-size:13px;font-weight:800}.ds-alt.is-certa{border-color:var(--verde);background:var(--verde-leve)}.ds-alt.is-certa .ds-l{border-color:var(--verde);background:var(--verde);color:var(--folha)}.ds-alt.is-errada{border-color:var(--perigo);background:var(--perigo-leve)}.ds-alt.is-errada .ds-l{border-color:var(--perigo);background:var(--perigo);color:var(--folha)}.ds-resp{margin-top:.3rem;padding:.75rem .9rem;background:var(--perigo-leve);font:400 15px/1.6 var(--texto)}.ds-resp code{color:var(--madeira);font:400 .86em var(--mono)}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Painel e regiões de trilha",
+      "kind": "card",
+      "refersTo": "obs-regiao",
+      "description": "Painel aberto por fio de 2px em tinta; regiões em canto vivo, estudada em campo sálvia.",
+      "html": "<section class=\"ds-painel\"><h2>Trilhas <span>31 de 129 tópicos</span></h2><div class=\"ds-reg\"><div class=\"ds-r is-ok\">Ferramentas <b>9/9</b></div><div class=\"ds-r\">TypeScript <b>10/17</b><i style=\"--p:59%\"></i></div></div></section>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-painel{border-top:2px solid var(--tinta);background:var(--linho);color:var(--tinta);font:400 14px/1.45 var(--ui)}.ds-painel h2{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:.7rem 0 .85rem;font:800 21px/1.1 var(--ui);letter-spacing:-.015em}.ds-painel h2 span{color:var(--tinta-2);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.ds-reg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ds-r{display:grid;grid-template-columns:1fr auto;gap:.4rem;min-height:44px;padding:.5rem .65rem .55rem;border:1.5px solid var(--fio);font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s ease-out,background-color .15s ease-out}.ds-r:hover{border-color:var(--tinta-2);background:var(--folha)}.ds-r b{color:var(--tinta-2);font-variant-numeric:tabular-nums}.ds-r i{grid-column:1/-1;height:4px;background:linear-gradient(var(--verde),var(--verde)) left/var(--p) 100% no-repeat,var(--linho-2)}.ds-r.is-ok{border-color:var(--verde-campo);background:var(--verde-campo)}.ds-r.is-ok b{color:var(--verde-forte)}",
+      "surface": "obsidian"
+    },
+    {
+      "name": "Obsidian · Busca de tópico",
+      "kind": "input",
+      "refersTo": "obs-busca",
+      "description": "Campo em folha, contorno de 1,5px em fio, 2px de canto; foco em sálvia.",
+      "html": "<label class=\"ds-busca\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M20 20l-3.5-3.5\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg><input placeholder=\"Buscar tópico\"></label>",
+      "css": ":host{--linho:#fafaf8;--linho-2:#efefec;--folha:#ffffff;--codigo:#f1f1ed;--tinta:#262320;--tinta-2:#5c5853;--apagado:#73706a;--fio:#e0dfd9;--fio-2:#cbc9c1;--verde:#4f6e3e;--verde-forte:#405a32;--verde-campo:#b9cba9;--verde-leve:#e2e9d8;--madeira:#7a5638;--ocre:#8a6420;--perigo:#a2412b;--perigo-leve:#f3ded6;--caderno:var(--verde);--caderno-campo:var(--verde-campo);--ui:\"Schibsted Grotesk\",\"Segoe UI\",system-ui,sans-serif;--texto:\"Literata\",Georgia,\"Times New Roman\",serif;--mono:\"JetBrains Mono\",Consolas,ui-monospace,monospace}.ds-busca{display:flex;align-items:center;gap:.5rem;min-height:36px;padding:0 .75rem;border:1.5px solid var(--fio);border-radius:2px;background:var(--folha);color:var(--tinta-2);transition:border-color .15s ease-out}.ds-busca:hover,.ds-busca:focus-within{border-color:var(--verde);color:var(--tinta)}.ds-busca input{flex:1;height:36px;border:0;background:transparent;color:var(--tinta);font:400 15px var(--ui);outline:none}.ds-busca input::placeholder{color:var(--apagado)}",
+      "surface": "obsidian"
     }
   ],
   "narrative": {

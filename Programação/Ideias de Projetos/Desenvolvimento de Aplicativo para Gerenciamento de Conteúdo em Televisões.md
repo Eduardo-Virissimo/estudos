@@ -1,45 +1,96 @@
-# Plataforma de Gerenciamento de Conteúdo para Televisões
+---
+tipo: projeto
+importancia: media
+tempo: 8 semanas (1h por dia)
+revisao: 45 min
+pre-requisitos:
+  - "[[Plataforma de Matchmaking para Duos em Jogos]]"
+relacionados:
+  - "[[Plataforma de Análise de Vulnerabilidades de Segurança para Websites]]"
+tags:
+  - programacao/projetos
+---
 
-Criar uma plataforma para controlar remotamente o conteúdo exibido em televisões, painéis e monitores. O administrador gerencia tudo por um painel web, enquanto um aplicativo instalado na televisão baixa e exibe os materiais.
+# Desenvolvimento de Aplicativo para Gerenciamento de Conteúdo em Televisões
 
-## Funcionalidades
+> [!abstract] Por que isso importa
+> Este é o projeto do Estágio 6 do [[Roadmap]], o primeiro depois da linha de chegada júnior. Lojas, restaurantes e academias têm TVs mostrando promoções e avisos, e alguém precisa trocar esse conteúdo sem ir de tela em tela com um pendrive. O problema parece simples, mas obriga você a resolver o que aparece em sistemas de verdade: tempo real, arquivos grandes, trabalho em segundo plano e telas que caem da rede. Ele é o assunto perfeito pra responder "me conte uma decisão de arquitetura que você tomou".
 
-- Cadastro e pareamento de televisões;
-- Upload de imagens, vídeos, textos e PDFs;
-- Criação de playlists;
-- Agendamento por data e horário;
-- Organização por grupos de telas;
-- Atualização automática;
-- Funcionamento offline com os últimos conteúdos baixados;
-- Status online ou offline de cada televisão;
-- Permissões para administradores e editores.
+## O que você vai construir
 
-## Público-Alvo
+Uma plataforma de sinalização digital. O administrador usa um **painel web** pra subir imagens e vídeos, montar playlists e escolher o que cada TV mostra. Cada TV abre um **player**: uma página web em tela cheia, no navegador da Smart TV, num mini PC ou num Chromecast, que toca a playlist em loop.
 
-Lojas, restaurantes, escolas, hospitais, academias, empresas e agências de publicidade.
+O uso é assim. A TV abre `/player` e mostra um código de 6 letras. No painel, você digita o código e a TV fica vinculada. Você troca a playlist dela, e em segundos a TV já mostra o conteúdo novo, sem ninguém encostar nela. O painel mostra quais TVs estão online.
 
-## Diferencial
+A atualização em tempo real usa Server-Sent Events: o player deixa uma conexão aberta e o servidor manda um aviso quando algo muda.
 
-Centralizar várias telas em um único lugar, permitindo atualizar campanhas e comunicados sem acessar cada televisão individualmente.
+```text
+event: playlist-atualizada
+data: {"playlistId": 3, "versao": 8}
+```
 
-## Possíveis Tecnologias
+Ao receber o aviso, o player busca a playlist nova pela API. O aviso é pequeno de propósito: quem tem os dados é a API.
 
-React ou Next.js, Node.js, PostgreSQL, armazenamento S3 e um aplicativo para Android TV ou modo kiosk.
+## Requisitos
 
-## Tópicos que entram aqui
+**Obrigatórios**
+- [ ] login do administrador no painel
+- [ ] pareamento de TV por código, com nome ("TV do caixa")
+- [ ] upload de imagens e vídeos pra um object storage (MinIO no Docker, compatível com S3)
+- [ ] miniatura de cada imagem gerada em segundo plano, numa fila, sem travar o upload
+- [ ] playlists com ordem e duração de cada item; cada TV toca uma playlist
+- [ ] troca de playlist chega à TV em até 5 segundos, sem recarregar a página na mão
+- [ ] status online/offline de cada TV no painel
+- [ ] se a conexão cair, o player continua tocando o que já tem e tenta reconectar sozinho
+- [ ] tudo sobe com `docker compose up`
 
-Estes tópicos do [[Roadmap]] têm 🧩 lá: é aqui, no projeto do Estágio 6, que eles saem da teoria. Estude a nota, faça o desafio dela e depois traga pra cá.
+**Extras (se sobrar tempo)**
+- [ ] agendamento: playlist do almoço das 11h às 14h
+- [ ] grupos de telas ("todas as TVs da loja Centro")
+- [ ] upload em partes pra vídeos grandes, que retoma se a internet cair
+- [ ] player que funciona offline depois de reiniciar, com os arquivos guardados no navegador
+- [ ] papéis de administrador e editor
+- [ ] PDFs e avisos em texto como itens da playlist
 
-- **HTTP e APIs:** [[WebSockets]], [[Server-Sent Events]], [[Idempotência]]
-- **Tratamento de Erros:** [[Retry]], [[Backoff Exponencial]]
-- **Concorrência:** [[Event Loop]], [[Race Condition]]
-- **Arquitetura de Software:** [[Arquitetura em Camadas]], [[Monólito]], [[Microsserviços]], [[Event Driven]], [[Filas de Mensagens]], [[Background Jobs]], [[Object Storage]], [[Upload em Partes]]
-- **Conceitos Gerais:** [[Escalabilidade]], [[Disponibilidade]], [[Consistência Eventual]], [[Cache]], [[Estratégias de Cache]]
+Fora do escopo: app nativo pra Android TV e conversão de formatos de vídeo. O player web resolve o problema em qualquer tela com navegador.
 
-## Próximos Passos
+## Etapas
 
-- [ ] Criar protótipo do painel;
-- [ ] Implementar pareamento de telas;
-- [ ] Criar playlists e agendamento;
-- [ ] Desenvolver o reprodutor com cache offline;
-- [ ] Testar em diferentes televisões.
+### Etapa 1: decidir a arquitetura
+Escreva um ADR curto: monólito ou microsserviços? A resposta sensata aqui é um monólito em camadas mais um processo separado de worker pra fila; o valor está em escrever o porquê e o que mudaria essa decisão. Desenhe o fluxo: painel → API → banco e storage, API → fila → worker, API → player. Usa: [[Arquitetura em Camadas]], [[Monólito]], [[Microsserviços]], [[ADR (Architecture Decision Record)]].
+**Pronta quando:** o ADR e o desenho estão no README e você explica a escolha em dois minutos.
+
+### Etapa 2: API, painel e pareamento
+CRUD de playlists e o pareamento: o player pede um código, o painel confirma, o player recebe um token que guarda no navegador. Confirmar o mesmo código duas vezes não pode criar duas TVs. Usa: [[REST]], [[Idempotência]], [[PostgreSQL]], [[Prisma]].
+**Pronta quando:** uma TV pareada aparece no painel com nome, e repetir a confirmação devolve a mesma TV.
+
+### Etapa 3: upload e miniaturas
+O arquivo vai pro storage, não pro banco; o banco guarda só a chave e os metadados. Depois do upload, a API coloca um job na fila e responde na hora; o worker gera a miniatura. Use BullMQ com Redis, ou uma tabela de jobs no Postgres. Se o worker falhar, o job tenta de novo com espera crescente. Usa: [[Object Storage]], [[Background Jobs]], [[Filas de Mensagens]], [[Retry]], [[Backoff Exponencial]], [[Event Driven]].
+**Pronta quando:** o upload responde antes da miniatura existir, a miniatura aparece segundos depois, e derrubar o worker por um minuto não perde nenhum job.
+
+### Etapa 4: o player e o tempo real
+O player toca a playlist em loop e abre um `EventSource` pro endpoint de eventos da TV. O `EventSource` não deixa mandar o header `Authorization`, então o token da TV vai num cookie ou na URL. O servidor mantém a lista de conexões abertas e avisa as TVs certas quando uma playlist muda. Cada TV manda um sinal de vida a cada 30 segundos; quem não manda há mais de 60 fica offline. Usa: [[Server-Sent Events]], [[WebSockets]], [[Event Loop]], [[Disponibilidade]].
+**Pronta quando:** com duas abas de player abertas, trocar a playlist no painel muda as duas em até 5 segundos, e fechar uma aba a deixa offline no painel em até um minuto.
+
+### Etapa 5: aguentar a rede ruim
+O player guarda a última playlist e continua tocando se a API cair. Trate a corrida de dois administradores editando a mesma playlist: cada playlist tem uma `versao`, e salvar com versão velha devolve `409`. Usa: [[Cache]], [[Estratégias de Cache]], [[Race Condition]], [[Consistência Eventual]].
+**Pronta quando:** com a API desligada o player segue tocando, e ao religar ele se atualiza sozinho.
+
+### Etapa 6: extras e o que mudaria com escala
+Faça os extras que quiser. Depois, escreva no README como o sistema mudaria com mil TVs: o que fica lento primeiro e o que você faria. Usa: [[Upload em Partes]], [[Escalabilidade]].
+**Pronta quando:** a seção "E com mil telas?" está no README.
+
+## Pronto quando
+
+> [!todo] Pronto quando
+> - todos os requisitos obrigatórios funcionam com `docker compose up`;
+> - duas TVs (ou abas) pareadas mudam de conteúdo em até 5 segundos depois de uma troca no painel;
+> - o ADR explica a arquitetura e o que faria você mudá-la.
+
+## Como mostrar no portfólio
+
+No README: um vídeo curto com o painel de um lado e duas TVs (podem ser abas) do outro, trocando de conteúdo; o desenho da arquitetura; o ADR; como subir tudo local. Na seção "Decisões", conte por que SSE e não WebSockets (o servidor só precisa falar, a TV só escuta), por que o upload não espera a miniatura e por que a TV continua tocando sem rede. Numa entrevista de pleno, essas três decisões valem mais que a lista de funcionalidades.
+
+## Conexões
+
+**Tópicos usados:** [[Server-Sent Events]] · [[Background Jobs]] · [[Filas de Mensagens]] · [[Object Storage]] · [[Monólito]] · [[Race Condition]] · [[Cache]] · **Relacionados:** [[Plataforma de Matchmaking para Duos em Jogos]] · [[Plataforma de Análise de Vulnerabilidades de Segurança para Websites]]

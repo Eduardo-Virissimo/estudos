@@ -1,234 +1,248 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 55 min
+revisao: 15 min
+pre-requisitos:
+  - "[[Terminal]]"
+proximo: "[[Linter]]"
+relacionados:
+  - "[[Node.js]]"
+  - "[[Tags e Versionamento Semântico]]"
+  - "[[Configurando um Projeto TypeScript]]"
+  - "[[Auditoria de Dependências]]"
+tags:
+  - programacao/ferramentas
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Gerenciador de Pacotes
 
-**Quanto focar: 🔥 essencial.** Todo projeto começa com `npm install`. Entender `package.json`, dependências e scripts é obrigatório desde o primeiro projeto.
+> [!abstract] Por que isso importa
+> No primeiro dia num time, você clona o repositório e roda `npm install`. Na primeira semana, alguém diz "na minha máquina funciona" e a causa é uma versão diferente de pacote. Na primeira entrevista, perguntam a diferença entre `dependencies` e `devDependencies`. Entender o que o npm faz com o `package.json` e o lockfile resolve as três situações.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 20 min de leitura, 15 min no Me teste e 25 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- ler um `package.json` e dizer quais versões de cada pacote ele aceita;
+- clonar um projeto e deixá-lo rodando com os comandos e arquivos certos, sem subir `node_modules` pro Git;
+- escolher entre `npm install` e `npm ci` e entre `dependencies` e `devDependencies` sabendo o porquê.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Pra que serve um gerenciador de pacotes
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Você precisa mostrar "há 3 dias" ao lado de uma data. Dá pra escrever do zero (diferença em milissegundos, plural, meses, fuso...) ou usar uma biblioteca que milhões de pessoas já testaram, como a `date-fns`. Projeto de verdade é montado em cima de **pacotes**: código pronto pra validar dados, lidar com datas, criar servidores.
 
-Você precisa mostrar "há 3 dias" do lado de uma data no seu programa. Dá pra escrever isso do zero: calcular a diferença em milissegundos, converter pra dias, tratar horas, meses, anos, plural, fuso horário... ou dá pra usar uma biblioteca que alguém já escreveu, testou e que milhões de pessoas usam. Quase nenhum projeto de verdade é feito do zero. Ele é montado em cima de **pacotes**: código pronto pra validar dados, lidar com datas, criar servidores.
+Só que pacotes têm versões e dependem de outros pacotes, que dependem de outros. Alguém precisa baixar tudo isso, na versão certa, em cada máquina onde o projeto roda. Esse alguém é o **gerenciador de pacotes**: no ecossistema [[Node.js]], o **npm**, que já vem com o Node.
 
-Só que pacotes trazem um problema novo. Eles têm versões, dependem de outros pacotes, que dependem de outros, e alguém precisa baixar tudo isso, na versão certa, em cada computador onde o projeto roda. Esse alguém é o **gerenciador de pacotes**: o **npm** no JavaScript, o **pip** no Python, e assim por diante.
+```bash
+npm init -y              # cria o package.json do projeto
+npm install date-fns     # baixa o pacote e anota no package.json
+```
 
-Esta nota gira em torno de uma ideia que, quando você entende, resolve o clássico "na minha máquina funciona": **existe um arquivo que diz o que você quer, e outro que diz exatamente o que foi instalado.**
+```js
+import { formatDistanceToNow, subDays } from "date-fns";
+import { ptBR } from "date-fns/locale";
+
+const data = subDays(new Date(), 3);  // três dias atrás
+console.log(formatDistanceToNow(data, { addSuffix: true, locale: ptBR })); // "há 3 dias"
+```
+
+Duas linhas de terminal e você tem uma biblioteca inteira. O resto da nota é sobre o que essas duas linhas mexeram no seu projeto.
 
 ## A lista de compras e o recibo
 
-Todo projeto JavaScript tem um `package.json`, o **manifesto**. Pense nele como uma lista de compras: o que o projeto precisa, e quais versões ele aceita.
+O `package.json` é o **manifesto**: a lista de compras do projeto, com o que ele precisa e quais versões aceita.
 
 ```json
 {
-    "name": "meu-projeto",
-    "dependencies": {
-        "express": "^4.19.0"
-    },
-    "devDependencies": {
-        "eslint": "^9.0.0"
-    }
+  "name": "meu-projeto",
+  "type": "module",
+  "dependencies": {
+    "date-fns": "^4.1.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.0"
+  }
 }
 ```
 
-Repare no `^` antes da versão. Ele quer dizer que `^4.19.0` **não é uma versão exata**, é um intervalo: "a 4.19.0 ou qualquer uma mais nova, desde que comece com 4". As versões seguem o padrão [[Tags e Versionamento Semântico|SemVer]], `MAJOR.MINOR.PATCH`: o `^` aceita MINOR e PATCH novos, e o `~` aceita só PATCH.
+O `^` quer dizer que `^4.1.0` **não é uma versão exata**, é um intervalo. As versões seguem o [[Tags e Versionamento Semântico|SemVer]], `MAJOR.MINOR.PATCH`: MAJOR muda quando algo quebra, MINOR quando entra recurso novo, PATCH quando corrige bug. O `^` aceita MINOR e PATCH novos (qualquer `4.x.x` a partir de `4.1.0`); o `~` aceita só PATCH (`4.1.x`).
 
-E é aqui que mora o problema. Se você instala hoje, pega a 4.19.0. Um colega instala daqui a um mês e pega a 4.21.0, que saiu nesse meio tempo. Duas máquinas, duas versões, e um bug que só aparece numa delas. Nenhum dos dois fez nada errado.
+Aí mora o problema. Você instala hoje e pega a `4.1.0`. Um colega instala daqui a um mês e pega a `4.2.0`, que saiu nesse meio tempo. Duas máquinas, duas versões, e um bug que só aparece numa delas.
 
-Quem resolve isso é o **lockfile**, o `package-lock.json`. Se o manifesto é a lista de compras, o lockfile é o **recibo**: ele anota a versão **exata** de cada pacote que foi instalado, inclusive das dependências das dependências. Quando outra pessoa roda `npm install`, o npm segue o recibo, e todo mundo fica com as mesmas versões.
+Quem resolve isso é o **lockfile**, o `package-lock.json`. Se o manifesto é a lista de compras, o lockfile é o **recibo**: anota a versão **exata** de cada pacote instalado, inclusive das dependências das dependências. Quando outra pessoa roda `npm install`, o npm segue o recibo e todo mundo fica com as mesmas versões.
 
 | Arquivo | Diz | Quem escreve |
 |---|---|---|
-| `package.json` | o que você quer (intervalos) | você (e o `npm install x`) |
+| `package.json` | o que você quer (intervalos) | você, ou o `npm install pacote` |
 | `package-lock.json` | o que foi instalado (exato) | o npm, sozinho |
 
-Por isso, quando alguma coisa dá errado na instalação, resista à tentação de **apagar o lockfile pra "resolver"**. Funciona na hora, mas sem ele cada pessoa volta a instalar versões diferentes, e o problema que ele evitava volta junto.
-
-Em outras linguagens a ideia é a mesma, só muda o nome dos arquivos: no Python, `requirements.txt` ou `pyproject.toml`, e com poetry existe o `poetry.lock`.
+> [!warning] Erro comum
+> Apagar o `package-lock.json` pra "resolver" um problema de instalação. Funciona na hora, mas sem ele cada pessoa volta a instalar versões diferentes e o "na minha máquina funciona" volta junto. Leia a mensagem de erro antes: ela costuma dizer qual pacote exige qual versão.
 
 ## O que o programa precisa, e o que só você precisa
 
-Olhe de novo o `package.json`: tem duas listas. Elas existem porque nem todo pacote é igual.
-
-As **`dependencies`** são o que o programa precisa **pra rodar**. Um servidor precisa do `express`; o programa das datas precisa do `dayjs`. Já as **`devDependencies`** são o que **você** precisa pra programar, mas o programa não precisa pra funcionar: o [[Linter]], o [[Formatter]], o TypeScript, as ferramentas de teste.
+O `package.json` tem duas listas porque nem todo pacote é igual. As **`dependencies`** são o que o programa precisa **pra rodar**: um servidor precisa do `express`, o exemplo das datas precisa do `date-fns`. As **`devDependencies`** são o que **você** precisa pra programar: o [[Linter]], o [[Formatter]], o TypeScript, as ferramentas de teste.
 
 ```bash
-npm install dayjs        # vai pra dependencies
-npm install -D eslint    # o -D manda pra devDependencies
+npm install date-fns     # vai pra dependencies
+npm install -D prettier  # -D (--save-dev) manda pra devDependencies
 ```
 
-Por que separar? Quando o programa vai pro servidor de produção, só as `dependencies` são instaladas. O servidor não precisa do ESLint pra rodar, e cada pacote a menos é menos coisa pra baixar e menos código de terceiros rodando lá.
+A separação aparece no deploy: lá é comum instalar com `npm ci --omit=dev`, que pula as `devDependencies`. O servidor não precisa do Prettier pra rodar, e cada pacote a menos é menos coisa pra baixar e menos código de terceiros em produção.
 
-## O que vai pro Git
+## O que vai pro Git, e como clonar um projeto
 
-Depois do primeiro `npm install`, aparece uma pasta `node_modules` no projeto. É onde os pacotes ficam de verdade, e ela é **enorme**, facilmente centenas de megabytes. A boa notícia é que ela pode ser recriada a qualquer momento a partir dos dois arquivos que já vimos. Então a regra é:
-
-- `package.json` **vai** pro Git.
-- `package-lock.json` **vai** pro Git.
-- `node_modules/` **não vai**. Ela entra no `.gitignore`.
+Depois do `npm install` aparece a pasta `node_modules`, onde os pacotes ficam de verdade. Ela é **enorme** (centenas de megabytes é comum) e pode ser recriada a qualquer momento a partir do manifesto e do lockfile. A regra:
 
 ```gitignore
+# .gitignore
 node_modules/
-.venv/
 ```
 
-Com isso, clonar o projeto de outra pessoa e deixar funcionando vira uma receita de quatro linhas:
+`package.json` e `package-lock.json` **vão** pro Git; `node_modules/` **não vai**. Com isso, deixar o projeto de outra pessoa rodando é uma receita curta:
 
 ```bash
 git clone https://github.com/usuario/projeto.git
 cd projeto
-npm install        # recria o node_modules a partir do package.json e do lockfile
-npm run start
+npm install      # recria o node_modules a partir do package.json e do lockfile
+npm start        # roda o script "start" do package.json
 ```
 
-## npm install no dia a dia, npm ci na automação
-
-Existem dois comandos que instalam as dependências, e a diferença entre eles é exatamente a diferença entre manifesto e lockfile.
-
-O **`npm install`** é o do dia a dia. Ele instala, e se precisar, **atualiza o lockfile**, por exemplo quando você acabou de adicionar um pacote novo.
-
-O **`npm ci`** (de *clean install*) é pra automação, como a CI e os servidores. Ele apaga o `node_modules`, instala **exatamente** o que está no lockfile, e **falha** se o lockfile não bater com o `package.json`. Ele é mais rígido de propósito: na CI, você quer testar exatamente o que está no repositório, sem nenhuma atualização surpresa.
-
-## Atalhos do projeto
-
-O `package.json` guarda mais uma coisa útil: os comandos do projeto.
+O `package.json` também guarda os **scripts**, os atalhos do projeto. Ninguém precisa decorar comando: é abrir o arquivo e ler.
 
 ```json
 {
-    "scripts": {
-        "start": "node index.js",
-        "lint": "eslint .",
-        "format": "prettier --write ."
-    }
+  "scripts": {
+    "start": "node index.js",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  }
 }
 ```
 
-Você roda com `npm run lint` ou `npm run format` (o `start` e o `test` dispensam o `run`). Parece pouco, mas muda a experiência de chegar num projeto novo: ninguém precisa lembrar o comando completo de nada, é só abrir o `package.json` e ler.
+Você roda com `npm run lint`. Só `start` e `test` dispensam o `run`. E pra rodar a ferramenta de um pacote sem criar script, existe o `npx`: `npx prettier --check .` usa a versão instalada no projeto, ou baixa uma na hora se não houver.
 
-E quando você quer rodar uma ferramenta sem instalar no projeto, existe o `npx`: `npx prettier --check .` baixa e roda na hora.
+> [!warning] Erro comum
+> Subir `node_modules` pro Git porque esqueceu o `.gitignore`. O repositório fica gigante e cheio de arquivo que não é seu. Se já aconteceu, crie o `.gitignore` e rode `git rm -r --cached node_modules` pra tirar a pasta do Git sem apagá-la do disco.
+
+## npm install no dia a dia, npm ci na automação
+
+Os dois instalam dependências, e a diferença entre eles é a diferença entre manifesto e lockfile.
+
+O **`npm install`** é o do dia a dia. Instala e, se precisar, **atualiza o lockfile**: quando você adiciona um pacote novo, por exemplo.
+
+O **`npm ci`** (*clean install*) é pra CI e servidores. Ele apaga o `node_modules`, instala **exatamente** o que está no lockfile e **falha** se o lockfile não bater com o `package.json`. É rígido de propósito: na automação você quer testar exatamente o que está no repositório, sem atualização surpresa.
 
 ## Pacote é código de um estranho
 
-Vale parar um segundo pra lembrar do óbvio: todo pacote que você instala é **código de outra pessoa rodando no seu computador**. Na maioria das vezes, tudo bem. Mas existem pacotes maliciosos publicados com nomes quase iguais aos famosos, esperando um erro de digitação. Antes de instalar algo, confira se é popular, se foi atualizado recentemente e qual a licença. E rode `npm audit` de vez em quando: ele lista vulnerabilidades conhecidas nos pacotes que você usa.
+Todo pacote que você instala é **código de outra pessoa rodando na sua máquina**. Na maioria das vezes, tudo bem. Mas existem pacotes maliciosos publicados com nomes quase iguais aos famosos, esperando um erro de digitação. Antes de instalar, confira se o nome está certo, se o pacote é popular e se foi atualizado recentemente. E rode `npm audit` de vez em quando: ele lista vulnerabilidades conhecidas nas suas dependências.
 
-Outro problema que você vai encontrar cedo ou tarde é o **conflito de versões**: dois pacotes exigem versões incompatíveis de um terceiro, e a instalação falha. A mensagem de erro parece um muro de texto, mas ela diz quem exige o quê. Leia, e normalmente a solução é atualizar o pacote mais velho. Apagar o `node_modules` e rodar `npm install` de novo fica como último recurso.
+> [!info]- Aprofundamento: outras linguagens e o ambiente virtual do Python
+> A ideia de manifesto e lockfile vale em todo lugar: pip, uv e poetry no Python, Maven e Gradle no Java, Cargo no Rust, Composer no PHP. No ecossistema Node, `pnpm` e `yarn` são alternativas ao npm com os próprios lockfiles. O Python tem uma particularidade: por padrão instala pacotes no computador inteiro, e por isso cada projeto ganha um **ambiente virtual** (`python -m venv .venv`), uma pasta isolada só com os pacotes dele. E não confunda com `winget`, `apt` e `brew`: esses instalam **programas** no sistema (Git, Node), não bibliotecas de um projeto.
 
-## Fora do JavaScript
+## Resumo
 
-Cada linguagem tem o seu gerenciador: **pip**, **uv** e **poetry** no Python, **Maven** e **Gradle** no Java, **NuGet** no .NET, **Cargo** no Rust, **Composer** no PHP. As ideias desta nota valem pra todos.
+- `package.json` diz o que você quer (intervalos); `package-lock.json` diz o que foi instalado (exato). Os dois vão pro Git; `node_modules` não.
+- `^4.1.0` aceita qualquer `4.x.x` a partir dela; `~4.1.0` aceita só `4.1.x`.
+- `dependencies` é o que o programa precisa pra rodar; `devDependencies` (`-D`) é o que você precisa pra programar.
+- `npm install` no dia a dia; `npm ci` na CI, que segue o lockfile à risca e falha se ele não bater.
+- Nunca apague o lockfile pra "resolver" problema: leia o erro.
 
-O Python tem uma particularidade: por padrão, ele instala os pacotes **no computador inteiro**, e dois projetos que precisam de versões diferentes de uma biblioteca acabam brigando. Por isso, todo projeto Python ganha o seu **ambiente virtual**, uma pasta isolada só com os pacotes dele:
+## Pratique
 
-```bash
-python -m venv .venv
-.venv\Scripts\Activate.ps1     # Windows (PowerShell)
-source .venv/bin/activate      # Linux/macOS
-pip install -r requirements.txt
-```
+**Desafio (35 min).** Transforme o exemplo das datas num comando de terminal de verdade, igual aos que você instala do npm. Em `~/lab/quando`, crie um projeto com `date-fns` como dependência e `prettier` como dependência de desenvolvimento, e um `index.js` que recebe uma data (`quando 2026-01-15`) e imprime a distância até hoje em português. Configure o `package.json` pra que, depois de `npm link`, o comando `quando` funcione de qualquer pasta. Por fim, simule a CI: apague o `node_modules` e reinstale com `npm ci`.
 
-E não confunda com os gerenciadores do **sistema operacional**, como `winget`, `apt` e `brew`. Eles instalam **programas** no computador (o Git, o Node, o VS Code), não bibliotecas de um projeto.
+> [!todo] Pronto quando
+> - num terminal novo, em outra pasta, `quando 2026-01-15` imprime algo como `há 10 meses`;
+> - `quando` sem argumento ou com data inválida mostra o jeito de usar e sai com código `1`;
+> - `date-fns` aparece em `dependencies` e `prettier` em `devDependencies`;
+> - depois de apagar o `node_modules`, `npm ci` recria tudo e o comando volta a funcionar;
+> - `git status` não mostra o `node_modules`.
 
-## O essencial
+> [!tip]- Dica
+> O campo `"bin"` do `package.json` liga o nome do comando ao arquivo. E o arquivo precisa começar com `#!/usr/bin/env node`, a mesma ideia do shebang do [[Bash]].
 
-1. `package.json` diz o que você quer (intervalos); `package-lock.json` diz o que foi instalado (exato).
-2. `dependencies` é o que o programa precisa pra rodar; `devDependencies` (`-D`) é o que você precisa pra programar.
-3. Manifesto e lockfile vão pro Git; `node_modules` não.
-4. `npm install` no dia a dia, `npm ci` na CI.
+> [!success]- Solução
+> ```bash
+> mkdir -p ~/lab/quando && cd ~/lab/quando
+> npm init -y
+> npm install date-fns
+> npm install -D prettier
+> npm pkg set type=module bin.quando=./index.js   # ESM + nome do comando
+> echo "node_modules/" > .gitignore
+> ```
+> ```js
+> #!/usr/bin/env node
+> // index.js: imprime a distância entre uma data e hoje
+> import { formatDistanceToNow } from "date-fns";
+> import { ptBR } from "date-fns/locale";
+>
+> const entrada = process.argv[2];
+> const data = new Date(entrada ?? "");
+> if (Number.isNaN(data.getTime())) {        // sem argumento ou data inválida
+>   console.error("Uso: quando AAAA-MM-DD");
+>   process.exit(1);
+> }
+> console.log(formatDistanceToNow(data, { addSuffix: true, locale: ptBR }));
+> ```
+> ```bash
+> npm link                    # registra o comando "quando" no sistema
+> cd ~ && quando 2026-01-15
+> cd ~/lab/quando && rm -rf node_modules && npm ci && quando 2026-01-15
+> ```
+> Funciona porque o `"bin"` diz ao npm qual arquivo vira comando, e o `npm link` coloca esse comando no PATH. O erro mais comum é esquecer o `"type": "module"`: o Node trata o arquivo como CommonJS e reclama do `import`.
 
-## Agora é com você
+No [[Gerenciador de Tarefas no Terminal]], o extra "comando global" segue exatamente este caminho de `"bin"` e `npm link`.
 
-Faça o ciclo completo uma vez, com as mãos: crie uma pasta, rode `npm init -y`, instale o `dayjs` e, como dependência de desenvolvimento, o `prettier`. Escreva um `index.js` que usa o `dayjs` pra imprimir a data de hoje. Agora **apague a pasta `node_modules`**, rode `npm install` de novo e veja tudo voltar. Você terminou quando o programa funcionar depois disso e você souber explicar por que o `dayjs` está em `dependencies` e o `prettier` em `devDependencies`.
-
-Depois, um projeto curto e satisfatório: **transformar um script seu num comando de terminal de verdade**, igual aos que você instala do npm. O `package.json` precisa de `name`, `version`, `"type": "module"` e um campo `"bin"` apontando pro seu script, que começa com `#!/usr/bin/env node`. Rode `npm link`, e o comando passa a funcionar de qualquer pasta (`ola Ana`). Inclua os scripts `dev`, `build` e `start`, e use uma dependência de verdade no código. Você terminou quando, num terminal novo, em outra pasta, digitar o nome do comando rodar o seu código. É o mesmo caminho que o [[Gerenciador de Tarefas no Terminal]] vai seguir. Se quiser ir além, rode `npm outdated` e `npm audit` e entenda a saída, experimente o `pnpm` e compare o tamanho do `node_modules`, ou publique no npm com um nome com escopo (`@seu-usuario/ola`).
-
-Daqui, os próximos passos são o [[Linter]] e o [[Formatter]], as duas primeiras `devDependencies` que todo projeto ganha.
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Qual a diferença entre `package.json` e `package-lock.json`?
-> O `package.json` lista as dependências e as faixas de versão aceitas. O lockfile registra a versão **exata** instalada de cada pacote (e das dependências delas).
+> O `package.json` lista as dependências e as faixas de versão aceitas; quem escreve é você. O lockfile registra a versão exata instalada de cada pacote, inclusive das dependências das dependências; quem escreve é o npm.
 
-> [!question]- O que significa `"dayjs": "^1.4.2"`?
-> Aceita qualquer `1.x.x` a partir de `1.4.2` (novos MINOR e PATCH), mas nunca `2.0.0`.
+> [!question]- O que vai pro Git: `package.json`, `package-lock.json`, `node_modules`?
+> Os dois primeiros vão. O `node_modules` não: entra no `.gitignore`, porque é enorme e pode ser recriado com `npm install` a partir dos outros dois.
 
-> [!question]- `node_modules` vai pro Git? E o lockfile?
-> `node_modules` **não** (vai no `.gitignore`). O lockfile **sim**.
+> [!question]- Dê um exemplo de dependência de produção e um de desenvolvimento, e diga como instalar cada uma.
+> Produção: `express` ou `date-fns`, que o programa usa rodando (`npm install pacote`). Desenvolvimento: `prettier` ou `eslint`, que só ajudam a programar (`npm install -D pacote`).
 
-> [!question]- `npm install` vs `npm ci`?
-> `npm ci` instala exatamente o que está no lockfile, do zero, e falha se ele não bater com o `package.json`. É o certo pra CI.
+> [!question]- Um colega sugere apagar o lockfile porque a instalação falhou. O que você responde?
+> Que isso esconde o problema e traz outro: sem lockfile, cada máquina instala versões diferentes. O certo é ler o erro, que costuma dizer qual pacote exige qual versão, e atualizar o pacote mais antigo.
 
-> [!question]- Dependência de produção vs de desenvolvimento: dê exemplos.
-> Produção: o que o app usa rodando (`dayjs`, `express`). Dev: só pra desenvolver (`prettier`, `eslint`), instalado com `-D`.
-
-> [!question]- Por que apagar o lockfile não é uma boa forma de "resolver" um problema?
-> Sem ele, cada pessoa volta a instalar versões diferentes, e o "na minha máquina funciona" volta.
-
-> [!question]- `npm install -D pacote`
-> instala como dependência de desenvolvimento
-
-> [!question]- SemVer `MAJOR.MINOR.PATCH`
-> MAJOR quebra compatibilidade · MINOR adiciona recurso · PATCH corrige bug
-
-> [!question]- `~1.4.2`
-> aceita só patches (`1.4.x`)
-
-> [!question]- `python -m venv .venv`
-> cria um ambiente isolado em Python
-
-> [!question]- `pip freeze > requirements.txt`
-> salva as dependências instaladas
-
-> [!question]- `npx`
-> executa um pacote sem instalá-lo globalmente
-
-> [!question]+ O `package.json` tem `"dayjs": "^1.4.2"`. Qual versão o `npm install` **pode** instalar?
-> - a) Só a `1.4.2`
-> - b) `1.4.9`, mas não `1.5.0`
-> - c) `1.9.0`, mas não `2.0.0`
-> - d) Qualquer uma, até a `2.3.0`
+> [!question]+ O `package.json` tem `"date-fns": "^4.1.0"`. Qual versão o `npm install` pode instalar?
+> - a) Só a `4.1.0`
+> - b) `4.1.9`, mas não `4.2.0`
+> - c) Qualquer uma, até a `5.2.0`
+> - d) `4.6.0`, mas não `5.0.0`
 >
 > > [!check]- Resposta
-> > **c)** `^` aceita MINOR e PATCH novos, mas não muda o MAJOR. Quem trava no MINOR (`1.4.x`) é o `~`.
+> > **d)** O `^` aceita MINOR e PATCH novos, mas nunca muda o MAJOR. A b) é a confusão mais comum: quem trava no MINOR (`4.1.x`) é o `~`.
 
-> [!question]+ No pipeline de CI, qual comando usar pra instalar as dependências?
+> [!question]+ No pipeline de CI, qual comando instala as dependências?
 > - a) `npm install`, porque atualiza o lockfile se precisar
-> - b) `npm ci`, porque instala exatamente o que está no lockfile
+> - b) `npm ci`, porque instala exatamente o lockfile e falha se ele não bater
 > - c) `npm update`, pra pegar as versões mais novas
 > - d) `npx install`
 >
 > > [!check]- Resposta
-> > **b)** `npm ci` apaga o `node_modules`, instala **exatamente** o lockfile e falha se ele não bate com o `package.json`. É o que garante que a CI testa o mesmo que você.
+> > **b)** O `npm ci` apaga o `node_modules`, instala exatamente o lockfile e falha se ele não bate com o `package.json`: a CI testa o mesmo que você. A a) é o erro comum: atualizar o lockfile no meio da CI é justamente a surpresa que se quer evitar.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
+| `npm init -y` | Cria o `package.json` |
 | `npm install` | Instala as dependências do projeto |
 | `npm install pacote` / `-D pacote` | Adiciona um pacote / como dependência de dev |
 | `npm uninstall pacote` | Remove um pacote |
-| `npm update` | Atualiza dentro das faixas permitidas |
-| `npm outdated` | Mostra o que tem versão nova |
-| `npm audit` | Verifica vulnerabilidades |
-| `npm ci` | Instalação limpa a partir do lockfile |
+| `npm ci` | Instalação limpa, exatamente o lockfile |
 | `npm run nome` | Roda um script do `package.json` |
-| `pip install -r requirements.txt` | Instala a lista de pacotes Python |
-| `pip freeze` | Lista as versões instaladas |
+| `npm outdated` | Mostra o que tem versão nova |
+| `npm audit` | Lista vulnerabilidades conhecidas |
+| `npx ferramenta` | Roda a ferramenta de um pacote |
 
-**Pra ler:** a [documentação do npm](https://docs.npmjs.com) tem uma parte "About semantic versioning" curta e clara. A [especificação do SemVer](https://semver.org/lang/pt-BR/) está em português e cabe numa leitura de dez minutos. Se for usar Python, a [documentação do pip](https://pip.pypa.io/en/stable/) cobre ambientes virtuais e `requirements.txt`.
+- [Documentação do npm](https://docs.npmjs.com): referência de cada comando e de cada campo do `package.json`.
+- [Especificação do SemVer](https://semver.org/lang/pt-BR/): em português, cabe numa leitura de dez minutos.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Terminal]] · **Depois:** [[Linter]] · **Relacionados:** [[Node.js]], [[Tags e Versionamento Semântico]], [[Configurando um Projeto TypeScript]], [[Auditoria de Dependências]]

@@ -1,30 +1,36 @@
 ---
-nivel: escrito
-foco: bom saber
+tipo: nota
+importancia: baixa
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+  - "[[BFS (Busca em Largura)]]"
+  - "[[Heap (Estrutura de Dados)]]"
+proximo: "[[Bellman-Ford e Floyd-Warshall]]"
+relacionados:
+  - "[[Grafos]]"
+  - "[[Greedy]]"
 projeto:
   - "[[Estruturas de Dados do Zero]]"
+tags:
+  - programacao/algoritmos
+nivel: escrito
 revisado:
 ---
 
 # Dijkstra
 
-**Quanto focar: 💤 bom saber.** Importante na teoria, mas raro no dia a dia de web e em entrevista de júnior. Entenda a ideia; implementar pode esperar.
+> [!abstract] Por que isso importa
+> Todo app de entrega calcula a rota mais rápida do restaurante até a sua casa, e todo GPS faz a mesma conta. A [[BFS (Busca em Largura)|BFS]] acha o caminho com menos trechos, mas aqui cada trecho tem um custo diferente, em minutos ou quilômetros. No dia a dia de web você quase nunca vai escrever um Dijkstra, mas reconhecer "isso é menor caminho com pesos" numa entrevista ou numa discussão de arquitetura evita reinventar a roda.
 
-**⏱️ Quanto tempo: cerca de 1h30.** Uns 15 min de leitura, 5 min no Me teste e 1h15 no desafio.
+**Ao final, você consegue:**
+- simular o Dijkstra à mão num grafo pequeno, fechando o vértice mais próximo a cada passo;
+- escrever a versão simples em TypeScript e reconstruir a rota com o mapa de pais;
+- explicar por que pesos negativos quebram o algoritmo.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Sempre feche o mais próximo
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Estruturas de Dados do Zero]], projeto do Estágio 2.
-
-Você abre o GPS pra ir de casa até a faculdade. Existe a rota pela avenida, com 3 trechos longos, e a rota pelo bairro, com 7 trechos curtinhos. A [[BFS (Busca em Largura)|BFS]] escolheria a avenida, porque tem menos trechos. Mas o GPS quer a de **menor distância total**, e talvez os 7 trechos curtos somem menos que os 3 longos. Quando cada aresta tem um **peso** (quilômetros, minutos, reais), "menos passos" deixa de ser "mais perto", e a BFS não serve mais.
-
-O algoritmo que resolve isso foi inventado por Edsger Dijkstra em 1956, em vinte minutos, sentado num café em Amsterdã, sem papel. Ele acha o caminho de menor custo de um ponto até todos os outros, num grafo em que os pesos não são negativos. É a base de GPS, roteamento de pacotes na internet e IA de jogos. E a ideia é tão natural quanto a da BFS: **sempre expanda o lugar mais próximo que você ainda não fechou**.
-
-Ajuda ter passado por [[Grafos]], [[BFS (Busca em Largura)]] e [[Heap (Estrutura de Dados)]].
-
-## A ideia: fechar o mais próximo
-
-Imagine as cidades e as estradas com as distâncias:
+Da sua casa (A) até a faculdade (B) existe a estrada direta, de 4 km, e um desvio por D, com 2 + 1 km. A BFS escolheria a direta, porque tem menos trechos. O Dijkstra escolhe o desvio, porque soma menos.
 
 ```text
         4
@@ -36,10 +42,10 @@ Imagine as cidades e as estradas com as distâncias:
        5
 ```
 
-Saindo de A. No começo, você só sabe que A está a 0, e o resto está a "infinito" (ainda não sabe chegar). Agora repita:
+No começo, você sabe que A está a 0 e o resto está a "infinito". Agora repita:
 
-1. Pegue a cidade **ainda não fechada** com a menor distância conhecida. Essa distância é **definitiva**: feche ela.
-2. Pra cada vizinha dela, veja se passar por ela dá um caminho mais curto do que o que você conhecia. Se der, atualize (isso se chama **relaxar** a aresta).
+1. Pegue o vértice **ainda não fechado** com a menor distância conhecida e **feche**: essa distância é definitiva.
+2. Pra cada vizinho dele, veja se passar por ele dá um caminho mais curto. Se der, atualize. Isso se chama **relaxar** a aresta.
 
 ```text
 fecha A (0):   B = 4,  C = 1,  D = 2
@@ -48,13 +54,14 @@ fecha D (2):   B via D = 2 + 1 = 3, melhor que 4: B = 3
 fecha B (3):   fim
 ```
 
-Repare no B: a primeira estimativa foi 4 (a estrada direta), mas depois apareceu um caminho melhor por D, com 3. Por isso só se **fecha** uma cidade quando ela é a menor de todas as abertas: nesse momento, não existe jeito de chegar nela mais barato, porque qualquer outro caminho passaria por uma cidade aberta que já está mais longe.
+O B começou com 4 e caiu pra 3. Por isso só se fecha quem é o **menor dos abertos**: qualquer outro caminho até ele passaria por um vértice aberto, que já está mais longe, e somar pesos não negativos só aumenta. Essa escolha gulosa, sempre o melhor do momento, é a ideia do [[Greedy]].
 
-E é aqui que entra a única restrição do Dijkstra. Esse argumento só funciona se **nenhum peso for negativo**. Com uma aresta negativa, um caminho longo poderia "descontar" distância e terminar mais barato que uma cidade já fechada. Pra isso existe o [[Bellman-Ford e Floyd-Warshall|Bellman-Ford]].
+> [!warning] Erro comum
+> Usar Dijkstra com **peso negativo** (um trecho que devolve tempo, um desconto). O argumento acima deixa de valer: um caminho longo pode "descontar" e ficar mais barato que um vértice já fechado, que nunca é revisto. O algoritmo não dá erro, só devolve a distância errada. Pra isso existe o [[Bellman-Ford e Floyd-Warshall|Bellman-Ford]].
 
-## O código com uma fila de prioridade
+## O código, com a rota
 
-"Pegue a não fechada com a menor distância" é exatamente o que um min-heap faz bem ([[Heap (Estrutura de Dados)]]). Cada vez que uma distância melhora, você põe o par (distância, cidade) no heap. Ao tirar, se a cidade já foi fechada, é uma entrada velha: ignore.
+A versão mais simples procura o menor aberto com um laço. Fica O(V²), ótimo pra grafos de até algumas centenas de vértices:
 
 ```ts
 type GrafoPeso = Map<string, { para: string; peso: number }[]>;
@@ -63,20 +70,19 @@ function dijkstra(g: GrafoPeso, origem: string) {
   const dist = new Map<string, number>([[origem, 0]]);
   const pai = new Map<string, string>();
   const fechados = new Set<string>();
-  const heap = new Heap<[number, string]>((a, b) => a[0] - b[0]); // o seu Heap genérico
 
-  heap.inserir([0, origem]);
-  while (heap.tamanho > 0) {
-    const [d, v] = heap.extrair()!;
-    if (fechados.has(v)) continue;            // entrada velha: já fechei com distância menor
+  while (true) {
+    let v: string | null = null;                 // 1. o aberto mais próximo
+    for (const [vertice, d] of dist)
+      if (!fechados.has(vertice) && (v === null || d < dist.get(v)!)) v = vertice;
+    if (v === null) break;                       // nenhum aberto alcançável: acabou
     fechados.add(v);
 
-    for (const { para, peso } of g.get(v) ?? []) {
-      const nova = d + peso;
-      if (nova < (dist.get(para) ?? Infinity)) { // relaxar: achei um caminho melhor
+    for (const { para, peso } of g.get(v) ?? []) {   // 2. relaxar
+      const nova = dist.get(v)! + peso;
+      if (nova < (dist.get(para) ?? Infinity)) {
         dist.set(para, nova);
-        pai.set(para, v);
-        heap.inserir([nova, para]);
+        pai.set(para, v);                        // de onde vim, pra montar a rota
       }
     }
   }
@@ -84,90 +90,87 @@ function dijkstra(g: GrafoPeso, origem: string) {
 }
 ```
 
-O `pai` funciona igual ao da BFS: pra montar a rota, volte do destino até a origem seguindo os pais e inverta.
-
-O `if (fechados.has(v)) continue` é a linha que todo mundo esquece. Como a mesma cidade pode entrar no heap várias vezes (cada vez que a distância dela melhora), sem esse `if` você processaria cidades já fechadas de novo. O resultado continua certo, mas o algoritmo fica bem mais lento.
-
-O custo, com heap, é **O((V + E) log V)**: cada aresta pode gerar uma inserção no heap, e cada operação de heap custa log.
-
-## Sem heap, pra grafos pequenos
-
-O JavaScript não tem heap pronto. Se você ainda não fez o seu, ou o grafo é pequeno (umas centenas de vértices), dá pra achar a menor distância aberta com um laço comum. Fica O(V²), mas é mais curto e perfeitamente bom pra exercício:
+Quem nunca foi alcançado nem entra no `dist`, então "infinito" é só a ausência da chave. A rota sai do `pai` igual à da BFS: volte do destino até a origem e inverta.
 
 ```ts
-// em vez do heap: a cada volta, procura a menor aberta
-let v: string | null = null;
-for (const [cidade, d] of dist) {
-  if (!fechados.has(cidade) && (v === null || d < dist.get(v)!)) v = cidade;
+const mapa: GrafoPeso = new Map();
+function estrada(a: string, b: string, km: number) {  // mão dupla: aresta nos dois sentidos
+  mapa.set(a, [...(mapa.get(a) ?? []), { para: b, peso: km }]);
+  mapa.set(b, [...(mapa.get(b) ?? []), { para: a, peso: km }]);
 }
-if (v === null) break; // nenhuma aberta alcançável: acabou
+estrada("A", "B", 4); estrada("A", "C", 1); estrada("A", "D", 2);
+estrada("B", "D", 1); estrada("C", "D", 5);
+
+const { dist, pai } = dijkstra(mapa, "A");
+dist.get("B"); // 3
+pai.get("B");  // "D": a rota é A -> D -> B
 ```
 
-## Onde o Dijkstra aparece disfarçado
+> [!info]- Aprofundamento: a versão com heap
+> Em grafos grandes, o laço que procura o menor aberto vira o gargalo. A versão de mercado usa um min-heap ([[Heap (Estrutura de Dados)]]): cada vez que uma distância melhora, insere `[distância, vértice]`; ao extrair, se o vértice já está fechado, é uma entrada velha e você pula (`if (fechados.has(v)) continue;`). O custo cai pra O((V + E) log V). O JavaScript não tem heap pronto, então você usa o seu ou uma biblioteca. E o A\* dos jogos e mapas é um Dijkstra que prioriza os vértices na direção do destino.
 
-Como na BFS, o difícil é reconhecer. Sinais de Dijkstra: o problema tem **lugares**, **ligações com custo** (tempo, dinheiro, esforço), e pergunta o **menor custo total**. Alguns disfarces comuns:
+## Resumo
 
-- "Quanto tempo até o sinal chegar em todos os computadores da rede?" ([Network Delay Time](https://leetcode.com/problems/network-delay-time/)): a resposta é a maior das menores distâncias.
-- "Numa grade em que cada casa tem um custo de atravessar, qual o caminho mais barato?": cada casa é um vértice, o peso é o custo da casa de destino.
-- "Qual o voo mais barato com até K escalas?": um Dijkstra (ou Bellman-Ford) em que o estado é (cidade, escalas usadas).
+- Dijkstra acha o caminho de menor **custo total** quando os pesos não são negativos; a BFS só conta trechos.
+- A cada passo, feche o aberto mais próximo: a distância dele é definitiva.
+- Relaxar: se `dist[v] + peso < dist[vizinho]`, atualize a distância e guarde o pai.
+- Peso negativo dá resposta errada sem aviso: use Bellman-Ford.
 
-E quando o GPS precisa ser ainda mais rápido, entra o **A\***, que é um Dijkstra que prefere expandir as cidades que estão na direção do destino, usando uma estimativa (a distância em linha reta). A [Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html) mostra os três lado a lado.
+## Pratique
 
-## O essencial
+**Desafio (30 min).** Uma mensagem sai do servidor `sp` e é repassada pela rede da empresa. Cada ligação é de mão única e tem uma latência em ms. Em `~/lab/dijkstra/rede.ts`, use o `dijkstra` da nota pra responder: quanto tempo até **todos** os servidores receberem? Se algum nunca recebe, devolva `-1`.
 
-1. Dijkstra acha o caminho de menor custo total quando as arestas têm pesos não negativos.
-2. Sempre feche a cidade aberta mais próxima; a distância dela é definitiva.
-3. Relaxar: se `dist[v] + peso < dist[vizinho]`, atualize e guarde o pai.
-4. Com min-heap, O((V + E) log V); ignore entradas velhas com o Set de fechados.
-5. Pesos negativos quebram o Dijkstra: use Bellman-Ford.
+```ts
+const ligacoes: [string, string, number][] = [
+  ["sp", "rj", 30], ["sp", "bh", 50], ["rj", "bh", 10],
+  ["bh", "poa", 40], ["rj", "poa", 90],
+];
+const servidores = ["sp", "rj", "bh", "poa"];
+```
 
-## Agora é com você
+> [!todo] Pronto quando
+> - com os dados acima, a resposta é `80` (o `poa` recebe por `sp -> rj -> bh -> poa`);
+> - incluindo `"rec"` em `servidores` sem nenhuma ligação até ele, a resposta vira `-1`.
 
-Use o seu `Heap<T>` genérico da nota de [[Heap (Estrutura de Dados)]] pra adicionar `dijkstra` à classe `Grafo` em 📦 `estruturas-do-zero/src/grafo.ts` ([[Estruturas de Dados do Zero]]), com uma função `rota(de, para)` que devolve o caminho e o custo total. Teste com o grafo das quatro cidades desta nota (de A até B tem que dar 3, passando por D) e depois monte um mapa de 8 a 10 lugares da sua cidade com os tempos de deslocamento em minutos. Em seguida, resolva o [Network Delay Time](https://leetcode.com/problems/network-delay-time/) e anote o Big-O. Terminou quando o seu teste prova que o Dijkstra escolhe o caminho mais longo em trechos e mais curto em minutos.
+> [!tip]- Dica
+> O tempo até todos receberem é a **maior** das menores distâncias. E se o `dist` tem menos chaves do que servidores, alguém ficou de fora.
 
-Daqui, siga pra [[Bellman-Ford e Floyd-Warshall]] (aprofundamento) ou direto pra [[Divide and Conquer]].
+> [!success]- Solução
+> ```ts
+> // rede.ts (cole a função dijkstra da nota no topo)
+> const g: GrafoPeso = new Map();
+> for (const [de, para, ms] of ligacoes) {
+>   g.set(de, [...(g.get(de) ?? []), { para, peso: ms }]); // mão única
+> }
+>
+> const { dist } = dijkstra(g, "sp");
+> const todosRecebem = servidores.every((s) => dist.has(s));
+> console.log(todosRecebem ? Math.max(...dist.values()) : -1); // 80
+> ```
+> Funciona porque cada servidor recebe pelo caminho mais rápido, e a rede só termina quando o último recebe. O erro comum é somar todas as distâncias: as mensagens viajam em paralelo, então vale a maior, não a soma.
 
----
+No [[Estruturas de Dados do Zero]], o `grafo.ts` pode ganhar `dijkstra` e uma `rota(de, para)` com caminho e custo.
 
-## 🧠 Me teste
+## Me teste
 
-> [!question]- Por que a BFS não serve pra caminhos em grafos com pesos?
-> Porque a BFS minimiza o número de arestas, não a soma dos pesos; um caminho com mais arestas pode ser mais barato.
+> [!question]- Por que a BFS não serve pra rotas com pesos?
+> Porque a BFS minimiza o número de arestas, não a soma dos pesos. Um caminho com mais trechos curtos pode ser mais barato que um com poucos trechos longos.
 
 > [!question]- O que significa "relaxar" uma aresta?
-> Verificar se chegar ao vizinho passando pelo vértice atual é mais barato do que a melhor distância conhecida até ele; se for, atualizar a distância e o pai.
+> Conferir se chegar ao vizinho passando pelo vértice atual é mais barato do que a melhor distância conhecida até ele. Se for, atualizar a distância e o pai.
 
-> [!question]- Por que, ao tirar uma cidade do heap, é preciso conferir se ela já foi fechada?
-> Porque a mesma cidade pode ser inserida várias vezes no heap, uma pra cada vez que a distância dela melhorou; as entradas antigas, com distâncias maiores, devem ser ignoradas.
-
-> [!question]- Por que a distância de uma cidade é definitiva quando ela é a menor das abertas?
-> Porque qualquer outro caminho até ela passaria por alguma cidade aberta, que já está a uma distância maior ou igual; com pesos não negativos, esse caminho não pode ficar mais barato.
+> [!question]- Por que a distância do menor aberto já é definitiva?
+> Porque qualquer outro caminho até ele passaria por algum vértice aberto, que já está a uma distância maior ou igual. Com pesos não negativos, somar mais trechos não pode deixar esse caminho mais barato.
 
 > [!question]+ Em que situação o Dijkstra pode dar uma resposta errada?
 > - a) Quando o grafo tem ciclos
 > - b) Quando o grafo é dirigido
-> - c) Quando há arestas com peso negativo
-> - d) Quando há mais de um caminho com o mesmo custo
+> - c) Quando há mais de um caminho com o mesmo custo
+> - d) Quando há arestas com peso negativo
 >
 > > [!check]- Resposta
-> > **c)** Com peso negativo, um caminho que passa por uma aresta negativa pode ficar mais barato depois que uma cidade já foi fechada, e o Dijkstra nunca a revisita. Ciclos, grafos dirigidos e empates não são problema.
+> > **d)** Com peso negativo, um caminho pode ficar mais barato depois que um vértice já foi fechado, e o Dijkstra nunca o revisita. Ciclos, grafos dirigidos e empates não atrapalham.
 
----
+## Conexões
 
-## Pra consultar depois
-
-| Versão | Custo | Use quando |
-|---|---|---|
-| Com min-heap | O((V + E) log V) | grafos grandes e esparsos |
-| Com laço (sem heap) | O(V²) | grafos pequenos ou densos |
-| A* | depende da estimativa | sabe a direção do destino (mapas, jogos) |
-
-**Pra ler e ver:** a [introdução ao A* da Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html) mostra BFS, Dijkstra e A* lado a lado numa grade com custos, e é a melhor explicação visual que existe. O [VisuAlgo, em caminho mínimo](https://visualgo.net/en/sssp), roda o Dijkstra passo a passo, inclusive num grafo com aresta negativa pra você ver ele errar.
-
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[BFS (Busca em Largura)]], [[Heap (Estrutura de Dados)]] · **Depois:** [[Bellman-Ford e Floyd-Warshall]] · **Relacionados:** [[Grafos]], [[Greedy]] · **Projeto:** [[Estruturas de Dados do Zero]]

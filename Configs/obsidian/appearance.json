@@ -1,12 +1,11 @@
 {
-  "theme": "obsidian",
+  "theme": "moonstone",
   "enabledCssSnippets": [
-    "custom-rainbow-colors",
     "cursor-smooth",
-    "estudos-rpg-notas",
+    "estudos-visual",
     "esconder-pastas-do-repo"
   ],
-  "cssTheme": "AnuPpuccin",
+  "cssTheme": "",
   "showRibbon": false,
   "accentColor": "",
   "showViewHeader": false,

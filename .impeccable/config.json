@@ -50,6 +50,87 @@
         "value": "figtree",
         "createdAt": "2026-11-27T06:32:56.119Z",
         "reason": "claude: DESIGN.md documents the GitHub Pages reading site; the estudos-rpg Obsidian plugin has its own pixel-RPG identity and these fonts predate this session"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/obs-assigned.html"
+        ],
+        "createdAt": "2026-11-30T17:15:17.011Z",
+        "reason": "claude: throwaway decision-round sketch for a new Obsidian-only world; DESIGN.md documents the separate site"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/obs-pick.html"
+        ],
+        "createdAt": "2026-11-30T17:15:17.114Z",
+        "reason": "claude: throwaway decision-round sketch for a new Obsidian-only world; DESIGN.md documents the separate site"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/obs-coptic.html"
+        ],
+        "createdAt": "2026-11-30T17:15:17.237Z",
+        "reason": "claude: throwaway decision-round sketch for a new Obsidian-only world; DESIGN.md documents the separate site"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/obs-r1-suico.html"
+        ],
+        "createdAt": "2026-11-30T17:17:26.222Z",
+        "reason": "claude: throwaway decision-round sketch for a new Obsidian-only world"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/obs-r1-dicionario.html"
+        ],
+        "createdAt": "2026-11-30T17:17:26.359Z",
+        "reason": "claude: throwaway decision-round sketch for a new Obsidian-only world"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          ".sistema/estudos-rpg/styles.css"
+        ],
+        "createdAt": "2026-11-30T17:31:59.721Z",
+        "reason": "claude: only hit is .erpg-aba, which sets border-radius: 0 (active-tab underline)"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "../.obsidian/snippets/estudos-visual.css"
+        ],
+        "createdAt": "2026-11-30T17:31:59.849Z",
+        "reason": "claude: only hit is pre, which sets border-radius: 0 (caderno field on code blocks)"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "Configs/obsidian/plugins/estudos-rpg/styles.css"
+        ],
+        "createdAt": "2026-11-30T17:34:41.312Z",
+        "reason": "claude: backup copy of .sistema/estudos-rpg/styles.css; hit is .erpg-aba with border-radius: 0"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "Configs/obsidian/snippets/estudos-visual.css"
+        ],
+        "createdAt": "2026-11-30T17:34:41.440Z",
+        "reason": "claude: backup copy of the vault snippet; hit is pre with border-radius: 0"
       }
     ]
   }

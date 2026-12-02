@@ -1,183 +1,212 @@
 ---
+tipo: nota
+importancia: media
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Branches, Merge e Conflitos]]"
+proximo: "[[Desfazendo Mudanças (Reset e Revert)]]"
+relacionados:
+  - "[[Git Básico]]"
+  - "[[Rebase e Cherry Pick]]"
+  - "[[Git Worktrees]]"
+tags:
+  - programacao/git
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Stash
 
-**Quanto focar: 📌 importante.** É um quebra-galho do dia a dia, simples de aprender. Meia hora resolve.
+> [!abstract] Por que isso importa
+> Você está com o filtro de prioridade pela metade, nada commitado, e chega a mensagem no chat do time: "urgente, o comando `add` quebrou na `main`". Commitar código que nem compila suja o histórico, e trocar de branch com tudo aberto pode levar o trabalho pela metade junto. O `git stash` resolve esse momento em dois comandos, e é algo que você vai usar toda semana.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 15 min de leitura, 5 min no Me teste e 20 min no desafio.
+**Ao final, você consegue:**
+- guardar mudanças não commitadas (inclusive arquivos novos) e voltar a elas depois, sem perder nada;
+- escolher entre `pop` e `apply` e manter a lista de stashes limpa;
+- resolver um `pop` que deu conflito sem perder o stash.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Guardar, trocar de branch, trazer de volta
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Você está no meio do filtro de prioridade. Metade feito, nada commitado, três arquivos abertos. E chega a mensagem: "urgente, o comando `add` está quebrado na `main`!". Você precisa ir pra `main` agora. Mas commitar trabalho pela metade, com o código nem compilando, deixaria um commit quebrado no histórico. E se você tentar trocar de branch assim mesmo, o Git recusa.
-
-O `git stash` existe pra esse momento. Ele **guarda** as suas mudanças numa espécie de gaveta, e deixa a pasta limpa, como se você não tivesse mexido em nada. Você troca de branch, corrige o bug, volta, e roda `git stash pop` pra tirar tudo da gaveta e continuar de onde parou.
-
-É uma ferramenta pequena e muito útil, com um limite claro: ela é pra **interrupções rápidas**, não pra guardar código por semanas. E tem um detalhe que pega quase todo mundo na primeira vez, sobre arquivos novos, que esta nota faz questão de explicar. Ajuda ter passado por [[Branches, Merge e Conflitos]] e pelo [[Git Básico]].
-
-## Guardar e trazer de volta
-
-O cenário clássico, do jeito que acontece:
+O cenário, do jeito que acontece:
 
 ```bash
 git switch feat/filtro
 # ...metade do filtro feito, nada commitado...
-# "Urgente: o comando add está quebrado na main!"
 git switch main
-# error: Your local changes would be overwritten by checkout. Please commit or stash them.
+# error: Your local changes to the following files would be overwritten by checkout:
+#         src/tarefas.ts
+# Please commit your changes or stash them before you switch branches.
 ```
 
-O Git não está sendo chato: está protegendo o seu trabalho. Se ele trocasse de branch com essas mudanças no caminho, elas iam se misturar com a `main`, ou se perder. E a própria mensagem de erro já sugere a solução, *stash them*:
+O Git recusa porque um arquivo que você mexeu também é diferente na `main`: trocar de branch apagaria o seu trabalho. A própria mensagem sugere a saída, *stash them*:
 
 ```bash
-git stash push -m "filtro pela metade"  # guarda e limpa a pasta
+git stash push -m "filtro pela metade"  # guarda as mudanças e limpa a pasta
 git switch main
-# ...corrige, commita, push...
+# ...corrige o bug, commita, faz push...
 git switch feat/filtro
-git stash pop                           # traz de volta e tira da gaveta
+git stash pop                           # traz de volta e tira da lista
 ```
 
-Pense numa mesa de trabalho. O stash é uma gaveta onde você joga tudo o que está espalhado em cima da mesa, pra liberar espaço pra uma tarefa urgente. Quando termina, abre a gaveta, coloca tudo de volta na mesa, e continua exatamente de onde parou.
+Pense numa mesa de trabalho. O **stash** é uma gaveta: você joga nela tudo o que está espalhado, resolve a urgência com a mesa limpa e depois devolve tudo pro lugar.
 
-Um `git stash` sozinho, sem mensagem, também funciona. Mas dê um nome. Com três coisas guardadas, um "WIP on feat" não diz nada, e você não vai lembrar qual é qual.
+Dê sempre um nome com `-m`. Um `git stash` puro funciona, mas fica registrado como "WIP on feat/filtro: a1b2c3d ...", e com três stashes você não sabe qual é qual.
 
-E um cuidado na volta: o `pop` aplica as mudanças **onde você está agora**. Se você esquecer de voltar pra `feat/filtro` antes, o filtro pela metade vai parar dentro da `main`. Confira a branch antes de dar o `pop`.
+> [!warning] Erro comum
+> Achar que o Git sempre recusa a troca. Ele só recusa quando a troca **sobrescreveria** algo. Se os arquivos que você mexeu são iguais nas duas branches, o `git switch main` funciona e **leva as suas mudanças junto** pra `main`. Aí um `git commit -am "fix"` apressado mistura o filtro pela metade na correção urgente. Na dúvida, rode `git status` antes de trocar e guarde com stash.
 
-## O arquivo novo que ficou pra trás
+> [!warning] Erro comum
+> Dar `pop` na branch errada. O `pop` aplica as mudanças **onde você está agora**. Se você esquecer de voltar pra `feat/filtro`, o filtro pela metade cai dentro da `main`. Confira a branch antes.
 
-Agora o detalhe que pega quase todo mundo. Por padrão, o stash só guarda os arquivos que o Git **já conhece**, os que já foram commitados alguma vez. Um arquivo que você **acabou de criar** fica pra trás, na pasta, sem aviso nenhum.
+## O arquivo novo que fica pra trás
 
-Veja acontecer:
+Por padrão, o stash só guarda arquivos que o Git **rastreia**: os que já foram commitados alguma vez ou adicionados com `git add`. Um arquivo que você **acabou de criar** fica na pasta, sem aviso nenhum.
 
 ```bash
-git init stash-lab && cd stash-lab
-echo "v1" > app.txt && git add . && git commit -m "v1"
+echo "mudança pela metade" >> app.txt   # arquivo rastreado, modificado
+echo "novo" > filtro.ts                 # arquivo novo (untracked)
 
-echo "mudança pela metade" >> app.txt
-echo "novo" > novo.txt
-git status                        # app.txt modificado, novo.txt untracked
+git stash push -m "sem -u"
+git status          # filtro.ts continua aí: o stash não levou
 
-git stash push -u -m "experimento"
-git status                        # limpo!
-
-git stash pop
-git status                        # tudo de volta, inclusive novo.txt
+git stash pop       # desfaz o teste
+git stash push -u -m "com -u"
+git status          # limpo de verdade
 ```
 
-O segredo está no `-u` (de *untracked*, "não rastreado"): ele faz o stash levar também os arquivos novos. Sem ele, o `novo.txt` continuaria na pasta, e iria junto com você pra outra branch, misturando o trabalho pela metade com a correção urgente. Então, na dúvida, use sempre `git stash push -u`.
+O **`-u`** (de *untracked*, "não rastreado") faz o stash levar também os arquivos novos. Sem ele, o `filtro.ts` iria com você pra `main` e poderia entrar no commit da correção. Na dúvida, use sempre `git stash push -u`.
 
-## A pilha de stashes
+## A lista de stashes
 
-Dá pra guardar mais de uma coisa. Os stashes ficam numa pilha, com o mais recente no topo:
+Dá pra guardar mais de uma coisa. Os stashes ficam numa lista, com o mais recente no topo (`stash@{0}`):
 
 ```bash
 git stash list
 # stash@{0}: On feat/filtro: filtro pela metade
 # stash@{1}: On main: teste de cor
 
-git stash show -p stash@{1}   # ver o conteúdo
-git stash apply stash@{1}     # aplica e MANTÉM na pilha
-git stash pop stash@{1}       # aplica e TIRA da pilha
+git stash show -p stash@{1}   # mostra o diff guardado
+git stash apply stash@{1}     # aplica e MANTÉM na lista
+git stash pop stash@{1}       # aplica e TIRA da lista
 git stash drop stash@{1}      # apaga sem aplicar
-git stash clear               # apaga todos ⚠️
 ```
 
-A diferença entre o `apply` e o `pop` é pequena e útil. O `pop` tira da gaveta: aplica e apaga. O `apply` aplica, mas deixa uma cópia lá, o que serve quando você quer aplicar a mesma coisa em duas branches.
+A diferença entre `apply` e `pop`: o `pop` aplica e apaga; o `apply` aplica e deixa uma cópia, útil quando você quer a mesma mudança em duas branches.
 
-E aqui está o limite de que a nota falava no começo. É muito fácil transformar o stash num arquivo morto: você guarda uma coisa, guarda outra, e depois de uma semana ninguém lembra o que é o `stash@{3}`, nem se ele ainda importa. Se é um trabalho que vale a pena guardar por mais do que algumas horas, faça um commit numa branch. E lembre que o `drop` e o `clear` apagam **de vez**.
+> [!warning] Erro comum
+> Usar o stash como arquivo morto. Você guarda uma coisa, depois outra, e uma semana depois ninguém sabe o que é o `stash@{3}` nem se ainda importa. Stash é pra interrupção de **minutos ou horas**. Trabalho que vale guardar por mais tempo vira um commit numa branch. E `drop` e `git stash clear` (apaga todos) não têm volta fácil.
 
 ## Quando o pop dá conflito
 
-Se o código mudou desde que você guardou as coisas, o `pop` pode dar conflito, do mesmo jeito que um merge. Resolva igual a um merge ([[Branches, Merge e Conflitos]]). Só tem um detalhe: quando dá conflito, o `pop` **não tira** o stash da pilha, por segurança. Depois de resolver, apague você mesmo, com `git stash drop`.
-
-E se faz muito tempo que você guardou, e o código andou demais, existe um caminho mais tranquilo: transformar o stash numa branch nova.
+Se o código mudou desde que você guardou, o `pop` pode conflitar, como um merge. Resolva do mesmo jeito ([[Branches, Merge e Conflitos]]): edite os arquivos marcados e rode `git add`. O detalhe: com conflito, o `pop` **não tira** o stash da lista, por segurança. Depois de resolver e conferir, apague você mesmo:
 
 ```bash
-git stash branch feat/retomada stash@{0}  # cria uma branch no ponto de origem e aplica lá
+git stash pop
+# CONFLICT (content): Merge conflict in src/tarefas.ts
+# The stash entry is kept in case you need it again.
+# ...resolve o conflito...
+git add src/tarefas.ts
+git stash drop        # agora sim, tira da lista
 ```
 
-Ele cria a branch exatamente no commit onde você estava quando guardou, e aplica o stash lá, onde ele não conflita com nada.
+Se o stash é antigo e o código andou demais, há um caminho mais tranquilo: `git stash branch feat/retomada stash@{0}` cria uma branch nova no commit onde você estava quando guardou e aplica o stash lá, sem conflito.
 
-Pra fechar, dois truques. Dá pra guardar só **uma parte** das mudanças:
+> [!info]- Aprofundamento: guardar só uma parte
+> `git stash push -m "só o css" src/estilo.css` guarda só aquele arquivo. `git stash push -p` pergunta trecho por trecho o que guardar. E, pra interrupções longas, as [[Git Worktrees]] abrem outra branch em outra pasta, sem precisar guardar nada.
+
+## Resumo
+
+- `git stash push -u -m "nome"` guarda tudo, inclusive arquivos novos; `git stash pop` traz de volta.
+- Sem `-u`, arquivo novo fica pra trás e vai junto pra outra branch.
+- O `pop` aplica onde você está: confira a branch antes.
+- `pop` tira da lista; `apply` mantém. Com conflito, o `pop` também mantém: resolva e dê `drop`.
+- Stash é pra interrupção curta; trabalho que importa vira commit numa branch.
+
+## Pratique
+
+**Desafio (20 min).** Simule a interrupção urgente em `~/lab/stash-lab`:
 
 ```bash
-git stash push -m "só o css" src/estilo.css   # só este arquivo
-git stash push -p                              # escolhe trecho por trecho
+git init -b main ~/lab/stash-lab && cd ~/lab/stash-lab
+echo "v1" > app.txt && git add . && git commit -m "feat: versão inicial"
+git switch -c feat/x
+echo "metade" >> app.txt && echo "novo" > novo.txt   # trabalho pela metade
 ```
 
-E pra interrupções longas, existe uma alternativa melhor que o stash: as [[Git Worktrees]], que abrem outra branch em outra pasta, sem você precisar guardar nada.
+Guarde tudo com um nome, vá pra `main`, faça um commit "fix: hotfix" mudando outro arquivo, volte e recupere o trabalho. Depois, crie dois stashes diferentes, inspecione o mais antigo com `show -p`, aplique só ele e apague o outro.
 
-## O essencial
+> [!todo] Pronto quando
+> - na `main`, `git status` está limpo e o `novo.txt` não existe lá;
+> - de volta na `feat/x`, o `app.txt` tem a linha "metade" e o `novo.txt` voltou;
+> - no fim, `git stash list` não mostra nada.
 
-1. `git stash push -m "nome"` guarda as mudanças e limpa a pasta; `git stash pop` traz de volta.
-2. Arquivos novos não vão por padrão: use `-u`.
-3. O `pop` aplica onde você está: confira a branch antes.
-4. `pop` tira da pilha; `apply` mantém uma cópia.
-5. Stash é pra interrupção curta. Trabalho que importa vira commit numa branch.
+> [!tip]- Dica
+> O `novo.txt` é o teste: sem `-u`, ele aparece na `main`. Pra "aplicar só o mais antigo e apagar o outro", olhe os números no `git stash list` antes de cada comando, porque eles mudam quando um stash sai da lista.
 
-## Agora é com você
+> [!success]- Solução
+> ```bash
+> git stash push -u -m "feat x pela metade"
+> git switch main
+> echo "corrigido" > hotfix.txt && git add . && git commit -m "fix: hotfix"
+> git status                      # limpo, sem novo.txt
+> git switch feat/x
+> git stash pop                   # app.txt e novo.txt de volta
+>
+> git stash push -u -m "primeiro" # stash@{0}
+> echo "outra" >> app.txt
+> git stash push -m "segundo"     # agora: {0} segundo, {1} primeiro
+> git stash show -p stash@{1}     # o mais antigo
+> git stash pop stash@{1}         # aplica e tira; "segundo" vira stash@{0}
+> git stash drop stash@{0}        # apaga o outro
+> git stash list                  # vazio
+> ```
+> O erro mais comum é esquecer que os números andam: depois do `pop stash@{1}`, o "segundo" continua `stash@{0}`, mas se você tivesse tirado o `{0}` primeiro, o antigo `{1}` viraria `{0}`.
 
-Simule a interrupção urgente. Num repositório, crie a branch `feat/x` e faça algumas mudanças sem commitar, incluindo um arquivo novo. Guarde tudo com um nome (e lembre do `-u`). Vá pra `main`, faça um commit de "hotfix", e volte. Recupere com `pop`, e confirme que nada se perdeu, inclusive o arquivo novo. Depois, faça dois stashes, liste, inspecione o mais antigo com `show -p`, aplique ele, e apague o outro. Você terminou quando o trabalho tiver voltado inteiro e o `git stash list` estiver vazio no fim.
-
-Daqui, siga pro [[Desfazendo Mudanças (Reset e Revert)]] e pras [[Git Worktrees]].
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Pra que serve o `git stash`?
-> Guardar temporariamente mudanças não commitadas e deixar a pasta limpa, pra trocar de branch ou fazer outra coisa, e recuperar depois.
+> Guardar temporariamente mudanças não commitadas e deixar a pasta limpa, pra trocar de branch ou atender outra coisa, e recuperar depois com `pop`.
 
-> [!question]- Qual a diferença entre `stash pop` e `stash apply`?
-> `pop` aplica e remove o stash da pilha; `apply` aplica e mantém.
+> [!question]- O `git switch main` funcionou mesmo com mudanças não commitadas. O que aconteceu com elas?
+> Foram junto pra `main`. O Git só recusa a troca quando ela sobrescreveria algo; se os arquivos mexidos são iguais nas duas branches, as mudanças acompanham você.
 
-> [!question]- Por que um arquivo novo não foi pro stash?
-> Porque, por padrão, o stash só guarda arquivos rastreados. Use `git stash push -u`.
-
-> [!question]- O que acontece com o stash se o `pop` der conflito?
-> Ele continua na pilha; depois de resolver o conflito, é preciso apagar com `git stash drop`.
-
-> [!question]- Por que conferir a branch antes do `pop`?
-> Porque ele aplica as mudanças onde você está; na branch errada, o trabalho pela metade vai parar lá.
-
-> [!question]- Quando é melhor um commit (ou worktree) em vez de stash?
-> Quando o trabalho vai ficar parado por mais que alguns minutos/horas: stash é pra interrupções curtas.
+> [!question]- O `pop` deu conflito. O que acontece com o stash e o que fazer?
+> Ele continua na lista, por segurança. Resolva o conflito, rode `git add` nos arquivos e apague o stash com `git stash drop`.
 
 > [!question]+ Você criou `novo.ts` (nunca adicionado) e rodou `git stash`. O que aconteceu com ele?
 > - a) Foi pro stash junto com o resto
-> - b) Ficou na pasta: stash ignora arquivo não rastreado por padrão
-> - c) Foi apagado
-> - d) Foi commitado
+> - b) Foi apagado
+> - c) Ficou na pasta, porque o stash ignora arquivo não rastreado por padrão
+> - d) Foi commitado automaticamente
 >
 > > [!check]- Resposta
-> > **b)** Por padrão o stash só guarda arquivos rastreados. Pra incluir os novos, use `git stash -u`.
+> > **c)** Por padrão o stash só guarda arquivos rastreados. A a) é o que quase todo mundo espera na primeira vez. Pra incluir os novos, use `git stash push -u`.
 
----
+> [!question]+ Qual a diferença entre `git stash apply` e `git stash pop`?
+> - a) `apply` aplica e mantém na lista; `pop` aplica e remove
+> - b) `apply` só funciona com o stash mais recente
+> - c) `pop` aplica e mantém; `apply` aplica e remove
+> - d) Nenhuma, são sinônimos
+>
+> > [!check]- Resposta
+> > **a)** O `pop` "tira da gaveta"; o `apply` aplica e deixa uma cópia. A c) é a inversão comum. E os dois aceitam qualquer stash da lista, como `stash@{1}`.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
-| `git stash push -m "nome"` | Guardar |
-| `git stash push -u` | Guardar incluindo arquivos novos |
-| `git stash list` | Listar |
-| `git stash show -p stash@{n}` | Ver o conteúdo |
-| `git stash pop` | Aplicar e remover |
-| `git stash apply stash@{n}` | Aplicar e manter |
-| `git stash drop stash@{n}` | Apagar um |
-| `git stash branch nome` | Virar uma branch |
+| `git stash push -m "nome"` | Guarda as mudanças rastreadas |
+| `git stash push -u -m "nome"` | Guarda incluindo arquivos novos |
+| `git stash list` | Lista os stashes |
+| `git stash show -p stash@{n}` | Mostra o diff guardado |
+| `git stash pop [stash@{n}]` | Aplica e remove |
+| `git stash apply stash@{n}` | Aplica e mantém |
+| `git stash drop stash@{n}` | Apaga um |
+| `git stash branch <nome>` | Cria uma branch a partir do stash |
 
-**Pra ler:** o capítulo [Stashing and Cleaning do Pro Git](https://git-scm.com/book/pt-br/v2/Ferramentas-do-Git-Stashing-and-Cleaning) cobre o stash e o `git clean` com exemplos. E a [documentação do git stash](https://git-scm.com/docs/git-stash) lista todas as opções, pra quando você precisar de algo específico.
+- [Documentação do git stash](https://git-scm.com/docs/git-stash): todas as opções, pra quando precisar de algo específico.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Branches, Merge e Conflitos]] · **Depois:** [[Desfazendo Mudanças (Reset e Revert)]] · **Relacionados:** [[Git Básico]], [[Rebase e Cherry Pick]], [[Git Worktrees]]

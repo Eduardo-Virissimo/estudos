@@ -3,6 +3,10 @@
 export type Nivel = "escrito" | "praticado" | "projeto";
 export const NIVEIS: readonly Nivel[] = ["escrito", "praticado", "projeto"];
 
+/** Quanto o tópico pesa pra primeira vaga (propriedade `importancia` da nota). */
+export type Importancia = "alta" | "media" | "baixa";
+export const IMPORTANCIAS: readonly Importancia[] = ["alta", "media", "baixa"];
+
 /** Um tópico de uma trilha (uma linha `- [ ] [[Nota]] — descrição`). */
 export interface Topico {
   label: string;
@@ -15,6 +19,8 @@ export interface Topico {
   raw: string;
   /** Caminho da nota resolvida, ou null se a nota ainda não existe. */
   caminho: string | null;
+  /** Importância escrita na linha da trilha (`— alta · descrição`), ou null. */
+  importancia: Importancia | null;
 }
 
 /** Uma seção de uma trilha (`# 1️⃣ Ferramentas`). No jogo: uma "região" do mapa. */
@@ -48,6 +54,8 @@ export interface NotaEstudo {
   tempo: string | null;
   /** O "🔁 Pra rever" da nota (ex.: "15 min"): o tempo de quem já estudou e só quer revisar. */
   tempoRever: string | null;
+  /** Importância da nota (propriedade `importancia`, ou o `foco` antigo convertido). */
+  importancia: Importancia | null;
 }
 
 export interface Pergunta {

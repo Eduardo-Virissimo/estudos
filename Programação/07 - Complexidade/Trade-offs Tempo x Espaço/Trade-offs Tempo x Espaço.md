@@ -1,31 +1,39 @@
 ---
+tipo: nota
+importancia: media
+tempo: 50 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Big O]]"
+proximo: "[[Clean Code]]"
+relacionados:
+  - "[[Map e Set no JavaScript]]"
+  - "[[Programação Dinâmica]]"
+  - "[[Cache]]"
+  - "[[Índices]]"
+projeto:
+tags:
+  - programacao/complexidade
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Trade-offs Tempo x Espaço
 
-**Quanto focar: 📌 importante.** É o raciocínio por trás de cache e índice. Entenda bem; aparece em entrevista e em decisão de projeto.
+> [!abstract] Por que isso importa
+> Em revisão de código, sempre aparece alguém sugerindo "troca esse `find` por um `Map`" ou "põe um cache nessa consulta". Às vezes a sugestão salva a página; às vezes só deixa o código mais difícil sem ganho nenhum. Em entrevista, quando perguntam "dá pra fazer melhor?", a resposta quase sempre é gastar memória pra ganhar velocidade. Esta nota ensina a reconhecer essa troca e a decidir quando ela vale.
 
-**⏱️ Quanto tempo: cerca de 1h45.** Uns 15 min de leitura, 5 min no Me teste e 1h30 no desafio.
+**Ao final, você consegue:**
+- trocar uma busca repetida em lista por um `Map` ou `Set` e dizer o custo de tempo e de memória antes e depois;
+- usar soma de prefixos pra responder muitas perguntas de "total entre i e j" em O(1) cada;
+- decidir, com três perguntas, se uma otimização compensa ou se a versão simples ganha.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## O mesmo problema, três trocas diferentes
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Um professor corrige a prova da turma toda e, pra cada aluno, precisa conferir se ele está na lista de quem tem direito a tempo extra. Ele pode, pra cada prova, abrir a lista e procurar o nome: lento, mas não ocupa nada na mesa. Ou pode, antes de começar, fazer um papelzinho com os nomes em ordem alfabética, ou melhor ainda, marcar com um adesivo a pasta de cada aluno com tempo extra. Gasta um tempo antes e um pouco de espaço na mesa, e depois cada conferência é instantânea.
-
-Essa troca, **usar mais memória pra ganhar velocidade** (ou o contrário), é provavelmente a decisão de engenharia mais comum que existe. Você já a fez várias vezes neste estágio: o Two Sum com `Map` em vez de dois laços, o `Set` em vez do `includes`, a [[Programação Dinâmica]] guardando respostas em vez de recalcular. Esta nota dá nome à troca e, mais importante, ensina a decidir **quando** ela vale a pena, porque nem sempre vale.
-
-Ajuda ter passado por [[Big O]].
-
-## O exemplo que resume tudo
-
-Achar se uma lista tem algum número repetido. Três soluções, três trocas diferentes:
+Na nota de [[Big O]], você viu o `temRepetido` com dois laços e com `Set`. Existe uma terceira versão no meio do caminho, e as três juntas mostram a ideia inteira desta nota:
 
 ```ts
-// 1. Comparar todos com todos: O(n²) de tempo, O(1) de espaço
+// 1. Comparar todos com todos: O(n²) de tempo, O(1) de espaço extra
 function repetidoForcaBruta(a: number[]): boolean {
   for (let i = 0; i < a.length; i++)
     for (let j = i + 1; j < a.length; j++)
@@ -33,9 +41,9 @@ function repetidoForcaBruta(a: number[]): boolean {
   return false;
 }
 
-// 2. Ordenar e olhar vizinhos: O(n log n) de tempo, O(1) extra se ordenar no lugar
+// 2. Ordenar e olhar os vizinhos: O(n log n) de tempo
 function repetidoOrdenando(a: number[]): boolean {
-  const ordenado = a.toSorted((x, y) => x - y); // toSorted copia: O(n) de espaço; sort() seria no lugar
+  const ordenado = a.toSorted((x, y) => x - y); // copia a lista: O(n) de espaço
   for (let i = 1; i < ordenado.length; i++)
     if (ordenado[i] === ordenado[i - 1]) return true;
   return false;
@@ -52,99 +60,172 @@ function repetidoComSet(a: number[]): boolean {
 }
 ```
 
-Nenhuma é "a certa". Com 1 milhão de números, a primeira não termina a tempo, e a terceira é a mais rápida, mas guarda até 1 milhão de números a mais na memória. Se a memória estiver curta, a segunda é o meio-termo. Se a lista tiver 30 itens, qualquer uma serve, e a mais simples de ler ganha.
+Nenhuma é "a certa". Com 1 milhão de números, a primeira não termina a tempo e a terceira é a mais rápida, mas guarda até 1 milhão de números a mais na memória. Com 30 itens, qualquer uma serve, e a mais fácil de ler ganha.
 
-## Os quatro jeitos clássicos de trocar memória por tempo
+> [!warning] Erro comum
+> Trocar o `toSorted` por `sort()` pra economizar a cópia sem pensar em quem chamou. O `sort()` ordena **o próprio array**, então a lista de quem chamou a função sai embaralhada de outro jeito. Se ninguém mais usa a lista, tudo bem; se usa, é um bug difícil de achar.
 
-Quase toda troca deste tipo cai em um destes padrões, e reconhecê-los é metade do trabalho.
+## Quatro jeitos de trocar memória por tempo
 
-**Lembrar o que já viu.** Um [[Set]] ou um `Map` que guarda os itens processados pra responder "já vi isso?" em O(1). É o Two Sum, o `Set` de visitados das buscas em grafo, a detecção de repetidos.
+Quase toda troca desse tipo cai num destes padrões. Reconhecer o padrão é metade do trabalho.
 
-**Guardar respostas já calculadas.** Se a mesma pergunta vai ser feita de novo, guarde a resposta. Isso é [[Memoization]] e [[Programação Dinâmica]] dentro de um algoritmo, e é um **cache** num sistema inteiro: o navegador guardando imagens, o servidor guardando o resultado de uma consulta pesada ao banco.
+**Lembrar o que já viu.** Um `Set` ou `Map` guarda o que já foi processado pra responder "já vi isso?" em O(1). É o `repetidoComSet`, o Two Sum, o conjunto de visitados numa busca em grafo ([[Map e Set no JavaScript]]).
 
-**Pré-calcular.** Faça um trabalho uma vez, antes, pra que muitas perguntas depois fiquem baratas. O exemplo mais bonito é a **soma de prefixos**: pra responder "qual a soma do índice 3 ao 7?" muitas vezes, calcule uma vez um array em que cada posição guarda a soma de tudo até ali.
+**Guardar respostas já calculadas.** Se a mesma pergunta volta, guarde a resposta. Dentro de um algoritmo, isso é [[Memoization]] e [[Programação Dinâmica]]. Num sistema inteiro, é um [[Cache]]: o servidor guarda o resultado de uma consulta pesada ao banco e devolve o guardado nas próximas.
+
+**Pré-calcular.** Faça um trabalho uma vez, antes, pra que muitas perguntas depois fiquem baratas. O exemplo clássico é a **soma de prefixos**. Imagine um dashboard que pergunta o tempo todo "quanto vendemos do dia 3 ao dia 7?":
 
 ```ts
-const vendas = [5, 3, 8, 2, 7, 4];
-const prefixo = [0];                        // prefixo[i] = soma dos i primeiros
-for (const v of vendas) prefixo.push(prefixo.at(-1)! + v);
+const vendas = [5, 3, 8, 2, 7, 4];           // vendas por dia
+const prefixo = [0];                          // prefixo[i] = soma dos i primeiros dias
+for (const v of vendas) prefixo.push(prefixo[prefixo.length - 1] + v);
 // prefixo = [0, 5, 8, 16, 18, 25, 29]
 
-const somaEntre = (i: number, j: number) => prefixo[j + 1] - prefixo[i]; // O(1)!
+// Soma do dia i ao dia j (índices a partir de 0): uma subtração, O(1)
+const somaEntre = (i: number, j: number) => prefixo[j + 1] - prefixo[i];
 somaEntre(1, 3); // 3 + 8 + 2 = 13
 ```
 
-O(n) de memória e de preparo, e depois cada pergunta é O(1) em vez de O(n). Com mil perguntas, a troca compensa de longe.
+Você paga O(n) de memória e de preparo uma vez. Depois, cada pergunta custa O(1) em vez de percorrer o trecho, que é O(n). Com mil perguntas, a troca compensa de longe.
 
-**Indexar.** Organize os dados por uma chave pra achar direto. Um `Map` de id pra usuário, em vez de procurar na lista. Nos bancos de dados, é literalmente isso que um **índice** faz: ocupa espaço em disco e deixa as escritas um pouco mais lentas, e em troca a busca sai de O(n) pra O(log n). Você vai criar índices no Estágio 4, e a decisão é exatamente esta nota.
+**Indexar.** Organize os dados por uma chave pra achar direto, em vez de procurar:
 
-E o caminho inverso também existe: **economizar memória gastando tempo**. Recalcular em vez de guardar, processar um arquivo gigante linha por linha (*streaming*) em vez de carregar tudo, ordenar no lugar em vez de copiar ([[Heap Sort]] em vez de [[Merge Sort]]). Quando a memória é o gargalo (celular, servidor pequeno, arquivo de 50 GB), esse é o lado certo da troca.
+```ts
+type Usuario = { id: number; nome: string };
+const usuarios: Usuario[] = [{ id: 7, nome: "Ana" }, { id: 9, nome: "Bia" }];
 
-## Como decidir
+// Sem índice: cada busca percorre a lista, O(n)
+usuarios.find((u) => u.id === 9);
+
+// Com índice: monta o Map uma vez (O(n)) e cada busca é O(1)
+const porId = new Map(usuarios.map((u) => [u.id, u]));
+porId.get(9); // { id: 9, nome: "Bia" }
+```
+
+Num banco de dados, é isso que um [[Índices|índice]] faz: ocupa espaço em disco e deixa as escritas um pouco mais lentas, e em troca a busca deixa de ler a tabela inteira.
+
+## O caminho inverso: gastar tempo pra economizar memória
+
+Às vezes a memória é o que falta: um arquivo de log de 50 GB não cabe na RAM de um servidor pequeno. Aí você troca no sentido contrário. Em vez de carregar tudo com `readFile`, processa uma linha de cada vez (**streaming**):
+
+```ts
+import { createReadStream } from "node:fs";
+import { createInterface } from "node:readline";
+
+// Lê o arquivo aos poucos: a memória usada não depende do tamanho dele
+const linhas = createInterface({ input: createReadStream("acessos.log"), crlfDelay: Infinity });
+
+let erros = 0;
+for await (const linha of linhas) {
+  if (linha.includes(" 500 ")) erros++;   // conta respostas com status 500
+}
+console.log(`${erros} erros 500`);
+```
+
+O que o exemplo mostrou: o programa nunca guarda o arquivo inteiro, só a linha da vez. Outros exemplos do mesmo lado da troca são recalcular em vez de guardar e ordenar no lugar em vez de copiar, como o [[Heap Sort]] faz e o [[Merge Sort]] não.
+
+## Como decidir se a troca vale
 
 Três perguntas resolvem a maioria dos casos:
 
-1. **Quantas vezes?** Pré-calcular, indexar e cachear só compensam se a pergunta se repete. Uma busca só, numa lista, não justifica montar um `Map`.
-2. **De que tamanho?** Com n pequeno, a diferença entre O(n²) e O(n) é invisível, e o código mais simples ganha. A troca só importa quando a entrada é grande ou vai crescer.
-3. **Qual recurso está faltando?** Se o usuário espera a página carregar, o tempo é o que falta. Se o servidor está caindo por falta de memória, é a memória. Otimize o que dói.
+1. **Quantas vezes?** Pré-calcular, indexar e cachear só compensam se a pergunta se repete. Pra uma busca só, montar um `Map` custa O(n), o mesmo que procurar direto.
+2. **De que tamanho?** Com n pequeno, a diferença entre O(n²) e O(n) é invisível, e o código mais simples ganha. A troca importa quando a entrada é grande ou vai crescer.
+3. **Qual recurso está faltando?** Se o usuário espera a página carregar, falta tempo. Se o servidor cai por falta de memória, falta memória. Otimize o que dói.
 
-E um custo que não aparece no Big O, mas aparece no trabalho: **complexidade do código**. Um cache resolve lentidão e cria um problema novo, o de manter a informação guardada atualizada (o famoso "o dado está velho no cache"). Toda estrutura a mais é algo a mais pra manter certo. Às vezes a troca certa é não trocar nada.
+E existe um custo que o Big O não mostra: **complexidade do código**. Um cache resolve lentidão e cria um problema novo, o de manter o dado guardado atualizado. Se o preço de um produto muda no banco e o cache não fica sabendo, o site mostra o preço velho. Toda estrutura a mais é algo a mais pra manter certo, e às vezes a troca certa é não trocar nada.
 
-## O essencial
+> [!warning] Erro comum
+> Otimizar sem medir. Antes de pôr um cache ou um índice, confirme que aquele trecho é o lento de verdade, com `performance.now()` ou com o tempo da requisição no log. É comum otimizar uma função que leva 2 ms enquanto a consulta ao banco do lado leva 800 ms.
 
-1. Muitas vezes dá pra ganhar velocidade usando mais memória, ou o contrário; nenhuma das duas é sempre a certa.
-2. Os padrões: lembrar o que já viu (Set/Map), guardar respostas (memo, cache), pré-calcular (soma de prefixos), indexar.
-3. Só compensa se a pergunta se repete e a entrada é grande.
-4. Otimize o recurso que está faltando de verdade: tempo ou memória.
-5. Cada estrutura extra é código a mais pra manter certo; às vezes o simples ganha.
+## Resumo
 
-## Agora é com você
+- Quase sempre dá pra ganhar velocidade gastando memória, ou o contrário; nenhum lado é sempre o certo.
+- Os padrões: lembrar o que já viu (`Set`/`Map`), guardar respostas (memo, cache), pré-calcular (soma de prefixos) e indexar.
+- A troca só compensa quando a pergunta se repete e a entrada é grande.
+- Otimize o recurso que está faltando de verdade, e meça antes.
+- Toda estrutura extra é código a mais pra manter certo; às vezes o simples ganha.
 
-Este é o fechamento do Estágio 2, então o desafio é revisar. Escolha cinco exercícios do seu caderno em 📦 `estruturas-do-zero/exercicios/` ([[Estruturas de Dados do Zero]]) e, pra cada um, escreva no README uma segunda solução que faça a troca **ao contrário** da que você fez (se usou `Map`, faça sem memória extra; se fez sem, faça com), com o Big-O de tempo e espaço das duas. Depois resolva o [Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable/) com soma de prefixos e o [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/), que é um pré-cálculo esperto. Quando a tabela do README tiver 30 linhas e você conseguir defender cada escolha, o critério do estágio está cumprido: siga pro Estágio 3 no [[Roadmap]].
+## Pratique
 
----
+**Desafio (35 min).** O dashboard de vendas do seu time está lento. Ele tem as vendas diárias dos últimos dez anos e, a cada tela aberta, responde milhares de perguntas "total do dia i ao dia j". Em `~/lab/prefixos/vendas.ts`, gere 3.650 valores aleatórios de venda e 100 mil pares `[i, j]` aleatórios com `i <= j`. Responda todas as perguntas de dois jeitos: somando o trecho com um laço a cada pergunta e com soma de prefixos. Meça os dois com `performance.now()`, confira que as respostas são iguais e escreva num comentário qual você usaria se fosse uma pergunta só.
 
-## 🧠 Me teste
+> [!todo] Pronto quando
+> - os dois jeitos dão exatamente os mesmos totais pras 100 mil perguntas;
+> - a versão com prefixos é várias vezes mais rápida, e você sabe dizer o Big O de cada uma;
+> - o comentário justifica a escolha pra uma pergunta só.
+
+> [!tip]- Dica
+> Gere um par com `i` e `j` aleatórios entre 0 e 3649 e troque os dois se `i > j`. Use vendas inteiras, com `Math.floor`, pra comparar os totais com `===` sem problema de arredondamento.
+
+> [!success]- Solução
+> ```ts
+> // vendas.ts — rode com: npx tsx vendas.ts
+> const aleatorio = (max: number) => Math.floor(Math.random() * max);
+>
+> const vendas = Array.from({ length: 3650 }, () => aleatorio(1000));
+> const perguntas = Array.from({ length: 100_000 }, () => {
+>   const a = aleatorio(3650), b = aleatorio(3650);
+>   return a <= b ? [a, b] : [b, a];
+> });
+>
+> // 1. Laço a cada pergunta: O(n) por pergunta, O(n × q) no total
+> let inicio = performance.now();
+> const comLaco = perguntas.map(([i, j]) => {
+>   let soma = 0;
+>   for (let k = i; k <= j; k++) soma += vendas[k];
+>   return soma;
+> });
+> const msLaco = performance.now() - inicio;
+>
+> // 2. Soma de prefixos: O(n) de preparo, O(1) por pergunta
+> inicio = performance.now();
+> const prefixo = [0];
+> for (const v of vendas) prefixo.push(prefixo[prefixo.length - 1] + v);
+> const comPrefixo = perguntas.map(([i, j]) => prefixo[j + 1] - prefixo[i]);
+> const msPrefixo = performance.now() - inicio;
+>
+> const iguais = comLaco.every((v, k) => v === comPrefixo[k]);
+> console.table({ laco: { ms: msLaco.toFixed(1) }, prefixo: { ms: msPrefixo.toFixed(1) } });
+> console.log("respostas iguais:", iguais);
+>
+> // Uma pergunta só: o laço. Montar o prefixo já custa O(n), o mesmo que somar o trecho.
+> ```
+> O ganho vem de pagar o preparo uma vez e dividir por 100 mil perguntas. O erro mais comum é errar o índice: `prefixo` tem um item a mais que `vendas`, então a soma de `i` a `j` é `prefixo[j + 1] - prefixo[i]`, e não `prefixo[j] - prefixo[i]`.
+
+No [[Estruturas de Dados do Zero]], escolha cinco exercícios já resolvidos e escreva no README uma segunda solução com a troca ao contrário (se usou `Map`, faça sem memória extra; se fez sem, faça com), com o Big O de tempo e de espaço das duas.
+
+## Me teste
 
 > [!question]- Dê dois exemplos de trocar memória por tempo.
-> Usar um Set pra responder "já vi?" em O(1) em vez de procurar na lista; guardar respostas já calculadas (memo ou cache); pré-calcular somas de prefixo; criar um índice.
+> Usar um `Set` pra responder "já vi?" em O(1) em vez de procurar na lista; guardar respostas já calculadas (memoization ou cache); pré-calcular uma soma de prefixos; criar um índice.
 
 > [!question]- O que é soma de prefixos e quando ela compensa?
-> Um array em que cada posição guarda a soma de todos os elementos até ali; permite responder a soma de qualquer trecho em O(1). Compensa quando há muitas perguntas de soma sobre os mesmos dados.
+> Um array em que cada posição guarda a soma de todos os elementos até ali. Com ele, a soma de qualquer trecho sai com uma subtração, em O(1). Compensa quando há muitas perguntas de soma sobre os mesmos dados.
 
 > [!question]- Quando faz sentido gastar mais tempo pra economizar memória?
-> Quando a memória é o recurso escasso: arquivos maiores que a memória (processar por streaming), dispositivos pequenos, servidores no limite.
+> Quando a memória é o recurso escasso: arquivo maior que a RAM (processar por streaming, linha a linha), servidor pequeno ou no limite.
 
-> [!question]- Quais as três perguntas pra decidir uma troca entre tempo e espaço?
-> Quantas vezes a operação se repete, qual o tamanho da entrada, e qual recurso está faltando de verdade.
+> [!question]- Que problema novo um cache traz?
+> O dado guardado pode ficar velho. Se a informação muda na fonte e o cache não é atualizado, o sistema responde rápido, mas errado.
 
-> [!question]+ Você precisa responder uma única vez se o id 4217 está numa lista de 50 ids. Qual a melhor escolha?
-> - a) Converter a lista num Set e usar `has`, porque é O(1)
+> [!question]+ Você precisa responder **uma única vez** se o id 4217 está numa lista de 50 ids. Qual a melhor escolha?
+> - a) Converter a lista num `Set` e usar `has`, porque é O(1)
 > - b) Ordenar a lista e fazer busca binária, porque é O(log n)
 > - c) Criar uma soma de prefixos
 > - d) Usar `includes` direto: com uma pergunta só e 50 itens, montar outra estrutura não compensa
 >
 > > [!check]- Resposta
-> > **d)** Montar o Set custa O(n), o mesmo que o `includes`, e ordenar custa O(n log n), mais que procurar. As estruturas extras só se pagam quando a pergunta se repete muitas vezes. Quem respondeu a) olhou só o custo do `has`, sem o custo de montar.
+> > **d)** Montar o `Set` custa O(n), o mesmo que o `includes`, e ordenar custa O(n log n), mais que procurar. Estruturas extras só se pagam quando a pergunta se repete. Quem marcou a a) olhou o custo do `has` e esqueceu o custo de montar o `Set`.
 
----
+> [!question]+ Um endpoint busca o nome do cliente de cada um dos 10 mil pedidos com `clientes.find(...)`, e há 5 mil clientes. Qual a melhor correção?
+> - a) Montar um `Map` de id pra cliente uma vez antes do laço e usar `get` dentro dele
+> - b) Trocar o `find` por `filter`
+> - c) Rodar o laço com `Promise.all`
+> - d) Ordenar os pedidos antes do laço
+>
+> > [!check]- Resposta
+> > **a)** Com `find`, são até 10 mil × 5 mil comparações. Com o `Map`, são 5 mil passos pra montar e 10 mil buscas O(1). A b) continua percorrendo a lista inteira, e pior: o `filter` nem para quando acha. A c) não ajuda, porque o trabalho não é assíncrono.
 
-## Pra consultar depois
+## Conexões
 
-| Padrão | Gasta | Ganha |
-|---|---|---|
-| Set/Map de vistos | O(n) memória | "já vi?" em O(1) |
-| Memo / cache | memória por resposta | não recalcular |
-| Soma de prefixos | O(n) memória + preparo | soma de trecho em O(1) |
-| Índice (banco) | disco + escrita mais lenta | busca O(log n) |
-| Streaming | tempo (processa aos poucos) | memória constante |
-
-**Pra ler:** o capítulo sobre complexidade de espaço do [Hello Algo](https://www.hello-algo.com/en/chapter_computational_complexity/space_complexity/) fecha a parte de complexidade com exemplos de cada classe de memória e uma discussão da troca entre tempo e espaço.
-
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Big O]] · **Depois:** [[Clean Code]] · **Relacionados:** [[Map e Set no JavaScript]], [[Programação Dinâmica]], [[Cache]], [[Índices]]

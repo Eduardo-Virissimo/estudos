@@ -1,46 +1,55 @@
 ---
-nivel: escrito
-foco: importante
+tipo: nota
+importancia: media
+tempo: 1h15
+revisao: 15 min
+pre-requisitos:
+  - "[[Arrays]]"
+proximo: "[[Pilhas]]"
+relacionados:
+  - "[[Filas]]"
+  - "[[Deque]]"
+  - "[[Hash Table]]"
+  - "[[Árvore Binária]]"
 projeto:
   - "[[Estruturas de Dados do Zero]]"
+tags:
+  - programacao/estruturas-de-dados
+nivel: escrito
 revisado:
 ---
 
 # Listas Ligadas
 
-**Quanto focar: 📌 importante.** Quase não aparecem no código do dia a dia, mas são clássicas em entrevista e ensinam ponteiros. Entenda bem e implemente uma vez.
+> [!abstract] Por que isso importa
+> No código do dia a dia você quase nunca vai escrever uma lista ligada: o array do JavaScript resolve. Mas "inverta uma lista ligada" é um dos exercícios mais pedidos em entrevista, e o jeito de pensar com **referências** (quem aponta pra quem) volta em árvores, grafos e em caches como o LRU. Quem domina isto não trava quando o entrevistador pede pra desenhar setas no quadro.
 
-**⏱️ Quanto tempo: cerca de 1h45.** Uns 20 min de leitura, 5 min nos exercícios, 5 min no Me teste e 1h15 no desafio.
-
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Estruturas de Dados do Zero]], projeto do Estágio 2.
-
-Lembra da fileira de armários de [[Arrays]], em que pôr um armário novo no começo obrigava todo mundo a se mudar? Agora pense num trem. Cada vagão só sabe uma coisa: qual vagão vem engatado atrás dele. Pra colocar um vagão novo na frente, você não mexe em nenhum outro: engata o novo na locomotiva e engata o antigo primeiro vagão atrás dele. Duas ligações trocadas, pronto, não importa se o trem tem 5 vagões ou 5 mil.
-
-Isso é uma **lista ligada**: uma sequência de **nós**, em que cada nó guarda um valor e uma referência pro próximo. Ela troca a principal força do array (ir direto na posição `i`) por outra (inserir e remover sem empurrar ninguém). E o mais importante da nota não é a lista em si, que você raramente vai usar crua no JavaScript. É o **jeito de pensar com ponteiros**, que aparece de novo em árvores, grafos e em metade dos exercícios de entrevista.
+**Ao final, você consegue:**
+- montar uma lista ligada com cabeça e cauda e inserir ou remover no começo em O(1);
+- trocar as referências na ordem certa, sem perder o resto da lista;
+- inverter uma lista ligada em O(n) de tempo e O(1) de memória, explicando cada variável.
 
 ## Um nó, e depois uma corrente de nós
 
-O nó é um objeto com duas coisas:
+Lembra da fileira de armários de [[Arrays]], em que pôr um armário novo no começo obrigava todo mundo a se mudar? Agora pense num trem. Cada vagão só sabe qual vagão vem engatado atrás dele. Pra pôr um vagão novo na frente, você engata o novo na locomotiva e o antigo primeiro vagão atrás dele. Duas ligações trocadas, tenha o trem 5 vagões ou 5 mil.
+
+Isso é uma **lista ligada**: uma sequência de **nós**, em que cada nó guarda um valor e uma referência pro próximo.
 
 ```ts
 class No<T> {
-  constructor(
-    public valor: T,
-    public proximo: No<T> | null = null,
-  ) {}
+  valor: T;
+  proximo: No<T> | null; // o vagão de trás, ou null se este é o último
+
+  constructor(valor: T, proximo: No<T> | null = null) {
+    this.valor = valor;
+    this.proximo = proximo;
+  }
 }
 
 // montando à mão: 1 → 2 → 3
-const tres = new No(3);
-const dois = new No(2, tres);
-const um = new No(1, dois);
-```
+const um = new No(1, new No(2, new No(3)));
 
-A lista inteira é acessada pela **cabeça** (o primeiro nó). O último nó aponta pra `null`, e é assim que você sabe que o trem acabou. Pra percorrer, você segue as setas:
-
-```ts
+// percorrer é seguir as setas até cair no null
 let atual: No<number> | null = um;
 while (atual !== null) {
   console.log(atual.valor);
@@ -48,11 +57,13 @@ while (atual !== null) {
 }
 ```
 
-Esse laço é o coração de tudo que se faz com listas ligadas, e vale escrever algumas vezes até sair sozinho. Repare no custo: pra chegar no terceiro elemento, você passa pelo primeiro e pelo segundo. Não existe `lista[2]` direto. **Acessar a posição i custa O(n)**, e esse é o preço que a lista paga.
+A lista inteira é acessada pela **cabeça** (o primeiro nó), e o último aponta pra `null`. Esse laço do `while` é o coração de tudo que se faz com listas ligadas.
+
+Repare no preço: pra chegar no terceiro elemento, você passa pelo primeiro e pelo segundo. Não existe `lista[2]`. **Acessar a posição i custa O(n)**. É a troca que a lista faz com o array: perde o acesso direto, ganha inserir e remover sem empurrar ninguém.
 
 ## A classe, com cabeça e cauda
 
-Na prática você embrulha os nós numa classe que guarda a cabeça, a cauda (o último nó, pra inserir no fim sem percorrer tudo) e o tamanho:
+Na prática, você embrulha os nós numa classe que guarda a cabeça, a **cauda** (o último nó, pra inserir no fim sem percorrer tudo) e o tamanho:
 
 ```ts
 class ListaLigada<T> {
@@ -70,7 +81,7 @@ class ListaLigada<T> {
   inserirNoFim(valor: T): void {
     const novo = new No(valor);
     if (this.cauda === null) {
-      this.cabeca = this.cauda = novo;
+      this.cabeca = this.cauda = novo; // vazia: o novo é cabeça e cauda
     } else {
       this.cauda.proximo = novo;
       this.cauda = novo;
@@ -89,32 +100,37 @@ class ListaLigada<T> {
 }
 ```
 
-As três operações são O(1): nenhuma percorre a lista. E repare que todas têm um `if` pro caso da **lista vazia**. Esse é o lugar onde quase todo bug de lista ligada mora: esquecer de atualizar a `cauda` quando o último nó sai, ou a `cabeca` quando o primeiro entra numa lista vazia. Quando for testar, comece sempre pela lista vazia e pela lista de um elemento só.
+As três operações são O(1): nenhuma percorre a lista. E todas têm um `if` pro caso da **lista vazia**.
+
+> [!warning] Erro comum
+> Quase todo bug de lista ligada mora nas pontas: esquecer de zerar a `cauda` quando o último nó sai, ou de definir a `cauda` quando o primeiro entra numa lista vazia. O sintoma aparece depois: um `inserirNoFim` pendura o nó novo num nó que já saiu da lista, e ele "some". Ao testar, comece sempre pela lista vazia e pela lista de um elemento só.
 
 ## A ordem em que você troca as setas
 
-Inserir no meio, depois do nó `a`, é trocar duas setas. E a ordem importa:
+Inserir no meio, logo depois de um nó `a`, é trocar duas setas. E a ordem importa:
 
 ```ts
-// certo: primeiro o novo aponta pro que vinha depois de a
+// certo: primeiro o novo segura o que vinha depois de a
 novo.proximo = a.proximo;
 a.proximo = novo;
 
 // errado: a já aponta pro novo, e o resto da lista se perdeu
 a.proximo = novo;
-novo.proximo = a.proximo; // novo aponta pra ele mesmo!
+novo.proximo = a.proximo; // é o próprio novo: ele aponta pra si mesmo
 ```
 
-Na versão errada, quando você faz `a.proximo = novo`, a única referência pro resto do trem some, e ninguém mais sabe onde estão os vagões seguintes. A regra é: **antes de soltar uma seta, garanta que alguém está segurando o que ela apontava**. Quando travar, desenhe caixinhas e setas no papel. Todo mundo que é bom em ponteiros faz isso.
+Na versão errada, quando você faz `a.proximo = novo`, a única referência pro resto do trem some. Ninguém mais sabe onde estão os vagões seguintes, e percorrer a lista vira um laço infinito no nó novo.
+
+A regra é: **antes de soltar uma seta, garanta que alguém está segurando o que ela apontava**. Quando travar, desenhe caixinhas e setas no papel. Todo mundo que é bom em ponteiros faz isso, inclusive em entrevista.
 
 ## Inverter a lista, o exercício clássico
 
-Inverter uma lista ligada (1 → 2 → 3 vira 3 → 2 → 1) é talvez o exercício de entrevista mais famoso, e usa exatamente a regra acima. Você anda pela lista com três variáveis: o anterior, o atual e o próximo.
+Inverter (1 → 2 → 3 vira 3 → 2 → 1) usa exatamente a regra acima. Você anda pela lista com três variáveis:
 
 ```ts
 function inverter<T>(cabeca: No<T> | null): No<T> | null {
-  let anterior: No<T> | null = null;
-  let atual = cabeca;
+  let anterior: No<T> | null = null; // o pedaço já invertido
+  let atual = cabeca;                // o nó que vai ser virado
   while (atual !== null) {
     const proximo = atual.proximo; // 1. segura o resto antes de soltar
     atual.proximo = anterior;      // 2. vira a seta pra trás
@@ -125,79 +141,151 @@ function inverter<T>(cabeca: No<T> | null): No<T> | null {
 }
 ```
 
-O(n) de tempo, O(1) de memória: nenhum array, nenhuma cópia. Faça uma vez no papel com três nós, acompanhando as três variáveis em cada volta, e você entende listas ligadas.
+O(n) de tempo e O(1) de memória: nenhum array, nenhuma cópia. Faça uma vez no papel com três nós, anotando as três variáveis em cada volta, e a lista ligada deixa de ser mistério.
 
-## Duplamente ligada, e onde isso existe de verdade
+## Onde a lista ligada existe de verdade
 
-Se cada nó também guardar o **anterior**, você tem uma lista **duplamente ligada**. Ela anda nos dois sentidos e remove um nó em O(1) quando você já tem a referência pra ele (porque sabe quem vem antes, sem procurar). O custo é uma seta a mais pra manter certa em cada operação.
+Se cada nó também guardar o **anterior**, você tem uma lista **duplamente ligada**. Ela anda nos dois sentidos e remove um nó em O(1) quando você já tem a referência pra ele, porque sabe quem vem antes sem procurar. O custo é uma seta a mais pra manter certa em cada operação.
 
-E onde isso aparece fora de exercício? Honestamente, no JavaScript do dia a dia, quase nunca: o array é otimizado e quase sempre ganha. Mas por baixo dos panos as listas ligadas estão em todo lugar: o histórico de "voltar e avançar" de um navegador, a playlist com anterior e próxima, e o **cache LRU** (que joga fora o item usado há mais tempo), que combina uma [[Hash Table]] com uma lista duplamente ligada pra fazer tudo em O(1). Ela também é a base pra entender [[Pilhas]] e [[Filas]] eficientes e, mais adiante, [[Árvore Binária|árvores]], que são basicamente nós com duas setas em vez de uma.
+No JavaScript do dia a dia, o array quase sempre ganha: é compacto e muito otimizado. A lista ligada aparece por baixo de outras coisas: [[Filas]] e [[Deque|deques]] eficientes, o histórico de voltar e avançar, e o **cache LRU** (que descarta o item usado há mais tempo), que junta uma [[Hash Table]] com uma lista duplamente ligada pra fazer tudo em O(1). E uma [[Árvore Binária]] é, no fundo, um nó com duas setas em vez de uma.
 
 | | Array | Lista ligada |
 |---|---|---|
 | Acessar posição i | O(1) | O(n) |
-| Inserir/remover no começo | O(n) | O(1) |
+| Inserir ou remover no começo | O(n) | O(1) |
 | Inserir no fim | O(1) amortizado | O(1) com cauda |
-| Inserir no meio (já tendo o nó) | O(n) | O(1) |
+| Inserir no meio, já tendo o nó | O(n) | O(1) |
 | Memória | compacta | um objeto por item, mais as setas |
 
-## O essencial
+## Resumo
 
-1. Lista ligada = nós com valor e referência pro próximo; o último aponta pra `null`.
-2. Inserir e remover no começo é O(1); acessar a posição i é O(n).
-3. Antes de soltar uma seta, guarde o que ela apontava (`const proximo = atual.proximo`).
-4. Teste sempre a lista vazia e a de um elemento: é lá que moram os bugs de cabeça e cauda.
-5. No JS do dia a dia, prefira array; a lista é a base de filas, caches LRU e árvores.
+- Lista ligada são nós com valor e referência pro próximo: inserir e remover no começo é O(1), acessar a posição i é O(n).
+- Antes de soltar uma seta, guarde o que ela apontava (`const proximo = atual.proximo`).
+- Teste sempre a lista vazia e a de um elemento: é lá que moram os bugs de cabeça e cauda.
+- Inverter é o exercício clássico: três variáveis (`anterior`, `atual`, `proximo`), O(1) de memória.
+- No dia a dia, prefira array; a lista é a base de filas, caches LRU e árvores.
 
-## Agora é com você
+## Pratique
 
-Complete a `ListaLigada<T>` da nota em 📦 `estruturas-do-zero/src/lista-ligada.ts` ([[Estruturas de Dados do Zero]]) com `obter(i)`, `removerValor(valor)` (remove a primeira ocorrência e devolve `true` ou `false`), `inverter()` e `[Symbol.iterator]`, pra que `for (const x of lista)` e `[...lista]` funcionem. O `removerValor` é o difícil: ele precisa tratar remover a cabeça, remover a cauda (e atualizar a `cauda`!) e não achar nada. Escreva um teste pra cada um desses casos antes de escrever o método. Você terminou quando `[...lista]` depois de cada operação mostra exatamente o que você espera, e `tamanho` nunca desmente.
+**Desafio (40 min).** No [[Estruturas de Dados do Zero]], crie `src/lista-ligada.ts` com o `No` e a `ListaLigada<T>` desta nota e complete com `obter(i)`, `removerValor(valor)` (remove a primeira ocorrência e devolve `true` ou `false`), `inverter()` e `[Symbol.iterator]`, pra que `[...lista]` funcione. O `removerValor` é o difícil: escreva os testes em `testes/lista-ligada.test.ts` **antes** do método, cobrindo remover a cabeça, remover a cauda, remover o único elemento e não achar nada. Rode com `npx tsx --test "testes/**/*.test.ts"`.
 
-Daqui, siga pra [[Pilhas]] e [[Filas]], que você vai poder construir em cima desta lista.
+> [!todo] Pronto quando
+> - os testes passam, incluindo remover a cauda e depois `inserirNoFim` (o novo aparece no fim de `[...lista]`);
+> - `[...lista]` depois de `inverter()` mostra a ordem contrária, e inverter uma lista vazia não quebra;
+> - `tamanho` sempre bate com `[...lista].length`.
 
----
+> [!tip]- Dica
+> No `removerValor`, ande com duas variáveis, `anterior` e `atual`. Quando achar, há dois casos pra religar (era a cabeça ou não) e um pra conferir depois: se `atual` era a cauda, a nova cauda é `anterior`.
 
-## 🧠 Me teste
+> [!success]- Solução
+> ```ts
+> // métodos novos dentro da classe ListaLigada<T>
+> obter(i: number): T | undefined {
+>   if (i < 0 || i >= this.tamanho) return undefined;
+>   let atual = this.cabeca!;
+>   for (let k = 0; k < i; k++) atual = atual.proximo!; // anda i setas: O(n)
+>   return atual.valor;
+> }
+>
+> removerValor(valor: T): boolean {
+>   let anterior: No<T> | null = null;
+>   let atual = this.cabeca;
+>   while (atual !== null && atual.valor !== valor) {
+>     anterior = atual;
+>     atual = atual.proximo;
+>   }
+>   if (atual === null) return false;                  // não achou
+>   if (anterior === null) this.cabeca = atual.proximo; // era a cabeça
+>   else anterior.proximo = atual.proximo;              // pula o nó
+>   if (atual === this.cauda) this.cauda = anterior;    // era a cauda
+>   this.tamanho--;
+>   return true;
+> }
+>
+> inverter(): void {
+>   this.cauda = this.cabeca; // a cabeça antiga vai virar a cauda
+>   let anterior: No<T> | null = null;
+>   let atual = this.cabeca;
+>   while (atual !== null) {
+>     const proximo = atual.proximo;
+>     atual.proximo = anterior;
+>     anterior = atual;
+>     atual = proximo;
+>   }
+>   this.cabeca = anterior;
+> }
+>
+> *[Symbol.iterator](): Generator<T> {
+>   for (let atual = this.cabeca; atual !== null; atual = atual.proximo) yield atual.valor;
+> }
+> ```
+> ```ts
+> // testes/lista-ligada.test.ts
+> import { test } from "node:test";
+> import assert from "node:assert/strict";
+> import { ListaLigada } from "../src/lista-ligada.js";
+>
+> const lista = (...xs: number[]) => {
+>   const l = new ListaLigada<number>();
+>   for (const x of xs) l.inserirNoFim(x);
+>   return l;
+> };
+>
+> test("remover a cauda atualiza a cauda", () => {
+>   const l = lista(1, 2, 3);
+>   assert.equal(l.removerValor(3), true);
+>   l.inserirNoFim(4);
+>   assert.deepEqual([...l], [1, 2, 4]);
+> });
+>
+> test("remover o único elemento deixa a lista vazia", () => {
+>   const l = lista(1);
+>   l.removerValor(1);
+>   l.inserirNoFim(9);
+>   assert.deepEqual([...l], [9]);
+>   assert.equal(l.tamanho, 1);
+> });
+>
+> test("remover a cabeça e não achar nada", () => {
+>   const l = lista(1, 2);
+>   assert.equal(l.removerValor(1), true);
+>   assert.equal(l.removerValor(7), false);
+>   assert.deepEqual([...l], [2]);
+> });
+>
+> test("inverter", () => {
+>   const l = lista(1, 2, 3);
+>   l.inverter();
+>   assert.deepEqual([...l], [3, 2, 1]);
+>   l.inserirNoFim(0); // a cauda nova precisa estar certa
+>   assert.deepEqual([...l], [3, 2, 1, 0]);
+> });
+> ```
+> Lembre de exportar a classe (`export class ListaLigada<T>`). O erro mais comum é esquecer a linha `if (atual === this.cauda)`: o teste de remover a cauda e depois inserir no fim pega isso, porque o nó novo seria pendurado no nó removido.
+
+## Me teste
 
 > [!question]- Por que acessar a posição i numa lista ligada é O(n)?
-> Porque os nós não ficam contíguos na memória; a única forma de chegar no i-ésimo é começar na cabeça e seguir as referências `proximo` uma a uma.
+> Porque não há conta de endereço: a única forma de chegar no i-ésimo nó é começar na cabeça e seguir as referências `proximo`, uma a uma.
 
 > [!question]- Pra que serve guardar a `cauda` além da `cabeca`?
-> Pra inserir no fim em O(1). Sem ela, seria preciso percorrer a lista inteira até o último nó a cada inserção.
+> Pra inserir no fim em O(1). Sem ela, cada inserção no fim teria que percorrer a lista inteira até o último nó.
 
 > [!question]- Quais casos de teste pegam a maioria dos bugs de lista ligada?
-> Lista vazia, lista com um elemento só, e operações na cabeça e na cauda (especialmente remover o último nó e esquecer de atualizar a `cauda`).
+> Lista vazia, lista com um elemento só e operações nas pontas, principalmente remover o último nó e esquecer de atualizar a `cauda`.
 
 > [!question]- Explique as três variáveis do algoritmo de inverter a lista.
-> `anterior` (o pedaço já invertido), `atual` (o nó que está sendo virado) e `proximo` (guarda o resto da lista antes de a seta de `atual` ser virada pra trás). No fim, `anterior` é a nova cabeça.
+> `anterior` é o pedaço já invertido, `atual` é o nó sendo virado e `proximo` segura o resto da lista antes de a seta de `atual` ser virada pra trás. No fim, `anterior` é a nova cabeça.
 
 > [!question]+ Pra inserir `novo` logo depois do nó `a`, qual ordem está certa?
 > - a) `a.proximo = novo; novo.proximo = a.proximo;`
 > - b) `novo.proximo = a; a.proximo = novo;`
-> - c) `novo.proximo = a.proximo; a.proximo = novo;`
-> - d) Tanto faz a ordem, o resultado é o mesmo
+> - c) Tanto faz a ordem, o resultado é o mesmo
+> - d) `novo.proximo = a.proximo; a.proximo = novo;`
 >
 > > [!check]- Resposta
-> > **c)** Primeiro o novo segura o resto da lista, depois `a` passa a apontar pro novo. Na a), `a.proximo` já virou `novo` quando você o lê, então `novo` aponta pra si mesmo e o resto da lista se perde.
+> > **d)** Primeiro o novo segura o resto da lista, depois `a` passa a apontar pro novo. Na a), quando você lê `a.proximo` ele já é o `novo`, então o nó aponta pra si mesmo e o resto da lista se perde.
 
----
+## Conexões
 
-## Pra consultar depois
-
-| Operação | Custo |
-|---|---|
-| Inserir/remover no início | O(1) |
-| Inserir no fim (com cauda) | O(1) |
-| Remover do fim (simples) | O(n): precisa achar o penúltimo |
-| Acessar/buscar | O(n) |
-| Inverter | O(n) tempo, O(1) memória |
-
-**Pra ler e ver:** o [VisuAlgo, em listas ligadas](https://visualgo.net/en/list) anima cada troca de seta, inclusive na lista duplamente ligada: rode "insert" no meio e observe a ordem. O capítulo de listas ligadas do [Hello Algo](https://www.hello-algo.com/en/chapter_array_and_linkedlist/linked_list/) compara com arrays lado a lado, com código em TypeScript. E o [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) do LeetCode é o exercício pra fixar.
-
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Arrays]] · **Depois:** [[Pilhas]] · **Relacionados:** [[Filas]], [[Deque]], [[Hash Table]], [[Árvore Binária]] · **Projeto:** [[Estruturas de Dados do Zero]]

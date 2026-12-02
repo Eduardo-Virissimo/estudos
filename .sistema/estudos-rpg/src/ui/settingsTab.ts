@@ -17,7 +17,7 @@ export class AbaConfig extends PluginSettingTab {
     el.empty();
 
     new Setting(el).setName("Geral").setHeading();
-    new Setting(el).setName("Abrir a ficha ao iniciar").setDesc("Abre a Ficha do herói quando o Obsidian começa.")
+    new Setting(el).setName("Abrir o painel ao iniciar").setDesc("Abre o Painel de estudo quando o Obsidian começa.")
       .addToggle((t) => t.setValue(s.abrirAoIniciar).onChange(async (v) => { s.abrirAoIniciar = v; await salvar(); }));
 
     new Setting(el).setName("Pasta do diário").setDesc("Onde ficam as notas YYYY-MM-DD.md.")

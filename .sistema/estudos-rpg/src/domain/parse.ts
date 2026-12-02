@@ -1,7 +1,39 @@
 // Leitura do Markdown das notas. Funções puras: recebem texto, devolvem dados.
 // O Obsidian não aparece aqui, por isso dá pra testar com `npm test`.
 
-import type { Regiao, Topico } from "./types.ts";
+import { IMPORTANCIAS, type Importancia, type Regiao, type Topico } from "./types.ts";
+
+/** O `foco` antigo (🔥 essencial / 📌 importante / 💤 bom saber) virou `importancia`. */
+const FOCO_ANTIGO: Record<string, Importancia> = { essencial: "alta", importante: "media", "bom saber": "baixa", "🔥": "alta", "📌": "media", "💤": "baixa" };
+
+function paraImportancia(v: unknown): Importancia | null {
+  const s = String(v ?? "").toLowerCase().trim().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return (IMPORTANCIAS as readonly string[]).includes(s) ? (s as Importancia) : null;
+}
+
+/** Importância da nota: `importancia` (alta/media/baixa); sem ela, converte o `foco` antigo. Valor estranho → null. */
+export function lerImportancia(fm: Record<string, unknown>): Importancia | null {
+  if (fm.importancia !== undefined && fm.importancia !== null && fm.importancia !== "") return paraImportancia(fm.importancia);
+  return FOCO_ANTIGO[String(fm.foco ?? "").toLowerCase().trim()] ?? null;
+}
+
+/**
+ * Tempo pra estudar e pra rever: propriedades `tempo`/`revisao` primeiro; sem elas, as linhas antigas
+ * em negrito ("Quanto tempo" / "Pra rever"), pra nota ainda não reescrita não perder a informação.
+ */
+export function tempoDaNota(fm: Record<string, unknown>, texto: string): { tempo: string | null; revisao: string | null } {
+  const prop = (v: unknown) => (v === undefined || v === null || String(v).trim() === "" ? null : String(v).trim());
+  return { tempo: prop(fm.tempo) ?? parseTempo(texto), revisao: prop(fm.revisao) ?? parseTempoRever(texto) };
+}
+
+/** "alta · faz X" → ["alta", "faz X"]; "📌 🧪 faz Y" → ["media", "faz Y"]; sem nível → [null, texto]. */
+function importanciaDaDesc(desc: string): [Importancia | null, string] {
+  const nova = desc.match(/^(alta|m[eé]dia|baixa)\s*·\s*(.*)$/i);
+  if (nova) return [paraImportancia(nova[1]), (nova[2] ?? "").trim()];
+  const antiga = desc.match(/^(🔥|📌|💤)/u);
+  const semEmoji = desc.replace(EMOJI, "").replace(/\s+/g, " ").trim();
+  return [antiga ? FOCO_ANTIGO[antiga[1]!] ?? null : null, antiga ? semEmoji : desc];
+}
 
 const EMOJI = /\p{Extended_Pictographic}|️|‍|⃣/gu;
 
@@ -32,10 +64,13 @@ export function parseTrilha(texto: string, resolver: (alvo: string) => string | 
 
     const h = linha.match(/^(#{1,2})\s+(.*)$/);
     if (h) {
-      const nome = limparTitulo(h[2] ?? "");
+      // Destaque: "## Git · destaque" (modelo novo) ou o ⭐ das trilhas antigas.
+      const bruto = h[2] ?? "";
+      const marcado = /\s*·\s*destaque\s*$/i.test(bruto);
+      const nome = limparTitulo(bruto.replace(/\s*·\s*destaque\s*$/i, ""));
       const nivelTitulo = (h[1]?.length ?? 1) as 1 | 2;
       if (nivelTitulo === 1) grupo = nome;
-      atual = { nome, nivelTitulo, grupo, destaque: /⭐/.test(h[2] ?? ""), desc: "", topicos: [] };
+      atual = { nome, nivelTitulo, grupo, destaque: marcado || /⭐/.test(bruto), desc: "", topicos: [] };
       regioes.push(atual);
       return;
     }
@@ -55,9 +90,9 @@ export function parseTrilha(texto: string, resolver: (alvo: string) => string | 
     if (label.toLowerCase() === "readme") { const p = alvo.split("/"); label = p[p.length - 2] ?? label; }
     const depois = resto.slice(resto.indexOf(link[0]) + link[0].length);
     const traco = depois.search(/[—–-]\s/);
-    const desc = (traco >= 0 ? depois.slice(traco + 1) : depois).replace(/[`*_]/g, "").trim();
+    const [importancia, desc] = importanciaDaDesc((traco >= 0 ? depois.slice(traco + 1) : depois).replace(/[`*_]/g, "").trim());
 
-    const topico: Topico = { label, alvo, desc, feito: (c[1] ?? " ").toLowerCase() === "x", linha: i, raw: linha, caminho: resolver(alvo) };
+    const topico: Topico = { label, alvo, desc, feito: (c[1] ?? " ").toLowerCase() === "x", linha: i, raw: linha, caminho: resolver(alvo), importancia };
     regiao.topicos.push(topico);
   });
 
@@ -138,4 +173,22 @@ export function alternarCheckbox(linha: string): string {
 /** Remove a sintaxe de wikilink pra exibir: `[[a|b]]` -> `b`, `[[a]]` -> `a`. */
 export function semWikilinks(t: string): string {
   return t.replace(/\[\[([^\]|]+\|)?([^\]]+)\]\]/g, "$2");
+}
+
+/**
+ * Número da seção (h2) que começa na `linha`, com dois dígitos ("01", "02"…), pela ordem dos h2 da nota.
+ * Só as seções de CONTEÚDO ganham número: os h2 antes da primeira seção de fechamento
+ * ("Resumo" nas notas; "Pronto quando" nos projetos; "Conexões" em qualquer uma). Elas e o que vem
+ * depois ficam sem número. Nota sem nenhuma delas (antiga, diário): numera todos os h2.
+ * E se a nota tiver um h2 só? Não numera: "01" sozinho não ajuda a se achar.
+ * E se a linha não for um h2 numerável? Devolve null.
+ */
+const FECHAMENTO = new Set(["resumo", "pronto quando", "conexões"]);
+
+export function numeroSecao(titulos: { linha: number; nivel: number; texto: string }[], linha: number): string | null {
+  const todos = titulos.filter((t) => t.nivel === 2).sort((a, b) => a.linha - b.linha);
+  const fim = todos.findIndex((t) => FECHAMENTO.has(t.texto.trim().toLowerCase()));
+  const h2 = (fim >= 0 ? todos.slice(0, fim) : todos).map((t) => t.linha);
+  const i = h2.indexOf(linha);
+  return h2.length < 2 || i < 0 ? null : String(i + 1).padStart(2, "0");
 }

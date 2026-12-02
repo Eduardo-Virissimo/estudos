@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { addDias, diaDaSemana, diffDias, parseISO, relativo } from "../src/domain/dates.ts";
-import { parsePerguntas, parseTempo, parseTempoRever, parseTrilha, alternarCheckbox, limparTitulo } from "../src/domain/parse.ts";
+import { parsePerguntas, parseTempo, parseTempoRever, parseTrilha, alternarCheckbox, limparTitulo, numeroSecao, lerImportancia, tempoDaNota } from "../src/domain/parse.ts";
 import { CONQUISTAS, calcularProgresso, maiorSequencia, nivelPara, sequencia, avaliarConquistas } from "../src/domain/progress.ts";
 import { aposEsquecer, aposLembrar, filaDoDia, infoRevisao, normalizarCaixa } from "../src/domain/review.ts";
 import type { Snapshot } from "../src/domain/types.ts";
@@ -221,5 +221,64 @@ describe("tempo pra rever", () => {
   it("sem a linha dá null; escrita à mão sem 🔁 também vale", () => {
     assert.equal(parseTempoRever("**⏱️ Quanto tempo: cerca de 1h.** Uns..."), null);
     assert.equal(parseTempoRever("**Pra rever: 10 min.** Me teste."), "10 min");
+  });
+});
+
+describe("numeração das seções", () => {
+  const h = (linha: number, nivel = 2, texto = "Seção") => ({ linha, nivel, texto });
+  it("numera os h2 pela ordem, com dois dígitos", () => {
+    const t = [h(0, 1), h(10), h(20, 3), h(30)];
+    assert.equal(numeroSecao(t, 10), "01");
+    assert.equal(numeroSecao(t, 30), "02");
+  });
+  it("não numera o que não é h2", () => {
+    assert.equal(numeroSecao([h(0, 1), h(10), h(20)], 0), null);
+    assert.equal(numeroSecao([h(10), h(20)], 15), null);
+  });
+  it("nota com um h2 só não ganha número", () => {
+    assert.equal(numeroSecao([h(0, 1), h(10)], 10), null);
+  });
+});
+
+describe("modelo novo de nota", () => {
+  it("lê a importância (e converte o foco antigo)", () => {
+    assert.equal(lerImportancia({ importancia: "alta" }), "alta");
+    assert.equal(lerImportancia({ importancia: "media" }), "media");
+    assert.equal(lerImportancia({ foco: "essencial" }), "alta");
+    assert.equal(lerImportancia({ foco: "importante" }), "media");
+    assert.equal(lerImportancia({ foco: "bom saber" }), "baixa");
+    assert.equal(lerImportancia({ importancia: "x" }), null);
+    assert.equal(lerImportancia({}), null);
+  });
+  it("tempo vem das propriedades; sem elas, das linhas antigas", () => {
+    assert.deepEqual(tempoDaNota({ tempo: "1h30", revisao: "15 min" }, ""), { tempo: "1h30", revisao: "15 min" });
+    assert.deepEqual(tempoDaNota({}, "**⏱️ Quanto tempo: cerca de 1h.** Uns..."), { tempo: "1h", revisao: null });
+    assert.deepEqual(tempoDaNota({ tempo: 45 }, ""), { tempo: "45", revisao: null });
+  });
+  it("trilha: importância no começo da descrição (nova e com emoji antigo)", () => {
+    const r = parseTrilha(["## Git · destaque", "- [ ] [[A]] — alta · faz X", "- [x] [[B]] — 📌 🧪 faz Y", "- [ ] [[C]] — média · faz Z", "- [ ] [[D]] — sem nível"].join("\n"), () => null);
+    const [a, b, c, d] = r[0]!.topicos;
+    assert.equal(r[0]!.nome, "Git");
+    assert.equal(r[0]!.destaque, true);
+    assert.deepEqual([a!.desc, a!.importancia], ["faz X", "alta"]);
+    assert.deepEqual([b!.desc, b!.importancia, b!.feito], ["faz Y", "media", true]);
+    assert.deepEqual([c!.desc, c!.importancia], ["faz Z", "media"]);
+    assert.deepEqual([d!.desc, d!.importancia], ["sem nível", null]);
+  });
+  it("numera só as seções de conteúdo, antes do Resumo", () => {
+    const t = [{ linha: 0, nivel: 1, texto: "T" }, { linha: 10, nivel: 2, texto: "A" }, { linha: 20, nivel: 2, texto: "B" }, { linha: 30, nivel: 2, texto: "Resumo" }, { linha: 40, nivel: 2, texto: "Pratique" }];
+    assert.equal(numeroSecao(t, 10), "01");
+    assert.equal(numeroSecao(t, 20), "02");
+    assert.equal(numeroSecao(t, 30), null);
+    assert.equal(numeroSecao(t, 40), null);
+  });
+});
+
+describe("numeração em notas de projeto", () => {
+  it("para no 'Pronto quando' quando não há Resumo", () => {
+    const t = [{ linha: 10, nivel: 2, texto: "O que você vai construir" }, { linha: 20, nivel: 2, texto: "Requisitos" }, { linha: 30, nivel: 2, texto: "Etapas" }, { linha: 40, nivel: 2, texto: "Pronto quando" }, { linha: 50, nivel: 2, texto: "Conexões" }];
+    assert.equal(numeroSecao(t, 30), "03");
+    assert.equal(numeroSecao(t, 40), null);
+    assert.equal(numeroSecao(t, 50), null);
   });
 });

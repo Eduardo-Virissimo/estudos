@@ -1,207 +1,256 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Tipos Básicos do TypeScript]]"
+  - "[[Objetos e Arrays no JavaScript]]"
+proximo: "[[Interfaces e Type Aliases]]"
+relacionados:
+  - "[[Union Types e Narrowing]]"
+  - "[[Operadores e Expressões]]"
+  - "[[Ler Mensagens de Erro]]"
+tags:
+  - programacao/typescript
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # null e undefined
 
-**Quanto focar: 🔥 essencial.** É a origem do erro mais comum do JavaScript. Domine `?.`, `??` e o `strictNullChecks`.
+> [!abstract] Por que isso importa
+> `TypeError: Cannot read properties of undefined (reading 'titulo')` é provavelmente o erro mais comum em produção num sistema JavaScript: alguém usou como objeto uma coisa que não existia. Com TypeScript bem configurado, esse erro aparece no editor, enquanto você escreve, e não no log do servidor às 3 da manhã. E a diferença entre `??` e `||` é pergunta frequente em entrevista e motivo clássico de comentário em PR.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 10 min no Me teste e 30 min no desafio.
+**Ao final, você consegue:**
+- ler um `'x' is possibly 'undefined'` do compilador e escolher entre `if`, `?.` e `??` pra resolver;
+- trocar `||` por `??` nos valores padrão sem apagar um `0` ou um `""` válidos;
+- explicar por que o `!` e o `?.` espalhados escondem bugs em vez de resolver.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Dois jeitos de dizer "não tem nada"
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+O JavaScript tem **dois** valores pra ausência. O `undefined` quer dizer "ainda não tem valor": ninguém colocou nada ali. O `null` quer dizer "vazio de propósito": alguém decidiu que aquilo está vazio.
 
-Se você programar em JavaScript por tempo suficiente, uma mensagem de erro vai virar sua velha conhecida: `Cannot read properties of undefined`. Ela é, provavelmente, o erro mais comum de toda a linguagem. E ela sempre conta a mesma história: você tentou usar alguma coisa como se fosse um objeto, e ela era um **nada**.
-
-O JavaScript, curiosamente, tem **dois** jeitos de dizer "não tem nada aqui". O `undefined` quer dizer "ainda não tem valor": uma variável que nunca recebeu nada, uma propriedade que não existe, uma função sem `return`. O `null` quer dizer "vazio de propósito": alguém decidiu, conscientemente, que aquilo está vazio.
-
-Três ferramentas resolvem quase todos os problemas com esses dois. O `?.`, que acessa alguma coisa só se ela existir. O `??`, que dá um valor padrão. E a mais importante, o **`strictNullChecks`** do TypeScript, que transforma aquele erro famoso, que só aparecia rodando, num aviso **enquanto você escreve**. Ajuda ter passado pelos [[Tipos Básicos do TypeScript]] e por [[Objetos e Arrays no JavaScript]].
-
-## De onde vem o nada
-
-O `undefined` aparece sozinho, sem ninguém pedir, em muitas situações:
+O `undefined` aparece sozinho, sem ninguém pedir:
 
 ```ts
-let x;                         // declarada sem valor
-const obj = { a: 1 };
-obj.b;                         // propriedade que não existe (em JS puro)
-[1, 2][5];                     // índice que não existe
-function f() {}  f();          // função sem return
-[1, 2].find((n) => n > 9);     // find que não achou nada
+let x;                          // declarada sem valor: undefined
+[1, 2][5];                      // índice que não existe: undefined
+function f() {}                 // função sem return...
+f();                            // ...devolve undefined
+[1, 2].find((n) => n > 9);      // find que não achou nada: undefined
 ```
 
-Já o `null` só aparece quando **alguém coloca** ele lá:
+Já o `null` só aparece quando **alguém coloca** ele lá, seja você ou uma API:
 
 ```ts
-const usuario = { apelido: null }; // alguém decidiu: sem apelido
-document.querySelector("#nada");   // APIs do navegador usam null pra "não achei"
+const usuario = { apelido: null };   // decidido: sem apelido
+document.querySelector("#nao-existe"); // o navegador usa null pra "não achei"
 ```
 
-Uma imagem ajuda a separar os dois. O `undefined` é uma gaveta que **nunca foi aberta**: você não sabe o que tem nela, porque ninguém colocou nada. O `null` é uma gaveta que alguém **abriu, esvaziou e deixou vazia de propósito**.
+Pense numa gaveta. O `undefined` é a gaveta que **nunca foi aberta**. O `null` é a gaveta que alguém **abriu, esvaziou e deixou vazia de propósito**. A regra prática: use `undefined` pra "não informado" (os campos opcionais) e `null` quando o "vazio de propósito" importa, como um usuário que **apagou** o apelido, diferente de um que nunca preencheu.
 
-E a diferença importa de verdade em alguns casos. Pense num usuário que **apagou** o apelido, e num que **nunca preencheu**. São situações diferentes, e às vezes o seu programa precisa saber qual é. A regra prática: use `undefined` pra "não informado" (os campos opcionais) e reserve o `null` pras vezes em que o "vazio de propósito" importa.
+## O strictNullChecks transforma o crash em aviso
 
-## O TypeScript não deixa passar
-
-Com o `strict: true` ligado no projeto ([[Configurando um Projeto TypeScript]]), o TypeScript ativa uma checagem chamada `strictNullChecks`. Com ela, o `null` e o `undefined` **não cabem** em nenhum outro tipo, a menos que você diga explicitamente que cabem.
+Com `"strict": true` no `tsconfig.json` (como em [[Configurando um Projeto TypeScript]]), o TypeScript liga o **`strictNullChecks`**. A partir daí, `null` e `undefined` não cabem em nenhum outro tipo, a menos que você diga que cabem:
 
 ```ts
-let nome: string = undefined;      // ❌
-let apelido: string | undefined;   // ✅ declarado como "pode faltar"
+let nome: string = undefined;     // erro: Type 'undefined' is not assignable to type 'string'
+let apelido: string | undefined;  // ok: declarado como "pode faltar"
 
 const tarefa = tarefas.find((t) => t.id === 3); // tipo: Tarefa | undefined
-tarefa.titulo;                     // ❌ 'tarefa' is possibly 'undefined'
+console.log(tarefa.titulo);       // erro: 'tarefa' is possibly 'undefined'
 ```
 
-Olhe a última linha com atenção, porque ela resume o valor dessa checagem. O `find` pode não achar nada, e aí devolve `undefined`. Sem o `strictNullChecks`, o `tarefa.titulo` compilaria tranquilamente, e explodiria rodando, com aquele erro famoso, no dia em que a tarefa 3 não existisse. Com a checagem, o TypeScript está te perguntando: "o `find` pode não achar nada; o que você quer fazer nesse caso?". E você **tem** que responder antes de seguir.
+A última linha é o motivo de tudo isso existir. O `find` pode não achar nada. Sem a checagem, `tarefa.titulo` compilaria e explodiria rodando, no dia em que a tarefa 3 não existisse. Com ela, o compilador pergunta: "e se não achar, o que você quer fazer?". Você **tem** que responder antes de seguir.
 
-Nos tipos, existem duas formas de dizer que alguma coisa pode faltar, e elas querem dizer coisas diferentes:
+Nos tipos, há duas formas de dizer que algo pode faltar, e elas não são iguais:
 
 ```ts
 type Tarefa = {
   titulo: string;
-  prazo?: string;             // pode nem existir (string | undefined)
+  prazo?: string;             // pode nem existir no objeto
   responsavel: string | null; // sempre existe, mas pode estar vazio
 };
+
+const t: Tarefa = { titulo: "Revisar PR" }; // erro: falta 'responsavel'
 ```
 
-O `prazo?` é a gaveta que pode nem ter sido aberta. O `responsavel: string | null` é a gaveta que sempre está ali, e pode ter sido esvaziada.
+O `prazo?` pode ser omitido. O `responsavel` precisa estar lá, nem que seja como `null`.
 
-## Respondendo à pergunta
+> [!warning] Erro comum
+> Desligar o `strict` (ou o `strictNullChecks`) pra "o projeto compilar". Os erros somem do editor e voltam como `Cannot read properties of undefined` rodando. Se um projeto antigo tem centenas desses avisos, trate-os aos poucos, mas não desligue a checagem.
 
-Existem três ferramentas pra lidar com o vazio, cada uma pra uma situação.
+## Três respostas: if, ?. e ??
 
-A primeira é o **`if`**, pra quando o caminho do programa muda. Se a coisa não existir, o programa faz outra coisa:
+Cada ferramenta serve a uma situação. O **`if`** é pra quando o caminho do programa muda. Depois dele, o TypeScript sabe que o valor existe (isso se chama *narrowing*, assunto de [[Union Types e Narrowing]]):
 
 ```ts
+const tarefa = tarefas.find((t) => t.id === id);
 if (!tarefa) {
-  console.error("Tarefa não encontrada");
+  console.error(`Tarefa ${id} não encontrada`);
+  process.exitCode = 1;
   return;
 }
-tarefa.titulo; // ✅ daqui pra baixo, o TypeScript sabe que existe
+console.log(tarefa.titulo); // ok: daqui pra baixo, tarefa é Tarefa
 ```
 
-A segunda é o **`?.`** (*optional chaining*), que acessa uma coisa só se ela existir. Se algo no caminho for `null` ou `undefined`, ele para e devolve `undefined`, em vez de dar erro:
+O **`?.`** (*optional chaining*) acessa só se existir. Se algo no caminho for `null` ou `undefined`, ele para e devolve `undefined`, sem erro:
 
 ```ts
 const cidade = usuario?.endereco?.cidade; // undefined se faltar qualquer parte
-const primeiraTag = tarefa?.tags?.[0];
-callback?.();                             // chama só se a função existir
+const primeiraTag = tarefa?.tags?.[0];    // também funciona com índice
+callback?.();                             // e com chamada de função
 ```
 
-A terceira é o **`??`** (*nullish coalescing*), que dá um valor padrão. Ele troca o valor só se ele for `null` ou `undefined`:
+O **`??`** (*nullish coalescing*) dá um valor padrão, trocando **só** `null` e `undefined`:
 
 ```ts
 const titulo = tarefa?.titulo ?? "(sem título)";
-const volume = config.volume ?? 50; // mantém o 0 se o usuário escolheu 0
+const volume = config.volume ?? 50; // se o usuário escolheu 0, fica 0
 ```
 
-E os dois juntos são poderosos: dá pra ler dados incompletos, cheios de buracos, sem escrever um `if` sequer.
+Juntos, os dois leem dados cheios de buracos sem nenhum `if`:
 
 ```ts
 function resumo(config: Config | undefined): string {
-  const tema = config?.tema ?? "escuro";
+  const tema = config?.tema ?? "claro";
   const minutos = config?.meta?.minutosPorDia ?? 30;
   return `Tema ${tema}, meta de ${minutos} min/dia`;
 }
 ```
 
-Duas armadilhas acompanham essas ferramentas. A primeira é usar o `||` no lugar do `??`. O `0 || 30` dá `30`, e o `"" || "x"` dá `"x"`: o `||` troca qualquer valor "falsy", inclusive o zero e o texto vazio, que muitas vezes são valores válidos (o volume que o usuário colocou no zero, como em [[Operadores e Expressões]]). Pra valor padrão, use `??`, que só troca o que realmente não existe.
+> [!warning] Erro comum
+> Usar `||` como valor padrão. O `||` troca qualquer valor *falsy* (ver [[Operadores e Expressões]]): `0 || 50` dá `50` e `"" || "x"` dá `"x"`. Se o usuário pôs o volume no zero, o `||` desfaz a escolha dele. Pra valor padrão, use `??`, que só troca o que realmente não existe.
 
-A segunda é o **`?.` em tudo**. Se um valor **deveria** sempre existir, colocar `?.` nele não resolve nada: esconde o bug. Em vez de quebrar na hora, perto da causa, o `undefined` segue adiante pelo programa, e o erro aparece bem longe dali, onde ninguém entende de onde veio. Use o `?.` só quando "não existir" é um caso normal, esperado.
+## Quando o ?. e o ! escondem o bug
 
-## O ! que pede pra confiar
+O `?.` é ótimo quando "não existir" é um caso **normal**. Num valor que **deveria** sempre existir, ele esconde o problema: em vez de quebrar perto da causa, o `undefined` segue pelo programa e o erro aparece bem longe, onde ninguém entende de onde veio. Se a tarefa precisa existir, use um `if` que pare com uma mensagem clara.
 
-Você vai encontrar um ponto de exclamação no fim de algumas expressões:
-
-```ts
-const el = document.querySelector("#app")!; // tira o null do tipo
-```
-
-O `!` diz ao TypeScript "eu garanto que isso existe, pode confiar". Só que ele não confere nada quando o programa roda. Se você estiver errado, o programa explode exatamente como explodiria sem ele. Use só quando você **sabe** que existe (por exemplo, logo depois de conferir com um `map.has()`). Espalhar `!` pelo código pra calar o compilador é o mesmo bug de antes, só que escondido. Na dúvida, um `if`.
-
-E mais algumas ferramentas, menos usadas mas úteis. O `??=` preenche uma coisa só se ela estiver vazia:
+O `!` no fim de uma expressão (*non-null assertion*) é ainda mais perigoso:
 
 ```ts
-config.tema ??= "escuro"; // só atribui se tema for null ou undefined
+const app = document.querySelector("#app")!; // tira o null do tipo
 ```
 
-E existe um único caso em que o `==` (dois iguais, que você aprendeu a evitar) é aceito: `valor == null` pega o `null` **e** o `undefined` de uma vez só. É um atalho conhecido pra `valor === null || valor === undefined`.
+Ele diz ao TypeScript "confia, isso existe". Mas não confere nada quando o programa roda. Se você estiver errado, o crash é o mesmo de sem TypeScript. Use só quando você **acabou** de garantir que existe por outro caminho; na dúvida, um `if`.
 
-Dois detalhes que pegam pra fechar. O `typeof null` dá `"object"`, um erro histórico da linguagem, então checar `typeof x === "object"` deixa o `null` passar: complete com `&& x !== null`. E o JSON não tem `undefined`: `JSON.stringify({ a: undefined })` vira `{}`, e o campo simplesmente some. Se o vazio precisa ser salvo num arquivo, use `null`.
+> [!warning] Erro comum
+> Espalhar `!` pra calar o compilador. É o mesmo bug de antes, agora sem aviso nenhum. Num PR, cada `!` deveria ter um motivo que você consegue explicar em uma frase.
 
-## O essencial
+## Pegadinhas que caem em entrevista
 
-1. `undefined` é "ainda não tem valor"; `null` é "vazio de propósito".
-2. Com `strictNullChecks`, o TypeScript obriga a tratar o vazio. `find` devolve `T | undefined`.
-3. `if` quando o caminho muda; `?.` pra acessar se existir; `??` pra valor padrão.
-4. `??` e não `||`, que apaga o `0` e o `""`. E `?.` só onde faltar é normal.
-5. O `!` não confere nada: prefira `if`.
+Alguns detalhes completam o quadro e aparecem em perguntas técnicas:
 
-## Agora é com você
+```ts
+config.tema ??= "claro";       // atribui só se tema for null ou undefined
 
-Torne uma função à prova de vazio. Escreva `nomeDoResponsavel(projetos, idProjeto)`, em que cada projeto tem um `responsavel?: { nome: string; apelido?: string | null }`. Ela deve devolver o apelido; se não houver apelido, o nome; se não houver responsável, `"ninguém"`; e se o projeto não existir, `"projeto não encontrado"`. Sem nenhum `!`, sem nenhum `any`, com o `strict` ligado. Teste os quatro casos. Você terminou quando o `npm run check` passar e os quatro casos derem a resposta certa.
+valor == null;                 // true pra null E pra undefined (o único uso aceito de ==)
 
-Daqui, volte a [[Interfaces e Type Aliases]] e siga pros [[Union Types e Narrowing]], onde o "pode ser vazio" vira só mais um caso de união.
+typeof null;                   // "object": erro histórico da linguagem
+typeof x === "object" && x !== null; // o jeito certo de checar "é objeto"
 
----
+JSON.stringify({ a: undefined, b: null }); // '{"b":null}': o undefined some
+```
 
-## 🧠 Me teste
+O último importa quando você salva dados num arquivo ou manda numa API: **JSON não tem `undefined`**. Se o vazio precisa chegar do outro lado, use `null`.
+
+## Resumo
+
+- Com `strict` ligado, o TypeScript obriga a tratar o vazio: `find` devolve `T | undefined` e você responde antes de usar.
+- `undefined` é "ainda não tem valor"; `null` é "vazio de propósito".
+- `if` quando o caminho muda, `?.` pra acessar se existir, `??` pra valor padrão.
+- `??` e não `||`: o `||` apaga `0` e `""`.
+- `!` e `?.` espalhados escondem bugs; prefira um `if` com mensagem clara.
+
+## Pratique
+
+**Desafio (30 min).** Num sistema de projetos, a tela de detalhe mostra quem é o responsável. Em `~/lab/responsavel/index.ts`, com `strict` ligado, escreva `nomeDoResponsavel(projetos, idProjeto)`. Cada projeto tem `id: number` e `responsavel?: { nome: string; apelido?: string | null }`. A função devolve o apelido; se não houver apelido (ausente, `null` ou `""`), o nome; se não houver responsável, `"ninguém"`; se o projeto não existir, `"projeto não encontrado"`. Sem nenhum `!` e sem `any`.
+
+> [!todo] Pronto quando
+> - `npx tsc --noEmit` passa sem erros;
+> - os quatro casos (com apelido, sem apelido, sem responsável, id inexistente) imprimem a resposta certa;
+> - um projeto com `apelido: ""` mostra o nome, e não uma linha vazia.
+
+> [!tip]- Dica
+> Comece pelo `find` e um `if` pro projeto inexistente: esse caminho muda o resultado. O resto cabe numa linha com `?.`. Repare no caso do `""`: aqui o `||` é que faz o que você quer.
+
+> [!success]- Solução
+> ```ts
+> type Responsavel = { nome: string; apelido?: string | null };
+> type Projeto = { id: number; responsavel?: Responsavel };
+>
+> function nomeDoResponsavel(projetos: Projeto[], idProjeto: number): string {
+>   const projeto = projetos.find((p) => p.id === idProjeto);
+>   if (!projeto) return "projeto não encontrado"; // o caminho muda: if
+>
+>   const r = projeto.responsavel;
+>   if (!r) return "ninguém";
+>
+>   // || de propósito: apelido vazio ("") também deve cair no nome
+>   return r.apelido || r.nome;
+> }
+>
+> const projetos: Projeto[] = [
+>   { id: 1, responsavel: { nome: "Ana", apelido: "Aninha" } },
+>   { id: 2, responsavel: { nome: "Bruno", apelido: null } },
+>   { id: 3 },
+>   { id: 4, responsavel: { nome: "Carla", apelido: "" } },
+> ];
+> for (const id of [1, 2, 3, 4, 99]) console.log(id, nomeDoResponsavel(projetos, id));
+> // 1 Aninha · 2 Bruno · 3 ninguém · 4 Carla · 99 projeto não encontrado
+> ```
+> O `??` não trataria o caso 4: ele só troca `null` e `undefined`, e o `""` passaria. A regra não é "nunca use `||`", e sim "escolha de propósito": `??` quando `0` e `""` são valores válidos, `||` quando eles também significam "vazio".
+
+No [[Gerenciador de Tarefas no Terminal]], os comandos `done <id>` e `remove <id>` usam exatamente o padrão `find` + `if` pra mostrar um erro claro quando o id não existe.
+
+## Me teste
 
 > [!question]- Qual a diferença entre `null` e `undefined`?
-> `undefined` é "ainda não tem valor/não existe"; `null` é "vazio de propósito", atribuído por alguém.
+> `undefined` é "ainda não tem valor": aparece sozinho em variável sem valor, índice inexistente, função sem `return` e `find` que não achou. `null` é "vazio de propósito": só aparece quando alguém coloca.
 
-> [!question]- O que o `?.` faz?
-> Acessa a propriedade (ou chama a função) só se o valor antes dele não for `null`/`undefined`; senão, o resultado é `undefined` sem erro.
-
-> [!question]- Qual a diferença entre `??` e `||`?
-> `??` só usa o padrão quando o valor é `null`/`undefined`; `||` usa pra qualquer falsy, inclusive `0` e `""`.
-
-> [!question]- O que o `strictNullChecks` muda?
-> Impede que `null`/`undefined` sejam usados como outros tipos: o TS obriga a tratar o caso vazio antes de usar.
-
-> [!question]- Por que evitar o `!` (non-null assertion)?
-> Porque só cala o compilador, sem checar nada em execução. Se o valor estiver vazio, o programa quebra do mesmo jeito.
+> [!question]- O compilador acusou `'tarefa' is possibly 'undefined'` logo depois de um `find`. O que fazer?
+> Responder o caso "não achou". Se o programa deve seguir outro caminho, use `if (!tarefa) { ...; return; }`; se é só leitura com padrão, `tarefa?.titulo ?? "(sem título)"`. Evite `tarefa!`, que só cala o aviso.
 
 > [!question]- Qual a diferença entre `prazo?: string` e `prazo: string | null`?
-> `prazo?` pode nem existir no objeto; `string | null` sempre existe, mas pode estar vazio.
+> `prazo?` pode nem existir no objeto. `string | null` precisa estar presente, mas pode valer `null`.
 
 > [!question]- Por que colocar `?.` em tudo é perigoso?
-> Porque esconde o bug: o `undefined` segue adiante e o erro aparece longe da causa.
+> Porque esconde o bug: num valor que deveria existir, o `undefined` segue adiante e o erro aparece longe da causa, difícil de rastrear.
 
-> [!question]+ `const t = { prazo: null }`. Quanto vale `t.prazo?.length ?? 0`?
-> - a) Erro: não dá pra ler `length` de `null`
-> - b) `0`
+> [!question]+ `const volume = 0;` Quanto vale `volume || 50` e `volume ?? 50`?
+> - a) `50` e `50`
+> - b) `0` e `0`
+> - c) `50` e `0`
+> - d) `0` e `50`
+>
+> > [!check]- Resposta
+> > **c)** O `||` troca qualquer valor falsy, e `0` é falsy, então dá `50`. O `??` só troca `null` e `undefined`, então mantém o `0`. Confundir os dois é o erro clássico de valor padrão.
+
+> [!question]+ `const t: { prazo: string | null } = { prazo: null }`. Quanto vale `t.prazo?.length ?? 0`?
+> - a) `0`
+> - b) Erro: não dá pra ler `length` de `null`
 > - c) `null`
 > - d) `undefined`
 >
 > > [!check]- Resposta
-> > **b)** `?.` vê o `null` e para, devolvendo `undefined` em vez de dar erro. Depois o `??` troca o `undefined` por `0`.
+> > **a)** O `?.` vê o `null`, para e devolve `undefined` em vez de dar erro; depois o `??` troca o `undefined` por `0`. A b) aconteceria com `t.prazo.length`, sem o `?.`.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | O que faz |
 |---|---|
-| `a?.b` | Acessa se `a` existir |
-| `a?.[0]` / `f?.()` | Índice / chamada opcional |
-| `a ?? padrao` | Padrão só pra null/undefined |
+| `a?.b` / `a?.[0]` / `f?.()` | Acessa, indexa ou chama só se existir |
+| `a ?? padrao` | Padrão só pra `null`/`undefined` |
 | `a ??= padrao` | Preenche se estiver vazio |
-| `campo?: T` | Propriedade opcional |
+| `campo?: T` | Propriedade que pode não existir |
 | `T \| null` | Existe, mas pode estar vazio |
-| `x == null` | Pega null e undefined |
+| `x == null` | Pega `null` e `undefined` |
 | `x!` | "Confia em mim" (evite) |
 
-**Pra ler:** o capítulo [Optional chaining](https://javascript.info/optional-chaining) do javascript.info explica o `?.` com todos os casos de uso. E a seção sobre [null e undefined no TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#null-and-undefined) mostra o `strictNullChecks` em ação.
+- [TypeScript Handbook: null e undefined](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#null-and-undefined): mostra o `strictNullChecks` em ação e o operador `!`.
+- [MDN: Optional chaining](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Operators/Optional_chaining): todos os casos do `?.`, com exemplos.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Tipos Básicos do TypeScript]], [[Objetos e Arrays no JavaScript]] · **Depois:** [[Interfaces e Type Aliases]] · **Relacionados:** [[Union Types e Narrowing]], [[Operadores e Expressões]], [[Ler Mensagens de Erro]]

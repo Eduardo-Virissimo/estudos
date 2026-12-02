@@ -1,42 +1,54 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h10
+revisao: 15 min
+pre-requisitos:
+  - "[[Funções]]"
+  - "[[Escopo]]"
+proximo: "[[Nomes e Comentários]]"
+relacionados:
+  - "[[Módulos ES (import e export)]]"
+  - "[[Responsabilidade Única]]"
+  - "[[Refatoração]]"
+  - "[[Organização de Pastas de um Projeto]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
+tags:
+  - programacao/fundamentos
+nivel: escrito
 revisado:
 ---
 
 # Modularização
 
-**Quanto focar: 🔥 essencial.** Projeto de verdade tem dezenas de arquivos. Saber dividir o código por responsabilidade é o que separa script de projeto.
+> [!abstract] Por que isso importa
+> No seu primeiro dia num time, você não vai abrir um arquivo de 500 linhas: vai abrir um projeto com dezenas de arquivos pequenos e precisar achar onde mexer. E no seu primeiro PR, o revisor vai perguntar "por que essa regra está no controller?". Saber dividir o código por responsabilidade é o que transforma um script que funciona num projeto que dá pra manter, testar e mostrar numa entrevista.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 5 min no Me teste e 45 min no desafio.
-
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3.
-
-Imagine o seu gerenciador de tarefas inteiro num arquivo só, com 500 linhas. Ele lê do teclado, valida, calcula prazos, formata a saída e salva em JSON, tudo misturado. Um dia você quer mudar o formato da data na tela. Rola o arquivo procurando onde isso está, acha, mexe, e torce pra não ter quebrado o cálculo de prazo, que estava logo do lado, usando a mesma variável.
-
-**Modularizar** é o remédio pra isso: dividir o código em partes pequenas, cada uma com **uma responsabilidade**. Funções que fazem uma coisa, e arquivos que agrupam o que é do mesmo assunto. Cada parte esconde os próprios detalhes e mostra pro resto só o necessário. O resultado é que dá pra entender, testar e mudar uma parte sem quebrar as outras.
-
-A sintaxe de como juntar arquivos (`import` e `export`) fica na nota [[Módulos ES (import e export)]]. O assunto aqui é a parte que nenhuma sintaxe ensina: **como decidir onde cortar.** Ajuda ter passado por [[Funções]] e [[Escopo]].
+**Ao final, você consegue:**
+- dividir um programa em módulos perguntando "por que motivo este código mudaria?";
+- decidir o que um módulo exporta e o que fica escondido dentro dele;
+- separar as regras do programa de tudo que fala com terminal e arquivo, com as dependências numa direção só.
 
 ## A pergunta que diz onde cortar
 
-Existe uma pergunta que resolve a maioria das dúvidas de divisão: **"por que motivo este código mudaria?"** Se um pedaço de código pode mudar por dois motivos diferentes, provavelmente ele é dois módulos.
+Imagine o [[Gerenciador de Tarefas no Terminal]] inteiro num arquivo só. Ele lê os argumentos, valida, decide o que fazer, formata a saída e salva em JSON, tudo misturado. Um dia você quer mudar como a lista aparece na tela. Rola o arquivo procurando, mexe, e torce pra não ter quebrado o salvamento, que usava a mesma variável logo do lado.
 
-No gerenciador de tarefas, os motivos são bem claros:
+**Modularizar** é dividir o código em partes pequenas, cada uma com **uma responsabilidade**: funções que fazem uma coisa e arquivos que agrupam o que é do mesmo assunto. A sintaxe de juntar arquivos (`import` e `export`) fica pra [[Módulos ES (import e export)]]. Aqui o assunto é o que nenhuma sintaxe ensina: **onde cortar**.
+
+Uma pergunta resolve a maioria dos casos: **"por que motivo este código mudaria?"** Se um pedaço pode mudar por dois motivos diferentes, provavelmente ele é dois módulos. No gerenciador, os motivos são claros:
 
 | Muda quando... | Módulo |
 |---|---|
-| a regra do negócio muda (como calcular XP) | `regras.ts` |
-| o jeito de mostrar muda (terminal → web) | `interface.ts` |
-| o jeito de guardar muda (JSON → banco) | `armazenamento.ts` |
+| a regra muda (não aceitar título repetido) | `regras.ts` |
+| o jeito de mostrar muda (outra cor, outro formato) | `formatar.ts` |
+| o jeito de ler comandos muda (novos argumentos) | `cli.ts` |
+| o jeito de guardar muda (JSON vira banco) | `armazenamento.ts` |
 
-Agora imagine que um dia você quer mostrar as tarefas numa página web, em vez do terminal. Você mexe só na interface. As regras e o armazenamento nem ficam sabendo que alguma coisa mudou.
+Se um dia as tarefas forem pra um banco de dados, você mexe só no `armazenamento.ts`. As regras e a formatação nem ficam sabendo. Esse princípio tem nome e nota própria: [[Responsabilidade Única]].
 
-Com essa pergunta, um anti-padrão muito comum fica fácil de enxergar: o arquivo `utils.ts`. Ele começa inocente, com uma função, e um ano depois tem 40 funções sem relação nenhuma entre si. Isso não é um módulo, é uma gaveta de bagunça, porque "utilitário" não é uma responsabilidade. Se a função é de datas, vai pra `datas.ts`; se é de texto, pra `texto.ts`.
+> [!warning] Erro comum
+> O arquivo `utils.ts`. Ele começa com uma função inocente e um ano depois tem 40 funções sem relação nenhuma. "Utilitário" não é uma responsabilidade, é uma gaveta de bagunça. Se a função é de datas, vai pra `datas.ts`; se é de texto, pra `texto.ts`.
 
 ## Mostre pouco, esconda o resto
 
@@ -44,130 +56,212 @@ Todo módulo tem dois lados: a **interface pública**, que é o que ele exporta 
 
 ```ts
 // armazenamento.ts
-const ARQUIVO = "tarefas.json";                       // detalhe: ninguém de fora precisa saber
-function caminho() { return `./dados/${ARQUIVO}`; }   // detalhe
+import type { Tarefa } from "./tipos.js";
 
-export function salvar(dados: unknown) { /* usa caminho() */ } // público
-export function carregar(): unknown { /* ... */ }              // público
+const ARQUIVO = "tarefas.json";               // detalhe: só este arquivo sabe o nome
+function caminhoCompleto() {                  // detalhe
+  return `./dados/${ARQUIVO}`;
+}
+
+export async function carregar(): Promise<Tarefa[]> {      // público
+  // lê caminhoCompleto() e converte o JSON
+}
+export async function salvar(tarefas: Tarefa[]): Promise<void> { // público
+  // grava em caminhoCompleto()
+}
 ```
 
-Quem usa esse módulo só conhece `salvar` e `carregar`. É como uma tomada: você liga o aparelho sem fazer ideia de como é a fiação dentro da parede. E isso traz uma liberdade enorme: se amanhã você trocar o JSON por um banco de dados, **nenhum outro arquivo do programa muda**, porque ninguém dependia do `ARQUIVO` nem do `caminho()`.
+Quem usa esse módulo só conhece `carregar` e `salvar`. É como uma tomada: você liga o aparelho sem saber como é a fiação dentro da parede. Se amanhã você trocar o JSON por um banco, **nenhum outro arquivo muda**, porque ninguém dependia de `ARQUIVO` nem de `caminhoCompleto()`. (O `.js` no `import`, mesmo o arquivo sendo `.ts`, é exigência do Node com módulos ES; a nota de módulos explica.)
 
-Daí vem uma regra que parece mesquinha mas é sábia: **exporte só o que os outros realmente usam.** Cada coisa exportada é uma promessa. Alguém pode começar a usar, e a partir daí você não pode mais mudar aquilo sem quebrar quem usa. O que fica privado continua livre pra mudar.
+Daí vem uma regra que parece mesquinha mas é sábia: **exporte só o que os outros realmente usam**. Cada `export` é uma promessa. Alguém começa a usar, e a partir daí você não muda aquilo sem quebrar quem usa. O que fica privado continua livre pra mudar.
 
 ## As regras não falam com o mundo
 
-Se for guardar uma ideia desta nota, guarde esta, porque é a divisão que mais vale a pena. Separe as **regras** (os cálculos, as decisões) de tudo o que fala com o mundo de fora (o terminal, os arquivos, a internet). As regras recebem dados e devolvem dados, e só. Sem `console.log`, sem `fs`.
-
-```text
-main.ts  ──►  interface.ts  ──►  regras.ts
-   │                               ▲
-   └──────►  armazenamento.ts ─────┘ (só tipos)
-```
-
-As setas mostram quem importa quem, e elas vão **numa direção só**. As regras não importam a interface nem o armazenamento. Por quê? Porque assim você testa as regras chamando uma função e conferindo o resultado, sem precisar de terminal nem de arquivo. É a mesma ideia de função pura que você viu em [[Funções]], só que agora no tamanho de arquivos.
-
-Olhe um programa de notas escolares, antes e depois de modularizar:
-
-```text
-antes: notas.ts (180 linhas)
-  lê do teclado, valida, calcula média, decide aprovação, formata, salva em arquivo
-
-depois:
-  src/
-    notas.ts        → calcularMedia(), situacao()        ← regras puras
-    validacao.ts    → validarNota()                       ← regras de entrada
-    terminal.ts     → perguntarNotas(), mostrar()         ← entrada e saída
-    arquivo.ts      → salvarHistorico(), lerHistorico()   ← armazenamento
-    main.ts         → junta tudo
-```
-
-E o `main` fica assim:
+Se for guardar uma ideia desta nota, guarde esta. Separe as **regras** (os cálculos, as decisões) de tudo que fala com o mundo de fora: terminal, arquivos, rede. As regras recebem dados e devolvem dados. Sem `console.log`, sem `fs`, sem `process`.
 
 ```ts
-import { perguntarNotas, mostrar } from "./terminal.js";
-import { calcularMedia, situacao } from "./notas.js";
-import { salvarHistorico } from "./arquivo.js";
+// regras.ts: só dados entrando e saindo
+import type { Tarefa } from "./tipos.js";
 
-const notas = await perguntarNotas();
-const media = calcularMedia(notas);
-mostrar(media, situacao(media));
-await salvarHistorico(notas, media);
+export function adicionar(tarefas: Tarefa[], titulo: string): Tarefa[] {
+  const id = tarefas.length === 0 ? 1 : Math.max(...tarefas.map((t) => t.id)) + 1;
+  return [...tarefas, { id, titulo, concluida: false }]; // lista nova, a original fica intacta
+}
+
+export function concluir(tarefas: Tarefa[], id: number): Tarefa[] {
+  return tarefas.map((t) => (t.id === id ? { ...t, concluida: true } : t));
+}
 ```
 
-O `main` não tem regra nenhuma. Ele só **orquestra**, chamando cada parte na ordem certa. E repare: ler essas cinco linhas conta a história do programa inteiro.
+E o `main.ts` só **orquestra**, chamando cada parte na ordem certa:
 
-Um sinal de alerta: se o arquivo A importa o B, e o B importa o A, a divisão está errada. As duas partes dependem uma da outra, então na prática elas são uma só, cortada no lugar errado. Quando isso acontecer, repense onde cortar.
+```ts
+// main.ts (simplificado: no projeto, ler os argumentos fica no cli.ts)
+import { carregar, salvar } from "./armazenamento.js";
+import { adicionar } from "./regras.js";
+import { formatarLista } from "./formatar.js";
+
+const titulo = process.argv.slice(2).join(" ");
+const tarefas = adicionar(await carregar(), titulo);
+await salvar(tarefas);
+console.log(formatarLista(tarefas));
+```
+
+Ler essas linhas conta a história do programa inteiro, e nenhuma regra mora ali. As setas de quem importa quem vão **numa direção só**:
+
+```text
+main.ts ──► cli.ts, formatar.ts, armazenamento.ts ──► regras.ts, tipos.ts
+```
+
+As regras não importam ninguém além dos tipos. O ganho é enorme: você testa `adicionar` chamando a função e conferindo a lista devolvida, sem terminal e sem arquivo. É a ideia de função pura de [[Funções]], agora no tamanho de arquivos.
+
+> [!warning] Erro comum
+> Import em círculo: `regras.ts` importa `formatar.ts`, e `formatar.ts` importa `regras.ts`. As duas partes dependem uma da outra, então na prática são uma só, cortada no lugar errado. Em módulos ES isso ainda pode estourar em tempo de execução com `ReferenceError: Cannot access 'x' before initialization`. Repense o corte: quase sempre, o pedaço que os dois usam deve ir pra um terceiro módulo.
 
 ## Quando dividir, e quando não
 
-Alguns sinais de que um arquivo está pedindo pra ser dividido: ele passou de umas 300 linhas (ou uma função passou de umas 30); você rola a tela procurando onde está as coisas; o nome dele é genérico demais (`utils.ts`, `helpers.ts`, `coisas.ts`); ou pra mudar uma regra você precisa mexer em cinco lugares.
+Sinais de que um arquivo pede divisão: ele passou de umas 300 linhas (ou uma função passou de umas 30); você rola a tela procurando as coisas; o nome é genérico (`utils.ts`, `helpers.ts`); ou mudar uma regra exige mexer em cinco lugares.
 
-Mas o exagero oposto também atrapalha, e muito. Dez arquivos de cinco linhas obrigam você a abrir dez abas pra entender uma coisa simples. O conselho é: **comece com um arquivo, e divida quando doer.** Uma boa divisão nasce de refatorar um código que você já entende ([[Refatoração]]), não de tentar prever o futuro. Dividir antes de entender o problema costuma criar as fronteiras nos lugares errados, e mudar fronteira depois dá mais trabalho do que não ter dividido.
+O exagero oposto também atrapalha. Dez arquivos de cinco linhas obrigam a abrir dez abas pra entender uma coisa simples. O conselho é **comece com um arquivo e divida quando doer**. Uma boa divisão nasce de refatorar um código que você já entende ([[Refatoração]]), não de prever o futuro. Dividir antes de entender o problema cria fronteiras nos lugares errados, e mover fronteira depois dá mais trabalho do que não ter dividido.
 
-## O essencial
+> [!info]- Aprofundamento: módulos profundos
+> No livro *A Philosophy of Software Design*, John Ousterhout chama de **módulo profundo** aquele com uma interface pequena e muita coisa escondida, como o `armazenamento.ts`, que expõe duas funções e esconde arquivo, caminho e formato. Módulo raso é o contrário: interface grande que esconde pouco. Quanto mais profundo, menos quem usa precisa saber.
 
-1. Pergunte "por que motivo isto mudaria?". Motivos diferentes, módulos diferentes.
-2. Exporte só o necessário; os detalhes ficam escondidos e livres pra mudar.
-3. Regras não falam com o mundo: nada de `console.log` ou `fs` nelas. As dependências vão numa direção só.
-4. O `main` só orquestra.
-5. Comece com um arquivo e divida quando doer.
+## Resumo
 
-## Agora é com você
+- As regras não falam com o mundo: nada de `console.log`, `fs` ou `process` nelas, e as dependências vão numa direção só.
+- Pergunte "por que motivo isto mudaria?". Motivos diferentes, módulos diferentes.
+- Exporte só o necessário; os detalhes ficam escondidos e livres pra mudar.
+- O `main` só orquestra.
+- Comece com um arquivo e divida quando doer.
 
-Pegue um programa seu, o quiz de [[Entrada e Saída]] ou o jogo de [[Estruturas de Repetição]], e modularize. Primeiro, liste cada coisa que ele faz e classifique: é regra, é entrada e saída, ou é armazenamento? Depois separe em pelo menos 3 arquivos. Garanta que o arquivo de regras **não** tem `console.log`, `readline` nem `process`, e que o `main.ts` tem menos de 20 linhas. Você terminou quando o programa funcionar igual e você conseguir chamar as regras a partir de outro arquivo qualquer, sem o terminal, sem erro.
+## Pratique
 
-Daqui, siga pra [[Módulos ES (import e export)]], [[Responsabilidade Única]] e [[Organização de Pastas de um Projeto]].
+**Desafio (40 min).** Herdaram pra você este script de notas escolares, tudo num arquivo só. Em `~/lab/notas`, rode `npm init -y` e `npm pkg set type=module` (pra usar `await` no topo do arquivo), salve o código como `notas.ts` e confira que ele funciona com `npx tsx notas.ts 8 6.5 9`. Depois divida em `regras.ts`, `terminal.ts`, `historico.ts` e `main.ts`.
 
----
+```ts
+// notas.ts — rode com: npx tsx notas.ts 8 6.5 9
+import { appendFile } from "node:fs/promises";
 
-## 🧠 Me teste
+const notas = process.argv.slice(2).map(Number);
+if (notas.length === 0 || notas.some(Number.isNaN)) {
+  console.error("Use: npx tsx notas.ts <nota> <nota> ...");
+  process.exit(1);
+}
 
-> [!question]- Que pergunta ajuda a decidir como dividir o código em módulos?
-> "Por que motivo este código mudaria?" Cada motivo diferente (regra, interface, armazenamento) merece seu módulo.
+let soma = 0;
+for (const n of notas) soma += n;
+const media = soma / notas.length;
 
-> [!question]- O que um módulo deve exportar?
-> Só o que outros módulos precisam usar (a interface pública). Os detalhes ficam escondidos e podem mudar sem afetar ninguém.
+let situacao = "reprovado";
+if (media >= 7) situacao = "aprovado";
+else if (media >= 5) situacao = "recuperação";
 
-> [!question]- Por que o módulo de regras não deve usar `console.log` ou `fs`?
-> Pra poder ser testado e reusado sem terminal nem arquivo: recebe dados e devolve dados.
+console.log(`Média: ${media.toFixed(1)} (${situacao})`);
+await appendFile("historico.txt", `${notas.join(",")} -> ${media.toFixed(1)}\n`);
+```
 
-> [!question]- Cite dois sinais de que um arquivo precisa ser dividido.
-> Ficou grande demais (centenas de linhas), tem nome genérico como `utils`, ou uma mudança simples exige mexer em vários pontos dele.
+> [!todo] Pronto quando
+> - `npx tsx main.ts 8 6.5 9` mostra `Média: 7.8 (aprovado)` e acrescenta uma linha no `historico.txt`, igual ao original;
+> - `regras.ts` não tem `console`, `process` nem `fs`, e não importa nenhum outro arquivo seu;
+> - um arquivo novo `conferir.ts` importa `calcularMedia` e `situacao` de `regras.ts`, imprime `situacao(calcularMedia([4, 6]))` e mostra `recuperação` sem passar pelo terminal nem pelo histórico;
+> - o `main.ts` tem menos de 15 linhas.
 
-> [!question]- O que quer dizer um import em círculo (A importa B, B importa A)?
-> Que a divisão está errada: as duas partes dependem uma da outra, então na prática são uma só.
+> [!tip]- Dica
+> Antes de mexer, marque cada linha do script com R (regra), T (terminal) ou H (histórico). A validação das notas é regra (decide se a entrada é válida), mas a mensagem de erro e o `process.exit` são terminal.
 
-> [!question]- Qual o papel do `main`?
-> Orquestrar: chamar os módulos na ordem certa, sem conter regras de negócio.
+> [!success]- Solução
+> ```ts
+> // regras.ts: só dados entrando e saindo
+> export function notasValidas(notas: number[]): boolean {
+>   return notas.length > 0 && !notas.some(Number.isNaN);
+> }
+>
+> export function calcularMedia(notas: number[]): number {
+>   return notas.reduce((soma, n) => soma + n, 0) / notas.length;
+> }
+>
+> export function situacao(media: number): string {
+>   if (media >= 7) return "aprovado";
+>   if (media >= 5) return "recuperação";
+>   return "reprovado";
+> }
+> ```
+> ```ts
+> // terminal.ts: tudo que fala com o terminal
+> export function lerNotas(): number[] {
+>   return process.argv.slice(2).map(Number);
+> }
+>
+> export function mostrarResultado(media: number, sit: string): void {
+>   console.log(`Média: ${media.toFixed(1)} (${sit})`);
+> }
+>
+> export function falhar(mensagem: string): never {
+>   console.error(mensagem);
+>   process.exit(1);
+> }
+> ```
+> ```ts
+> // historico.ts: o único arquivo que usa fs
+> import { appendFile } from "node:fs/promises";
+>
+> const ARQUIVO = "historico.txt"; // detalhe escondido
+>
+> export async function registrar(notas: number[], media: number): Promise<void> {
+>   await appendFile(ARQUIVO, `${notas.join(",")} -> ${media.toFixed(1)}\n`);
+> }
+> ```
+> ```ts
+> // main.ts: só orquestra
+> import { notasValidas, calcularMedia, situacao } from "./regras.js";
+> import { lerNotas, mostrarResultado, falhar } from "./terminal.js";
+> import { registrar } from "./historico.js";
+>
+> const notas = lerNotas();
+> if (!notasValidas(notas)) falhar("Use: npx tsx main.ts <nota> <nota> ...");
+>
+> const media = calcularMedia(notas);
+> mostrarResultado(media, situacao(media));
+> await registrar(notas, media);
+> ```
+> O tipo `never` em `falhar` diz ao TypeScript que a função nunca volta (o programa encerra ali). O erro mais comum é deixar o `console.error` dentro de `notasValidas`: aí a regra volta a falar com o terminal, e o `conferir.ts` passa a imprimir mensagens que ninguém pediu.
 
-> [!question]+ Num gerenciador de tarefas, onde deve ficar a função que calcula se uma tarefa está atrasada?
-> - a) No `main.ts`, junto com a leitura do teclado
-> - b) Num módulo de regras, sem `console.log` nem `fs`
-> - c) No módulo que salva o JSON
-> - d) Num arquivo `utils.ts` com tudo que sobrou
+Este é o mesmo corte do [[Gerenciador de Tarefas no Terminal]]: na etapa 2 você escreve as regras puras, e na etapa 4 a linha de comando, já separadas desde o início.
+
+## Me teste
+
+> [!question]- Que pergunta ajuda a decidir onde dividir o código em módulos?
+> "Por que motivo este código mudaria?" Cada motivo diferente (regra, formato da tela, leitura de comandos, armazenamento) merece o seu módulo.
+
+> [!question]- Por que exportar só o necessário?
+> Porque cada `export` é uma promessa: alguém pode começar a usar, e aí você não muda aquilo sem quebrar quem usa. O que fica sem `export` continua livre pra mudar, como o nome do arquivo dentro do `armazenamento.ts`.
+
+> [!question]- O que um import em círculo (A importa B, B importa A) indica, e como resolver?
+> Que as duas partes dependem uma da outra, então o corte está no lugar errado. Normalmente o pedaço que as duas usam deve ir pra um terceiro módulo, que não importa nenhum dos dois de volta.
+
+> [!question]- Cite dois sinais de que um arquivo está pedindo pra ser dividido.
+> Ele ficou grande (centenas de linhas), tem nome genérico como `utils.ts`, você rola a tela procurando as coisas, ou uma mudança simples exige mexer em vários pontos dele.
+
+> [!question]+ Num gerenciador de tarefas, onde deve ficar a função que decide se uma tarefa está atrasada?
+> - a) No `main.ts`, junto com a leitura dos argumentos
+> - b) No módulo que salva o JSON, porque é lá que estão as datas
+> - c) Num módulo de regras, sem `console.log` nem `fs`
+> - d) Num `utils.ts` com tudo que sobrou
 >
 > > [!check]- Resposta
-> > **b)** Regra de negócio fica isolada e pura: recebe dados, devolve resposta. Assim dá pra testar sem terminal nem arquivo, e trocar a interface sem reescrever a regra.
+> > **c)** É regra de negócio: recebe a tarefa e a data de hoje, devolve sim ou não. Assim dá pra testar sem terminal nem arquivo. A b) é a confusão comum: o armazenamento só guarda e devolve dados, ele não decide nada sobre eles.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Ideia | Na prática |
 |---|---|
 | Uma responsabilidade | Um motivo pra mudar por módulo |
-| Interface pública | `export` só o necessário |
-| Esconder detalhes | Constantes e helpers sem `export` |
+| Interface pública | `export` só no que os outros usam |
+| Esconder detalhes | Constantes e funções auxiliares sem `export` |
 | Dependência numa direção | Regras não importam terminal nem arquivo |
 | `main` fino | Só orquestra |
 
-**Pra ler:** *A Philosophy of Software Design*, de John Ousterhout, tem os melhores capítulos já escritos sobre esconder complexidade (ele chama de "deep modules": módulos com uma interface pequena e muita coisa escondida). É curto e muda o jeito de pensar. Pro lado da sintaxe, o capítulo [Modules](https://javascript.info/modules-intro) do javascript.info.
+## Conexões
 
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Funções]], [[Escopo]] · **Depois:** [[Nomes e Comentários]] · **Relacionados:** [[Módulos ES (import e export)]], [[Responsabilidade Única]], [[Refatoração]], [[Organização de Pastas de um Projeto]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

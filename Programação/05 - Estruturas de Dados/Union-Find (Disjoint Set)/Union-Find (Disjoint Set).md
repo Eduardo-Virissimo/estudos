@@ -1,38 +1,47 @@
 ---
+tipo: nota
+importancia: baixa
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Árvore Binária]]"
+proximo: "[[Grafos]]"
+relacionados:
+  - "[[Árvore Geradora Mínima (Kruskal e Prim)]]"
+  - "[[BFS (Busca em Largura)]]"
+  - "[[Árvore Binária de Busca (BST)]]"
+projeto:
+tags:
+  - programacao/estruturas-de-dados
 nivel: escrito
-foco: bom saber
 revisado:
 ---
 
 # Union-Find (Disjoint Set)
 
-**Quanto focar: 💤 bom saber.** Aparece só em problemas específicos de grafo. Pode deixar pra depois da primeira vaga.
+> [!abstract] Por que isso importa
+> Numa rede social, as amizades chegam uma de cada vez, milhões delas, e a cada uma alguém pergunta: "a Ana e o Caio estão ligados por alguma corrente de amigos?". Rodar uma busca no grafo inteiro a cada pergunta é lento demais. O Union-Find responde isso em tempo praticamente constante, com quinze linhas de código. É aprofundamento (pode ficar pra depois da primeira vaga), mas resolve uma família de exercícios de entrevista com elegância.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 5 min no Me teste e 45 min no desafio.
-
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Numa rede social, a Ana é amiga da Bia, a Bia é amiga do Caio, e o Duda é amigo do Edu. Pergunta: a Ana e o Caio estão no mesmo grupo de amigos (ligados por alguma corrente de amizades)? E a Ana e o Edu? Agora imagine que as amizades vão chegando uma de cada vez, milhões delas, e a cada uma você precisa responder perguntas desse tipo na hora.
-
-Daria pra montar um [[Grafos|grafo]] e rodar uma [[BFS (Busca em Largura)|BFS]] a cada pergunta, mas isso percorre a rede inteira toda vez. O **Union-Find** (ou conjuntos disjuntos) é uma estrutura feita sob medida pra esse problema e só pra ele. Ela faz duas coisas: **unir** dois grupos e **descobrir** a que grupo alguém pertence. E faz as duas em tempo praticamente constante, com um código de quinze linhas.
-
-Esta nota é aprofundamento e pode ser pulada no caminho pra primeira vaga. Ela é a peça que faz o [[Árvore Geradora Mínima (Kruskal e Prim)|Kruskal]] funcionar e resolve uma família de exercícios ("quantos grupos?", "isto cria um ciclo?") de forma elegante. Ajuda ter passado por [[Árvore Binária]].
+**Ao final, você consegue:**
+- implementar `encontrar` e `unir` com os dois truques que deixam tudo quase O(1);
+- contar quantos grupos isolados existem depois de uma série de ligações;
+- detectar se uma ligação nova fecha um ciclo.
 
 ## Cada grupo tem um representante
 
-A ideia: cada grupo elege um **representante**. Duas pessoas estão no mesmo grupo se e só se têm o mesmo representante. Pra organizar, cada pessoa aponta pra um "pai", e seguindo os pais você chega no representante, que aponta pra si mesmo.
+O **Union-Find** (ou conjuntos disjuntos) faz só duas coisas: **unir** dois grupos e **descobrir** a que grupo alguém pertence. A ideia: cada grupo elege um **representante**, e duas pessoas estão no mesmo grupo se, e só se, têm o mesmo representante.
+
+Pra organizar, cada pessoa aponta pra um "pai". Seguindo os pais, você chega no representante, que aponta pra si mesmo:
 
 ```text
-pai:   ana → ana      (ana é representante)
-       bia → ana
-       caio → bia     (caio → bia → ana: representante é ana)
-       duda → duda
-       edu → duda
+ana  -> ana     (representante)
+bia  -> ana
+caio -> bia     (caio -> bia -> ana: o representante é ana)
+duda -> duda    (outro grupo)
+edu  -> duda
 ```
 
-Isso forma uma floresta de árvores, uma por grupo, guardada num array (ou num `Map`) de pais.
+Isso forma uma floresta: uma árvore por grupo, guardada num simples array de pais. Numerando as pessoas de 0 a n-1:
 
 ```ts
 class UnionFind {
@@ -41,7 +50,7 @@ class UnionFind {
   grupos: number;
 
   constructor(n: number) {
-    this.pai = Array.from({ length: n }, (_, i) => i); // cada um é seu próprio grupo
+    this.pai = Array.from({ length: n }, (_, i) => i); // cada um começa sozinho
     this.tamanho = Array(n).fill(1);
     this.grupos = n;
   }
@@ -56,9 +65,9 @@ class UnionFind {
   unir(a: number, b: number): boolean {
     let ra = this.encontrar(a);
     let rb = this.encontrar(b);
-    if (ra === rb) return false;                  // já estavam juntos
+    if (ra === rb) return false;                         // já estavam juntos
     if (this.tamanho[ra] < this.tamanho[rb]) [ra, rb] = [rb, ra];
-    this.pai[rb] = ra;                            // o grupo menor entra no maior
+    this.pai[rb] = ra;                                   // o grupo menor entra no maior
     this.tamanho[ra] += this.tamanho[rb];
     this.grupos--;
     return true;
@@ -66,57 +75,107 @@ class UnionFind {
 }
 ```
 
-`encontrar` sobe pelos pais até o representante. `unir` acha os dois representantes e pendura um embaixo do outro. Pronto, isso é tudo.
+`encontrar` sobe pelos pais até o representante. `unir` acha os dois representantes e pendura um embaixo do outro. E "estão no mesmo grupo?" é só `encontrar(a) === encontrar(b)`.
 
 ## Os dois truques que deixam tudo instantâneo
 
-Sem cuidado nenhum, as árvores podem virar correntes longas (o mesmo problema da [[Árvore Binária de Busca (BST)|BST]] degenerada), e `encontrar` vira O(n). Dois truques, os dois já no código acima, resolvem isso.
+Sem cuidado, as árvores podem virar correntes longas (o mesmo problema da [[Árvore Binária de Busca (BST)|BST]] que degenera), e `encontrar` vira O(n). Dois truques, os dois já no código acima, evitam isso.
 
-**União por tamanho.** Ao unir, o grupo **menor** é pendurado no **maior**. Assim, ninguém fica muito longe do representante: as árvores ficam baixas.
+**União por tamanho.** Ao unir, o grupo **menor** é pendurado no **maior**. Assim, menos gente fica um nível mais longe do representante, e as árvores ficam baixas.
 
-**Compressão de caminho.** A linha mais esperta da nota é `this.pai[x] = this.encontrar(this.pai[x])`. Enquanto sobe até o representante, a função **faz cada nó do caminho apontar direto pra ele**. Da próxima vez, é um passo só. É como, depois de perguntar o caminho pra três pessoas até achar a sala da diretoria, você anotar o número da sala pra nunca mais perguntar.
+**Compressão de caminho.** A linha `this.pai[x] = this.encontrar(this.pai[x])` faz, enquanto sobe, **cada nó do caminho apontar direto pro representante**. Da próxima vez, é um passo só. É como perguntar o caminho pra três pessoas até achar uma sala e anotar o número dela pra nunca mais perguntar.
 
-Com os dois juntos, o custo de cada operação é O(α(n)), em que α é a "inversa da função de Ackermann". O nome assusta, mas o significado é simples: pra qualquer n que caiba no universo, α(n) é no máximo 4. Na prática, **O(1)**.
+Com os dois juntos, cada operação custa O(α(n)), em que α é uma função que cresce tão devagar que, pra qualquer n que caiba num computador, vale no máximo 4. Na prática, **O(1)**.
 
-## Pra que serve
+> [!warning] Erro comum
+> Comparar os pais diretos em vez dos representantes: `pai[a] === pai[b]`. No exemplo, `caio` aponta pra `bia` e `bia` aponta pra `ana`; os pais diretos diferem, mas os dois estão no mesmo grupo. Sempre compare `encontrar(a) === encontrar(b)`.
 
-**Contar grupos.** Comece com n grupos e chame `unir` pra cada ligação. O contador `grupos` diz quantas "ilhas" sobraram. Quantos grupos de amigos existem? Quantas redes de computadores isoladas?
+## Pra que serve, e o que não faz
 
-**Detectar ciclo.** Se você vai ligar `a` e `b` e eles **já** têm o mesmo representante, essa ligação fecha um ciclo. É por isso que `unir` devolve `false` nesse caso. O [Redundant Connection](https://leetcode.com/problems/redundant-connection/) do LeetCode é exatamente isso.
+**Contar grupos.** Comece com n grupos e chame `unir` pra cada ligação. O contador `grupos` diz quantas "ilhas" sobraram: grupos de amigos, redes de computadores isoladas.
 
-**Kruskal.** Pra conectar todas as cidades com o menor custo de estrada, você ordena as estradas da mais barata pra mais cara e vai pegando cada uma que **não** fecha ciclo. "Fecha ciclo?" é o Union-Find. A nota [[Árvore Geradora Mínima (Kruskal e Prim)]] faz isso inteiro.
+**Detectar ciclo.** Se você vai ligar `a` e `b` e eles **já** têm o mesmo representante, essa ligação fecha um ciclo. É por isso que `unir` devolve `false` nesse caso.
 
-E o que ele **não** faz: separar grupos. Não existe "desunir". E ele não sabe o caminho entre duas pessoas, só se elas estão no mesmo grupo. Pra caminho, é [[BFS (Busca em Largura)|BFS]].
+**Kruskal.** Pra ligar todas as cidades com o menor custo de estrada, você pega as estradas da mais barata pra mais cara e aceita cada uma que **não** fecha ciclo. "Fecha ciclo?" é o Union-Find. A nota [[Árvore Geradora Mínima (Kruskal e Prim)]] faz isso inteiro.
 
-## O essencial
+E o que ele **não** faz: separar grupos (não existe "desunir") nem dizer o caminho entre duas pessoas, só se elas estão ligadas. Pra caminho, use [[BFS (Busca em Largura)]].
 
-1. Union-Find guarda grupos que só se juntam: `unir(a, b)` e `encontrar(x)`.
-2. Cada grupo é uma árvore; o representante é a raiz, e mesmo representante = mesmo grupo.
-3. União por tamanho (menor embaixo do maior) e compressão de caminho deixam tudo praticamente O(1).
-4. Usos: contar grupos, detectar ciclo, Kruskal.
-5. Não separa grupos e não dá o caminho, só "estão juntos?".
+## Resumo
 
-## Agora é com você
+- Union-Find guarda grupos que só se juntam: `unir(a, b)` e `encontrar(x)`.
+- Cada grupo é uma árvore; o representante é a raiz, e mesmo representante significa mesmo grupo.
+- União por tamanho e compressão de caminho deixam cada operação praticamente O(1).
+- Usos: contar grupos, detectar ciclo, algoritmo de Kruskal.
+- Não separa grupos e não dá o caminho: só responde "estão ligados?".
 
-Copie o `UnionFind` pra 📦 `estruturas-do-zero/src/union-find.ts` ([[Estruturas de Dados do Zero]]) e resolva o [Number of Provinces](https://leetcode.com/problems/number-of-provinces/) com ele (quantos grupos de cidades conectadas?). Depois resolva o mesmo problema com DFS e compare as duas soluções: qual foi mais fácil de escrever, e qual seria melhor se as conexões chegassem uma de cada vez, com perguntas no meio? Anote a resposta no comentário do arquivo. Bônus: troque o array por um `Map<string, string>` pra aceitar nomes em vez de números.
+## Pratique
 
-Daqui, siga pra [[Grafos]].
+**Desafio (25 min).** Você cuida da rede de um escritório com 6 computadores (numerados de 0 a 5) e recebe a lista de cabos instalados: `[[0, 1], [1, 2], [3, 4], [2, 0]]`. Em `~/lab/union-find/rede.ts`, use a classe da nota pra responder: quantas redes isoladas existem, quais cabos são redundantes (ligam dois computadores que já se falavam) e se os computadores 0 e 4 conseguem se comunicar. Rode com `npx tsx rede.ts`.
 
----
+> [!todo] Pronto quando
+> - o programa diz que há 3 redes isoladas ({0, 1, 2}, {3, 4} e {5});
+> - o cabo `2-0` aparece como redundante, e nenhum outro;
+> - a pergunta "0 e 4 se comunicam?" responde `false`.
 
-## 🧠 Me teste
+> [!tip]- Dica
+> Passe por cada cabo chamando `unir`. O valor que ele devolve já diz se o cabo era redundante. No fim, o contador `grupos` é a resposta da primeira pergunta.
 
-> [!question]- Quais são as duas operações do Union-Find?
-> `encontrar(x)`, que devolve o representante do grupo de x, e `unir(a, b)`, que junta os grupos de a e b.
+> [!success]- Solução
+> ```ts
+> // rede.ts — rode com: npx tsx rede.ts
+> class UnionFind {
+>   private pai: number[];
+>   private tamanho: number[];
+>   grupos: number;
+>
+>   constructor(n: number) {
+>     this.pai = Array.from({ length: n }, (_, i) => i);
+>     this.tamanho = Array(n).fill(1);
+>     this.grupos = n;
+>   }
+>
+>   encontrar(x: number): number {
+>     if (this.pai[x] !== x) this.pai[x] = this.encontrar(this.pai[x]);
+>     return this.pai[x];
+>   }
+>
+>   unir(a: number, b: number): boolean {
+>     let ra = this.encontrar(a);
+>     let rb = this.encontrar(b);
+>     if (ra === rb) return false;
+>     if (this.tamanho[ra] < this.tamanho[rb]) [ra, rb] = [rb, ra];
+>     this.pai[rb] = ra;
+>     this.tamanho[ra] += this.tamanho[rb];
+>     this.grupos--;
+>     return true;
+>   }
+>
+>   conectados(a: number, b: number): boolean {
+>     return this.encontrar(a) === this.encontrar(b);
+>   }
+> }
+>
+> const cabos: [number, number][] = [[0, 1], [1, 2], [3, 4], [2, 0]];
+> const rede = new UnionFind(6);
+>
+> for (const [a, b] of cabos) {
+>   if (!rede.unir(a, b)) console.log(`cabo ${a}-${b} é redundante: fecha um ciclo`);
+> }
+> console.log(`${rede.grupos} redes isoladas`);            // 3
+> console.log("0 e 4 se comunicam?", rede.conectados(0, 4)); // false
+> ```
+> O computador 5 não aparece em nenhum cabo, mas conta como uma rede: é por isso que o contador começa em n e só diminui a cada união que deu certo. O erro mais comum é contar redes pelo número de cabos, esquecendo os computadores sozinhos.
+
+## Me teste
 
 > [!question]- Como saber se duas pessoas estão no mesmo grupo?
-> Comparando os representantes: `encontrar(a) === encontrar(b)`.
+> Comparando os representantes: `encontrar(a) === encontrar(b)`. Comparar os pais diretos não basta, porque o caminho até o representante pode ter vários passos.
 
 > [!question]- O que a compressão de caminho faz?
-> Durante o `encontrar`, faz cada nó do caminho apontar diretamente pro representante, pra que as próximas buscas sejam de um passo.
+> Durante o `encontrar`, faz cada nó do caminho apontar direto pro representante, pra que as próximas buscas levem um passo só.
 
 > [!question]- Como o Union-Find detecta um ciclo num grafo?
-> Ao processar uma aresta (a, b), se a e b já têm o mesmo representante, eles já estavam conectados, então essa aresta fecha um ciclo.
+> Ao processar uma ligação (a, b), se a e b já têm o mesmo representante, eles já estavam conectados, então essa ligação fecha um ciclo.
 
 > [!question]+ Na união por tamanho, qual grupo vira filho de qual?
 > - a) Sempre o segundo argumento vira filho do primeiro
@@ -125,23 +184,8 @@ Daqui, siga pra [[Grafos]].
 > - d) Os dois viram filhos de um representante novo
 >
 > > [!check]- Resposta
-> > **c)** Pendurar o menor no maior faz com que menos nós fiquem um nível mais longe do representante, o que mantém as árvores baixas. A a) funciona, mas sem garantia de altura: as árvores podem virar correntes.
+> > **c)** Pendurar o menor no maior faz menos nós ficarem um nível mais longe do representante, o que mantém as árvores baixas. A a) funciona, mas sem garantia: as árvores podem virar correntes, e `encontrar` vira O(n).
 
----
+## Conexões
 
-## Pra consultar depois
-
-| Operação | Sem truques | Com os dois truques |
-|---|---|---|
-| `encontrar` | O(n) no pior caso | ~O(1) |
-| `unir` | O(n) no pior caso | ~O(1) |
-
-**Pra ler e ver:** o [VisuAlgo, em Union-Find](https://visualgo.net/en/ufds), anima a compressão de caminho, que é a parte difícil de imaginar. O artigo do [cp-algorithms sobre DSU](https://cp-algorithms.com/data_structures/disjoint_set_union.html) é o mais completo, com aplicações e a prova do custo, pra quem quiser ir fundo.
-
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Árvore Binária]] · **Depois:** [[Grafos]] · **Relacionados:** [[Árvore Geradora Mínima (Kruskal e Prim)]], [[BFS (Busca em Largura)]], [[Árvore Binária de Busca (BST)]]

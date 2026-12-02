@@ -1,249 +1,219 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Verbo To Be]]"
+  - "[[Pronomes e Possessivos]]"
+proximo: "[[Present Continuous]]"
+relacionados:
+  - "[[Perguntas e Negativas]]"
+  - "[[Ler Documentação]]"
+tags:
+  - ingles/base
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Presente Simples
 
-**Quanto focar: 🔥 essencial.** É o tempo verbal da documentação ("this function returns..."). Domine, com atenção ao "s" da terceira pessoa.
+> [!abstract] Por que isso importa
+> Abra a documentação de qualquer método no MDN: *The `map()` method **creates** a new array... It **returns**...* Agora pense em como você descreveria o seu trabalho numa entrevista: *I **work** with TypeScript. My team **deploys** every Friday.* A documentação e a sua rotina usam o mesmo tempo verbal, e o erro que mais denuncia o iniciante, esquecer o *-s* de *returns* e *deploys*, mora justamente nele.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 10 min de leitura, 30 min nos exercícios, 5 min no Me teste e 30 min no desafio.
+**Ao final, você consegue:**
+- descrever o que uma função ou ferramenta faz, no estilo da documentação (*It returns a new array*);
+- fazer pergunta e negativa com *do/does* sem duplicar o *-s* (*Does it work?*, nunca *Does it works?*);
+- falar da sua rotina com advérbios de frequência na posição certa (*I always run the tests*).
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
+## O -s de he, she e it
 
-**Onde praticar:** 🏋️ os exercícios da nota · 🧪 o desafio de "Agora é com você".
+O presente simples é o tempo do que **é sempre assim**: rotina, hábito, fato e a descrição de código. A regra tem uma pegadinha só: com ***he***, ***she*** e ***it***, o verbo ganha **-s**.
 
-Abra a documentação de qualquer função no MDN e leia a primeira frase: *The `map()` method **creates** a new array... It **returns**...* Agora pense em como você descreveria a sua semana: *I **work** from home. I **study** English every morning.* As duas coisas, a documentação e a sua rotina, usam o mesmo tempo verbal, porque as duas falam de coisas que **são sempre assim**.
-
-Esse é o **presente simples**: o tempo das rotinas, dos hábitos e das verdades. *I work from home.* *Water boils at 100 °C.* *This function returns a string.* A regra dele é simples, com uma pegadinha famosa, que todo professor de inglês conhece: com **he**, **she** e **it**, o verbo ganha um **-s** (*she works*).
-
-E pra perguntas e negativas, entra um ajudante, o ***do/does***. Aí acontece uma coisa curiosa: o *-s* sai do verbo e vai pro ajudante (*Does she work?*). Esse "vai e volta" do *-s* é a fonte de quase todos os erros deste tempo verbal, e entender ele é o centro desta nota. Ajuda ter passado pelo [[Verbo To Be]] e pelos [[Pronomes e Possessivos]].
-
-## O -s da terceira pessoa
-
-| Pessoa | Afirmativa |
+| Sujeito | Afirmativa |
 |---|---|
-| I / you / we / they | *I **work**.* · *They **work**.* |
-| he / she / it | *She work**s**.* · *It work**s**.* |
+| I / you / we / they | *I **work** from home.* · *They **use** Git.* |
+| he / she / it | *She **works** from home.* · *It **returns** a string.* |
 
-Só **ele**, **ela** e **isso** ganham o *-s*. E repare que não é só com os pronomes: qualquer sujeito que seja **uma coisa só, que não sou eu nem você**, também ganha. *My brother work**s***. *The app crash**es***. *The test pass**es***. Na prática, se você conseguiria trocar o sujeito por *he*, *she* ou *it*, o verbo leva *-s*.
+E não é só com os pronomes. Qualquer sujeito que seja **uma coisa ou pessoa só** também leva o *-s*: *My brother **works** in a bank.* *The app **crashes** on login.* *The test **passes**.* O teste prático: se dá pra trocar o sujeito por *he*, *she* ou *it*, o verbo leva *-s*.
 
-A ortografia do *-s* tem algumas regras:
+A ortografia do *-s*:
 
 | Termina em | Regra | Exemplo |
 |---|---|---|
 | a maioria | + s | works, runs, returns |
 | -s, -sh, -ch, -x, -o | + es | fixes, pushes, watches, goes, does |
-| consoante + y | y vira ies | tries, copies, studies |
-| vogal + y | + s | plays, says, enjoys |
-| irregular | — | have vira **has** |
+| consoante + y | o y vira ies | tries, copies, studies |
+| vogal + y | + s | plays, says |
+| irregular | | have → **has** |
 
-O erro número um de quem está aprendendo é simplesmente **esquecer o *-s***: *He work*, *The app crash*. Ele é tão comum porque o português não tem nada parecido, e o ouvido não sente falta. A única defesa é um hábito: toda vez que o sujeito for *he*, *she*, *it*, ou uma coisa só (*my brother*, *the app*), confira o verbo.
+> [!warning] Erro comum
+> Esquecer o *-s*: *He work in a bank*, *The function return null*. O português não tem nada parecido, então o ouvido não sente falta. A defesa é um hábito: sujeito *he*, *she*, *it* ou uma coisa só? Confira o verbo.
 
-E um caso que engana no sentido contrário: ***people***. Em português, "o povo" parece singular, mas *people* é **plural**, quer dizer "pessoas". Então ele **não** leva *-s*: *People **like** it*, nunca *People likes*.
+E um caso que engana no sentido contrário: ***people*** é **plural** ("pessoas"), então não leva *-s*. *People **like** it*, nunca *People likes it*.
 
 ## O vai e volta do -s
 
-O inglês não deixa você fazer uma pergunta só mudando a entonação, como em português. Ele precisa de um **ajudante**, um verbo auxiliar. No presente simples, esse ajudante é o ***do***, ou o ***does***, pra *he*, *she* e *it*:
+Em português, pergunta é só mudar a entonação. O inglês precisa de um **ajudante**: no presente simples, é o ***do***, ou o ***does*** com *he*, *she* e *it*.
 
-| Pessoa | Negativa | Pergunta |
+| Sujeito | Negativa | Pergunta |
 |---|---|---|
 | I / you / we / they | *I **don't** work.* | ***Do** you work?* |
 | he / she / it | *She **doesn't** work.* | ***Does** she work?* |
 
-Agora repare no que acontece com o *-s* na terceira pessoa. Ele **sai do verbo e vai pro ajudante**: *She works* → *She does**n't** work* → ***Does** she work?* O verbo principal volta pra forma básica, sem *-s* nenhum.
+Agora repare no *-s* da terceira pessoa: ele **sai do verbo e vai pro ajudante**. *She works* → *She does**n't** work* → ***Does** she work?* O verbo principal volta pra forma básica.
 
-Uma imagem ajuda a nunca mais errar: pense no *-s* como uma marca que só pode aparecer **uma vez** na frase. Se o *does* já está lá, carregando a marca, o verbo não pode ter também.
+Uma imagem resolve: o *-s* é uma marca que só aparece **uma vez** na frase. Se o *does* já está lá carregando a marca, o verbo fica limpo.
 
-É daí que vêm os erros mais comuns, os do *-s* duplicado: *Does he works?* e *He doesn't works.* O *-s* apareceu duas vezes, uma no *does* e outra no verbo. O certo é ***Does he work?*** e ***He doesn't work.*** (E a mesma lógica vale pro *did*, no [[Passado Simples]]: ele carrega o passado, e o verbo fica limpo.)
+- *The API **supports** JSON.* (a API suporta JSON)
+- *The API **doesn't support** XML.* (não suporta XML)
+- ***Does** the API **support** pagination?* (a API suporta paginação?)
 
-## Quando usar
+> [!warning] Erro comum
+> O *-s* duplicado: *Does he works?*, *It doesn't works*. O certo é ***Does he work?*** e ***It doesn't work***. A mesma lógica vale pro *did* no [[Passado Simples]]: o ajudante carrega a marca, o verbo fica limpo. A nota [[Perguntas e Negativas]] junta tudo isso.
+
+## O tempo da documentação
+
+O presente simples tem quatro usos, e um deles é o seu dia a dia de dev:
 
 | Uso | Exemplo |
 |---|---|
-| Rotina e hábito | *I study English every day.* |
-| Verdade geral, fato | *The sun rises in the east.* |
-| Descrever código e ferramentas | *`map` returns a new array.* · *npm installs the dependencies.* |
-| Horários fixos | *The meeting starts at 9.* |
+| Rotina e hábito | *I study English every morning.* |
+| Fato, verdade geral | *Water boils at 100 °C.* |
+| Descrever código e ferramentas | *`filter` returns a new array.* · *npm installs the dependencies.* |
+| Horário fixo | *The daily starts at 9.* |
 
-O uso do meio é ótimo pra quem programa: a documentação técnica é escrita quase toda no presente simples, com o *-s* da terceira pessoa em todo lugar. *This method **returns** a promise. The function **throws** an error if...* Lendo documentação, você treina esse tempo verbal sem perceber.
+A documentação técnica é escrita quase toda assim, com o *-s* da terceira pessoa em todo lugar: *This method **returns** a promise. It **throws** an error if the file **doesn't exist**.* Ler documentação, como na nota [[Ler Documentação]], é treinar esse tempo verbal sem perceber.
 
-E o que o presente simples **não** é: ele não serve pro que está acontecendo **agora**, neste momento. Pra isso existe o [[Present Continuous]].
+O que ele **não** é: o tempo do que está acontecendo **agora**. Pra isso existe o [[Present Continuous]].
 
-| Sempre (presente simples) | Agora (present continuous) |
-|---|---|
-| *I work from home.* | *I'm working on a bug right now.* |
+- *I **work** from home.* (rotina: é sempre assim)
+- *I'**m working** on a bug right now.* (agora, neste momento)
 
-Um *I work now on a bug* soa estranho pra um nativo, porque mistura o tempo do "sempre" com uma coisa que está acontecendo agora. O certo é ***I'm working** on a bug*.
+*I work now on a bug* mistura os dois e soa estranho pra um nativo.
 
 ## Com que frequência
 
-Os advérbios de frequência dizem o quanto uma coisa acontece, do sempre ao nunca:
+Os advérbios de frequência dizem o quanto algo acontece, do sempre ao nunca:
 
-*always* (sempre, 100%) → *usually* → *often* → *sometimes* → *rarely* → *never* (nunca, 0%)
+*always* (sempre) → *usually* (normalmente) → *often* (com frequência) → *sometimes* (às vezes) → *rarely* (raramente) → *never* (nunca)
 
-E a posição deles tem uma regra, que vale decorar: vão **antes** do verbo principal, mas **depois** do *to be*.
+A posição tem uma regra: **antes** do verbo principal, mas **depois** do *to be*.
 
-- *I **usually** work at night.* · *She **never** drinks coffee.*
-- *He **is always** late.* · *The tests **are sometimes** slow.*
+- *I **always run** the tests before a push.* (sempre rodo os testes antes de um push)
+- *The build **is sometimes** slow.* (o build às vezes é lento)
 
-Já as expressões mais longas, de várias palavras, vão no fim da frase: *I go to the gym **twice a week**.* · *We deploy **every Friday**.*
+Expressões de várias palavras vão no fim: *We deploy **every Friday**.* · *I go to the gym **twice a week**.*
 
-O erro clássico aqui segue a ordem do português: "eu vou sempre" vira *I go always*. Em inglês, o advérbio vem antes do verbo: ***I always go***.
+> [!warning] Erro comum
+> Seguir a ordem do português: "eu vou sempre" vira *I go always*. Em inglês, o advérbio vem antes do verbo: ***I always go***. Com o *be*, depois: ***He is always** late*.
 
-## O essencial
+## Resumo
 
-1. Presente simples é o "sempre": rotina, hábito, fato, e a descrição de código.
-2. Com *he*, *she*, *it* (ou uma coisa só), o verbo ganha *-s*: *she works*, *the app crashes*.
-3. Pergunta e negativa com *do/does*. O *-s* vai pro *does*, e o verbo fica limpo: *Does she work?*
-4. *People* é plural: *people like*.
-5. Advérbio de frequência antes do verbo, depois do *be*: *I always go*, *he is always late*.
+- Com *he*, *she*, *it* ou uma coisa só, o verbo leva *-s*: *she works*, *the app crashes*, *it returns*.
+- Presente simples é o "sempre": rotina, fato e a descrição de código na documentação.
+- Na pergunta e na negativa, o *-s* vai pro *does* e o verbo fica limpo: *Does it work?*, *It doesn't work*.
+- *People* é plural: *people like*.
+- Advérbio de frequência antes do verbo e depois do *be*: *I always go*, *he is always late*.
 
-## Exercícios
+## Pratique
 
-> Escreva as respostas (no papel ou em "Minhas anotações") **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a explicação lá em cima e refaça o bloco amanhã.
+### Exercícios
 
-#### 1. Escreva a forma de he/she/it
+Escreva as respostas **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a seção daquele assunto e refaça o bloco amanhã.
 
-1. work → 2. fix → 3. try → 4. go → 5. play → 6. have → 7. watch → 8. study → 9. do → 10. return → 11. push → 12. say
-
-> [!success]- Gabarito
-> 1. works · 2. fixes · 3. tries · 4. goes · 5. plays · 6. has · 7. watches · 8. studies · 9. does · 10. returns · 11. pushes · 12. says
-
-#### 2. Complete com o verbo no presente simples
-
-1. My sister ___ (live) in Canada.
-2. I ___ (drink) coffee every morning.
-3. This function ___ (return) a number.
-4. They ___ (not / like) meetings.
-5. The app ___ (not / work) offline.
-6. ___ you ___ (use) Linux?
-7. ___ the API ___ (support) JSON?
-8. Water ___ (boil) at 100 °C.
-9. My team ___ (deploy) on Fridays.
-10. He ___ (have) two monitors.
+**1. Forma de he/she/it:** work · fix · try · go · play · have · watch · study · do · push
 
 > [!success]- Gabarito
-> 1. lives · 2. drink · 3. returns · 4. don't like · 5. doesn't work · 6. Do / use · 7. Does / support · 8. boils · 9. deploys (*team* é singular) · 10. has
+> works · fixes · tries · goes · plays · has · watches · studies · does · pushes
 
-#### 3. Transforme em negativa e em pergunta
-
-1. She speaks English.
-2. The tests run in parallel.
-3. He has a car.
-4. You work on weekends.
-5. It costs $10.
-
-> [!success]- Gabarito
-> 1. She doesn't speak English. / Does she speak English?
-> 2. The tests don't run in parallel. / Do the tests run in parallel?
-> 3. He doesn't have a car. / Does he have a car?
-> 4. You don't work on weekends. / Do you work on weekends?
-> 5. It doesn't cost $10. / Does it cost $10?
-
-#### 4. Ponha o advérbio no lugar certo
-
-1. I drink coffee at night. (never)
-2. She is busy. (always)
-3. We have meetings on Monday. (usually)
-4. The build fails. (sometimes)
-5. They are late. (often)
+**2. Complete no presente simples:**
+1. This function ___ (return) a number.
+2. They ___ (not / like) long meetings.
+3. The app ___ (not / work) offline.
+4. ___ the API ___ (support) JSON?
+5. My team ___ (deploy) on Fridays.
+6. He ___ (have) two monitors.
 
 > [!success]- Gabarito
-> 1. I never drink coffee at night. · 2. She is always busy. · 3. We usually have meetings on Monday. · 4. The build sometimes fails. (também: *Sometimes the build fails.*) · 5. They are often late.
+> 1. returns · 2. don't like · 3. doesn't work · 4. Does / support · 5. deploys (*team* é uma coisa só) · 6. has
 
-#### 5. Corrija o erro
-
-1. He work in a bank.
-2. Does she likes pizza?
-3. My brother don't play games.
-4. I go always to the gym.
-5. The function return null.
-6. People thinks it's hard.
+**3. Ponha o advérbio no lugar certo:** *I drink coffee at night.* (never) · *She is busy.* (always) · *The build fails.* (sometimes) · *We have meetings on Monday.* (usually)
 
 > [!success]- Gabarito
-> 1. He works in a bank. · 2. Does she like pizza? · 3. My brother doesn't play games. · 4. I always go to the gym. · 5. The function returns null. · 6. People think it's hard.
+> *I never drink coffee at night.* · *She is always busy.* · *The build sometimes fails.* · *We usually have meetings on Monday.*
 
-#### 6. Descreva o que o código faz (estilo documentação)
+**4. Corrija o erro:** *He work in a bank.* · *Does she likes Python?* · *My brother don't play games.* · *I go always to the gym.* · *People thinks it's hard.*
 
-Escreva uma frase no presente simples para cada um:
+> [!success]- Gabarito
+> *He works in a bank.* · *Does she like Python?* · *My brother doesn't play games.* · *I always go to the gym.* · *People think it's hard.*
 
-1. `JSON.parse(text)`
-2. `array.filter(fn)`
-3. `git push`
-4. `npm install`
-5. `console.log(x)`
+### Desafio
 
-> [!success]- Exemplo de respostas
-> 1. It parses a JSON string and returns an object.
-> 2. It returns a new array with the items that pass the test.
-> 3. It sends your local commits to the remote repository.
-> 4. It installs the project's dependencies.
-> 5. It prints a value to the console.
+**Desafio (25 min).** Você vai documentar uma ferramenta em inglês. Escolha cinco comandos ou funções que você usa (por exemplo `git push`, `npm install`, `JSON.parse`, `array.filter`, `console.log`) e escreva uma frase de documentação pra cada um, começando com *It...*. Depois escreva quatro frases sobre a rotina do seu time (real ou imaginado), uma delas negativa e uma pergunta, com dois advérbios de frequência.
+
+> [!todo] Pronto quando
+> - as cinco frases de documentação têm o verbo com *-s* (o sujeito é *it*);
+> - a negativa usa *doesn't* ou *don't* + verbo limpo, e a pergunta usa *Do/Does* + verbo limpo;
+> - os advérbios estão antes do verbo principal (ou depois do *be*).
+
+> [!tip]- Dica
+> Abra a página do método no MDN e copie a estrutura da primeira frase: *The X method + verbo com -s + o que faz*. Depois troque *The X method* por *It*.
+
+> [!success]- Solução
+> - *`git push` — It sends your local commits to the remote repository.*
+> - *`npm install` — It installs the project's dependencies.*
+> - *`JSON.parse` — It parses a JSON string and returns a value.*
+> - *`array.filter` — It returns a new array with the items that pass the test.*
+> - *`console.log` — It prints a message to the console.*
 >
-> Confira: todos os verbos têm **-s** (o sujeito é *it*)?
+> Rotina: *My team usually deploys on Fridays.* · *We always review each other's code.* · *The CI doesn't run on weekends.* · *Does the daily start at 9?*
+>
+> O erro mais comum é na pergunta: *Does the daily starts?* O *-s* já está no *does*.
 
-## Agora é com você
-
-Fale da sua rotina por um minuto. Escreva dez frases sobre a sua semana (trabalho, estudo, horários, hábitos), usando quatro advérbios de frequência diferentes. Depois escreva cinco frases sobre a rotina de **outra pessoa**, como *My mother wakes up at 6...*: é aí que o *-s* aparece, e onde ele mais é esquecido. Grave você lendo, e depois fale sem ler. E ouça a gravação contando quantos *-s* você esqueceu. Você terminou quando conseguir falar um minuto sobre rotina sem esquecer nenhum *-s* da terceira pessoa.
-
-Daqui, siga pras [[Perguntas e Negativas]], pro [[Present Continuous]], e pra [[Ler Documentação]], que é escrita quase toda no presente simples.
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Quando o verbo ganha *-s* no presente simples?
-> Com *he/she/it* (ou qualquer sujeito no singular: *the app*, *my brother*) na afirmativa.
+> Na afirmativa, quando o sujeito é *he*, *she*, *it* ou qualquer coisa ou pessoa só que daria pra trocar por eles: *the app crashes*, *my brother works*.
 
-> [!question]- Por que "Does she likes?" está errado?
-> O *-s* já está no *does*; depois dele o verbo fica na forma base: *Does she like?*
+> [!question]- Por que *Does she likes Python?* está errado?
+> Porque o *-s* aparece duas vezes. O *does* já carrega a marca da terceira pessoa, então o verbo fica na forma básica: *Does she like Python?*
 
-> [!question]- Onde vai o advérbio de frequência?
-> Antes do verbo principal (*I always go*), mas depois do *to be* (*He is always late*).
+> [!question]- Qual a diferença entre *I work from home* e *I'm working from home*?
+> A primeira é rotina, o que é sempre assim (presente simples). A segunda é o que está acontecendo agora ou nesta fase (present continuous).
 
 > [!question]- Qual a forma de *have*, *go*, *try* e *fix* com *he*?
 > *has*, *goes*, *tries*, *fixes*.
 
-> [!question]- Quando usar presente simples e quando present continuous?
-> Simples: rotina, hábito, fato (*I work from home*). Continuous: o que está acontecendo agora (*I'm working on a bug*).
-
-> [!question]+ Qual está certa?
+> [!question]+ Qual frase está certa?
 > - a) *Does she likes Python?*
-> - b) *Does she like Python?*
-> - c) *Do she likes Python?*
-> - d) *She does likes Python?*
+> - b) *Do she like Python?*
+> - c) *She does likes Python?*
+> - d) *Does she like Python?*
 >
 > > [!check]- Resposta
-> > **b)** O *does* já carrega o *-s* da terceira pessoa, então o verbo fica na forma base. Mesma lógica do *did* no passado.
+> > **d)** O *does* carrega o *-s* e o verbo fica na forma básica. A a) é a confusão mais comum: *-s* duplicado. A b) erra o ajudante, que com *she* é *does*.
 
 > [!question]+ Onde vai o advérbio de frequência?
-> - a) *I check always the logs.*
-> - b) *I always check the logs.*
+> - a) *I always check the logs.*
+> - b) *I check always the logs.*
 > - c) *Always I check the logs.*
 > - d) *I check the logs always.*
 >
 > > [!check]- Resposta
-> > **b)** Antes do verbo principal (*I always check*), mas **depois** do *to be* (*I'm always late*).
+> > **a)** Antes do verbo principal (*always check*), e depois do *be* quando ele existe (*I'm always late*). A b) segue a ordem do português e é o erro mais comum.
 
----
+## Consulta rápida
 
-## Pra consultar depois
-
-| | I/you/we/they | he/she/it |
+| | I / you / we / they | he / she / it |
 |---|---|---|
-| + | work | works · fixes · tries · has |
-| − | don't work | doesn't work |
-| ? | Do you work? | Does she work? |
+| Afirmativa | work | works · fixes · tries · has |
+| Negativa | don't work | doesn't work |
+| Pergunta | Do you work? | Does she work? |
 | Frequência | always · usually · often · sometimes · rarely · never | antes do verbo, depois do *be* |
 
-**Pra ler:** a gramática A1-A2 do [British Council](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar) tem a página do *present simple*, com exercícios. A [gramática do Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/) cobre os casos mais específicos. E um exercício que custa nada: abra o [MDN](https://developer.mozilla.org/), leia a descrição de qualquer método, e repare que tudo está no presente simples, com o *-s*.
+- [MDN: Array.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map): abra em inglês e repare que a descrição inteira está no presente simples, com o *-s* em cada verbo.
 
-## Minhas anotações
+## Conexões
 
-**Minhas respostas dos exercícios / onde errei:**
-- 
-
-**Minha rotina em inglês:**
--
+**Antes:** [[Verbo To Be]], [[Pronomes e Possessivos]] · **Depois:** [[Present Continuous]] · **Relacionados:** [[Perguntas e Negativas]], [[Ler Documentação]]

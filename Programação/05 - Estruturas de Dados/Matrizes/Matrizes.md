@@ -1,34 +1,36 @@
 ---
+tipo: nota
+importancia: media
+tempo: 1h
+revisao: 10 min
+pre-requisitos:
+  - "[[Arrays]]"
+proximo: "[[Strings]]"
+relacionados:
+  - "[[Objetos e Arrays no JavaScript]]"
+  - "[[Big O]]"
+  - "[[BFS (Busca em Largura)]]"
+  - "[[Grafos]]"
+projeto:
+tags:
+  - programacao/estruturas-de-dados
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Matrizes
 
-**Quanto focar: 📌 importante.** Aparecem em grade, tabuleiro e alguns exercícios de entrevista. Entenda bem como percorrer; no trabalho são raras.
+> [!abstract] Por que isso importa
+> Tabuleiro de jogo, planilha, mapa de um joguinho, a tela (que é uma grade de pixels): tudo que tem linha e coluna vira uma matriz. No trabalho elas são raras, mas em entrevista técnica aparecem toda hora ("conte as ilhas", "gire a imagem", "ache a saída do labirinto"). Quem domina três cuidados simples resolve esses exercícios sem tropeçar.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 15 min de leitura, 5 min no Me teste e 1h no desafio.
-
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Um tabuleiro de jogo da velha, uma planilha, o mapa de um joguinho em que cada quadrado é grama, parede ou água, a tela do seu computador (que é uma grade de pixels). Tudo isso tem duas dimensões: linha e coluna. E todos são guardados do mesmo jeito, com uma **matriz**, que no JavaScript é simplesmente um array de arrays.
-
-A ideia parece simples demais pra merecer uma nota, e é mesmo, até a hora em que você precisa olhar os **vizinhos** de uma casa. Aí aparecem os três problemas que derrubam todo mundo: trocar linha com coluna, sair da borda do tabuleiro, e uma armadilha do `fill` que faz todas as linhas mudarem ao mesmo tempo. Esta nota é sobre esses três. Ajuda ter passado por [[Arrays]].
-
-O exemplo que vai voltar até o fim: um mapa pequeno, em que `#` é parede e `.` é chão.
-
-```text
-. . # .
-. # . .
-. . . #
-```
+**Ao final, você consegue:**
+- criar uma grade n×m sem que as linhas fiquem presas umas às outras;
+- listar os vizinhos de uma casa sem estourar a borda do mapa;
+- transpor e girar uma matriz 90 graus.
 
 ## Linha primeiro, coluna depois
 
-Uma matriz é um array em que cada item é outro array, uma linha:
+Uma matriz, no JavaScript, é só um **array de arrays**: cada item do array de fora é uma linha. O exemplo que vai voltar até o fim é um mapa pequeno, em que `#` é parede e `.` é chão:
 
 ```ts
 const mapa: string[][] = [
@@ -42,7 +44,7 @@ mapa.length;      // 3 linhas
 mapa[0].length;   // 4 colunas
 ```
 
-A regra é sempre `matriz[linha][coluna]`, e vale decorar como se fosse lei. A confusão clássica é pensar em coordenadas de gráfico, `(x, y)`, em que o x (horizontal) vem primeiro. Numa matriz, o primeiro índice escolhe a **linha** (anda na vertical) e o segundo escolhe a **coluna** (anda na horizontal). Se você chamar as variáveis de `l` e `c`, ou `linha` e `coluna`, em vez de `x` e `y`, a confusão some.
+A regra é sempre `matriz[linha][coluna]`. A confusão clássica vem do gráfico da escola, `(x, y)`, em que o x (horizontal) vem primeiro. Na matriz, o primeiro índice escolhe a **linha** (anda na vertical). Chame as variáveis de `l` e `c` em vez de `x` e `y`, e a confusão some.
 
 Percorrer é um laço dentro de outro:
 
@@ -54,33 +56,36 @@ for (let l = 0; l < mapa.length; l++) {
 }
 ```
 
-Uma matriz de `L` linhas e `C` colunas tem `L × C` casas, e percorrer tudo custa O(L × C). Numa matriz quadrada de lado n, isso é O(n²), e é por isso que laços aninhados aparecem tanto quando se fala de [[Big O]].
+Uma matriz de L linhas e C colunas tem L × C casas, então percorrer tudo custa O(L × C). Numa matriz quadrada de lado n, isso é O(n²), e é por isso que laços aninhados aparecem tanto quando se fala de [[Big O]].
 
 ## A armadilha do fill
 
-Você quer criar um tabuleiro 3×3 vazio, e escreve o que parece óbvio:
+Você quer um tabuleiro 3×3 vazio e escreve o que parece óbvio:
 
 ```ts
 const tab = Array(3).fill(Array(3).fill(" "));
 tab[0][0] = "X";
 console.log(tab);
-// [["X"," "," "], ["X"," "," "], ["X"," "," "]]  ← o X apareceu nas três!
+// [["X"," "," "], ["X"," "," "], ["X"," "," "]]  <- o X apareceu nas três linhas
 ```
 
-O `fill` coloca **o mesmo valor** em todas as posições. Como o valor é um array, e arrays são guardados por referência (lembra de [[Objetos e Arrays no JavaScript]]?), as três linhas são **a mesma linha**. Mexer numa é mexer em todas.
+O `fill` coloca **o mesmo valor** em todas as posições. Como o valor é um array, e arrays são guardados por referência (o assunto de [[Objetos e Arrays no JavaScript]]), as três linhas são a mesma linha. Mexer numa é mexer em todas.
 
-O jeito certo é criar uma linha nova pra cada posição, com `Array.from`, que chama a função de novo a cada item:
+O jeito certo é criar uma linha nova pra cada posição. O `Array.from` chama a função de novo a cada item:
 
 ```ts
 const tab = Array.from({ length: 3 }, () => Array(3).fill(" "));
 tab[0][0] = "X"; // só a primeira linha muda
 ```
 
-Dentro da linha, o `fill(" ")` está tudo bem, porque textos e números são copiados por valor.
+Dentro da linha, o `fill(" ")` não tem problema: textos e números são copiados por valor.
+
+> [!warning] Erro comum
+> O mesmo bug aparece ao copiar. `const copia = [...mapa]` copia só o array de fora; as linhas continuam compartilhadas, e mudar `copia[0][0]` muda o `mapa` também. Pra copiar de verdade, copie cada linha: `mapa.map((linha) => [...linha])`.
 
 ## Os vizinhos, e a borda do mapa
 
-Quase todo problema de grade pergunta alguma coisa sobre vizinhos: em quais casas o personagem pode andar, quantas minas há em volta (o campo minado), qual o próximo estado de uma célula. O truque que deixa o código limpo é guardar as direções num array, em vez de escrever quatro `if`s:
+Quase todo problema de grade pergunta algo sobre os vizinhos de uma casa: onde o personagem pode andar, quantas minas há em volta, se a célula vive na próxima rodada. O truque que deixa o código limpo é guardar as **direções** num array, em vez de escrever quatro `if`s:
 
 ```ts
 const DIRECOES = [
@@ -95,6 +100,7 @@ function vizinhosLivres(mapa: string[][], l: number, c: number): [number, number
   for (const [dl, dc] of DIRECOES) {
     const nl = l + dl;
     const nc = c + dc;
+    // Primeiro confere se está dentro do mapa, SÓ DEPOIS lê a casa
     const dentro = nl >= 0 && nl < mapa.length && nc >= 0 && nc < mapa[0].length;
     if (dentro && mapa[nl][nc] === ".") livres.push([nl, nc]);
   }
@@ -104,53 +110,117 @@ function vizinhosLivres(mapa: string[][], l: number, c: number): [number, number
 vizinhosLivres(mapa, 0, 0); // [[1, 0], [0, 1]]
 ```
 
-A linha do `dentro` é a mais importante deste código. Sem ela, olhar o vizinho de cima da linha 0 lê `mapa[-1]`, que é `undefined`, e `undefined[0]` derruba o programa com `TypeError: Cannot read properties of undefined`. A ordem também importa: confira se está dentro **antes** de ler a casa, porque o `&&` para no primeiro falso e protege a leitura.
+A linha do `dentro` é a mais importante. A ordem também importa: o `&&` para no primeiro falso, então a leitura de `mapa[nl][nc]` só acontece quando a posição existe.
 
-Quer as diagonais também, como no campo minado? Acrescente as quatro diagonais (`[-1,-1]`, `[-1,1]`, `[1,-1]`, `[1,1]`) ao array. O resto do código não muda, e essa é a vantagem.
+Quer as diagonais, como no campo minado? Acrescente `[-1,-1]`, `[-1,1]`, `[1,-1]` e `[1,1]` ao array. O resto do código não muda.
 
-Essa função é a peça que falta pra resolver labirintos: com ela, [[BFS (Busca em Largura)]] acha o caminho mais curto e [[DFS (Busca em Profundidade)]] conta "ilhas". Uma grade é um [[Grafos|grafo]] disfarçado, em que cada casa é um nó e os vizinhos são as arestas.
+> [!warning] Erro comum
+> Esquecer a borda. Olhar o vizinho de cima da linha 0 lê `mapa[-1]`, que é `undefined`, e `undefined[0]` derruba o programa com `TypeError: Cannot read properties of undefined (reading '0')`. Se aparecer esse erro num exercício de grade, confira o `dentro` primeiro.
 
-## Girar e transpor
+Essa função é a peça que falta pra resolver labirintos. Uma grade é um [[Grafos|grafo]] disfarçado: cada casa é um nó e os vizinhos são as ligações. Com ela, a [[BFS (Busca em Largura)]] acha o caminho mais curto e a [[DFS (Busca em Profundidade)]] conta "ilhas".
 
-Dois movimentos aparecem em exercício toda hora. **Transpor** é trocar linhas por colunas: a linha 0 vira a coluna 0.
+## Transpor e girar
+
+Dois movimentos caem em exercício o tempo todo. **Transpor** é trocar linhas por colunas: a linha 0 vira a coluna 0.
 
 ```ts
 function transpor<T>(m: T[][]): T[][] {
+  // pra cada coluna c, monta uma linha nova com o item c de cada linha
   return m[0].map((_, c) => m.map((linha) => linha[c]));
 }
+
+function girarHorario<T>(m: T[][]): T[][] {
+  return transpor(m).map((linha) => [...linha].reverse());
+}
+
+girarHorario([[1, 2], [3, 4]]); // [[3, 1], [4, 2]]
 ```
 
-E **girar 90° no sentido horário** é transpor e depois inverter cada linha. Vale testar no papel com uma matriz 2×2 pra se convencer: `[[1,2],[3,4]]` transposta é `[[1,3],[2,4]]`, e com as linhas invertidas vira `[[3,1],[4,2]]`, exatamente o original girado.
+**Girar 90 graus no sentido horário** é transpor e depois inverter cada linha. Confira no papel: `[[1,2],[3,4]]` transposta é `[[1,3],[2,4]]`; invertendo as linhas, `[[3,1],[4,2]]`, que é o original girado. O `[...linha]` antes do `reverse` existe porque `reverse` altera o array original.
 
-## O essencial
+## Resumo
 
-1. Matriz é array de arrays: `m[linha][coluna]`, sempre nessa ordem.
-2. Nunca crie matriz com `Array(n).fill([])`: todas as linhas viram a mesma. Use `Array.from({ length: n }, () => ...)`.
-3. Guarde as direções num array e confira a borda **antes** de ler o vizinho.
-4. Percorrer uma matriz n×n é O(n²).
-5. Uma grade é um grafo: vizinhos são arestas.
+- Matriz é array de arrays: `m[linha][coluna]`, sempre nessa ordem.
+- Nunca crie com `Array(n).fill([])`: todas as linhas viram a mesma. Use `Array.from({ length: n }, () => ...)`.
+- Guarde as direções num array e confira a borda **antes** de ler o vizinho.
+- Percorrer uma matriz n×n é O(n²); uma grade é um grafo em que os vizinhos são as ligações.
+- Girar 90 graus no horário = transpor e inverter cada linha.
 
-## Agora é com você
+## Pratique
 
-Escreva o **Jogo da Vida** de Conway no terminal. Cada casa de uma grade 10×10 está viva ou morta. A cada geração: uma célula viva com 2 ou 3 vizinhas vivas (contando as diagonais) continua viva, uma morta com exatamente 3 vizinhas nasce, e todas as outras morrem ou continuam mortas. O cuidado principal é calcular a geração nova numa **matriz nova**, sem mexer na atual enquanto conta os vizinhos. Comece com um "planador" (`.#.`, `..#`, `###` no canto) e imprima 10 gerações; se ele andar na diagonal, deu certo. Faça em 📁 `Programação/Práticas/Matrizes/` ou no 📦 `estruturas-do-zero/exercicios/`.
+**Desafio (40 min).** Escreva o Jogo da Vida de Conway no terminal, em `~/lab/vida/vida.ts`. Cada casa de uma grade 10×10 está viva ou morta. A cada geração, uma célula viva com 2 ou 3 vizinhas vivas (contando as diagonais) continua viva; uma morta com exatamente 3 vizinhas vivas nasce; todas as outras morrem ou continuam mortas. Comece com um "planador" no canto (linhas `.#.`, `..#` e `###`) e imprima 10 gerações, usando `#` pra viva e `.` pra morta. Rode com `npx tsx vida.ts`.
 
-Daqui, siga pra [[Strings]] e, quando chegar lá, use a função de vizinhos em [[BFS (Busca em Largura)]].
+> [!todo] Pronto quando
+> - o planador anda na diagonal: depois de 4 gerações, o mesmo desenho aparece uma casa abaixo e uma à direita;
+> - a borda não dá `TypeError`, mesmo com células vivas na linha 0 ou na coluna 0;
+> - a geração nova é calculada numa matriz nova, sem mexer na atual.
 
----
+> [!tip]- Dica
+> Reaproveite o padrão de vizinhos da nota com as 8 direções e, em vez de devolver a lista, conte quantas estão vivas. Se mudar a matriz atual enquanto conta, as próximas células vão contar vizinhas já atualizadas.
 
-## 🧠 Me teste
+> [!success]- Solução
+> ```ts
+> // vida.ts — rode com: npx tsx vida.ts
+> type Grade = boolean[][];
+>
+> const DIRECOES = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+>
+> function criar(linhas: number, colunas: number): Grade {
+>   return Array.from({ length: linhas }, () => Array(colunas).fill(false));
+> }
+>
+> function vizinhasVivas(g: Grade, l: number, c: number): number {
+>   let total = 0;
+>   for (const [dl, dc] of DIRECOES) {
+>     const nl = l + dl;
+>     const nc = c + dc;
+>     const dentro = nl >= 0 && nl < g.length && nc >= 0 && nc < g[0].length;
+>     if (dentro && g[nl][nc]) total++;
+>   }
+>   return total;
+> }
+>
+> function proxima(g: Grade): Grade {
+>   const nova = criar(g.length, g[0].length); // matriz NOVA: a atual fica intacta
+>   for (let l = 0; l < g.length; l++) {
+>     for (let c = 0; c < g[0].length; c++) {
+>       const v = vizinhasVivas(g, l, c);
+>       nova[l][c] = g[l][c] ? v === 2 || v === 3 : v === 3;
+>     }
+>   }
+>   return nova;
+> }
+>
+> function imprimir(g: Grade): void {
+>   console.log(g.map((linha) => linha.map((viva) => (viva ? "#" : ".")).join(" ")).join("\n") + "\n");
+> }
+>
+> let grade = criar(10, 10);
+> // o planador
+> grade[0][1] = true;
+> grade[1][2] = true;
+> grade[2][0] = grade[2][1] = grade[2][2] = true;
+>
+> for (let i = 0; i < 10; i++) {
+>   imprimir(grade);
+>   grade = proxima(grade);
+> }
+> ```
+> A matriz nova em `proxima` é o que faz funcionar: cada célula é decidida olhando só a geração anterior. O erro mais comum é atualizar a grade no lugar; o planador se desmancha em poucas gerações.
+
+## Me teste
 
 > [!question]- Em `m[2][5]`, o que é o 2 e o que é o 5?
-> O 2 é a linha (terceira linha) e o 5 é a coluna (sexta coluna). Linha sempre primeiro.
+> O 2 é a linha (a terceira) e o 5 é a coluna (a sexta). Linha sempre primeiro.
 
-> [!question]- Por que o `dentro` precisa vir antes de ler `mapa[nl][nc]`?
-> Porque se `nl` estiver fora (por exemplo -1), `mapa[nl]` é `undefined` e ler `[nc]` dele lança TypeError. O `&&` para no primeiro falso e evita a leitura.
+> [!question]- Por que o teste `dentro` precisa vir antes de ler `mapa[nl][nc]`?
+> Porque, se `nl` estiver fora (por exemplo -1), `mapa[nl]` é `undefined` e ler `[nc]` dele lança `TypeError`. O `&&` para no primeiro falso e evita a leitura.
 
-> [!question]- Como girar uma matriz 90° no sentido horário?
-> Transpor (linhas viram colunas) e depois inverter a ordem dos elementos de cada linha.
+> [!question]- Como girar uma matriz 90 graus no sentido horário?
+> Transpondo (linhas viram colunas) e depois invertendo a ordem dos itens de cada linha.
 
 > [!question]- No Jogo da Vida, por que calcular a geração nova numa matriz separada?
-> Se você alterar a matriz atual enquanto percorre, as células seguintes contam vizinhos já atualizados, e o resultado sai errado.
+> Se você alterar a matriz atual enquanto percorre, as células seguintes contam vizinhas que já mudaram, e o resultado sai errado.
 
 > [!question]+ `const t = Array(3).fill(Array(3).fill(0)); t[1][1] = 5;` Como fica `t`?
 > - a) Só `t[1][1]` vale 5
@@ -159,11 +229,9 @@ Daqui, siga pra [[Strings]] e, quando chegar lá, use a função de vizinhos em 
 > - d) Dá erro, porque `fill` não aceita arrays
 >
 > > [!check]- Resposta
-> > **b)** As três linhas são **o mesmo array**, então mudar a posição 1 de uma muda a posição 1 de todas, e isso aparece como a coluna inteira. A correção é `Array.from({ length: 3 }, () => Array(3).fill(0))`.
+> > **b)** As três linhas são o mesmo array, então mudar a posição 1 de uma muda a posição 1 de todas, o que aparece como a coluna inteira. Quem responde a) esqueceu que arrays são passados por referência. A correção é `Array.from({ length: 3 }, () => Array(3).fill(0))`.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Tarefa | Código |
 |---|---|
@@ -174,12 +242,8 @@ Daqui, siga pra [[Strings]] e, quando chegar lá, use a função de vizinhos em 
 | Transpor | `m[0].map((_, c) => m.map((linha) => linha[c]))` |
 | Copiar sem compartilhar | `m.map((linha) => [...linha])` |
 
-**Pra ler:** o [Jogo da Vida na Wikipédia](https://pt.wikipedia.org/wiki/Jogo_da_vida) tem as regras e animações de padrões famosos (planador, pulsar) pra conferir o seu. E o problema [Rotate Image](https://leetcode.com/problems/rotate-image/) do LeetCode é o treino perfeito de girar matriz.
+- [MDN: Array.from](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/from): mostra o segundo argumento (a função que cria cada item), que é o que salva você da armadilha do `fill`.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Arrays]] · **Depois:** [[Strings]] · **Relacionados:** [[Objetos e Arrays no JavaScript]], [[Big O]], [[BFS (Busca em Largura)]], [[Grafos]]

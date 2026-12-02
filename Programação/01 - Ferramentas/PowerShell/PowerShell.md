@@ -1,219 +1,214 @@
 ---
+tipo: nota
+importancia: media
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Terminal]]"
+proximo: "[[VS Code]]"
+relacionados:
+  - "[[Bash]]"
+  - "[[Regex]]"
+tags:
+  - programacao/ferramentas
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # PowerShell
 
-**Quanto focar: 📌 importante.** Útil porque você está no Windows, mas a maioria dos tutoriais e servidores usa Bash. Aprenda o suficiente pro seu dia a dia e siga em frente.
+> [!abstract] Por que isso importa
+> Se você programa no Windows, o PowerShell é o shell que abre por padrão no Windows Terminal e no VS Code. É nele que um `npm run build && npm start` copiado do README pode falhar, que um script `.ps1` é bloqueado na primeira vez e que um `ls -la` dá erro. Saber o básico evita perder a manhã com isso e ainda te dá uma ferramenta ótima pra automatizar tarefas do seu computador.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 15 min no Me teste e 30 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- filtrar, ordenar e escolher dados no pipeline com `Where-Object`, `Sort-Object` e `Select-Object`;
+- descobrir sozinho qualquer comando e as propriedades de qualquer objeto com `Get-Command`, `Get-Help` e `Get-Member`;
+- traduzir os comandos de tutorial de Bash que não funcionam no PowerShell.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## O pipe passa objetos, não texto
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Seu disco está quase cheio e você quer descobrir quais são os cinco maiores arquivos da pasta de projetos. No Linux, com Bash, a resposta envolve o `ls` imprimindo um monte de texto em colunas, e depois outros comandos recortando a coluna do tamanho, convertendo, ordenando. Funciona, mas é frágil: se a coluna mudar de lugar, tudo quebra.
-
-No **PowerShell**, o shell da Microsoft que vem em todo Windows, é assim:
+Seu disco está enchendo e você quer os cinco maiores arquivos da pasta de projetos. No PowerShell:
 
 ```powershell
-Get-ChildItem -Recurse -File |
-    Sort-Object Length -Descending |
-    Select-Object -First 5 Name, Length
+Get-ChildItem -Recurse -File |          # todos os arquivos, nas subpastas também
+    Sort-Object Length -Descending |    # ordena pelo tamanho, do maior pro menor
+    Select-Object -First 5 Name, Length # os 5 primeiros, só nome e tamanho
 ```
 
-Quase dá pra ler em voz alta: "pegue os arquivos, ordene pelo tamanho, do maior pro menor, e mostre os 5 primeiros, com nome e tamanho". Não tem recorte de texto nenhum. E o motivo disso é a ideia mais importante da nota: **no PowerShell, o pipe passa objetos, não texto.**
-
-Se você usa Windows, vale conhecer bem. É o terminal que está sempre à mão, e as ideias do [[Terminal]] valem aqui também.
-
-## O pipe passa objetos
-
-No Bash, quando você faz `ls | grep`, o `ls` produz **texto**, linhas e mais linhas, e o `grep` procura dentro desse texto. Um arquivo, pro Bash, é uma linha.
-
-No PowerShell, cada comando devolve **objetos**: coisas com propriedades nomeadas. Um arquivo não é uma linha de texto, é um objeto que tem `Name`, `Length` (o tamanho), `LastWriteTime` (quando mudou pela última vez) e várias outras. Então, em vez de recortar texto, você filtra direto pela propriedade:
+Dá pra ler em voz alta, e não tem recorte de texto nenhum. No [[Bash]], o `ls` imprime **texto** em colunas e você recorta a coluna do tamanho com outros comandos. No PowerShell, cada comando devolve **objetos**: um arquivo é um objeto com `Name`, `Length` (tamanho em bytes), `LastWriteTime` e outras propriedades. Você filtra direto pela propriedade:
 
 ```powershell
-Get-ChildItem | Where-Object Length -gt 1MB
+Get-ChildItem | Where-Object Length -gt 1MB              # -gt = maior que; 1MB é um número pronto
+Get-Process | Where-Object { $_.WorkingSet -gt 200MB }   # $_ = o objeto passando no pipe agora
 ```
 
-"Dos arquivos, aqueles onde o `Length` é maior que (`-gt`, *greater than*) 1 MB."
+A forma curta (`Where-Object Length -gt 1MB`) serve pra uma condição simples. Com chaves e `$_`, cabe qualquer condição.
 
-Quando a condição fica mais complicada, você usa a forma com chaves e o `$_`, que representa "o objeto que está passando pelo pipe agora":
-
-```powershell
-Get-Process | Where-Object { $_.CPU -gt 100 } | Sort-Object CPU -Descending
-```
-
-E a pergunta natural é: como eu sei quais propriedades um objeto tem? Você pergunta pro próprio PowerShell, passando o objeto pro `Get-Member`:
+E como saber quais propriedades um objeto tem? Pergunte ao PowerShell:
 
 ```powershell
-Get-ChildItem | Get-Member   # lista tudo o que um arquivo tem
+Get-ChildItem | Get-Member   # lista as propriedades e métodos de um arquivo
 ```
 
 ## Você não decora, você pergunta
 
-Os comandos do PowerShell, chamados **cmdlets**, seguem sempre o mesmo padrão: `Verbo-Substantivo`.
+Os comandos do PowerShell, os **cmdlets**, seguem o padrão `Verbo-Substantivo`: `Get-Process`, `Set-Location`, `New-Item`, `Remove-Item`. Os nomes são longos, mas dá pra **adivinhar**: buscar algo começa com `Get-`, criar com `New-`, apagar com `Remove-`. Quando não souber, pergunte:
 
 ```powershell
-Get-Process        # lista os processos
-Get-ChildItem      # lista arquivos (o ls/dir)
-Set-Location ..    # muda de pasta (o cd)
-New-Item arq.txt   # cria um arquivo
-Remove-Item a.txt  # apaga
+Get-Command *service*               # comandos com "service" no nome
+Get-Help Get-ChildItem -Examples    # exemplos de uso de um cmdlet
 ```
 
-Os nomes são compridos, mas o padrão compensa: dá pra **adivinhar**. Quer pegar alguma coisa? Começa com `Get-`. Criar? `New-`. Apagar? `Remove-`. E quando você não faz ideia do nome, pergunta:
+Três perguntas resolvem quase tudo: `Get-Command` pra achar, `Get-Help` pra entender, `Get-Member` pra ver o que tem dentro.
+
+Você digita `ls`, `cd` e `rm` e eles funcionam porque são **aliases**, apelidos dos cmdlets: `ls` aponta pro `Get-ChildItem`, `rm` pro `Remove-Item`. Mas as opções são as do cmdlet, não as do Linux.
+
+> [!warning] Erro comum
+> Copiar `ls -la` ou `rm -rf node_modules` de um tutorial de Linux. O PowerShell responde `A parameter cannot be found that matches parameter name 'la'` (ou `'rf'`). Use os cmdlets com as opções deles: `Get-ChildItem -Force` mostra os ocultos e `Remove-Item node_modules -Recurse -Force` apaga a pasta inteira.
+
+## O que muda em relação aos tutoriais
+
+Quase todo tutorial de Node é escrito pra Bash. No PowerShell, três coisas mudam com frequência:
 
 ```powershell
-Get-Command *process*              # comandos com "process" no nome
-Get-Help Get-ChildItem -Examples   # exemplos de uso
+# Variável de ambiente: no Bash seria NODE_ENV=production npm start
+$env:NODE_ENV = "production"
+npm start
+
+# Variáveis comuns começam com $ e aceitam espaço em volta do =
+$pasta = "C:\projetos"
+"Trabalhando em $pasta"     # string com aspas duplas troca a variável pelo valor
+
+# Encadear comandos: && só existe no PowerShell 7
+npm run build; if ($?) { npm start }   # no 5.1: roda o segundo só se o primeiro deu certo
 ```
 
-O segredo do PowerShell é esse: você não precisa decorar quase nada, precisa saber perguntar pra ele. `Get-Command` pra achar, `Get-Help` pra entender, `Get-Member` pra ver o que tem dentro.
+Esse último é uma confusão de versões. O Windows vem com o **Windows PowerShell 5.1** (comando `powershell`), que não recebe mais novidades. O atual é o **PowerShell 7** (comando `pwsh`), que tem `&&` e `||`, é mais rápido e roda também no Linux e no macOS. Os dois convivem no mesmo computador. Instale o 7 e deixe-o como padrão no Windows Terminal.
 
-Talvez você esteja pensando "mas eu digito `ls` e `cd` no PowerShell e funciona". Funciona porque eles são **aliases**, apelidos pros cmdlets de verdade: o `ls` aponta pro `Get-ChildItem`. E aqui mora uma armadilha. O `ls` existe, mas **não é o `ls` do Linux**. Um `ls -la` copiado de um tutorial dá erro, porque as opções são as do `Get-ChildItem`. Quando um comando de tutorial de Linux falhar, procure o cmdlet nativo e consulte o `Get-Help`.
+> [!warning] Erro comum
+> No 5.1, `npm run build && npm start` dá o erro `The token '&&' is not a valid statement separator in this version`. Não é o npm: é a versão do PowerShell. Use o 7 ou o `; if ($?) { ... }`.
 
-## "A execução de scripts foi desabilitada"
+## Scripts: o bloqueio e o ensaio
 
-Na primeira vez que você tentar rodar um script `.ps1`, quase certeza que vai ver isto:
+A primeira vez que você roda um script `.ps1` (ou um comando como o `npm`, que no Windows tem um `npm.ps1`), quase certeza que vê isto:
 
 ```text
-A execução de scripts foi desabilitada neste sistema.
+... não pode ser carregado porque a execução de scripts foi desabilitada neste sistema.
 ```
 
-Não é erro no seu script. É uma proteção do Windows, a *execution policy*, que bloqueia scripts por padrão pra evitar que você rode alguma coisa maliciosa sem querer. Pra liberar os seus, rode uma vez:
+Não é erro no seu script. É a **execution policy**, uma proteção do Windows que bloqueia scripts por padrão. Pra liberar os seus, rode uma vez:
 
 ```powershell
 Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
-O `RemoteSigned` deixa rodar os scripts criados no seu computador, mas continua exigindo assinatura nos baixados da internet. E o `-Scope CurrentUser` faz a mudança valer só pro seu usuário, sem precisar abrir o terminal como administrador.
+O `RemoteSigned` libera scripts criados no seu computador e continua exigindo assinatura nos baixados da internet. O `-Scope CurrentUser` vale só pro seu usuário, sem precisar de administrador.
 
-## Ensaie antes de apagar
-
-Este é o recurso do PowerShell que todo shell deveria ter. Muitos cmdlets aceitam `-WhatIf`, que **simula** a ação e mostra o que aconteceria, sem fazer nada de verdade:
+E um recurso que todo shell deveria ter: o **`-WhatIf`**, aceito pela maioria dos cmdlets que mudam coisas. Ele **simula** e mostra o que aconteceria, sem fazer nada:
 
 ```powershell
-Remove-Item *.tmp -WhatIf
-# What if: Performing the operation "Remove File" on target "a.tmp".
+Remove-Item *.log -WhatIf
+# What if: Performing the operation "Remove File" on target "C:\projetos\app.log".
 ```
 
-Vale como hábito: antes de qualquer comando que apaga ou move muita coisa de uma vez, rode com `-WhatIf` primeiro, leia a lista, e só depois rode de verdade.
+Antes de apagar ou mover muita coisa de uma vez, rode com `-WhatIf`, leia a lista e só então rode de verdade.
 
-## Variáveis, scripts e o seu perfil
+Por fim, o seu **perfil** (`$PROFILE`) é um script que roda toda vez que o PowerShell abre. É lá que moram as suas funções e atalhos. Abra com `code $PROFILE` (ou `notepad $PROFILE`); depois de editar, recarregue com `. $PROFILE`.
 
-Variáveis começam com `$`, e diferente do Bash, os espaços em volta do `=` são liberados:
+## Resumo
 
-```powershell
-$nome = "Ana"
-$numeros = 1, 2, 3
-"Olá, $nome"       # uma string sozinha numa linha já é impressa
-$env:PATH          # variáveis de ambiente ficam em $env:
-```
+- O pipe passa **objetos** com propriedades: filtre com `Where-Object`, ordene com `Sort-Object`, escolha com `Select-Object`.
+- Não decore: `Get-Command` acha, `Get-Help -Examples` ensina, `Get-Member` mostra o que tem dentro.
+- `ls`, `rm` e `cd` são aliases com as opções do PowerShell, não do Linux.
+- Script bloqueado: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`. `&&` só no PowerShell 7.
+- `-WhatIf` antes de apagar ou mover em massa.
 
-Um script é só um arquivo `.ps1` com comandos. Este faz um backup com a data no nome:
+## Pratique
 
-```powershell
-$origem  = "C:\Projetos"
-$destino = "D:\Backup\Projetos_$(Get-Date -Format yyyyMMdd)"
-Copy-Item $origem $destino -Recurse
-```
+**Desafio (30 min).** Seus projetos de estudo em `~\lab` estão ocupando espaço com `node_modules`. Crie no seu `$PROFILE` uma função `Get-NodeModules` que, pra cada pasta direta de `~\lab` que tenha um `node_modules`, mostra o caminho e o tamanho em MB, do maior pro menor. Depois use o resultado pra simular, com `-WhatIf`, a remoção dos que passam de 100 MB.
 
-E existe um script especial, o seu **perfil** (`$PROFILE`), que roda toda vez que o PowerShell abre. É lá que moram os seus atalhos e funções, e é o que transforma o terminal em uma ferramenta sua. Pra abrir: `notepad $PROFILE`.
+> [!todo] Pronto quando
+> - num terminal novo, `Get-NodeModules` funciona sem você carregar nada antes;
+> - a saída é uma tabela com as colunas `Pasta` e `MB`, ordenada do maior pro menor;
+> - o comando de remoção com `-WhatIf` lista as pastas certas e não apaga nada.
 
-Um detalhe de versões, que confunde no começo: o Windows vem com o **Windows PowerShell 5.1** (comando `powershell`), que não recebe mais novidades. O atual é o **PowerShell 7+** (comando `pwsh`), open source, mais rápido, e roda também em Linux e macOS. Os dois convivem no mesmo computador. Quando puder, prefira o 7.
+> [!tip]- Dica
+> `Test-Path` diz se um caminho existe e `Join-Path` monta caminhos. Pra somar tamanhos, `Measure-Object Length -Sum`. E dá pra criar um objeto seu com `[pscustomobject]@{ Pasta = ...; MB = ... }`, que o PowerShell mostra como tabela.
 
-## O essencial
+> [!success]- Solução
+> ```powershell
+> # Abra o perfil (e crie se ainda não existir; -Force cria as pastas do caminho)
+> if (-not (Test-Path $PROFILE)) { New-Item $PROFILE -ItemType File -Force }
+> code $PROFILE
+>
+> # --- cole no perfil ---
+> function Get-NodeModules {
+>     Get-ChildItem ~\lab -Directory |                        # cada projeto em ~\lab
+>         ForEach-Object { Join-Path $_.FullName "node_modules" } |
+>         Where-Object { Test-Path $_ } |                     # só os que têm node_modules
+>         ForEach-Object {
+>             $bytes = (Get-ChildItem $_ -Recurse -File -Force | Measure-Object Length -Sum).Sum
+>             [pscustomobject]@{ Pasta = $_; MB = [math]::Round($bytes / 1MB, 1) }
+>         } |
+>         Sort-Object MB -Descending
+> }
+> # --- fim ---
+>
+> # Num terminal novo:
+> Get-NodeModules
+> Get-NodeModules | Where-Object MB -gt 100 |
+>     ForEach-Object { Remove-Item $_.Pasta -Recurse -Force -WhatIf }
+> ```
+> Funciona porque cada etapa recebe objetos e só olha propriedades, sem recortar texto. O erro mais comum é testar no mesmo terminal sem recarregar o perfil (`. $PROFILE`), e o segundo é esquecer o `-Force` no `Get-ChildItem`, que deixa os arquivos ocultos de fora da soma.
 
-1. O pipe passa objetos com propriedades: filtre com `Where-Object`, ordene com `Sort-Object`, escolha com `Select-Object`.
-2. Cmdlets são `Verbo-Substantivo`. Pra descobrir: `Get-Command`, `Get-Help -Examples`, `Get-Member`.
-3. Script bloqueado: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`.
-4. `-WhatIf` antes de apagar ou mover em massa.
-
-## Agora é com você
-
-Comece com o pipeline: liste os processos em execução, filtre os que usam mais de 100 MB de memória (a propriedade é `WorkingSet`), ordene do maior pro menor, mostre só o nome e a memória, e exporte o resultado pra um `processos.csv` com `Export-Csv`. Abra o CSV no Excel pra ver os objetos virarem tabela.
-
-Depois, o projeto que faz o PowerShell valer a pena: **montar o seu `$PROFILE`**, com funções suas que carregam em todo terminal. Primeiro, cheque se ele existe com `Test-Path $PROFILE`. Se der `False`, crie com `New-Item $PROFILE -ItemType File -Force`; se der `True`, só edite, porque o `-Force` apagaria o que já está lá. Escreva uma função `vault` que entra na pasta do vault. Depois uma `Novo-Estudo "Git Básico" -Area Programação`, que copia o `Templates/Template.md` pra área certa com o nome do tópico e troca `[NOME DO TÓPICO]` pelo nome (e se a nota já existir, avisa e não sobrescreve). E uma `Backup-Obsidian`, que roda o `Configs/backup.ps1`. Você terminou quando, num terminal novo, `Novo-Estudo "Teste" -Area Programação` criar a nota e ela aparecer no Obsidian. Se quiser ir além, use `[CmdletBinding()]` e `[Parameter(Mandatory)]` nos parâmetros, escreva um comentário de ajuda pra `Get-Help Novo-Estudo` funcionar, e faça o `-Area` autocompletar com as pastas que existem (`[ValidateSet]`).
-
-O próximo passo é o [[Bash]], pra ver a outra filosofia, a do texto.
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Qual a diferença principal entre o pipe do PowerShell e o do Bash?
-> No PowerShell passam **objetos** com propriedades; no Bash passa **texto**. Por isso dá pra fazer `Where-Object WorkingSet -gt 100MB` sem recortar texto.
+> No PowerShell passam objetos com propriedades; no Bash passa texto. Por isso dá pra filtrar com `Where-Object Length -gt 1MB` sem recortar colunas.
 
-> [!question]- Como achar um comando cujo nome você não sabe?
-> `Get-Command *service*` (busca por nome) e depois `Get-Help Nome-Do-Cmdlet -Examples`.
+> [!question]- Você não lembra o nome do comando que lista os serviços do Windows. Como descobrir e aprender a usar?
+> `Get-Command *service*` acha os cmdlets com "service" no nome (como `Get-Service`), e `Get-Help Get-Service -Examples` mostra exemplos de uso.
 
-> [!question]- Como descobrir quais propriedades um objeto tem?
-> Passando ele pro `Get-Member`: `Get-ChildItem | Get-Member`.
+> [!question]- O README manda rodar `NODE_ENV=production npm start`. Como fazer isso no PowerShell?
+> Defina a variável antes, numa linha própria: `$env:NODE_ENV = "production"`, e depois rode `npm start`. A sintaxe `VAR=valor comando` é do Bash.
 
-> [!question]- Pra que serve `-WhatIf`?
-> Simula o comando e mostra o que **aconteceria**, sem executar. Ótimo antes de `Remove-Item`.
+> [!question]- Aparece "a execução de scripts foi desabilitada neste sistema". O que é e como resolver?
+> É a execution policy, a proteção do Windows que bloqueia scripts por padrão. Resolve com `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`, que libera os scripts locais só pro seu usuário.
 
-> [!question]- "A execução de scripts foi desabilitada neste sistema": o que é e como resolver?
-> É a *execution policy*. Resolve com `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`.
-
-> [!question]- Por que `ls` funciona no PowerShell?
-> É um **alias** de `Get-ChildItem`. Mas as opções são as do cmdlet, não as do `ls` do Linux.
-
-> [!question]- Padrão de nome de cmdlet
-> `Verbo-Substantivo` (ex.: `Get-Process`)
-
-> [!question]- `Get-ChildItem`
-> lista arquivos (aliases `ls`, `dir`)
-
-> [!question]- `Where-Object`
-> filtra objetos do pipeline
-
-> [!question]- `Select-Object`
-> escolhe propriedades ou os primeiros N itens
-
-> [!question]- `Sort-Object`
-> ordena objetos
-
-> [!question]- `$env:PATH`
-> lê uma variável de ambiente
-
-> [!question]- `Export-Csv`
-> salva objetos num arquivo CSV
-
-> [!question]+ Por que `Get-ChildItem | Where-Object Length -gt 1MB` funciona sem você "recortar" texto?
-> - a) Porque o PowerShell converte tudo em texto e depois lê de volta
-> - b) Porque o pipe do PowerShell passa **objetos**, com propriedades como `Length`
-> - c) Porque `Where-Object` usa regex por baixo
-> - d) Porque `1MB` é um comando
+> [!question]+ Você roda `rm -rf node_modules` no PowerShell e dá erro. Por quê?
+> - a) O PowerShell não tem comando pra apagar pastas
+> - b) Falta abrir o terminal como administrador
+> - c) A pasta `node_modules` é protegida pelo npm
+> - d) `rm` é um alias de `Remove-Item`, que não tem a opção `-rf`
 >
 > > [!check]- Resposta
-> > **b)** No Bash o pipe passa texto e você precisa de `grep`/`awk`. No PowerShell passa objetos, então dá pra filtrar direto pela propriedade.
+> > **d)** O alias aponta pro cmdlet, e quem lê as opções é o `Remove-Item`. O certo é `Remove-Item node_modules -Recurse -Force`. A b) é a tentação comum, mas o erro é de parâmetro, não de permissão.
 
----
+> [!question]+ Pra que serve `Remove-Item *.log -WhatIf`?
+> - a) Mostra quais arquivos seriam apagados, sem apagar nenhum
+> - b) Apaga e pergunta se você quer desfazer
+> - c) Apaga só os arquivos que não estão em uso
+> - d) Manda os arquivos pra lixeira
+>
+> > [!check]- Resposta
+> > **a)** O `-WhatIf` simula a operação e lista o que aconteceria. A d) é a confusão comum: o `Remove-Item` nunca manda pra lixeira, apaga de vez, por isso o ensaio vale a pena.
 
-## Pra consultar depois
+## Consulta rápida
 
-| Cmdlet | O que faz |
-|---|---|
-| `Get-Help nome -Examples` | Ajuda e exemplos de um cmdlet |
-| `Get-Command *texto*` | Procura comandos pelo nome |
-| `Get-Member` | Mostra propriedades e métodos de um objeto |
-| `Get-ChildItem` | Lista arquivos e pastas |
-| `Where-Object` | Filtra objetos |
-| `Select-Object` | Escolhe propriedades ou os primeiros N |
-| `Sort-Object` | Ordena |
-| `ForEach-Object` | Faz algo pra cada objeto |
-| `Export-Csv` / `Out-File` | Salva em CSV / em arquivo de texto |
+| Cmdlet ou sintaxe | O que faz | No Bash |
+|---|---|---|
+| `Get-ChildItem -Force` | Lista arquivos, inclusive ocultos | `ls -la` |
+| `Set-Location pasta` | Muda de pasta | `cd` |
+| `Remove-Item pasta -Recurse -Force` | Apaga uma pasta inteira | `rm -rf` |
+| `Get-Content arq` | Mostra o conteúdo | `cat` |
+| `Select-String "texto" *.ts` | Procura texto em arquivos | `grep` |
+| `Where-Object` / `Sort-Object` / `Select-Object` | Filtra / ordena / escolhe | `grep` / `sort` / `head` |
+| `$env:NOME = "valor"` | Define variável de ambiente | `export NOME=valor` |
+| `Get-Command` / `Get-Help -Examples` / `Get-Member` | Acha / ensina / mostra propriedades | `--help`, `man` |
+| `-WhatIf` | Simula sem executar | (não tem) |
 
-**Pra ler:** *Learn PowerShell in a Month of Lunches*, de Don Jones e Jeffery Hicks, é o livro clássico: capítulos curtos, um por almoço, muito didático. A [documentação oficial](https://learn.microsoft.com/powershell/) tem a referência de cada cmdlet e tutoriais pra começar.
+- [Documentação do PowerShell (Microsoft Learn)](https://learn.microsoft.com/powershell/): a referência de cada cmdlet, com exemplos, e o guia de instalação do PowerShell 7.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Terminal]] · **Depois:** [[VS Code]] · **Relacionados:** [[Bash]], [[Regex]]

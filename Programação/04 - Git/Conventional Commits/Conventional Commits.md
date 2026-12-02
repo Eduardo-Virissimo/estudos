@@ -1,40 +1,49 @@
 ---
-nivel: escrito
-foco: importante
+tipo: nota
+importancia: media
+tempo: 50 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Git Básico]]"
+proximo: "[[Git Flow]]"
+relacionados:
+  - "[[Tags e Versionamento Semântico]]"
+  - "[[Git Hooks]]"
+  - "[[Inglês em Commits, Issues e PRs]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
   - "[[Estruturas de Dados do Zero]]"
+tags:
+  - programacao/git
+nivel: escrito
 revisado:
 ---
 
 # Conventional Commits
 
-**Quanto focar: 📌 importante.** Muitos times exigem. É rápido de aprender e já deixa o seu GitHub mais profissional.
+> [!abstract] Por que isso importa
+> Muitos times exigem esse padrão de mensagem, e alguns recusam o commit automaticamente se ele não seguir. Quando um bug aparece em produção, um histórico com `fix(storage): ...` e `feat(cli): ...` te diz em segundos onde procurar, enquanto um cheio de "ajustes" não diz nada. E o recrutador que abre o seu GitHub vê, no histórico, se você trabalha como alguém de time.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 15 min de leitura, 10 min no Me teste e 20 min no desafio.
-
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3 · 🧩 [[Estruturas de Dados do Zero]], projeto do Estágio 2.
-
-Abra o histórico de um projeto pessoal qualquer, inclusive os seus, e você vai encontrar algo assim: "ajustes", "wip", "agora vai", "agora vai mesmo", "arrumei", "agora vai!!!". Daqui a três meses, quando você precisar descobrir em que momento um bug apareceu, esse histórico não vai te dizer nada. Cada commit é uma caixa sem etiqueta.
-
-Os **Conventional Commits** são um padrão simples pra mensagem de commit: `tipo(escopo): descrição`. Algo como `feat(cli): adiciona filtro por prioridade`, ou `fix: recusa título vazio`. O **tipo**, que vem primeiro, diz a natureza da mudança: uma funcionalidade nova, uma correção, documentação.
-
-Parece só uma formalidade, mais uma regra pra seguir. Mas tem dois ganhos bem reais. O histórico fica legível de relance, como um índice do projeto. E, o mais interessante, ferramentas conseguem ler essas mensagens e gerar sozinhas o changelog e a próxima versão do programa ([[Tags e Versionamento Semântico|SemVer]]). Ajuda ter passado pelo [[Git Básico]].
+**Ao final, você consegue:**
+- escrever mensagens no formato `tipo(escopo): descrição` escolhendo o tipo certo, principalmente entre `feat`, `fix` e `refactor`;
+- reescrever um histórico de "ajustes" e "agora vai" em mensagens que contam o que aconteceu;
+- marcar uma mudança que quebra compatibilidade e saber que versão ela gera.
 
 ## O formato
+
+Abra o histórico de qualquer projeto pessoal e você acha: "ajustes", "wip", "agora vai", "agora vai!!!". Daqui a três meses, procurando quando um bug apareceu, cada commit é uma caixa sem etiqueta.
+
+Os **Conventional Commits** são um padrão simples pra mensagem:
 
 ```text
 tipo(escopo opcional): descrição curta no imperativo
 
-Corpo opcional: o PORQUÊ da mudança, o que não dá pra ver no diff.
-Quebre as linhas em uns 72 caracteres.
+Corpo opcional: o PORQUÊ da mudança, o que o diff não mostra.
 
 Rodapé opcional: BREAKING CHANGE: ..., Closes #12
 ```
 
-Só a primeira linha é obrigatória, e na maioria dos commits ela basta. Olhe como um histórico fica com ela:
+Só a primeira linha é obrigatória, e na maioria dos commits ela basta. Veja um histórico com ela:
 
 ```text
 feat(cli): adiciona opção --prioridade ao comando add
@@ -42,152 +51,155 @@ fix: impede tarefa com título só de espaços
 docs(readme): explica como instalar com npm
 refactor(storage): extrai leitura do JSON para função própria
 test: cobre conclusão de tarefa inexistente
-build: atualiza typescript para 5.6
 ```
 
-Você bate o olho e sabe exatamente o que aconteceu no projeto, em que ordem, e onde. Compare com o histórico de "ajustes" e "agora vai!!!" do começo.
-
-O **escopo**, entre parênteses, é a parte do projeto que foi afetada: `cli`, `storage`, `api`, `ui`. Ele é opcional, mas ajuda muito em projetos maiores, quando você quer saber "o que mudou no armazenamento?".
+Você bate o olho e sabe o que aconteceu, em que ordem e onde. O **escopo**, entre parênteses, é a parte do projeto afetada (`cli`, `storage`, `api`). É opcional, mas ajuda a responder "o que mudou no armazenamento?".
 
 ## Os tipos
 
-São poucos os tipos que você vai usar no dia a dia:
+Poucos tipos cobrem o dia a dia:
 
 | Tipo | Quando | Efeito na versão |
 |---|---|---|
-| `feat` | funcionalidade nova pro usuário | sobe o **MINOR** |
-| `fix` | correção de bug | sobe o **PATCH** |
-| `docs` | só documentação (README, comentários) | – |
-| `refactor` | muda a estrutura sem mudar o comportamento | – |
-| `test` | adiciona ou corrige testes | – |
-| `chore` | manutenção que não é código do produto | – |
+| `feat` | funcionalidade nova pro usuário | sobe o **MINOR** (1.2.0 → 1.3.0) |
+| `fix` | correção de bug | sobe o **PATCH** (1.2.0 → 1.2.1) |
+| `docs` | só documentação | nenhum |
+| `refactor` | muda a estrutura sem mudar o comportamento | nenhum |
+| `test` | adiciona ou corrige testes | nenhum |
+| `chore` | manutenção que não é código do produto | nenhum |
 
-Os dois mais comuns são `feat` e `fix`, e a diferença entre eles é a que mais importa entender: **`feat` é algo novo; `fix` é algo que já existia e estava errado.** Repare na terceira coluna: essa diferença decide como o número da versão sobe.
+A diferença que mais importa: **`feat` é algo novo; `fix` é algo que já existia e estava errado.** E ela decide como o número da versão sobe ([[Tags e Versionamento Semântico]]).
 
-Existem tipos mais específicos também: `style` (formatação, sem mudar a lógica), `perf` (desempenho), `build` (dependências, `package.json`), `ci` (pipelines, GitHub Actions) e `revert` (desfaz um commit).
+Há tipos mais específicos, comuns em projetos grandes: `style` (formatação), `perf` (desempenho), `build` (dependências, `package.json`), `ci` (pipelines) e `revert`.
 
-E três tentações pra resistir. Usar `fix` pra algo que nunca funcionou: se a funcionalidade não existia, não tem o que corrigir, é `feat`. Usar um tipo "maior" pra parecer mais importante: uma refatoração não é `feat`, e o tipo errado faz a versão subir à toa e engana quem lê o changelog. E usar `chore` pra tudo que não se encaixa: ele vira uma gaveta de bagunça, igual ao `utils.ts` da [[Modularização]]. Use o tipo específico.
+> [!warning] Erro comum
+> Escolher o tipo pelo tamanho da mudança. Usar `fix` pra algo que **nunca funcionou** (se não existia, é `feat`). Chamar refatoração de `feat` pra parecer importante: a versão sobe à toa e o changelog engana quem lê. E jogar tudo que não se encaixa em `chore`, que vira gaveta de bagunça. Use o tipo específico.
 
-## Uma boa descrição
+## Uma descrição que diz alguma coisa
 
-A descrição é a parte que dá mais trabalho, e algumas regras fazem toda a diferença.
-
-Escreva no **imperativo**, como uma ordem: "adiciona", "corrige", "remove". Um jeito de acertar é ler como se completasse a frase "este commit vai...". Diga **o que o commit faz**, e não o que você fez: em vez de "mexi no filtro", escreva "corrige filtro que ignorava acentos". Seja **específico**: `fix: corrige bug` não diz nada a ninguém. Qual bug? Seja **curto**: uns 50 a 72 caracteres, e o detalhe vai no corpo. E, pela convenção mais comum, **minúscula e sem ponto final**.
-
-Agora, um teste que vale mais que todas as regras juntas: **se você não consegue escolher um tipo, o commit está grande demais.** Um "mudei tudo" não tem tipo porque não é uma mudança: são várias, e elas deviam ser vários commits.
+A descrição dá mais trabalho, e quatro regras resolvem. Escreva no **imperativo**: complete a frase "este commit vai..." ("adiciona", "corrige", "remove"). Diga **o que o commit faz**, não o que você fez. Seja **específico**: `fix: corrige bug` não diz qual bug. Seja **curto**: até uns 72 caracteres, minúscula e sem ponto final, pela convenção mais comum.
 
 | Antes | Depois |
 |---|---|
 | `ajustes` | `fix(cli): mostra ajuda quando nenhum comando é passado` |
 | `agora vai!!!` | `fix(storage): cria pasta dados se não existir` |
 | `update readme` | `docs(readme): adiciona exemplos de uso` |
-| `mudei tudo` | `refactor: separa regras em tarefas.ts` + `refactor: separa leitura em storage.ts` + `test: adiciona testes das regras` |
+| `mudei tudo` | `refactor: separa regras em regras.ts` + `refactor: separa leitura em armazenamento.ts` + `test: adiciona testes das regras` |
 
-Repare na última linha. O padrão não te ensina só a escrever mensagens: ele te empurra a fazer **commits menores**, cada um com uma intenção só. E commits pequenos são mais fáceis de revisar, de entender e de desfazer.
+A última linha mostra o teste que vale mais que as regras: **se você não consegue escolher um tipo, o commit está grande demais.** "Mudei tudo" não tem tipo porque são várias mudanças, que deviam ser vários commits. O padrão te empurra pra commits menores, mais fáceis de revisar e de desfazer.
 
-## O porquê, no corpo
+## O porquê no corpo, e a mudança que quebra
 
-O diff mostra **o que** mudou, linha por linha. Mas só a mensagem pode contar **por que**:
+O diff mostra **o que** mudou. Só a mensagem conta **por quê**:
 
 ```text
 fix(storage): grava tarefas com escrita atômica
 
 Se o processo era interrompido no meio do writeFile, o tarefas.json
 ficava pela metade e o programa não abria mais. Agora grava num
-arquivo .tmp e renomeia, que é instantâneo.
+arquivo .tmp e renomeia.
 
 Closes #18
 ```
 
-Daqui a um ano, alguém (muito provavelmente você) vai olhar esse código e pensar: "por que diabos tem um `.tmp` aqui? Dá pra simplificar". O corpo do commit responde, e impede que alguém traga o bug de volta. E o `Closes #18` no fim fecha a issue 18 no GitHub automaticamente quando o commit chega na `main`.
+Daqui a um ano, alguém vai olhar o `.tmp` e pensar "dá pra simplificar". O corpo responde e impede que o bug volte. O `Closes #18` fecha a issue 18 no GitHub quando o commit chega na branch principal.
 
-## Quando a mudança quebra quem usa
-
-Às vezes uma mudança **quebra a compatibilidade**: quem usava a versão antiga vai precisar mudar alguma coisa. Isso se marca com um `!` depois do tipo, ou com um `BREAKING CHANGE:` no rodapé:
+Quando uma mudança **quebra a compatibilidade** (quem usava a versão antiga precisa mudar algo), marque com `!` depois do tipo, e explique no rodapé:
 
 ```text
 feat(storage)!: salva tarefas em objeto com campo versao
 
-BREAKING CHANGE: arquivos tarefas.json do formato antigo (array puro)
+BREAKING CHANGE: arquivos tarefas.json no formato antigo (array puro)
 não são mais lidos. Rode `tarefas migrar` para converter.
 ```
 
-Isso faz a versão subir o **MAJOR**: de 1.x pra 2.0. E o rodapé avisa exatamente o que quem usa precisa fazer.
+Isso sobe o **MAJOR** (1.4.2 → 2.0.0). Com as mensagens estruturadas, ferramentas como o **release-please** e o **semantic-release** leem os commits desde a última versão, decidem o próximo número e escrevem o changelog. E um hook com o **commitlint** recusa mensagens fora do padrão ([[Git Hooks]]).
 
-E é aqui que dá pra ver o que o padrão destrava. Com as mensagens seguindo uma estrutura, um `git log --oneline --grep "^feat"` lista tudo o que foi adicionado no projeto. Ferramentas como o **release-please** e o **semantic-release** leem os commits desde a última versão e decidem sozinhas: teve `feat!`? Sobe o major. Teve só `feat`? Sobe o minor. Só `fix`? Sobe o patch. E ainda escrevem o changelog. Um [[Git Hooks|hook]] com o `commitlint` pode até recusar um commit cuja mensagem não segue o padrão.
+> [!info]- Aprofundamento: português ou inglês?
+> Em projetos públicos e times internacionais, a mensagem vai em inglês (`feat: add priority filter`). Em projetos pessoais, português serve. O que importa é ser consistente dentro do repositório. Os tipos (`feat`, `fix`) ficam sempre em inglês. Pra treinar, veja [[Inglês em Commits, Issues e PRs]].
 
-Sobre o idioma: em projetos públicos e times internacionais, a mensagem vai em **inglês** (`feat: add priority filter`). Neste vault e em projetos pessoais, português serve muito bem. O que importa é ser **consistente** dentro de um mesmo repositório. E se quiser treinar o inglês junto, a nota [[Inglês em Commits, Issues e PRs]] é pra isso.
+## Resumo
 
-## O essencial
+- Formato: `tipo(escopo): descrição`. Só a primeira linha é obrigatória.
+- `feat` é algo novo (MINOR); `fix` corrige o que existia (PATCH); `!` ou `BREAKING CHANGE:` sobe o MAJOR.
+- Descrição no imperativo, específica, curta: o que o commit faz.
+- Não consegue escolher um tipo? O commit está grande demais.
+- O corpo conta o porquê, que o diff não mostra.
 
-1. O formato é `tipo(escopo): descrição`. Só a primeira linha é obrigatória.
-2. `feat` é algo novo (sobe o MINOR); `fix` corrige o que existia (sobe o PATCH).
-3. Descrição no imperativo, específica, curta: o que o commit faz.
-4. Não consegue escolher um tipo? O commit está grande demais.
-5. O corpo conta o porquê. `!` ou `BREAKING CHANGE:` sobe o MAJOR.
+## Pratique
 
-## Agora é com você
+**Desafio (25 min).** Você entrou num time e o tech lead pediu pra limpar o histórico de uma branch antes do PR. Reescreva estas mensagens no padrão (a descrição do que o commit mudou está entre parênteses):
 
-Treine até ficar automático. Abra o `git log --oneline` de um projeto seu, e reescreva no papel as últimas dez mensagens seguindo o padrão (é um exercício revelador: você vai perceber quais commits tinham várias mudanças misturadas). Depois, nos seus próximos dez commits de verdade, use o padrão, com escopo quando fizer sentido, e escreva pelo menos um com corpo explicando o porquê. No fim, rode `git log --oneline --grep "^feat"` e `--grep "^fix"`, e veja o resumo do projeto aparecer. Você terminou quando os seus últimos dez commits seguirem o padrão, cada um com um tipo só.
+1. `arrumei` (o comando `done` aceitava id negativo; agora recusa)
+2. `coisas novas` (criou o comando `stats`, que mostra total e concluídas)
+3. `readme` (adicionou a seção de instalação no README)
+4. `limpeza` (renomeou variáveis em `formatar.ts`, sem mudar a saída)
+5. `deps` (atualizou o TypeScript no `package.json`)
+6. `formato novo` (o `tarefas.json` virou objeto com campo `versao`; o formato antigo não é mais lido)
 
-Daqui, siga pros [[Git Hooks]], que podem validar a mensagem automaticamente, pro [[Inglês em Commits, Issues e PRs]], e pro [[GitHub Actions]].
+Depois, nos seus próximos cinco commits de verdade, use o padrão, e escreva pelo menos um com corpo.
 
----
+> [!todo] Pronto quando
+> - as seis mensagens têm um tipo só cada uma, e a 6 está marcada como breaking change;
+> - `git log --oneline --grep "^feat"` no seu projeto lista só os commits de funcionalidade;
+> - pelo menos um dos seus commits mostra corpo em `git log -1 --format=%B <hash>`.
 
-## 🧠 Me teste
+> [!tip]- Dica
+> Pergunte, pra cada uma: o usuário ganhou algo novo, algo que estava errado ficou certo, ou nada mudou pra ele?
 
-> [!question]- Qual o formato de um Conventional Commit?
-> `tipo(escopo opcional): descrição`, com corpo e rodapé opcionais.
+> [!success]- Solução
+> ```text
+> 1. fix(cli): recusa id negativo no comando done
+> 2. feat(cli): adiciona comando stats com total e concluídas
+> 3. docs(readme): adiciona seção de instalação
+> 4. refactor(formatar): renomeia variáveis para nomes descritivos
+> 5. build: atualiza typescript
+> 6. feat(storage)!: salva tarefas em objeto com campo versao
+>
+>    BREAKING CHANGE: o formato antigo (array puro) não é mais lido.
+> ```
+> A 1 é `fix` porque o comando existia e aceitava um valor errado. A 4 é `refactor` porque a saída não mudou. O erro mais comum é a 5 virar `fix` ou `feat`: atualizar dependência não muda nada pro usuário, é `build` (ou `chore`, em times que não usam `build`).
 
-> [!question]- Qual a diferença entre `feat` e `fix`?
-> `feat` adiciona uma funcionalidade nova (sobe o MINOR); `fix` corrige um bug (sobe o PATCH).
+No [[Gerenciador de Tarefas no Terminal]], o "Pronto quando" pede um histórico inteiro neste padrão.
 
-> [!question]- Como marcar uma mudança que quebra compatibilidade?
-> Com `!` depois do tipo (`feat!:`) ou `BREAKING CHANGE:` no rodapé. Sobe o MAJOR.
+## Me teste
 
-> [!question]- Uma refatoração sem mudar comportamento usa qual tipo?
-> `refactor`.
+> [!question]- Qual a diferença entre `feat` e `fix`, e o que cada um faz com a versão?
+> `feat` adiciona uma funcionalidade nova e sobe o MINOR. `fix` corrige algo que já existia e estava errado, e sobe o PATCH.
 
 > [!question]- O que vai no corpo do commit?
-> O porquê da mudança e o contexto que o diff não mostra.
+> O porquê da mudança e o contexto que o diff não mostra, como o bug que ela evita.
 
-> [!question]- O que quer dizer não conseguir escolher um tipo pro commit?
+> [!question]- Como marcar uma mudança que quebra compatibilidade?
+> Com `!` depois do tipo ou escopo (`feat(storage)!:`) e, de preferência, um rodapé `BREAKING CHANGE:` explicando o que quem usa precisa fazer. Isso sobe o MAJOR.
+
+> [!question]- Você não consegue escolher um tipo pro commit. O que isso indica?
 > Que ele está grande demais: tem várias mudanças misturadas, que deviam ser commits separados.
 
-> [!question]- Por que a descrição vai no imperativo?
-> Porque descreve o que o commit faz quando aplicado ("adiciona filtro"), lendo como uma ordem; é a convenção do próprio Git.
-
-> [!question]+ Você trocou um `for` por `map` sem mudar o resultado. Qual tipo de commit?
+> [!question]+ Você trocou um `for` por `map` sem mudar o resultado. Qual tipo?
 > - a) `feat`
 > - b) `fix`
-> - c) `refactor`
-> - d) `chore`
+> - c) `chore`
+> - d) `refactor`
 >
 > > [!check]- Resposta
-> > **c)** `refactor` muda o código sem mudar o comportamento. `feat` = algo novo pro usuário, `fix` = correção de bug, `chore` = manutenção que não é código do produto (deps, config).
+> > **d)** `refactor` muda o código sem mudar o comportamento. A c) é a tentação comum, mas `chore` é manutenção fora do código do produto (configuração, dependências). E não é `feat` nem `fix`, porque nada mudou pro usuário.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Tipo | Uso |
 |---|---|
-| `feat:` | Novidade (MINOR) |
-| `fix:` | Correção (PATCH) |
+| `feat:` | Funcionalidade nova (MINOR) |
+| `fix:` | Correção de bug (PATCH) |
 | `docs:` | Documentação |
-| `refactor:` | Estrutura, sem mudar o comportamento |
+| `refactor:` | Estrutura, sem mudar comportamento |
 | `test:` | Testes |
 | `build:` / `ci:` | Dependências / pipeline |
 | `chore:` | Manutenção |
-| `tipo!:` | Quebra compatibilidade (MAJOR) |
-| `Closes #12` | Fecha a issue no merge |
+| `tipo!:` + `BREAKING CHANGE:` | Quebra compatibilidade (MAJOR) |
 
-**Pra ler:** a [especificação oficial](https://www.conventionalcommits.org/pt-br/v1.0.0/) está em português e é curta, dá pra ler em dez minutos. O artigo [How to Write a Git Commit Message](https://cbea.ms/git-commit/), de Chris Beams, é o clássico sobre o assunto, com as sete regras de uma boa mensagem e o porquê de cada uma. E o [commitlint](https://commitlint.js.org/) é a ferramenta que valida a mensagem automaticamente.
+- [Especificação Conventional Commits 1.0.0](https://www.conventionalcommits.org/pt-br/v1.0.0/): o padrão oficial, curto e em português.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Git Básico]] · **Depois:** [[Git Flow]] · **Relacionados:** [[Tags e Versionamento Semântico]], [[Git Hooks]], [[Inglês em Commits, Issues e PRs]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]], [[Estruturas de Dados do Zero]]

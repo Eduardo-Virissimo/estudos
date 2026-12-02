@@ -1,50 +1,59 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Funções]]"
+  - "[[Terminal]]"
+proximo: "[[Paradigmas de Programação]]"
+relacionados:
+  - "[[Stack Trace]]"
+  - "[[Debugging]]"
+  - "[[Como Fazer Boas Perguntas]]"
+  - "[[Escopo]]"
+tags:
+  - programacao/fundamentos
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Ler Mensagens de Erro
 
-**Quanto focar: 🔥 essencial.** Talvez a habilidade que mais economiza tempo de iniciante. Pratique até ler o erro antes de jogar no Google ou na IA.
+> [!abstract] Por que isso importa
+> No primeiro emprego, o que mais pesa não é saber tudo: é conseguir se virar quando algo quebra. Quem cola o erro inteiro no chat do time com "deu isso aqui" gasta o tempo de alguém; quem lê a mensagem, acha a linha e chega dizendo "o `usuario` vem `undefined` daqui, mas não sei por quê" ganha confiança rápido. A mensagem de erro não é uma bronca: é o computador contando o que deu errado, e quase sempre ele conta.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 10 min no Me teste e 40 min no desafio.
+**Ao final, você consegue:**
+- separar uma mensagem de erro em tipo, o quê e onde, e abrir a linha certa no editor;
+- achar, numa pilha de chamadas, a primeira linha que é do seu código;
+- voltar do sintoma (onde o erro estourou) até a causa (onde o valor ficou errado).
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## As três partes de toda mensagem
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Você roda o programa e o terminal se enche de texto vermelho. Dez linhas, caminhos de arquivo estranhos, palavras em inglês, números soltos. O primeiro impulso é fechar o terminal, copiar tudo e colar em algum lugar perguntando "o que é isso?".
-
-Só que tem uma coisa que separa quem está começando de quem já se vira sozinho, e não é decorar mais comandos. É que **o iniciante entra em pânico com o erro, e o experiente lê.** A mensagem de erro não é uma bronca. É o computador tentando te contar exatamente o que deu errado, e quase sempre ele conta.
-
-Quase toda mensagem de erro diz três coisas: **o tipo** do erro, **o que** aconteceu, e **onde**. Ler com calma resolve a maioria dos problemas antes de você precisar perguntar pra alguém. Esta nota ensina a ler, e depois ensina o raciocínio pra ir do erro até o bug.
-
-## As três partes
-
-Olhe um erro de verdade, sem pressa:
+Você roda o programa e o terminal se enche de texto vermelho. O impulso é copiar tudo e colar em algum lugar perguntando "o que é isso?". Antes, olhe com calma:
 
 ```text
 /home/ana/tarefas/src/main.ts:12
   console.log(tarefa.titulo.toUpperCase());
                             ^
 TypeError: Cannot read properties of undefined (reading 'toUpperCase')
-    at listar (/home/ana/tarefas/src/main.ts:12:29)      ← onde explodiu
-    at main (/home/ana/tarefas/src/main.ts:20:3)         ← quem chamou
-    at ...node:internal...                               ← ignore
+    at listar (/home/ana/tarefas/src/main.ts:12:29)
+    at main (/home/ana/tarefas/src/main.ts:20:3)
+    at ... node:internal ...
 ```
 
-Parece um bloco assustador, mas ele tem só três informações.
+Parece assustador, mas são só três informações.
 
-O **tipo** é `TypeError`: você usou um valor do jeito errado. O **o quê** é a frase depois dos dois pontos: `Cannot read properties of undefined (reading 'toUpperCase')`. Traduzindo: "não consigo ler propriedades de `undefined` (tentando ler `toUpperCase`)". Ou seja, você tentou chamar `.toUpperCase()` em alguma coisa que é `undefined`, e olhando a linha, essa coisa é `tarefa.titulo`. E o **onde** é `main.ts:12:29`: arquivo `main.ts`, linha 12, coluna 29. O erro até desenha um `^` apontando o lugar.
+O **tipo** é `TypeError`: você usou um valor do jeito errado. O **o quê** é a frase depois dos dois pontos: "não consigo ler propriedades de `undefined` (tentando ler `toUpperCase`)". Ou seja, alguma coisa antes do `.toUpperCase()` é `undefined`, e olhando a linha, é `tarefa.titulo`. O **onde** é `main.ts:12:29`: arquivo, linha 12, coluna 29. O erro até desenha um `^` apontando.
 
-As linhas que começam com `at` são a **pilha de chamadas** (a [[Stack Trace]]): o caminho que o programa percorreu até chegar no erro. A de cima é onde explodiu; a de baixo é quem chamou essa função; e assim por diante. Muitas vezes a pilha tem dezenas de linhas, e a dica de ouro é: **procure a primeira linha que é do seu código**, e ignore o que vem de `node:internal` ou `node_modules`.
+As linhas que começam com `at` são a **pilha de chamadas** (a [[Stack Trace]]): o caminho que o programa fez até o erro. A de cima é onde explodiu; a de baixo, quem chamou essa função; e assim por diante. A pilha pode ter dezenas de linhas. A dica de ouro: **procure a primeira linha que é do seu código** e ignore `node:internal` e `node_modules`.
 
-O erro mais comum na hora de ler é ler só a primeira palavra. "Deu TypeError" não ajuda ninguém, nem você. A resposta está na frase inteira. Leia tudo, devagar, em voz alta se precisar.
+> [!warning] Erro comum
+> Ler só a primeira palavra. "Deu TypeError" não ajuda ninguém, nem você. A resposta está na frase inteira e no `arquivo:linha`. No [[VS Code]], `Ctrl + clique` no caminho do erro abre o arquivo direto na linha.
 
 ## O erro mostra o sintoma, não a causa
 
-Esta é a parte mais importante da nota. Repare neste código:
+Esta é a parte mais importante da nota. Veja este código e o erro que ele dá:
 
 ```ts
 const tarefas = [{ titulo: "Estudar" }, { titulo: "Treinar" }];
@@ -60,124 +69,162 @@ TypeError: Cannot read properties of undefined (reading 'titulo')
     at main.ts:3:26
 ```
 
-O erro aponta a linha 3. Mas olhe pra linha 3: ela está certa! `tarefas[i].titulo` é exatamente o que você queria escrever. Então vamos investigar, como um detetive.
+O erro aponta a linha 3. Mas a linha 3 está certa: `tarefas[i].titulo` é exatamente o que você queria. Então investigue, como detetive:
 
-**O quê?** `tarefas[i]` era `undefined` quando o código tentou ler o `.titulo`. **Quando?** O programa mostrou os dois títulos e só depois quebrou, então foi na terceira volta, com `i = 2`. **Por quê?** Porque `tarefas[2]` não existe: a lista só tem as posições 0 e 1. O laço vai até `i <= length`, uma volta a mais do que devia. E a **correção** está na **linha 2**, não na 3: `i < tarefas.length`, ou um `for...of`, que nem tem esse problema.
+- **O quê?** `tarefas[i]` era `undefined` quando o código tentou ler `.titulo`.
+- **Quando?** Os dois títulos apareceram antes da quebra: foi na terceira volta, com `i = 2`.
+- **Por quê?** `tarefas[2]` não existe, a lista só tem as posições 0 e 1. O laço vai até `i <= length`, uma volta a mais.
 
-Esse é o raciocínio que você vai usar a vida inteira: **o erro aparece onde o valor ruim foi usado, não onde ele foi criado.** A mensagem mostra o sintoma. Você volta pelo caminho até achar onde o valor ficou errado.
+A **correção** está na **linha 2**: `i < tarefas.length`, ou um `for...of`, que nem tem esse problema. É o raciocínio que você vai usar a vida inteira: **o erro aparece onde o valor ruim foi usado, não onde ele foi criado**. Você volta pelo caminho até achar onde o valor ficou errado.
 
-E daí vem uma tentação perigosa. Colocar `?.` em tudo (`tarefas[i]?.titulo`) faz o erro sumir. Mas o bug continua lá, só que agora escondido: o programa segue em frente com dados errados, e o problema vai aparecer de outro jeito, mais tarde, mais difícil de achar. Descubra **por que** o valor veio vazio.
+> [!warning] Erro comum
+> Colocar `?.` em tudo (`tarefas[i]?.titulo`) pra "resolver". O erro some, mas o bug continua: o programa segue com dados errados e o problema volta mais tarde, de outro jeito e mais difícil de achar. Descubra **por que** o valor veio vazio.
 
 ## Um roteiro pra quando travar
 
-Quando um erro aparecer, siga esta ordem, e você vai se surpreender com quantas vezes ele se resolve antes do passo 5:
+Siga esta ordem. Você vai se surpreender com quantas vezes o problema some antes do passo 5:
 
-1. **Leia a mensagem inteira.**
-2. **Vá na linha indicada.** No [[VS Code]], `Ctrl + clique` no caminho do erro abre o arquivo direto na linha certa.
-3. **Pergunte:** que valor eu esperava aqui, e que valor tem de verdade? Um `console.log` logo antes da linha responde.
-4. **Reproduza com o menor caso possível.** Vá tirando tudo o que não importa, até o erro aparecer em 3 linhas. Muitas vezes, nesse processo, você já descobre a causa.
-5. **Pesquise a mensagem exata**, sem os seus nomes de variável: `"Cannot read properties of undefined" reading`.
-6. **Ainda travado?** Pergunte com contexto: a mensagem inteira, o trecho do código, e o que você já tentou. A nota [[Como Fazer Boas Perguntas]] fala disso.
+1. **Leia a mensagem inteira**, devagar.
+2. **Vá na linha indicada** (a primeira do seu código na pilha).
+3. **Pergunte: que valor eu esperava aqui, e que valor tem de verdade?** Um `console.log` logo antes da linha responde.
+4. **Reduza ao menor caso possível.** Tire tudo o que não importa até o erro aparecer em poucas linhas; nesse processo, muitas vezes a causa aparece.
+5. **Pesquise a mensagem exata**, sem os seus nomes de variável: `"Cannot read properties of undefined"`.
+6. **Ainda travado?** Pergunte com contexto: a mensagem inteira, o trecho do código e o que você já tentou. A nota [[Como Fazer Boas Perguntas]] fala disso.
 
-Isso vale também pra IA. Colar o erro sem ler tira de você justamente a habilidade que esta nota quer desenvolver. Leia primeiro. Se precisar de ajuda, mande a mensagem **inteira** e o trecho do código, e não só "deu erro".
+Vale também pra IA: colar o erro sem ler tira de você exatamente a habilidade desta nota. Leia primeiro; se precisar de ajuda, mande a mensagem **inteira** e o código, não só "deu erro".
 
 ## Os erros que você mais vai ver
 
-Alguns erros aparecem tanto que vale conhecer a tradução de cada um. Saber o que eles querem dizer já te leva até a metade da solução:
+Alguns erros aparecem tanto que vale conhecer a tradução. Saber o que querem dizer já é metade da solução:
 
 | Erro | Tradução | Causa típica |
 |---|---|---|
 | `TypeError: Cannot read properties of undefined (reading 'x')` | tentou ler `.x` de algo vazio | dado não carregou, índice errado |
 | `TypeError: x is not a function` | chamou algo que não é função | nome errado, import errado, esqueceu de exportar |
 | `ReferenceError: x is not defined` | essa variável não existe aqui | erro de digitação, fora do [[Escopo]] |
-| `SyntaxError: Unexpected token` | código mal escrito | faltou `}`, `)` ou vírgula; JSON inválido |
-| `RangeError: Maximum call stack size exceeded` | recursão sem fim | faltou o caso base ([[Recursão]]) |
+| `SyntaxError: Unexpected token` | código ou JSON mal escrito | faltou `}`, `)` ou vírgula; JSON inválido |
+| `RangeError: Maximum call stack size exceeded` | função chamando a si mesma sem parar | faltou o caso base da [[Recursão]] |
 | `Error: ENOENT: no such file or directory` | o arquivo não existe | caminho errado, pasta atual errada |
-| `Error: Cannot find module 'x'` | o import não foi encontrado | pacote não instalado (`npm install`) ou caminho errado |
+| `Cannot find module 'x'` | o import não foi encontrado | pacote não instalado (`npm install`) ou caminho errado |
 
-Uma observação sobre bibliotecas: muitas vezes o erro estoura lá dentro do `node_modules`, e dá vontade de culpar a biblioteca. Mas quase sempre o culpado é o valor que **você** passou pra ela. Ache a primeira linha sua na pilha.
+Quando o erro estoura dentro de `node_modules`, dá vontade de culpar a biblioteca. Quase sempre, o culpado é o valor que **você** passou pra ela. Ache a primeira linha sua na pilha.
 
 ## Os erros do TypeScript
 
-O TypeScript tem uma vantagem enorme: ele avisa **antes** do programa rodar, sublinhando em vermelho no editor (ou no `tsc`). A mensagem tem outra cara:
+O TypeScript avisa **antes** de rodar: sublinha em vermelho no editor e aparece no `npx tsc --noEmit`. A mensagem tem outra cara:
 
 ```text
 src/main.ts:8:15 - error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
 ```
 
-O `TS2345` é o código do erro, e pesquisar "TS2345" traz explicações prontas. E essas mensagens ficam mais fáceis se você ler de trás pra frente: "o **parâmetro** espera `number`, e você passou uma `string`". Quando a mensagem de tipo for muito longa, cheia de tipos aninhados, a **última** linha costuma ser a causa mais específica.
+O `TS2345` é o código do erro; pesquisar o código traz explicações prontas. Essas mensagens ficam mais fáceis lidas de trás pra frente: "o **parâmetro** espera `number`, e você passou uma `string`". Quando a mensagem for longa, cheia de tipos aninhados, a **última** linha costuma ser a causa mais específica.
 
-E um detalhe que poupa tempo: um erro de tipo costuma gerar vários outros em cascata, depois dele. Corrija o **primeiro** da lista, e muitas vezes os outros somem junto.
+Um erro de tipo costuma gerar outros em cascata. Corrija o **primeiro** da lista; muitas vezes os outros somem junto.
 
-## O essencial
+> [!warning] Erro comum
+> Achar que o `tsx` checa tipos. Ele só remove os tipos e roda: um `const n: number = "5"` roda sem reclamar. Quem acusa erro de tipo é o editor e o `npx tsc --noEmit`. Rode os dois antes de abrir um PR.
 
-1. Toda mensagem tem tipo, o quê e onde. Leia a frase inteira.
-2. Na pilha, procure a primeira linha do seu código.
-3. O erro mostra onde o valor ruim foi usado; o bug está onde ele foi criado. Volte o caminho.
-4. Não esconda o sintoma com `?.`. Descubra por que veio vazio.
-5. No TypeScript, corrija o primeiro erro da lista.
+## Resumo
 
-## Agora é com você
+- O erro aparece onde o valor ruim foi usado; o bug está onde ele foi criado. Volte o caminho.
+- Toda mensagem tem tipo, o quê e onde: leia a frase inteira e abra o `arquivo:linha`.
+- Na pilha, procure a primeira linha do seu código; ignore `node:internal` e `node_modules`.
+- Não esconda o sintoma com `?.`: descubra por que o valor veio vazio.
+- No TypeScript, corrija o primeiro erro da lista; e lembre que o `tsx` não checa tipos.
 
-Provoque cinco erros **de propósito**, num arquivo `erros.ts`, um de cada vez: um `ReferenceError`, um `TypeError` de `undefined`, um `x is not a function`, um `RangeError` (uma recursão sem fim) e um `ENOENT` (lendo um arquivo que não existe com `fs.readFileSync`). Pra cada um, anote o tipo, a frase do "o quê", o arquivo e a linha, e a causa em uma linha. Depois provoque um erro de TypeScript (`const n: number = "5"`) e anote o código `TS....`. Você terminou quando tiver uma tabelinha com os 6 erros e conseguir dizer a causa de cada um só olhando a mensagem. Quebrar as coisas de propósito é a forma mais rápida de perder o medo delas.
+## Pratique
 
-Daqui, siga pra [[Stack Trace]], [[Debugging]] e [[Como Fazer Boas Perguntas]].
+**Desafio (35 min).** Quebrar as coisas de propósito é o jeito mais rápido de perder o medo delas. Em `~/lab/erros/erros.ts`, provoque estes erros, **um de cada vez** (comente o anterior antes de escrever o próximo), rodando com `npx tsx erros.ts`:
 
----
+1. um `ReferenceError`;
+2. um `TypeError` de `undefined`;
+3. um `x is not a function`;
+4. um `RangeError` (uma função que chama a si mesma sem parar);
+5. um `ENOENT` (leia um arquivo que não existe com `readFileSync` de `node:fs`).
 
-## 🧠 Me teste
+Por fim, num arquivo separado, `tipo.ts`, escreva `const n: number = "5";` e rode com `npx tsx tipo.ts`. Depois veja o erro de tipo no editor (passe o mouse no sublinhado vermelho) ou com `npx tsc --noEmit tipo.ts`, se o TypeScript estiver instalado na pasta. Pra cada um dos 6, anote numa tabela: tipo, a frase do "o quê", `arquivo:linha` e a causa em uma linha.
 
-> [!question]- Quais são as três informações principais de uma mensagem de erro?
-> O tipo (`TypeError`), a descrição do que aconteceu e o local (arquivo:linha:coluna).
+> [!todo] Pronto quando
+> - a tabela tem os 6 erros, cada um com tipo, frase, local e causa;
+> - você consegue dizer a causa de cada um só olhando a mensagem, sem ver o código;
+> - você sabe explicar por que o erro 6 não apareceu no `npx tsx`.
 
-> [!question]- O que significa "Cannot read properties of undefined (reading 'x')"?
-> Que você tentou ler a propriedade `x` de um valor que é `undefined`: o objeto que você esperava não existe ali.
+> [!tip]- Dica
+> O TypeScript vai sublinhar a maioria desses erros no editor antes de você rodar: tudo bem, é isso que ele faz. O `tsx` roda mesmo assim, e é o erro de execução que você quer ver.
 
-> [!question]- Qual a diferença entre um erro do TypeScript e um erro de execução?
-> O do TypeScript aparece antes de rodar (no editor ou no `tsc`), sobre tipos; o de execução acontece com o programa rodando.
+> [!success]- Solução
+> ```ts
+> import { readFileSync } from "node:fs";
+>
+> // 1. ReferenceError: total is not defined
+> // console.log(total);
+>
+> // 2. TypeError: Cannot read properties of undefined (reading 'nome')
+> // const usuarios = [{ nome: "Ana" }];
+> // console.log(usuarios[5].nome);
+>
+> // 3. TypeError: usuario.salvar is not a function
+> // const usuario = { nome: "Ana" }; // o editor sublinha, mas o tsx roda
+> // usuario.salvar();
+>
+> // 4. RangeError: Maximum call stack size exceeded
+> // function contar(n: number): number { return contar(n + 1); } // sem caso base
+> // contar(0);
+>
+> // 5. Error: ENOENT: no such file or directory, open 'nao-existe.json'
+> // readFileSync("nao-existe.json", "utf-8");
+> ```
+> E no `tipo.ts`, `const n: number = "5";` roda sem erro no `tsx`, mas o editor e o `tsc` mostram `error TS2322: Type 'string' is not assignable to type 'number'.`
+> O 6 não aparece no `npx tsx` porque ele não checa tipos: só o `tsc` e o editor checam. O erro mais comum no desafio é rodar tudo de uma vez: o programa para no primeiro erro e os outros nunca aparecem.
+
+## Me teste
+
+> [!question]- Quais são as três informações de uma mensagem de erro?
+> O tipo (`TypeError`, `ReferenceError`...), a frase que descreve o que aconteceu e o local, no formato `arquivo:linha:coluna`.
 
 > [!question]- Por que a linha do erro nem sempre é a linha do bug?
-> Porque o erro estoura onde o valor ruim foi usado; o bug pode estar antes, onde esse valor foi criado ou buscado.
+> Porque o erro estoura onde o valor ruim foi usado. O bug pode estar antes, onde esse valor foi criado ou calculado, como o `<=` no laço que leu uma posição que não existia.
 
-> [!question]- O que fazer quando a pilha mostra muitas linhas de `node_modules`?
-> Procurar a primeira linha que é do seu código: normalmente o problema é o valor que você passou pra biblioteca.
+> [!question]- A pilha tem 30 linhas, a maioria de `node_modules`. Por onde começar?
+> Pela primeira linha que é do seu código. Quase sempre o problema é o valor que você passou pra biblioteca, não a biblioteca.
 
 > [!question]- Por que colocar `?.` em tudo não resolve o bug?
-> O erro some, mas o valor continua errado; o problema aparece depois, escondido e mais difícil de achar.
+> O erro some, mas o valor continua errado. O programa segue com dados ruins e o problema volta mais tarde, escondido e mais difícil de achar.
 
-> [!question]- O que significa `ENOENT`?
-> "Error NO ENTry": o arquivo ou pasta não existe no caminho informado.
-
-> [!question]+ `TypeError: Cannot read properties of undefined (reading 'nome')`. Qual o problema?
+> [!question]+ `TypeError: Cannot read properties of undefined (reading 'nome')` na linha `console.log(usuario.nome)`. Qual o problema?
 > - a) A propriedade `nome` não existe no objeto
-> - b) O objeto antes de `.nome` é `undefined`
-> - c) `nome` é `undefined`
-> - d) Falta importar `nome`
+> - b) `nome` é `undefined`
+> - c) Falta importar `nome`
+> - d) `usuario` é `undefined`
 >
 > > [!check]- Resposta
-> > **b)** O erro é ao **ler de** `undefined`: em `usuario.nome`, quem é `undefined` é o `usuario`. Se só faltasse `nome`, o resultado seria `undefined`, sem erro.
+> > **d)** O erro é ao **ler de** `undefined`: quem é `undefined` é o que vem antes do ponto, o `usuario`. A a) é a confusão comum: se só faltasse `nome`, o resultado seria `undefined`, sem erro nenhum.
 
----
+> [!question]+ `const n: number = "5"` roda sem erro com `npx tsx`. Por quê?
+> - a) O `tsx` só remove os tipos e roda; quem checa tipos é o `tsc` e o editor
+> - b) O TypeScript converte `"5"` em número sozinho
+> - c) Erros de tipo só aparecem em produção
+> - d) Falta o `strict: true` no `tsconfig.json`
+>
+> > [!check]- Resposta
+> > **a)** O `tsx` executa sem checar tipos. A d) é tentadora, mas atribuir string a `number` é erro mesmo sem `strict`; só que ele aparece no `npx tsc --noEmit` e no editor, não no `tsx`.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Erro | Primeiro suspeito |
 |---|---|
 | `Cannot read properties of undefined` | Dado vazio, índice errado |
 | `is not a function` | Nome ou import errado |
 | `is not defined` | Digitação, escopo |
-| `Unexpected token` | Faltou `}` `)` `,` ou JSON inválido |
-| `Maximum call stack` | Recursão sem caso base |
-| `ENOENT` | Caminho do arquivo |
-| `Cannot find module` | `npm install` / caminho do import |
-| `TS2345` | Tipo do argumento errado |
+| `Unexpected token` | Faltou `}`, `)`, `,` ou JSON inválido |
+| `Maximum call stack size exceeded` | Recursão sem caso base |
+| `ENOENT` | Caminho do arquivo, pasta atual |
+| `Cannot find module` | `npm install` ou caminho do import |
+| `TS2345` / `TS2322` | Tipo do argumento ou da atribuição errado |
 
-**Pra ler:** a [referência de erros do MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Errors) tem uma página pra cada mensagem do JavaScript, com o que causa e como corrigir; vale abrir sempre que aparecer uma nova. Pros erros de sistema, como ENOENT e EACCES, a [lista do Node.js](https://nodejs.org/api/errors.html#common-system-errors).
+- [MDN: Referência de erros do JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Errors): uma página pra cada mensagem, com o que causa e como corrigir.
+- [Node.js: Common system errors](https://nodejs.org/api/errors.html#common-system-errors): o que significa cada código de sistema, como `ENOENT` e `EACCES`.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Funções]], [[Terminal]] · **Depois:** [[Paradigmas de Programação]] · **Relacionados:** [[Stack Trace]], [[Debugging]], [[Como Fazer Boas Perguntas]], [[Escopo]]

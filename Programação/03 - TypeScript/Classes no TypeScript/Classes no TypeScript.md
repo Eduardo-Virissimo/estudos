@@ -1,272 +1,321 @@
 ---
-nivel: escrito
-foco: importante
+tipo: nota
+importancia: media
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Interfaces e Type Aliases]]"
+  - "[[Funções]]"
+proximo: "[[Promises]]"
+relacionados:
+  - "[[Classes]]"
+  - "[[Encapsulamento]]"
+  - "[[Herança]]"
 projeto:
   - "[[Estruturas de Dados do Zero]]"
+tags:
+  - programacao/typescript
+nivel: escrito
 revisado:
 ---
 
 # Classes no TypeScript
 
-**Quanto focar: 📌 importante.** Frameworks e bibliotecas usam, mas muito código moderno prefere funções. Entenda bem a sintaxe; a teoria vem em OO no Estágio 3.
+> [!abstract] Por que isso importa
+> Muito código moderno prefere funções, mas classes aparecem o tempo todo no trabalho: erros customizados num back-end, serviços no NestJS, clientes de SDK, estruturas de dados em entrevista. Você vai ler e escrever classes em PRs de verdade. Saber a sintaxe e as duas armadilhas clássicas (o `this` que se perde e o `private` que não protege) evita bugs que confundem até gente experiente.
 
-**⏱️ Quanto tempo: cerca de 1h30.** Uns 25 min de leitura, 5 min no Me teste e 1h no desafio.
+**Ao final, você consegue:**
+- escrever uma classe com `constructor`, métodos, `readonly` e campos privados com `#`;
+- explicar por que um método passado como callback quebra com `Cannot read properties of undefined` e corrigir com uma arrow;
+- criar um erro customizado com `extends Error` e tratá-lo com `instanceof`.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## A classe é o molde, cada new é um objeto
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Estruturas de Dados do Zero]], projeto do Estágio 2.
-
-Pense na planta de uma casa. A planta em si não é uma casa: você não mora nela. Mas com uma planta só você constrói quantas casas quiser, todas com a mesma estrutura, e cada uma com os seus próprios móveis, as suas cores, os seus moradores.
-
-Uma **classe** é essa planta, só que pra objetos. É um molde pra criar objetos que têm **dados e comportamento juntos**: um personagem com a sua vida e o método de receber dano, uma conta bancária com o seu saldo e o método de depositar. Em TypeScript, você declara as propriedades com tipo, prepara o objeto no `constructor`, escreve métodos que usam `this`, e protege os dados com `private` e `readonly`.
-
-Esta nota é sobre a **sintaxe**: como escrever uma classe e não tropeçar nela. O porquê e o quando usar (encapsulamento, herança, composição) vem no Estágio 3, na nota [[Classes]]. Ajuda já conhecer [[Interfaces e Type Aliases]], [[Funções]] e os [[Paradigmas de Programação]].
-
-## A planta e as casas
+Uma **classe** é um molde pra criar objetos que têm **dados e comportamento juntos**. Pense na planta de uma casa: com uma planta só você constrói várias casas, cada uma com os seus móveis. O exemplo que vai voltar nesta nota é uma lista de tarefas:
 
 ```ts
-class Personagem {
-  nome: string;           // propriedade com tipo
-  vida: number;
+type Tarefa = { id: number; titulo: string; concluida: boolean };
 
-  constructor(nome: string, vida = 100) {  // roda quando você faz "new"
+class ListaDeTarefas {
+  nome: string;             // propriedade com tipo
+  tarefas: Tarefa[] = [];   // já nasce com um valor
+
+  constructor(nome: string) {   // roda no momento do "new"
     this.nome = nome;
-    this.vida = vida;
   }
 
-  receberDano(dano: number): void {         // método
-    this.vida = Math.max(0, this.vida - dano);
-  }
-
-  estaVivo(): boolean {
-    return this.vida > 0;
+  adicionar(titulo: string): Tarefa {   // método
+    const tarefa = { id: this.tarefas.length + 1, titulo, concluida: false };
+    this.tarefas.push(tarefa);
+    return tarefa;
   }
 }
 
-const heroi = new Personagem("Ana");  // cria uma instância
-const vilao = new Personagem("Zé", 150);
-heroi.receberDano(30);
-heroi.vida;  // 70
-vilao.vida;  // 150: cada objeto tem os próprios dados
+const trabalho = new ListaDeTarefas("Trabalho");
+const estudos = new ListaDeTarefas("Estudos");
+trabalho.adicionar("Revisar PR");
+trabalho.tarefas.length; // 1
+estudos.tarefas.length;  // 0: cada objeto tem os próprios dados
 ```
 
-Três ideias moram neste exemplo. A primeira é a diferença entre **classe e instância**: `Personagem` é a planta; `heroi` e `vilao` são as casas construídas com ela, chamadas de **instâncias**. Cada `new` cria um objeto novo e independente, por isso o dano no herói não mexe na vida do vilão.
+`trabalho` e `estudos` são **instâncias** da mesma classe, e cada `new` cria um objeto independente. O `constructor` prepara o objeto recém-criado. E o **`this`**, dentro de um método, quer dizer "este objeto aqui": em `trabalho.adicionar(...)`, o `this` é o `trabalho`.
 
-A segunda é o **`constructor`**: a função que roda no momento do `new`, pra preparar o objeto recém-criado com os valores iniciais.
+> [!warning] Erro comum
+> Com `strict` ligado, declarar uma propriedade sem dar valor gera `Property 'nome' has no initializer and is not definitely assigned in the constructor.` Toda propriedade precisa de valor, na declaração (`tarefas = []`) ou no `constructor`. Outro tropeço: escrever `tarefas.push(...)` sem o `this.` dentro do método. Isso procura uma variável solta, que não existe.
 
-E a terceira, a mais importante, é o **`this`**. Dentro de um método, `this` quer dizer "este objeto aqui". Em `heroi.receberDano(30)`, o `this` é o `heroi`; em `vilao.receberDano(30)`, é o `vilao`. É assim que um mesmo método, escrito uma vez só, mexe nos dados do objeto certo.
+## O this que se perde no callback
 
-Esquecer o `this` é o erro mais comum de quem está começando. Escrever `vida -= dano` dentro do método procura uma variável solta chamada `vida`, que não existe. A propriedade do objeto é `this.vida`.
-
-E com o modo `strict` do TypeScript ligado, você vai ver uma mensagem como "Property 'vida' has no initializer". Ela quer dizer que toda propriedade precisa receber um valor, seja na declaração (`vida = 100`), seja no `constructor`.
-
-## Dados que se protegem
-
-Aqui está a grande vantagem de uma classe, a que justifica usar uma: ela pode **proteger** os próprios dados. Pense numa conta bancária. Não faz sentido qualquer parte do código poder escrever `conta.saldo = 1000000`.
+O `this` **não é fixo**: ele é o que vem antes do ponto **na hora da chamada**. Quando você passa só o método, sem o objeto, não tem nada antes do ponto:
 
 ```ts
-class Conta {
-  readonly id: string;        // definido no constructor, nunca mais muda
-  private saldo = 0;          // só os métodos da própria classe acessam
-  #historico: number[] = [];  // privado DE VERDADE (também quando roda)
+const lista = new ListaDeTarefas("Estudos");
 
-  constructor(id: string) {
-    this.id = id;
-  }
+["Ler a doc", "Fazer o desafio"].forEach(lista.adicionar);
+// TypeError: Cannot read properties of undefined (reading 'tarefas')
 
-  depositar(valor: number) {
-    if (valor <= 0) throw new Error("Valor inválido");
-    this.saldo += valor;
-    this.#historico.push(valor);
-  }
-
-  get saldoAtual(): number {   // getter: lido como se fosse propriedade
-    return this.saldo;
-  }
-}
-
-const c = new Conta("001");
-c.depositar(50);
-c.saldoAtual;   // 50
-c.saldo = 1e6;  // ❌ Property 'saldo' is private
+["Ler a doc", "Fazer o desafio"].forEach((t) => lista.adicionar(t)); // funciona
 ```
 
-Por que isso importa? A regra "não aceita depósito negativo" está dentro do `depositar`. Se qualquer pessoa pudesse mexer no `saldo` diretamente, essa regra seria inútil: bastaria pular o método. Com o `private`, a **única** porta de entrada pro saldo é o método, e a regra fica garantida. E o `get saldoAtual` deixa todo mundo **ler** o saldo, como se fosse uma propriedade, sem poder **escrever** nele.
+O `forEach` recebeu a função solta e chamou sem objeto, então o `this` virou `undefined`. A arrow resolve porque ela chama `lista.adicionar(t)` do jeito normal, com o objeto antes do ponto. O TypeScript **não avisa** esse erro: ele só aparece quando o código roda.
 
-Existem quatro níveis de acesso, e um detalhe importante sobre eles:
+> [!info]- Aprofundamento: método escrito como arrow
+> Dá pra declarar o método como propriedade: `adicionar = (titulo: string) => { ... }`. Assim o `this` fica preso ao objeto e o método pode ser passado solto. O custo é que cada instância ganha uma cópia própria da função. Em código de time, a arrow na hora de passar o callback é o mais comum.
 
-| Modificador | Quem acessa | Protege quando roda? |
-|---|---|---|
-| nenhum (`public`) | todo mundo | – |
-| `private` | só a classe | ❌ só o TypeScript confere |
-| `protected` | a classe e as filhas | ❌ só o TypeScript confere |
-| `#campo` | só a classe | ✅ JavaScript de verdade |
+## Dados que se protegem sozinhos
 
-O detalhe é a última coluna. O `private` e o `protected` são conferidos **só pelo TypeScript**, na hora de compilar. Quando o código vira JavaScript e roda, eles desaparecem, e um `(c as any).saldo` acessa o campo sem problema nenhum. Já o `#`, com o jogo da velha na frente do nome, é privacidade real do próprio JavaScript. Pra dados que precisam mesmo ficar escondidos, use `#`.
-
-Juntando tudo, uma lista de tarefas que garante as próprias regras:
+Aqui está o motivo de usar uma classe: ela pode **proteger** os próprios dados. Na versão acima, qualquer código pode fazer `lista.tarefas.push({ id: 1, titulo: "", concluida: false })` e furar as regras. Veja a versão que se defende:
 
 ```ts
 class ListaDeTarefas {
-  #tarefas: Tarefa[] = [];
+  readonly nome: string;      // definido no constructor, nunca mais muda
+  #tarefas: Tarefa[] = [];    // privado de verdade: só a classe enxerga
   #proximoId = 1;
+
+  constructor(nome: string) {
+    this.nome = nome;
+  }
 
   adicionar(titulo: string): Tarefa {
     const limpo = titulo.trim();
     if (!limpo) throw new Error("Título vazio");
-    if (this.#tarefas.some((t) => t.titulo === limpo)) throw new Error("Tarefa repetida");
+    if (this.#tarefas.some((t) => t.titulo === limpo)) throw new Error(`Tarefa repetida: ${limpo}`);
     const tarefa = { id: this.#proximoId++, titulo: limpo, concluida: false };
     this.#tarefas.push(tarefa);
     return tarefa;
   }
 
-  get pendentes(): Tarefa[] {
+  get pendentes(): Tarefa[] {   // getter: lido como propriedade, sem parênteses
     return this.#tarefas.filter((t) => !t.concluida);
   }
 }
+
+const lista = new ListaDeTarefas("Estudos");
+lista.adicionar("Estudar classes");
+lista.pendentes.length; // 1
+lista.nome = "Outra";   // erro: Cannot assign to 'nome' because it is a read-only property.
+lista.#tarefas;         // erro: o campo # não existe fora da classe
 ```
 
-Nenhum código de fora consegue criar uma tarefa com título vazio ou id repetido. As regras moram junto com os dados, e não tem como dar a volta nelas.
+A regra "sem título vazio nem repetido" mora no `adicionar`, e agora ele é a **única porta de entrada**. O getter `pendentes` deixa todo mundo ler, sem deixar ninguém escrever na lista.
 
-## O this que se perde
+Existem dois jeitos de deixar algo privado, e a diferença cai em entrevista:
 
-Este é o bug mais confuso das classes, e vale entender o porquê, não só a solução. O `this` **não é fixo**: ele depende de **como** a função é chamada. Em `heroi.receberDano(10)`, o que vem antes do ponto (`heroi`) vira o `this`. Agora olhe isto:
+| Modificador | Quem acessa | Protege quando o código roda? |
+|---|---|---|
+| nenhum (`public`) | todo mundo | não se aplica |
+| `private` | só a classe | não: só o TypeScript confere |
+| `protected` | a classe e as filhas | não: só o TypeScript confere |
+| `#campo` | só a classe | sim: é privacidade do próprio JavaScript |
 
-```ts
-const atacar = heroi.receberDano;
-atacar(10); // ❌ this é undefined: não tem nada antes do ponto
-```
+> [!warning] Erro comum
+> Achar que `private` esconde o dado. Ele é checado **só na compilação**: no JavaScript que roda, o campo é comum, e um `(lista as any).tarefas` acessa sem problema. Quando o dado precisa mesmo ficar escondido, use `#`. Você vai ver muito `private` em código existente (NestJS, Angular), e tudo bem: lá ele é uma convenção do time.
 
-Você pegou só o método, separado do objeto. Quando ele roda, não tem nada antes do ponto, e ele não sabe de quem é. O `this` vira `undefined`, e o `this.vida` explode.
+## Contratos, erros customizados e static
 
-Parece um caso raro, mas acontece o tempo todo, sem você perceber, quando passa um método como callback:
-
-```ts
-botao.onclick = heroi.receberDano;          // ❌ perde o this
-botao.onclick = () => heroi.receberDano(10); // ✅ a arrow chama com o objeto
-```
-
-A arrow function resolve porque, quando o clique acontece, ela chama `heroi.receberDano(...)` do jeito normal, com o objeto antes do ponto.
-
-## Contratos, membros da classe e atalhos
-
-Uma `interface` pode descrever o que uma classe precisa ter, e o `implements` obriga a classe a cumprir esse contrato:
+Uma `interface` pode descrever o que uma classe precisa ter. O **`implements`** obriga a classe a cumprir o contrato, e o TypeScript acusa se faltar um método:
 
 ```ts
 interface Repositorio {
-  listar(): string[];
-  adicionar(item: string): void;
+  listar(): Tarefa[];
+  adicionar(tarefa: Tarefa): void;
 }
 
 class RepositorioEmMemoria implements Repositorio {
-  #itens: string[] = [];
-  listar() { return [...this.#itens]; }  // devolve cópia: ninguém altera por fora
-  adicionar(item: string) { this.#itens.push(item); }
+  #itens: Tarefa[] = [];
+  listar() { return [...this.#itens]; } // devolve cópia: ninguém altera por fora
+  adicionar(tarefa: Tarefa) { this.#itens.push(tarefa); }
 }
 ```
 
-Se faltar um método, o TypeScript acusa. Mas o ganho real é outro: amanhã você cria um `RepositorioEmArquivo` com a mesma interface, troca um pelo outro, e o resto do programa nem percebe. (Repare também no `listar` devolvendo uma **cópia** da lista: se devolvesse a própria, qualquer um poderia dar `push` nela por fora e furar a proteção.)
+O ganho real: amanhã você cria um `RepositorioEmArquivo` com a mesma interface e troca um pelo outro sem mexer no resto do programa.
 
-Às vezes você quer algo que pertence **à classe**, e não a cada objeto: um contador compartilhado, ou um jeito alternativo de criar objetos. Pra isso existe o `static`:
+A **herança** (`extends`) faz uma classe receber tudo de outra. O uso que você mais vai ver no trabalho é o **erro customizado**, que deixa o `catch` distinguir um erro esperado de um bug:
 
 ```ts
-class Tarefa {
-  static #proximoId = 1;
-  readonly id = Tarefa.#proximoId++;
-  constructor(public titulo: string) {}
-
-  static deTexto(texto: string): Tarefa {
-    return new Tarefa(texto.trim());
+class TarefaNaoEncontrada extends Error {
+  readonly id: number;
+  constructor(id: number) {
+    super(`Tarefa ${id} não encontrada`); // chama o constructor do pai (Error)
+    this.name = "TarefaNaoEncontrada";    // aparece no stack trace
+    this.id = id;
   }
 }
-Tarefa.deTexto("  Estudar  "); // chamado na classe, não num objeto
+
+try {
+  throw new TarefaNaoEncontrada(42);
+} catch (erro) {
+  if (erro instanceof TarefaNaoEncontrada) console.error(erro.message); // esperado
+  else throw erro;                                                      // bug: deixa subir
+}
 ```
 
-E repare no `constructor(public titulo: string) {}`. Isso é um atalho do TypeScript: declara a propriedade e atribui o valor de uma vez, sem precisar escrever `this.titulo = titulo`. É curto e prático, mas é sintaxe **exclusiva** do TypeScript: o Node, quando roda arquivos `.ts` direto, sem compilar, não aceita esse atalho. Se o seu projeto roda assim, use a forma longa.
+Numa classe filha, o `super(...)` vem **antes** de qualquer `this`. Se inverter, o TypeScript avisa: `'super' must be called before accessing 'this' in the constructor of a derived class.`
 
-Por último, a **herança**: uma classe pode **estender** outra e herdar tudo dela.
+Por último, **`static`** marca algo que pertence à classe, e não a cada objeto. É comum em jeitos alternativos de criar instâncias:
 
 ```ts
-class Mago extends Personagem {
-  constructor(nome: string, public mana = 50) {
-    super(nome, 80);          // chama o constructor do pai
-  }
-  lancarFeitico(alvo: Personagem) {
-    if (this.mana < 10) return;
-    this.mana -= 10;
-    alvo.receberDano(25);
+class ListaDeTarefas {
+  // ...o resto da classe
+  static comTitulos(nome: string, titulos: string[]): ListaDeTarefas {
+    const lista = new ListaDeTarefas(nome);
+    for (const t of titulos) lista.adicionar(t);
+    return lista;
   }
 }
+
+ListaDeTarefas.comTitulos("Semana", ["Estudar", "Treinar"]); // chamado na classe
 ```
 
-O `Mago` tem tudo o que o `Personagem` tem (vida, receber dano), mais a mana e o feitiço. Herança é poderosa, e por isso mesmo fácil de abusar. Quando usar e quando preferir a [[Composição]] é assunto do Estágio 3. E um conselho geral: não use classe pra tudo. Uma função pura resolve a maioria dos cálculos. Classe vale a pena quando existem **estado e regras** que precisam andar juntos.
+> [!info]- Aprofundamento: o atalho `constructor(public nome: string)`
+> O TypeScript aceita declarar e atribuir a propriedade no próprio parâmetro: `constructor(readonly nome: string) {}`. É curto, mas é sintaxe **só do TypeScript**: o Node rodando arquivos `.ts` direto (sem `tsx` nem `tsc`) recusa esse atalho. A opção `erasableSyntaxOnly` do `tsconfig` (TypeScript 5.8+) acusa esse uso. Se o projeto roda `.ts` direto no Node, use a forma longa.
 
-## O essencial
+Um conselho final: **não use classe pra tudo**. Um cálculo é uma função pura. A classe vale a pena quando há **estado e regras** que precisam andar juntos, como a lista que não aceita título repetido. Quando usar herança e quando preferir [[Composição]] é assunto de [[Classes]], no Estágio 3.
 
-1. A classe é o molde; cada `new` cria uma instância independente.
-2. `this` é "este objeto". Dentro do método, é sempre `this.propriedade`.
-3. Proteja os dados: `private` (só o TypeScript confere) ou `#` (privado de verdade). A regra mora no método.
-4. Método passado como callback perde o `this`. Use uma arrow: `() => obj.metodo()`.
-5. Classe vale quando há estado e regras juntos; pra cálculo, função.
+## Resumo
 
-## Agora é com você
+- Classe vale quando há estado e regras juntos; a regra mora no método, e os dados ficam em `#campos`.
+- Cada `new` cria uma instância independente; dentro do método, o objeto é `this`.
+- `private` só existe na compilação; `#campo` é privado de verdade.
+- Método passado solto como callback perde o `this`: use `(x) => obj.metodo(x)`.
+- `extends Error` com `super(mensagem)` cria erros que o `catch` reconhece com `instanceof`.
 
-Crie uma classe `Cronometro` pras suas sessões de estudo, com os métodos `iniciar()`, `pausar()`, `retomar()` e `parar()`, que devolve os minutos totais. Guarde o estado em campos privados com `#`: o momento de início, o tempo acumulado e um status `"parado" | "rodando" | "pausado"`. Aplique as regras: não dá pra pausar um cronômetro parado, nem iniciar um que já está rodando (lance um `Error` com uma mensagem clara). Exponha o `status` com um getter só de leitura. E pra conseguir testar sem esperar minutos de verdade, aceite no constructor uma função `relogio = () => Date.now()`, que nos testes você troca por um relógio falso. Você terminou quando a sequência iniciar → pausar → retomar → parar der o total certo com um relógio simulado, e as chamadas fora de ordem derem erro.
+## Pratique
 
-Daqui, siga pras [[Promises]], ou adiante pro Estágio 3, com [[Classes]], [[Encapsulamento]] e [[Herança]].
+**Desafio (40 min).** Você quer cronometrar as suas sessões de estudo. Em `~/lab/cronometro/cronometro.ts`, crie a classe `Cronometro` com `iniciar()`, `pausar()`, `retomar()` e `parar()`, que devolve os minutos totais. Guarde o estado em campos `#`: o momento de início, o tempo acumulado e o status `"parado" | "rodando" | "pausado"`. Chamadas fora de ordem (pausar um cronômetro parado, iniciar um que já roda) lançam `Error` com mensagem clara. Exponha o status com um getter. Pra testar sem esperar minutos de verdade, receba no constructor uma função `relogio = () => Date.now()` e, no teste, passe um relógio falso.
 
----
+> [!todo] Pronto quando
+> - com um relógio falso, iniciar → avançar 10 min → pausar → avançar 5 min → retomar → avançar 20 min → parar devolve `30`;
+> - `pausar()` num cronômetro parado lança um erro com mensagem clara;
+> - `crono.status = "rodando"` dá erro de compilação.
 
-## 🧠 Me teste
+> [!tip]- Dica
+> O relógio falso pode ser uma variável `agora` e uma arrow `() => agora`. Pra "avançar o tempo", some milissegundos em `agora`. No `pausar`, acumule `relogio() - inicio`; no `retomar`, marque um novo início.
 
-> [!question]- Qual a diferença entre classe e objeto (instância)?
-> A classe é o molde; o objeto é cada coisa criada com `new` a partir dela, com seus próprios dados.
+> [!success]- Solução
+> ```ts
+> type Status = "parado" | "rodando" | "pausado";
+>
+> class Cronometro {
+>   #status: Status = "parado";
+>   #inicio = 0;      // quando o trecho atual começou (ms)
+>   #acumulado = 0;   // soma dos trechos já fechados (ms)
+>   #relogio: () => number;
+>
+>   constructor(relogio: () => number = () => Date.now()) {
+>     this.#relogio = relogio;
+>   }
+>
+>   get status(): Status {   // só getter: de fora, só leitura
+>     return this.#status;
+>   }
+>
+>   iniciar() {
+>     if (this.#status !== "parado") throw new Error("O cronômetro já foi iniciado");
+>     this.#acumulado = 0;
+>     this.#inicio = this.#relogio();
+>     this.#status = "rodando";
+>   }
+>
+>   pausar() {
+>     if (this.#status !== "rodando") throw new Error("Só dá pra pausar um cronômetro rodando");
+>     this.#acumulado += this.#relogio() - this.#inicio;
+>     this.#status = "pausado";
+>   }
+>
+>   retomar() {
+>     if (this.#status !== "pausado") throw new Error("Só dá pra retomar um cronômetro pausado");
+>     this.#inicio = this.#relogio();
+>     this.#status = "rodando";
+>   }
+>
+>   parar(): number {
+>     if (this.#status === "parado") throw new Error("O cronômetro não está rodando");
+>     if (this.#status === "rodando") this.#acumulado += this.#relogio() - this.#inicio;
+>     this.#status = "parado";
+>     return Math.round(this.#acumulado / 60_000); // ms -> minutos
+>   }
+> }
+>
+> // Teste com relógio falso
+> let agora = 0;
+> const min = 60_000;
+> const crono = new Cronometro(() => agora);
+> crono.iniciar();  agora += 10 * min;
+> crono.pausar();   agora += 5 * min;   // pausado: não conta
+> crono.retomar();  agora += 20 * min;
+> console.log(crono.parar()); // 30
+> ```
+> Funciona porque cada método confere o status antes de mexer no tempo, e ninguém de fora consegue trocar o status. O erro mais comum é esquecer de somar o último trecho no `parar()` quando ele é chamado com o cronômetro rodando.
 
-> [!question]- O que é `this` dentro de um método?
-> O objeto em que o método foi chamado.
+No [[Estruturas de Dados do Zero]], pilha, fila e hash table são exatamente isto: uma classe com os dados em `#campos` e métodos que garantem as regras.
 
-> [!question]- Qual a diferença entre `private` e `#campo`?
-> `private` é checado só pelo TypeScript (some no JS); `#campo` é privado de verdade, também em execução.
+## Me teste
 
-> [!question]- O que faz `implements` numa classe?
-> Obriga a classe a ter todos os métodos e propriedades de uma interface; o TS acusa se faltar algo.
+> [!question]- Qual a diferença entre classe e instância?
+> A classe é o molde. A instância é cada objeto criado com `new` a partir dela, com os próprios dados: mexer em um não altera o outro.
 
-> [!question]- O que é um membro `static`?
-> Algo que pertence à classe, não a cada instância: acessado como `Classe.membro`.
+> [!question]- Por que `["a", "b"].forEach(lista.adicionar)` quebra com `Cannot read properties of undefined`?
+> Porque o `forEach` recebe a função solta e chama sem objeto antes do ponto, então o `this` vira `undefined`. A correção é `forEach((t) => lista.adicionar(t))`.
 
-> [!question]- Por que `obj.metodo` passado como callback pode perder o `this`?
-> Porque a função é chamada sem o objeto na frente; o `this` vira `undefined`. Use uma arrow function que chama `obj.metodo()`.
+> [!question]- Pra que serve o `implements` numa classe?
+> Pra obrigar a classe a cumprir o formato de uma interface: se faltar um método, o TypeScript acusa. Assim dá pra trocar uma implementação por outra (memória, arquivo) sem mexer no resto do código.
 
-> [!question]+ Você passa `botao.onclick = contador.incrementar` e dá erro com `this`. Por quê?
-> - a) Métodos não podem ser passados como callback
-> - b) Ao passar só o método, ele perde o objeto: `this` vira `undefined`
-> - c) `this` só existe em arrow functions
-> - d) Faltou `static`
+> [!question]- Por que criar `class TarefaNaoEncontrada extends Error` em vez de lançar `new Error(...)`?
+> Pra que o `catch` consiga reconhecer o erro esperado com `instanceof` e tratá-lo, deixando os outros erros subirem. Com um `Error` genérico, você teria que comparar o texto da mensagem.
+
+> [!question]+ Você marcou o campo `saldo` como `private`. O que acontece com `(conta as any).saldo` quando o código roda?
+> - a) Lança um erro de acesso negado
+> - b) Devolve `undefined`, porque o campo fica escondido
+> - c) Devolve o valor normalmente
+> - d) Não compila de jeito nenhum
 >
 > > [!check]- Resposta
-> > **b)** `this` depende de **como** a função é chamada. Solta, ela não sabe de quem é. Use `() => contador.incrementar()` ou um método em arrow function.
+> > **c)** `private` é checado só pelo TypeScript na compilação; o `as any` desliga essa checagem, e no JavaScript o campo é comum. A confusão mais comum é a a): quem bloqueia o acesso de verdade é o `#campo`.
 
----
+> [!question]+ Numa classe filha, o que precisa vir antes de qualquer `this` no constructor?
+> - a) `super(...)`
+> - b) `this.name = ...`
+> - c) `return this`
+> - d) Nada, a ordem não importa
+>
+> > [!check]- Resposta
+> > **a)** O objeto só existe depois que o constructor do pai roda, então `super(...)` vem primeiro. A d) é o erro comum: o TypeScript recusa com `'super' must be called before accessing 'this'`.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | O que faz |
 |---|---|
-| `class X { a: T; constructor() {} }` | O molde |
-| `new X()` | Cria uma instância |
-| `private a` / `#a` | Privado (só TS / de verdade) |
-| `readonly a` | Não muda depois de criado |
-| `get a() {}` | Getter |
-| `static f()` | Da classe, não da instância |
+| `new X(...)` | Cria uma instância |
+| `readonly a` | Não muda depois do constructor |
+| `#a` / `private a` | Privado de verdade / só na compilação |
+| `get a() { }` | Getter: lido como propriedade |
+| `static f()` | Pertence à classe: `X.f()` |
 | `class Y extends X` + `super()` | Herança |
-| `class X implements I` | Cumprir uma interface |
+| `class X implements I` | Cumpre uma interface |
 
-**Pra ler:** a parte de [classes do TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/classes.html) é completa e cheia de exemplos. Do lado do JavaScript, os capítulos [Classes](https://javascript.info/class) e [Private and protected](https://javascript.info/private-protected-properties-methods) do javascript.info explicam bem o `#` e por que ele é diferente do `private`.
+- [TypeScript Handbook: Classes](https://www.typescriptlang.org/docs/handbook/2/classes.html): a referência completa, com cada modificador e exemplos.
+- [MDN: Private properties](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_properties): como o `#` funciona no JavaScript e por que ele é diferente do `private`.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Interfaces e Type Aliases]], [[Funções]] · **Depois:** [[Promises]] · **Relacionados:** [[Classes]], [[Encapsulamento]], [[Herança]] · **Projeto:** [[Estruturas de Dados do Zero]]

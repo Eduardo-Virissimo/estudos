@@ -1,86 +1,82 @@
 ---
-nivel: escrito
-foco: importante
+tipo: nota
+importancia: media
+tempo:
+revisao:
+pre-requisitos:
+proximo:
+relacionados:
 projeto:
+tags:
+nivel: escrito
 revisado:
 ---
 
-# [NOME DO TÓPICO]
+# [Nome do tópico]
 
 %%
-COMO ESCREVER ESTA NOTA (este bloco some no modo leitura; apague quando terminar)
-
-Esta nota é um CAPÍTULO, não uma ficha. Ela se lê de cima a baixo, como um bom livro ou artigo.
-Exemplo pronto pra copiar o tom: [[Bash]].
-
-- Comece por um problema ou cena real ("toda sexta você faz X... na terceira semana, erra"). Nada de "X é...".
-  Diga já no começo por que vale aprender isso, e cite a nota pré-requisito no meio do texto, se houver.
-- Títulos (##) contam a história e só aparecem quando o assunto muda de verdade. Sem emoji, sem selo.
-  Bom: "Variáveis, e o espaço que apaga o arquivo errado". Ruim: "🔴 Variáveis".
-- Prioridade vai no TEXTO: "isto é o mais importante da nota", "se esquecer tudo, lembre disto", "curiosidade, pode pular".
-- O porquê antes do como. Analogia quando ajudar. Código no meio da conversa, sempre comentado em volta.
-- O erro comum entra na história, no momento em que você cometeria ("aí você roda e aparece Permission denied. Calma...").
-  Caixa ([!warning]) só pra coisa perigosa de verdade (perder dados, apagar arquivo).
-- Escreva como quem conversa com um amigo: frases curtas, segunda pessoa, sem lista onde caberia um parágrafo.
-- Use exemplos que voltam: um caso do começo que a nota vai resolvendo aos poucos.
-- Feche com "O essencial" (3 a 5 itens) e "Agora é com você" (desafio e, se fizer sentido, um projeto, em texto corrido).
-- Logo abaixo do título, uma linha "Quanto focar": 🔥 essencial / 📌 importante / 💤 bom saber (o mesmo do Roadmap
-  e do `foco:` no topo), com 1-2 frases dizendo por quê e até onde ir ("domine", "pratique uma vez", "conheça a ideia").
-- Logo abaixo do "Quanto focar", a linha "⏱️ Quanto tempo", com o TOTAL dentro do negrito (destacado como o "Quanto focar")
-  e as partes logo depois: leitura, exercícios (se tiver), Me teste e o desafio até o "Você terminou quando".
-  Leitura: umas 150 palavras por minuto, mais um pouco por linha de código. Me teste: 1 min por pergunta.
-  Desafio de vários dias: "**⏱️ Quanto tempo: cerca de X no primeiro dia, depois N dias de uns Y min.** No primeiro dia: ...".
-  Se o desafio termina com um projeto maior, avise: "O projeto maior do fim do desafio fica fora dessa conta."
-- Logo abaixo, a linha "🔁 Pra rever", pra quem já estudou: Me teste (1 min por pergunta) + "O essencial" (2 min) + reler
-  ~1/4 da leitura onde errar (+ ~1/3 dos exercícios, se tiver). Arredonde pra 5 min. Fica entre 10 e 25 min.
-- Depois do "Quanto tempo", uma linha "Onde praticar": 🏋️ exercícios (se tiver) · 🧪 o desafio de "Agora é com você"
-  · 🧩 o projeto de estágio que usa o tópico (veja "Tópicos que entram aqui" nas notas de Ideias de Projetos; o mesmo vai
-  em `projeto:` no topo; apague o campo se nenhum usar). No Roadmap, ponha os mesmos ícones depois do 🔥📌💤.
-- Fixo em toda nota: o 🧠 Me teste (a Ficha do herói lê as perguntas de lá). O resto é opcional.
+COMO ESCREVER (este bloco some no modo leitura; o guia completo está em .sistema/conteudo/guia.md)
+- importancia: alta (usa toda semana ou cai em entrevista) · media (aparece com frequência) · baixa (saiba que existe).
+- tempo: estudar do zero, com a prática (ex.: 1h30) · revisao: rever quem já estudou (10 a 25 min).
+- Leitura (sem Pratique e Me teste), como TETO: alta até 15 min, media até 10, baixa até 6 (~150 palavras por minuto). Mais curto é melhor se o tema couber.
+- Sem emoji. Títulos ## sem número (o plugin numera). Frases curtas, segunda pessoa, exemplo em toda seção.
+- Detalhe que não é essencial vai num "> [!info]- Aprofundamento: ...". Termo de outra nota: explique em uma frase e linke.
+- Toda pergunta tem resposta. Pelo menos 1 de múltipla escolha, com a letra certa no começo da explicação.
+- Confira com: node .sistema/conteudo/validar.ts "caminho/da/nota.md"
 %%
 
-**Quanto focar: 📌 importante.** [Por que esse nível, e até onde ir.]
+> [!abstract] Por que isso importa
+> [2 a 4 frases: uma situação real de trabalho em que isso aparece, e o que você ganha sabendo.]
 
-**⏱️ Quanto tempo: cerca de [total].** Uns [X] min de leitura, [Y] min no Me teste e [Z] min no desafio.
+**Ao final, você consegue:**
+- [verbo de ação + resultado concreto]
+- [verbo de ação + resultado concreto]
+- [verbo de ação + resultado concreto]
 
-**🔁 Pra rever: cerca de [N] min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## [Título que diz o que se aprende aqui]
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Projeto do estágio]], projeto do Estágio N.
-
-[Abertura: a cena ou o problema. Por que isso importa. Uma ideia-chave que a pessoa leva da nota.]
-
-## [Título que conta o primeiro passo]
-
-[Texto explicando, com exemplo comentado.]
+[Explicação curta, em segunda pessoa.]
 
 ```[linguagem]
-// o exemplo mais simples que mostra a ideia
+// exemplo mínimo, comentado
 ```
 
-## [Título que conta o próximo passo]
+[O que o exemplo mostrou, em uma ou duas frases.]
 
-[Texto.]
+> [!warning] Erro comum
+> [O erro que você cometeria de verdade, por que acontece e como evitar.]
 
-## O essencial
+## [Próximo passo do raciocínio]
 
-Se for guardar só [N] coisas desta nota:
+[Mesmo ritmo: explicação → exemplo comentado → erro comum, quando houver.]
 
-1. [ideia]
-2. [ideia]
-3. [ideia]
+> [!info]- Aprofundamento: [assunto]
+> [Detalhe útil, mas que dá pra pular agora.]
 
-## Agora é com você
+## Resumo
 
-[Um desafio de 20-40 min, em texto corrido: o que fazer, o que vai precisar usar, como saber que terminou.
-Se fizer sentido, um projeto maior que você usaria de verdade.
-Diga onde fazer: 📁 `Programação/Práticas/[NOME]/` no vault · 🧪 `~/lab/nome` · 📦 repo próprio.
-Termine apontando os próximos passos: [[próxima nota]].]
+- [Se esquecer tudo, lembre disto.]
+- [ideia]
+- [ideia]
 
----
+## Pratique
 
-## 🧠 Me teste
+**Desafio ([20-40] min).** [Contexto realista e o que fazer, em texto.]
 
-%% Perguntas abertas na maioria (tirar da cabeça fixa mais). 1 ou 2 de múltipla escolha nas pegadinhas: erradas que você cometeria de verdade, letra certa variando, e a letra certa no começo da resposta (é assim que a Ficha corrige). %%
+> [!todo] Pronto quando
+> - [critério que dá pra verificar]
+> - [critério que dá pra verificar]
+
+> [!tip]- Dica
+> [Um empurrão, sem entregar a resposta.]
+
+> [!success]- Solução
+> ```[linguagem]
+> // solução comentada
+> ```
+> [Por que essa solução funciona e o erro mais comum.]
+
+## Me teste
 
 > [!question]- [Pergunta aberta: "qual a diferença entre X e Y?"]
 > [Resposta]
@@ -95,25 +91,8 @@ Termine apontando os próximos passos: [[próxima nota]].]
 > - d) [outra confusão comum]
 >
 > > [!check]- Resposta
-> > **b)** [por que a b) está certa e por que a confusão mais comum está errada]
+> > **b)** [Por que a b) está certa e por que a confusão mais comum está errada.]
 
----
+## Conexões
 
-## Pra consultar depois
-
-%% Opcional. Tabela só em notas de comando ou sintaxe, onde você volta pra consultar.
-Leituras: 2 a 4, em texto, dizendo POR QUE vale. Só link que foi aberto e conferido. %%
-
-| Sintaxe | O que faz |
-|---|---|
-| `exemplo` | |
-
-**Pra ler:** [Recurso, e por que vale.]
-
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[pré-requisito]] · **Depois:** [[próximo]] · **Relacionados:** [[relacionado]]

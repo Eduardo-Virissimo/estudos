@@ -22,6 +22,32 @@ colors:
   h-comentario: "#686459"
   h-funcao: "#1f5c99"
   h-tipo: "#8a5414"
+  # Obsidian (notas, lateral, abas e ficha do plugin estudos-rpg): ver "Obsidian: Grade Suíça em Linho"
+  obs-linho: "#fafaf8"
+  obs-linho-2: "#efefec"
+  obs-linho-3: "#e4e4df"
+  obs-folha: "#ffffff"
+  obs-codigo: "#f1f1ed"
+  obs-tinta: "#262320"
+  obs-tinta-2: "#5c5853"
+  obs-apagado: "#73706a"
+  obs-fio: "#e0dfd9"
+  obs-fio-2: "#cbc9c1"
+  obs-verde: "#4f6e3e"
+  obs-verde-forte: "#405a32"
+  obs-verde-medio: "#87a573"
+  obs-verde-campo: "#b9cba9"
+  obs-verde-leve: "#e2e9d8"
+  obs-madeira: "#7a5638"
+  obs-madeira-campo: "#d8c3a5"
+  obs-madeira-leve: "#ede3d3"
+  obs-ocre: "#8a6420"
+  obs-ocre-campo: "#e3cc94"
+  obs-ocre-leve: "#f2e8cf"
+  obs-perigo: "#a2412b"
+  obs-perigo-leve: "#f3ded6"
+  obs-h-comentario: "#76726b"
+  obs-h-funcao: "#3f5a6e"
 typography:
   display:
     fontFamily: "Source Sans 3, Arial, Helvetica, sans-serif"
@@ -68,14 +94,98 @@ typography:
     fontSize: "14.5px"
     fontWeight: 400
     lineHeight: 1.6
+  obs-titulo:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "3.3em"
+    fontWeight: 900
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
+  obs-secao:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.75em"
+    fontWeight: 800
+    lineHeight: 1.12
+    letterSpacing: "-0.02em"
+  obs-numero-secao:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "2.6em"
+    fontWeight: 900
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+    fontFeature: "tnum"
+  obs-subsecao:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "1.3em"
+    fontWeight: 700
+    lineHeight: 1.25
+  obs-texto:
+    fontFamily: "Literata, Georgia, Times New Roman, serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.72
+  obs-rotulo:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "0.78em"
+    fontWeight: 800
+    letterSpacing: "0.08em"
+  obs-interface:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 600
+    lineHeight: 1.45
+  obs-codigo:
+    fontFamily: "JetBrains Mono, Consolas, ui-monospace, monospace"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.65
+  obs-ficha-nivel:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "76px"
+    fontWeight: 900
+    lineHeight: 0.82
+    letterSpacing: "-0.04em"
+    fontFeature: "tnum"
+  obs-ficha-titulo:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.025em"
+  obs-painel-titulo:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.015em"
+  obs-ficha-rotulo:
+    fontFamily: "Schibsted Grotesk, Segoe UI, system-ui, sans-serif"
+    fontSize: "11.5px"
+    fontWeight: 800
+    letterSpacing: "0.1em"
+  obs-resposta:
+    fontFamily: "Literata, Georgia, Times New Roman, serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.6
 rounded:
   none: "0px"
+  obs-s: "2px"
+  obs-m: "3px"
+  obs-l: "4px"
+  obs-xl: "6px"
 spacing:
   lado: "16px"
   topo: "56px"
   coluna: "36rem"
   bloco: "18px"
   secao: "52px"
+  obs-margem: "clamp(1.25rem, 5cqi, 4rem)"
+  obs-paragrafo: "1.15rem"
+  obs-campo: "8px"
+  obs-ficha-margem: "1.75rem"
+  obs-grade: "1.75rem"
+  obs-coluna-gap: "1.5rem"
+  obs-painel-gap: "0.7rem"
 components:
   faixa-topo:
     backgroundColor: "{colors.serie-programacao}"
@@ -118,9 +228,94 @@ components:
     rounded: "{rounded.none}"
     height: "48px"
     padding: "0 14px"
+  # Obsidian
+  obs-lateral-ativa:
+    backgroundColor: "{colors.obs-folha}"
+    textColor: "{colors.obs-tinta}"
+    typography: "{typography.obs-interface}"
+    rounded: "{rounded.obs-s}"
+  obs-campo-caderno:
+    backgroundColor: "{colors.obs-verde-campo}"
+    height: "8px"
+  obs-callout:
+    backgroundColor: "{colors.obs-folha}"
+    textColor: "{colors.obs-tinta}"
+    rounded: "{rounded.none}"
+    padding: "0.85rem 1rem 0.9rem"
+  obs-codigo-bloco:
+    backgroundColor: "{colors.obs-codigo}"
+    textColor: "{colors.obs-tinta}"
+    typography: "{typography.obs-codigo}"
+    rounded: "{rounded.none}"
+    padding: "1rem 1.15rem"
+  obs-codigo-linha:
+    backgroundColor: "{colors.obs-codigo}"
+    textColor: "{colors.obs-madeira}"
+    rounded: "{rounded.obs-s}"
+    padding: "0.1em 0.35em"
+  obs-tag:
+    backgroundColor: "{colors.obs-verde-leve}"
+    textColor: "{colors.obs-verde-forte}"
+    rounded: "{rounded.obs-s}"
+  obs-botao:
+    backgroundColor: "{colors.obs-verde}"
+    textColor: "{colors.obs-folha}"
+    rounded: "{rounded.obs-s}"
+    padding: "0 0.95rem"
+    height: "36px"
+  obs-botao-hover:
+    backgroundColor: "{colors.obs-verde-forte}"
+  obs-botao-secundario:
+    backgroundColor: "transparent"
+    textColor: "{colors.obs-tinta}"
+    rounded: "{rounded.obs-s}"
+    padding: "0 0.95rem"
+    height: "36px"
+  obs-botao-discreto:
+    backgroundColor: "transparent"
+    textColor: "{colors.obs-tinta-2}"
+    rounded: "{rounded.obs-s}"
+  obs-cartao-revisao:
+    backgroundColor: "{colors.obs-folha}"
+    textColor: "{colors.obs-tinta}"
+    rounded: "{rounded.none}"
+    padding: "0.9rem 1rem 1rem"
+  obs-alternativa:
+    backgroundColor: "{colors.obs-linho}"
+    textColor: "{colors.obs-tinta}"
+    rounded: "{rounded.obs-s}"
+    padding: "0.45rem 0.7rem"
+    height: "40px"
+  obs-alternativa-certa:
+    backgroundColor: "{colors.obs-verde-leve}"
+    textColor: "{colors.obs-tinta}"
+  obs-alternativa-errada:
+    backgroundColor: "{colors.obs-perigo-leve}"
+    textColor: "{colors.obs-tinta}"
+  obs-regiao:
+    backgroundColor: "transparent"
+    textColor: "{colors.obs-tinta}"
+    rounded: "{rounded.none}"
+    padding: "0.5rem 0.65rem 0.55rem"
+    height: "44px"
+  obs-regiao-conquistada:
+    backgroundColor: "{colors.obs-verde-campo}"
+    textColor: "{colors.obs-tinta}"
+  obs-busca:
+    backgroundColor: "{colors.obs-folha}"
+    textColor: "{colors.obs-tinta}"
+    rounded: "{rounded.obs-s}"
+    padding: "0 0.75rem"
+    height: "36px"
+  obs-modal:
+    backgroundColor: "{colors.obs-linho}"
+    textColor: "{colors.obs-tinta}"
+    rounded: "{rounded.obs-s}"
 ---
 
 # Design System: Estudos
+
+> **Dois mundos, um arquivo.** As seções canônicas abaixo (Overview até Do's and Don'ts) descrevem o **site do GitHub Pages** ("A Coleção de Bolso") e valem só pra ele. O **Obsidian** (notas, barra lateral, abas) e a ficha do plugin **estudos-rpg** têm mundo próprio, descrito em [Obsidian: Grade Suíça em Linho](#obsidian-grade-suíça-em-linho) no fim do arquivo, com tokens próprios de prefixo `obs-`. As regras de canto vivo e sem sombra do site não valem no Obsidian, e os tokens `obs-` não valem no site.
 
 ## Overview
 
@@ -286,3 +481,189 @@ Cobre a tela, sobe de baixo (0,28s, `cubic-bezier(0.16, 1, 0.3, 1)`; desce em 0,
 - **Don't** colocar sobretítulo ou rótulo de série acima do título do capítulo; a coleção já está na faixa e a posição vai na linha meta.
 - **Don't** usar texto em sans no corpo corrido nem serifa na interface.
 - **Don't** criar modo escuro nem fundo preto: o usuário quer o site sempre no papel claro.
+
+
+---
+
+## Obsidian: Grade Suíça em Linho
+
+**Escopo:** só o app Obsidian no PC, no tema claro (notas em leitura e Live Preview, barra lateral, abas, menus) e a ficha do plugin estudos-rpg (aba e janelas). Fontes de verdade: `../.obsidian/snippets/estudos-visual.css` (backup em `Configs/obsidian/snippets/`), `.sistema/estudos-rpg/styles.css` e o pós-processador `.sistema/estudos-rpg/src/ui/notas.ts`. Tokens no frontmatter com prefixo `obs-`. Este mundo substituiu o antigo visual escuro de "console pixel" do Obsidian; ele não é o site e não copia o site.
+
+### Overview
+
+**Creative North Star: "Grade Suíça em Linho"**
+
+A nota e a ficha montadas na grade do cartaz suíço: número da seção antes do título, título enorme alinhado à esquerda, fios de 2px em tinta marrom. O bege está aqui, mas quem dá a identidade é a grade, não o "creme com serifa e terracota". A paleta é de encadernação: linho bege de fundo, tinta marrom quase preta, e uma cor por caderno (sálvia, madeira, ocre) usada como **campo chapado** e como **número**.
+
+Quem abre uma nota sabe de cara em que caderno está: um campo de 8px na cor do caderno colado no alto da aba, o quadrado de 12px na lateral e o número das seções na mesma cor. O texto em Literata ocupa a largura da aba, com margem igual dos dois lados. Na ficha, o nível é um número grande em sálvia, o XP uma barra chapada, e os painéis abrem com fio de 2px em tinta, sem caixa e sem nenhum enfeite de jogo (XP e conquistas funcionam, mas parecem um painel de estudo).
+
+Sempre claro: todo o snippet está preso em `body.theme-light`. A estrutura é feita de fios e campos de cor; profundidade só onde algo realmente flutua.
+
+**Key Characteristics:**
+- Linho bege de fundo, lateral um tom abaixo, folha clara pro que se destaca; tinta marrom, nunca preto puro.
+- Uma cor por caderno, decidida pela pasta de topo, em três degraus: forte (número, marcador, texto), campo (faixa chapada) e leve (fundo).
+- Schibsted Grotesk 800/900 em títulos e interface, Literata no texto corrido e nas respostas, JetBrains Mono no código.
+- Fios de 2px em tinta abrem seções e painéis; fios de 1px separam linhas.
+- Canto quase vivo (2px) em tudo que se toca; blocos de leitura (callout, código, região) ficam em canto vivo.
+
+### Colors
+
+Linho, tinta marrom e três cores de encadernação, cada uma em três degraus; nenhuma cor de caderno é escrita fora do bloco de paleta.
+
+#### Primary
+- **Sálvia** (obs-verde, com obs-verde-forte pro hover, obs-verde-campo e obs-verde-leve): caderno Programação e cor padrão do sistema. Botão principal, link interno, cursor, foco, número do nível, XP, alternativa certa, região estudada, calendário.
+
+#### Secondary
+- **Madeira** (obs-madeira, obs-madeira-campo, obs-madeira-leve): caderno Inglês; código em linha, palavra-chave, link externo e hover de link, painéis Atividade e Trilhas, nível "projeto", callout de pergunta.
+- **Ocre** (obs-ocre, obs-ocre-campo, obs-ocre-leve): caderno Diário; link não resolvido, realce (`mark`), atributo "dias seguidos", callout de atenção.
+
+#### Tertiary
+- **Tijolo** (obs-perigo, obs-perigo-leve): erro, perigo, alternativa errada. Só estado, nunca decoração.
+- **Sálvia Média** (obs-verde-medio): só o degrau do meio do calendário de atividade.
+- **Sintaxe**: comentário (obs-h-comentario, itálico) e função (obs-h-funcao); string em sálvia, palavra-chave e propriedade em madeira, valor em ocre, operador e pontuação em tinta média.
+
+#### Neutral
+- **Linho** (obs-linho): fundo da nota e da ficha.
+- **Linho Escuro** (obs-linho-2): barra lateral, abas, barra de título, status; trilho das barras; hover.
+- **Linho Fundo** (obs-linho-3): fundo secundário alternativo; campo do caderno Templates.
+- **Folha** (obs-folha): o que sobe um degrau: item ativo na lateral, callout, cartão de revisão, menu, campo de busca, texto sobre cor.
+- **Papel de Código** (obs-codigo): fundo de bloco e de código em linha.
+- **Tinta** (obs-tinta), **Tinta Média** (obs-tinta-2), **Apagado** (obs-apagado): texto, texto secundário e terciário (concluído, placeholder, contagem zerada).
+- **Fio** (obs-fio) e **Fio Forte** (obs-fio-2): divisórias de 1px; borda de menu, barra de citação, barra de rolagem.
+
+#### Named Rules
+**The Caderno Pela Pasta Rule.** A cor de uma nota vem da pasta de topo, nunca da nota: o CSS lê `data-path` na lateral e `data-erpg-caminho` (posto pelo plugin) na aba e troca `--caderno`, `--caderno-campo`, `--caderno-leve`. Caderno novo = um bloco novo no bloco 2 do snippet; sem o plugin, a nota cai na sálvia.
+
+**The Três Degraus Rule.** Cada cor existe em forte (texto, número, marcador, preenchimento de estado), campo (faixa chapada, região estudada) e leve (tag, resposta certa, item selecionado de menu). Nada de opacidades soltas fora desses degraus, exceto as seleções e realces de texto do Obsidian.
+
+### Typography
+
+**Display Font:** Schibsted Grotesk (com Segoe UI, system-ui), 800 e 900
+**Body Font:** Literata com tamanho óptico (com Georgia, Times New Roman)
+**Label/Mono Font:** JetBrains Mono (com Consolas, ui-monospace)
+
+**Character:** Grotesca pesada e apertada de cartaz suíço pra tudo que se acha e se toca; serifa de livro de tela, calma e larga, pra tudo que se lê.
+
+#### Hierarchy
+- **Título da nota** (obs-titulo): título do arquivo ou `# h1`, alinhado à esquerda, `text-wrap: balance`. Aparece uma vez: se a nota já abre com `# Título`, o título do arquivo some.
+- **Seção** (obs-secao): h2, aberto por fio de 2px em tinta.
+- **Número da seção** (obs-numero-secao): "01", "02" na cor do caderno, na linha do título, antes do texto.
+- **Subseção** (obs-subsecao): h3; h4 a h6 viram rótulo em versal (0,08em) em tinta média.
+- **Texto** (obs-texto): corpo das notas na largura da aba; negrito em 600; link sublinhado de 1px a 3px do texto.
+- **Rótulo** (obs-rotulo): título de callout e cabeçalho de tabela, versal 800. Funcional, nunca sobretítulo.
+- **Interface** (obs-interface): lateral a 14px, abas em 600, status com algarismos tabulares.
+- **Código** (obs-codigo): blocos a 13,5px; em linha a 0,84em.
+- **Ficha**: nível (obs-ficha-nivel), nome do título (obs-ficha-titulo), título de painel (obs-painel-titulo), rótulos e "XP" (obs-ficha-rotulo), corpo de interface 14px/1,45, resposta revelada em Literata (obs-resposta).
+
+#### Named Rules
+**The Grotesca Acha, Serifa Lê Rule.** Títulos, números, rótulos, botões e listas da ficha são Schibsted Grotesk; texto corrido e resposta revelada são Literata. A pergunta no callout é uma frase em grotesca 700, sem versal.
+
+**The Número Tabular Rule (Obsidian).** XP, contagens, minutos, números de seção e status usam algarismos tabulares.
+
+### Layout
+
+**Nota:** o texto ocupa a largura da aba, sem coluna estreita centralizada nem presa à esquerda; margem igual dos dois lados (obs-margem: 5% da aba, entre 1,25rem e 4rem), parágrafos a 1,15rem. h2 com 2,4em acima e 0,6em abaixo; h3 com 1,9em. O número da seção fica na linha do título, antes do texto. No Live Preview não há número (o plugin numera só a leitura) e o fio vem de um fundo de 2px pra não atrapalhar a medição do editor.
+
+**Ficha:** tela única do tamanho da aba (máximo 1680px, margem 1,6rem 1,75rem 1,25rem). Faixa do topo em grade (nível | título, XP e atributos | conquista | sessão), depois três colunas 1 : 1 : 1,3 com gap de 1,75rem: Próximos passos + Atividade, Revisar, Trilhas. Listas longas rolam dentro do painel, nunca a página. A ficha responde ao tamanho da aba (container `erpg`): até 820px de altura corta descrições e reduz o nível pra 60px; até 1250px de largura a conquista desce pra baixo da sessão; até 980px de largura (ou 600px de altura) tudo empilha e a ficha rola.
+
+**Lateral:** árvore a 14px; cadernos de topo em 800, com o quadrado da cor e 0,35rem a mais acima.
+
+### Elevation & Depth
+
+Plano por padrão: página, lateral, painéis, callouts e cartões não têm sombra. Profundidade vem do degrau de tom (linho escuro, linho, folha), do fio de 2px em tinta e do campo de cor. Sombra só existe onde algo flutua de verdade sobre a página (menus, paleta de comandos, sugestões, popovers e janelas), como sinal de função.
+
+#### Shadow Vocabulary
+- **Flutuante curta** (`--shadow-s`): menus de contexto e sugestões do Obsidian.
+- **Flutuante longa** (`--shadow-l`): janelas, paleta de comandos, popovers.
+- **Aviso de rolagem** (gradiente `scroll` no pé do cartão de revisão, coberto por uma "tampa" `local` no fim): diz que a resposta continua. Não é elevação.
+- Linhas desenhadas com `box-shadow` (aba ativa, fio de 2px sob o campo do caderno, contorno do botão secundário, dia fora do calendário) são fios, não sombra.
+
+#### Named Rules
+**The Só Flutua Quem Flutua Rule.** Sombra é reservada pro que sobrepõe a página e some ao fechar. Nada fixo na página ganha sombra; se precisa destacar, ganha folha, fio de 2px ou campo de cor.
+
+### Shapes
+
+Canto quase vivo: 2px (obs-s) em tudo que se toca (botões, alternativas, busca, tag, código em linha, item da lateral, caixa de marcar, tecla de atalho, janela do plugin). As variáveis maiores do Obsidian ficam presas em 3, 4 e 6px (obs-m, obs-l, obs-xl) só pro chrome nativo não arredondar; componentes novos usam 2px. Blocos de leitura e de mapa ficam em canto vivo (0px): callout, bloco de código, cartão de revisão, região, aba de trilha.
+
+Formas recorrentes: o **campo** chapado (8px no alto da nota com fio de 2px na cor forte embaixo; 10px na ficha), o **fio de 2px** em tinta (h2, painel, cartão, cabeçalho de tabela, aba ativa), o **quadrado** de cor (12px no caderno da lateral, 6px na nota ativa, 7px na fila de revisão, 11px no calendário, 24px na letra da alternativa, 38 a 52px na conquista) e o **fio curto** de 3rem no `hr`. Marcador de lista é quadrado de 5px na cor do caderno. A única forma redonda é o ponto de 7px que pulsa no botão enquanto a sessão roda (estado, não enfeite). Ícones: Lucide de traço 2px, 16 a 18px, na cor do painel.
+
+### Components
+
+#### Lateral e cadernos
+Lateral em linho escuro. Cada pasta de topo leva um **quadrado de 12px** chapado na cor do caderno e o nome em 800; subpastas e notas em tinta média, 14px. A nota ativa fica em **folha** com 2px de canto, texto 700 e um quadradinho de 6px na cor do caderno antes do nome.
+
+#### Abas
+Faixa em linho escuro com fio de 1px embaixo; aba em 600; a ativa fica no linho da nota com **fio de 2px em tinta** na base.
+
+#### Campo do caderno
+8px na cor-campo do caderno, colado no alto da aba e parado enquanto se rola, com fio de 2px na cor forte embaixo. Na ficha, 10px de sálvia-campo.
+
+#### Título da nota
+Grotesca 900 a 3,3em, entrelinha 0,98, -0,035em, alinhado à esquerda, aparece uma vez só.
+
+#### Seção numerada (signature)
+h2 com **fio de 2px em tinta** em cima (0,55em de respiro) e o **número da seção** ("01") em grotesca 900 tabular na cor do caderno, na linha do título, antes do texto. O número vem do plugin (`data-erpg-n`), só no modo leitura e só em h2 de topo (não em callout nem em nota embutida).
+
+#### Callouts
+Folha com borda de 1px em fio e **fio de 2px na cor do tipo** em cima, canto vivo, título em rótulo versal na mesma cor com ícone de 15px. Cores por tipo: padrão sálvia; pergunta, ajuda e importante em madeira; sucesso em sálvia forte; atenção em ocre; erro e perigo em tijolo; exemplo e citação em tinta média. **Pergunta**: o título é a própria pergunta, em grotesca 700 tinta, sem versal. **Callout dentro de callout** (a resposta dentro da pergunta) não vira caixa dentro de caixa: perde borda e fundo e vira uma seção aberta por fio de 2px na cor dela.
+
+#### Bloco de código
+Papel de código, canto vivo, fio de 3px na cor-campo do caderno em cima, 1rem 1,15rem de respiro, JetBrains Mono 13,5px/1,65; comentário em itálico. Código em linha: papel de código, texto madeira, 2px de canto.
+
+#### Tabelas
+Sem grade: cabeçalho em rótulo versal 800 alinhado à esquerda com **fio de 2px em tinta** embaixo; linhas com fio de 1px; 0,92em; sem fundo de cabeçalho.
+
+#### Outros elementos da nota
+Citação com barra de 2px em fio forte e itálico em tinta média. `hr` = fio de 2px em tinta, 3rem de largura. Tags em grotesca 0,8em sobre sálvia-leve. Realce em ocre-campo. Caixa de tarefa com 2px de canto, marcada em sálvia.
+
+#### Faixa do topo da ficha
+Nível à esquerda (rótulo "NV" em versal e número de 76px em sálvia), separado por fio de 1px. Ao lado: nome do título em 32px e o próximo título em tinta média; barra de XP de 10px chapada em sálvia sobre linho escuro com "1240 / 1500" tabular; atributos como colunas de número 22px/800 com ícone na cor do atributo, separados por fio de 1px (zerado = ícone em fio forte e número apagado). À direita, a próxima conquista (quadrado que enche de baixo pra cima) e o botão da sessão.
+
+#### Painéis
+Sem caixa: abertos por **fio de 2px em tinta**, cabeçalho com ícone de 18px na cor do painel (sálvia em Próximos e Revisar, madeira em Atividade e Trilhas), título 21px/800 e subtítulo tabular à direita. Dentro, itens separados por fio de 1px.
+
+#### Botões
+- **Shape:** 2px; altura mínima de 36px (30px no pequeno), grotesca 700/14px.
+- **Primário:** sálvia com texto em folha; hover em sálvia forte; `:active` desce 1px.
+- **Secundário:** transparente com contorno de 1,5px em tinta; hover em linho escuro.
+- **Discreto:** só texto em tinta média; hover em linho escuro e tinta.
+- **Tecla de atalho** dentro do botão: mono 10,5px com contorno de 1px e 2px de canto.
+- **Foco:** contorno de 2px em sálvia a 2px.
+
+#### Cartão de revisão
+Folha com fio de 1px e **fio de 2px em tinta** em cima, canto vivo. Origem em grotesca 800, pergunta 16,5px/600. A resposta revelada aparece em Literata 15px sobre linho escuro (sálvia-leve se acertou, tijolo-leve se errou). O veredito fica embaixo, separado por fio de 1px: **Lembrei** (primário) e **Esqueci** (secundário), com a tecla do atalho.
+
+#### Alternativas
+Todas à vista, gap de 6px: linha de 40px em linho com fio de 1px e 2px de canto, **letra num quadrado de 24px** com contorno de 1,5px. Respondida: certa em sálvia-leve com quadrado sálvia cheio; errada em tijolo-leve com quadrado tijolo cheio; as outras recuam pra apagado, sem transparência.
+
+#### Fila de revisão
+Linhas com fio de 1px embaixo e um quadrado de 7px na cor do painel à esquerda; nome 14,5px/600; hover em linho escuro com o nome em sálvia.
+
+#### Trilhas: abas, regiões e tópicos
+Abas como texto 700 com **sublinhado de 3px** na cor do painel na ativa. Regiões em grade com gap de 6px: canto vivo, contorno de 1,5px em fio, nome 13px/600, contagem tabular e barra de 4px; **estudada** = campo sálvia cheio, sem barra; destaque = contorno madeira. Tópicos: folha com fio de 1px e caixa de marcar de 20px à esquerda; feito = nome riscado em apagado (feito é marca, não cor); nível "escrito" contornado, "praticado" em sálvia-leve, "projeto" em madeira-leve.
+
+#### Calendário de atividade
+Quadrados de 11px com gap de 3px, alinhados à direita (as semanas mais antigas saem primeiro): linho escuro, sálvia-campo, sálvia média, sálvia; hoje com contorno de 2px em tinta.
+
+#### Menus e janelas
+Menus, sugestões, popovers e janelas do Obsidian em folha, com borda de 1px em fio forte e sombra flutuante; item selecionado em sálvia-leve. Janelas do plugin em linho com **borda de 2px em tinta** e 2px de canto, título 26px/800.
+
+### Do's and Don'ts
+
+#### Do:
+- **Do** tirar toda cor do bloco 1 do snippet (`--ev-*`) e do primeiro bloco do plugin; a nota só conhece `--caderno`, `--caderno-campo` e `--caderno-leve`.
+- **Do** registrar caderno novo copiando um bloco do bloco 2 do snippet (pasta → cor), pra lateral e notas ao mesmo tempo.
+- **Do** abrir seções e painéis com fio de 2px em tinta e separar linhas com fio de 1px.
+- **Do** pôr o número da seção na cor do caderno, em grotesca 900 tabular, antes do título.
+- **Do** usar 2px de canto em tudo que se toca e canto vivo nos blocos de leitura.
+- **Do** achatar callout dentro de callout numa seção com fio, nunca caixa dentro de caixa.
+- **Do** manter a ficha em tela única, com rolagem dentro dos painéis, respondendo ao tamanho da aba.
+- **Do** escopar tudo em `body.theme-light` (notas e interface) e em `.erpg-host` / `.erpg-modal` (plugin).
+
+#### Don't:
+- **Don't** usar sombra em nada fixo na página; sombra só em menu, popover e janela que flutua.
+- **Don't** trazer de volta o visual escuro de console, pixel art, molduras de jogo ou brilho; XP e conquistas são painel de estudo.
+- **Don't** usar o arco-íris de pastas na lateral: cada caderno tem um quadrado da sua cor, e só.
+- **Don't** copiar componentes do site (faixa do topo colorida, toco de 32×4px, Source Serif 4 e Source Sans 3) no Obsidian, nem levar os tokens `obs-` pro site.
+- **Don't** pôr caixa dentro de caixa nem fundo colorido no corpo de um painel.
+- **Don't** usar gradiente decorativo; gradiente só como técnica pra desenhar um fio ou campo chapado, ou pro aviso de rolagem.

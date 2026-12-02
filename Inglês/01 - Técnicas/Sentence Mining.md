@@ -1,36 +1,46 @@
 ---
+tipo: metodo
+importancia: media
+tempo: 50 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Input Compreensível]]"
+  - "[[Leitura Extensiva]]"
+proximo: "[[Shadowing]]"
+relacionados:
+  - "[[Rotina de Estudo de Inglês]]"
+  - "[[Output com Correção]]"
+tags:
+  - ingles/tecnicas
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Sentence Mining
 
-**Quanto focar: 📌 importante.** Ajuda a fixar vocabulário de verdade, mas é ferramenta, não fim. Entenda e use quando estiver consumindo bastante input.
+> [!abstract] Por que isso importa
+> Num code review, o colega escreve: *Can you figure out why the CI is failing?* Você procura *figure out*, entende, segue a vida, e na semana seguinte não lembra mais. Vocabulário que não volta some. O sentence mining é o jeito de guardar as palavras que aparecem no seu trabalho e no seu input, dentro da frase em que apareceram, e de revisar cada uma bem na hora em que você ia esquecer.
 
-**⏱️ Quanto tempo: cerca de 30 min no primeiro dia, depois 5 dias de uns 20 min.** No primeiro dia: 10 min de leitura e 5 min no Me teste, mais 20 min pra preparar o desafio.
+**Ao final, você consegue:**
+- escolher, no meio do seu input, frases com exatamente uma coisa nova;
+- montar um flashcard com a frase inteira e uma definição em inglês simples;
+- manter um ritmo de cartões novos que cabe em dez minutos de revisão por dia.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Só uma coisa nova por frase
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Quase todo mundo já fez lista de palavras: *figure out*, descobrir; *achieve*, conseguir; *although*, embora. Na semana seguinte, metade foi embora. As que sobram, você não sabe usar numa frase. Palavra solta, sem ligação com nada, é o que o cérebro joga fora primeiro.
 
-Quase todo mundo que estudou inglês já fez isto: uma lista de palavras, a tradução do lado, e horas tentando decorar. *Figure out*: descobrir. *Achieve*: conseguir. *Although*: embora. Na semana seguinte, metade já foi embora. No mês seguinte, quase tudo. E as que sobraram, você não sabe usar numa frase.
+O **sentence mining** ("mineração de frases") troca a lista por outra coisa: você garimpa **frases** do conteúdo que já consome. Quando aparece uma em que você entende **tudo, menos uma coisa**, você salva num flashcard do **Anki**, um programa de revisão espaçada.
 
-O problema não é a sua memória. É que a palavra solta, sem nenhuma ligação com nada, é exatamente o tipo de coisa que o cérebro joga fora primeiro. O **sentence mining** ("mineração de frases") resolve isso trocando a lista por outra coisa: você garimpa **frases** do conteúdo que você já consome. Quando aparece uma frase em que você entende **tudo, menos uma coisa**, você salva ela num flashcard do **Anki**. E a revisão espaçada traz esse cartão de volta logo antes de você esquecer.
+A frase boa é a *i+1*, a mesma ideia do [[Input Compreensível]]:
 
-A vantagem é enorme. São palavras que você **realmente** encontrou, no seu input, sobre assuntos que te interessam, e cada uma vem presa a um contexto que ajuda a lembrar. Ajuda ter passado pelo [[Input Compreensível]] e pela [[Leitura Extensiva]], porque é deles que vêm as frases.
-
-## Só uma coisa nova
-
-A frase boa pra minerar é a *i+1*, a mesma ideia da nota de [[Input Compreensível]]: você entende tudo, **menos uma** palavra ou estrutura.
-
-| Frase | É boa? |
+| Frase | Serve? |
 |---|---|
-| *I need to **figure out** why the build is failing.* (só "figure out" é novo) | ✅ sim |
-| *The cat is on the table.* (você já entende tudo) | ❌ nada novo |
-| *Notwithstanding the aforementioned caveats, ...* (várias palavras novas) | ❌ difícil demais |
+| *I need to **figure out** why the build is failing.* (só *figure out* é novo) | sim |
+| *The cat is on the table.* (você já entende tudo) | não: nada novo |
+| *Notwithstanding the aforementioned caveats, ...* (várias palavras novas) | não: difícil demais |
 
-Por que só uma novidade? Porque é o resto da frase, a parte que você já entende, que explica a parte nova. Em "I need to *figure out* why the build is failing", você entende que o build está falhando, e que você precisa fazer alguma coisa sobre o porquê. O contexto praticamente te diz o que *figure out* quer dizer. Com duas ou três coisas novas na mesma frase, não sobra contexto pra entender nenhuma delas, e o cartão vira decoreba de novo. E uma frase sem nada novo, como a do gato, simplesmente não ensina nada.
+É o resto da frase que explica a parte nova. Em *I need to figure out why the build is failing* (preciso **descobrir** por que o build está falhando), você entende que o build falha e que alguém precisa fazer algo sobre o porquê. O contexto quase entrega o significado. Com três coisas novas, não sobra contexto pra nenhuma.
 
 ## A frase inteira, nunca a palavra solta
 
@@ -38,88 +48,94 @@ Um cartão bom fica assim:
 
 ```
 FRENTE:  I need to figure out why the build is failing.
-         ("figure out" em negrito; se tiver, o áudio da frase)
+         ("figure out" em negrito; o áudio da frase, se tiver)
 
-VERSO:   figure out = to understand or solve something after thinking
+VERSO:   figure out = to understand or solve something after thinking about it
          (definição em inglês simples; tradução só se não tiver jeito)
 ```
 
-Por que a frase, e não só "figure out = descobrir"? Porque a memória funciona por **conexões**. Uma palavra solta não se liga a nada, e some. A frase traz junto uma situação (o build falhando), um jeito de usar ("figure out **why**..."), e até o ritmo da fala. E aí acontece uma coisa boa: quando você ouvir *figure out* de novo, num vídeo qualquer, a frase inteira vem junto na sua cabeça, e a palavra já chega com uso.
+A frase traz junto uma situação (o build falhando), um jeito de usar (*figure out **why***) e até o ritmo da fala. Quando você ouvir *figure out* de novo, a frase inteira vem junto, e a palavra já chega com uso.
 
-Mais três regras pra montar cartões bons. Use uma **definição em inglês** sempre que der: os dicionários *Learner's* da Cambridge e da Oxford são feitos exatamente pra isso, com definições em inglês simples. Assim você pensa em inglês, em vez de traduzir. Coloque **áudio** quando possível, do próprio vídeo ou do YouGlish, e a pronúncia vem de brinde. E **uma novidade por cartão**: se a frase tem duas palavras novas, são dois cartões.
+Mais três regras. Use **definição em inglês** sempre que der: os dicionários pra aprendizes, como o Cambridge, são feitos pra isso, e assim você pensa em inglês em vez de traduzir. Ponha **áudio** quando possível, do próprio vídeo ou do YouGlish (um site que mostra a palavra sendo dita em vídeos reais). E **uma novidade por cartão**: frase com duas palavras novas vira dois cartões.
 
-E uma tentação que derruba muita gente: **baixar um baralho pronto de 5.000 palavras**. Parece um atalho genial. Mas você vai revisar palavras que nunca viu em contexto nenhum, sem ligação com nada da sua vida, e em duas semanas larga. É a lista de palavras da escola, só que no celular. Uma frase sua, tirada do seu input, sempre vence.
+> [!warning] Erro comum
+> Baixar um baralho pronto de 5.000 palavras. Parece atalho, mas você revisa palavras que nunca viu em contexto nenhum, sem ligação com a sua vida, e larga em duas semanas. É a lista da escola no celular. Uma frase sua, do seu input, sempre vence.
 
 ## Poucos cartões, todo dia
 
-A rotina é simples. **Minere** de três a cinco frases por dia, do seu input: qualidade vale muito mais que quantidade. **Revise** todos os cartões do dia, **todo dia**, de preferência antes do input, como a [[Rotina de Estudo de Inglês]] sugere. E **seja honesto**: se errou, aperte *Again*. O Anki só funciona se você não se enganar, e marcar "lembrei" num cartão que você esqueceu só te faz esquecer de novo mais tarde.
+A rotina tem três partes. **Minere** de três a cinco frases por dia: qualidade vale mais que quantidade. **Revise** os cartões do dia, todo dia, de preferência antes do input, como na [[Rotina de Estudo de Inglês]]. E **seja honesto**: esqueceu, aperte *Again*. Marcar "lembrei" num cartão esquecido só te faz esquecer de novo mais tarde.
 
-Agora, por que tão poucos cartões novos por dia? Porque cada cartão novo não é um cartão só: ele volta várias vezes nas semanas seguintes. E a conta não perdoa. Trinta cartões novos por dia viram umas **trezentas revisões por dia** depois de um mês. Aí a revisão vira um peso que leva uma hora, e você desiste. Fique entre cinco e dez novos por dia, e a revisão continua cabendo em dez minutos.
+Por que tão poucos novos por dia? Porque cada cartão novo volta várias vezes nas semanas seguintes. Trinta novos por dia viram, depois de um mês, **centenas** de revisões diárias. Aí a revisão leva uma hora e você desiste. Fique entre cinco e dez novos por dia, e ela continua cabendo em dez minutos.
 
-E por que essa revisão funciona tão bem? O Anki mostra cada cartão em intervalos cada vez maiores: amanhã, daqui a três dias, daqui a uma semana, um mês. Cada vez que você lembra, o intervalo cresce. Cada vez que esquece, ele volta pro começo. Assim, você revisa cada coisa **logo antes de esquecer**, que é exatamente o momento em que a revisão mais fixa. (A Ficha do herói faz a mesma coisa com as notas deste vault.)
+A revisão funciona porque o Anki mostra cada cartão em intervalos que crescem: amanhã, daqui a alguns dias, uma semana, um mês. Acertou, o intervalo cresce; esqueceu, o cartão volta a aparecer logo. Assim você revisa cada coisa **perto do momento em que ia esquecer**, que é quando a revisão mais fixa.
 
-Um detalhe sobre a direção dos cartões. No começo, faça só cartões **inglês → significado**: você vê a frase em inglês e lembra o que ela quer dizer. Isso é **reconhecer**. O caminho contrário, do português pro inglês, é **produzir**, e é bem mais difícil. Ele vem melhor com a prática de fala e de escrita, no [[Output com Correção]].
+> [!info]- Aprofundamento: a direção do cartão
+> No começo, faça só cartões **inglês → significado**: você vê a frase em inglês e lembra o que ela quer dizer. Isso é **reconhecer**. O caminho contrário, do português pro inglês, é **produzir**, e é bem mais difícil. Ele vem melhor com fala e escrita, no [[Output com Correção]].
 
-## O essencial
+## Resumo
 
-1. Garimpe frases do seu próprio input, e não listas de palavras.
-2. A frase certa tem uma coisa nova só (*i+1*); o resto dá o contexto.
-3. Salve a frase inteira, com definição em inglês e áudio se der.
-4. De 5 a 10 cartões novos por dia. Mais que isso, as revisões explodem.
-5. Revise todo dia, antes do input, e seja honesto com o *Again*.
+- Garimpe frases do seu próprio input, não listas de palavras.
+- A frase certa tem uma coisa nova só (*i+1*); o resto dá o contexto.
+- Salve a frase inteira, com definição em inglês e áudio se der.
+- De 5 a 10 cartões novos por dia. Mais que isso, as revisões explodem.
+- Revise todo dia, antes do input, e seja honesto com o *Again*.
 
-## Agora é com você
+## Como aplicar esta semana
 
-Crie os seus primeiros 15 cartões e revise por cinco dias. Instale o [Anki](https://apps.ankiweb.net/) (e o AnkiDroid ou AnkiMobile no celular, se quiser). Durante o seu input de cada dia, salve três frases *i+1*, por cinco dias. Monte os cartões com a frase na frente e a definição em inglês no verso. E revise os cartões do dia antes do input, todos os dias. Você terminou quando tiver 15 cartões e cinco dias seguidos de revisão.
+**Desafio (20 min hoje, depois 15 min por dia durante 5 dias).** Crie os seus primeiros 15 cartões. Hoje, instale o [Anki](https://apps.ankiweb.net/) e crie um baralho "Inglês". Nos cinco dias seguintes, salve três frases *i+1* do seu input de cada dia: frase inteira na frente, com a novidade em negrito; definição em inglês no verso, tirada do [Cambridge Dictionary](https://dictionary.cambridge.org/). E revise os cartões do dia antes do input, todos os dias.
 
-Daqui, siga pro [[Output com Correção]], e use as frases que você minerou nos seus textos e áudios.
+> [!todo] Pronto quando
+> - você tem 15 cartões, cada um com uma frase real e uma única novidade marcada;
+> - todos os versos têm definição em inglês;
+> - você revisou cinco dias seguidos.
 
----
+> [!tip]- Dica
+> Não ache que precisa caçar frases. Durante o input ativo, a frase certa é a que te faz pensar "quase entendi". Se você entendeu tudo menos uma palavra, ela é a candidata.
 
-## 🧠 Me teste
+> [!success]- Solução
+> Três cartões de exemplo, tirados de um tutorial e de uma issue no GitHub:
+> - Frente: *This approach doesn't **scale** well.* · Verso: *scale = to work well when it gets much bigger (more users, more data)*
+> - Frente: *Feel free to **open a PR** with the fix.* · Verso: *open a PR = to create a pull request so others can review your change*
+> - Frente: *The docs are a bit **outdated**.* · Verso: *outdated = old and no longer correct or useful*
+>
+> O erro mais comum é salvar uma frase com duas novidades ("vou fazer um cartão só pras duas"). Quando você erra o cartão, não sabe qual das duas esqueceu. Separe em dois.
+
+## Me teste
 
 > [!question]- O que é uma frase *i+1* no sentence mining?
-> Uma frase em que você entende tudo, menos uma palavra ou estrutura nova.
+> Uma frase em que você entende tudo, menos uma palavra ou estrutura nova. O resto da frase serve de contexto pra parte nova.
 
 > [!question]- Por que salvar a frase inteira em vez da palavra solta?
-> O contexto da frase ajuda a lembrar e mostra como a palavra é usada de verdade (com quais palavras ela anda).
+> Porque a frase traz uma situação, o jeito de usar a palavra e o ritmo. Isso cria conexões na memória que a palavra solta não tem, e você lembra mais e usa melhor.
 
-> [!question]- Por que não baixar um baralho pronto de vocabulário?
-> São palavras sem contexto pessoal, que você não encontrou no seu input: o esquecimento é rápido e a motivação some.
+> [!question]- Por que não ficar acima de uns dez cartões novos por dia?
+> Porque cada cartão novo volta várias vezes nas semanas seguintes. Muitos novos por dia viram centenas de revisões depois de um mês, e a revisão vira um peso que faz você desistir.
 
-> [!question]- Quantos cartões novos por dia é um bom limite?
-> Cerca de 5–10. Mais que isso as revisões acumulam e você abandona.
+> [!question]- Você esqueceu um cartão, mas quase lembrou. Qual botão apertar?
+> *Again*. O Anki só funciona com honestidade: marcar "lembrei" num cartão esquecido empurra a próxima revisão pra longe, e você esquece de vez.
 
-> [!question]- Por que a revisão espaçada fixa tão bem?
-> Porque mostra cada cartão logo antes de você esquecer, em intervalos que crescem a cada acerto.
-
-> [!question]+ Qual destas é uma boa frase pra minerar?
-> - a) Uma frase com 4 palavras novas
-> - b) Uma frase em que você entende tudo, menos **uma** palavra ou estrutura
-> - c) Uma palavra solta com a tradução
-> - d) Uma frase que você já entende 100%
+> [!question]+ Qual destas é a melhor frase pra minerar?
+> - a) Uma frase com quatro palavras novas, pra aproveitar
+> - b) A palavra solta com a tradução do lado
+> - c) Uma frase que você já entende 100%
+> - d) Uma frase em que você entende tudo, menos **uma** palavra ou estrutura
 >
 > > [!check]- Resposta
-> > **b)** É a frase *i+1*: só um elemento novo, com o resto servindo de contexto. Muita coisa nova vira decoreba, e nada novo não ensina nada.
+> > **d)** É a frase *i+1*: uma novidade, com o resto servindo de contexto. A a) parece render mais, mas com tanta coisa nova não sobra contexto pra nenhuma, e o cartão vira decoreba.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Regra | Como |
 |---|---|
-| Qual frase salvar | Só 1 coisa nova (i+1) |
-| Frente | A frase inteira, a novidade em negrito, áudio se der |
-| Verso | Definição em inglês simples |
-| Novos por dia | 5–10 |
-| Revisar | Todo dia, antes do input |
+| Qual frase salvar | só uma coisa nova (*i+1*) |
+| Frente | a frase inteira, a novidade em negrito, áudio se der |
+| Verso | definição em inglês simples |
+| Novos por dia | 5 a 10 |
+| Revisar | todo dia, antes do input |
 
-**Pra usar:** o [Anki](https://apps.ankiweb.net/) é o programa de revisão espaçada. O [Cambridge Dictionary](https://dictionary.cambridge.org/) tem definições em inglês simples, com áudio, perfeitas pro verso do cartão. O [YouGlish](https://youglish.com/) mostra qualquer palavra sendo dita em vídeos reais. E o [Language Reactor](https://www.languagereactor.com/) deixa você salvar frases direto do YouTube e da Netflix.
+- [Manual do Anki](https://docs.ankiweb.net/): a documentação oficial, útil pra configurar o limite de cartões novos por dia e entender os botões de resposta.
+- [Cambridge Dictionary](https://dictionary.cambridge.org/): definições em inglês simples e áudio, perfeitas pro verso do cartão.
 
-## Minhas anotações
+## Conexões
 
-**3 frases que minerei e de onde vieram:**
-- 
-
-**O que me confundiu / onde eu errei:**
--
+**Antes:** [[Input Compreensível]] · [[Leitura Extensiva]] · **Depois:** [[Shadowing]] · **Relacionados:** [[Rotina de Estudo de Inglês]] · [[Output com Correção]]

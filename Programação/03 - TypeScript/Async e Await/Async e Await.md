@@ -1,165 +1,165 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h30
+revisao: 15 min
+pre-requisitos:
+  - "[[Promises]]"
+proximo: "[[Ler e Escrever Arquivos]]"
+relacionados:
+  - "[[Event Loop]]"
+  - "[[Fetch API]]"
+  - "[[Linter]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
+tags:
+  - programacao/typescript
+nivel: escrito
 revisado:
 ---
 
 # Async e Await
 
-**Quanto focar: 🔥 essencial.** É como você vai escrever código assíncrono no dia a dia. Domine, incluindo o tratamento de erro com `try/catch`.
+> [!abstract] Por que isso importa
+> Quase todo código de back-end espera alguma coisa: o banco responder, uma API externa devolver, um arquivo ser lido. Em qualquer PR que você abrir num time de Node ou React, essa espera vai estar escrita com `async`/`await`. Saber usar bem é o que separa um código que funciona de um que trava, fica lento ou perde dados sem avisar.
 
-**⏱️ Quanto tempo: cerca de 1h45.** Uns 25 min de leitura, 10 min no Me teste e 1h15 no desafio.
+**Ao final, você consegue:**
+- reescrever uma cadeia de `.then` como código `async`/`await` que se lê de cima pra baixo;
+- tratar erros de operações assíncronas sem esconder bugs;
+- decidir quando esperar uma coisa de cada vez e quando disparar tudo junto com `Promise.all`.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## O await deixa o código assíncrono com cara de normal
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3.
+Na nota de [[Promises]], você encadeou `.then` pra lidar com coisas que demoram. Funciona, mas depois de três ou quatro passos o código vira uma escada de funções dentro de funções. O `async`/`await` resolve isso: são **as mesmas Promises**, escritas de um jeito que se lê de cima pra baixo.
 
-Na nota de [[Promises]], você aprendeu a lidar com coisas que demoram (ler um arquivo, chamar uma API) encadeando `.then`. Funciona, mas depois de três ou quatro passos o código começa a parecer uma escada de funções dentro de funções, e fica difícil de seguir. Ler o arquivo, depois transformar em JSON, depois filtrar, depois salvar, cada passo dentro do `.then` do anterior.
-
-O `async` e o `await` são o jeito moderno de usar essas mesmas Promises, só que escrevendo um código que se lê **de cima pra baixo**, como qualquer código normal. Não é uma tecnologia nova: por baixo, são as mesmas Promises. É uma forma mais humana de escrever.
-
-Três ideias resumem a nota. Uma função `async` **sempre devolve uma Promise**. Dentro dela, o `await` **pausa só aquela função** até o valor chegar, enquanto o resto do programa continua livre. E os erros viram exceções comuns, tratadas com `try/catch`. Tem também um cuidado que vale muito: um `await` atrás do outro deixa o programa lento quando as operações poderiam rodar juntas.
-
-## Do .then pro await
-
-Olhe a mesma função escrita dos dois jeitos:
+Veja a mesma função dos dois jeitos. Ela lê um arquivo de tarefas e, se der erro, devolve uma lista vazia:
 
 ```ts
 import { readFile } from "node:fs/promises";
 
-// com .then
+// Com .then: cada passo fica dentro do anterior
 function carregar() {
   return readFile("tarefas.json", "utf-8")
     .then((texto) => JSON.parse(texto))
     .catch(() => []);
 }
 
-// com async/await
+// Com async/await: uma receita, linha a linha
 async function carregar2() {
   try {
-    const texto = await readFile("tarefas.json", "utf-8");
-    return JSON.parse(texto);
+    const texto = await readFile("tarefas.json", "utf-8"); // espera o arquivo
+    return JSON.parse(texto);                               // depois converte
   } catch {
-    return [];
+    return [];                                              // se falhar, lista vazia
   }
 }
 ```
 
-A segunda se lê como uma receita: "leia o arquivo; depois transforme em JSON; se der erro, devolva uma lista vazia". O `await` quer dizer "espere esta Promise terminar e me dê o valor dela".
+A segunda versão diz exatamente o que faz: leia o arquivo, depois transforme em JSON, se der erro devolva uma lista vazia. O `await` significa "espere esta Promise terminar e me dê o valor dela".
 
-E é importante entender o "espere". O `await` pausa **só esta função**, não o programa. Lembra da lanchonete das [[Promises]], onde você pede, ganha uma senha, e espera ser chamado? O `await` é você esperando a sua senha. Mas a lanchonete continua atendendo todo mundo, e o programa continua respondendo a outras coisas. Nada trava.
+E o "espere" é só **desta função**. Pense numa lanchonete: você pede, recebe uma senha e espera ser chamado. Você está parado, mas a lanchonete continua atendendo todo mundo. Com o `await` é igual: a função pausa, e o resto do programa segue respondendo a outros pedidos. Quem organiza essa fila é o [[Event Loop]].
 
-## A regra que mais confunde
+## Uma função async sempre devolve uma Promise
 
-Se for guardar uma coisa desta nota, guarde esta: **uma função `async` sempre devolve uma Promise.** Mesmo quando parece que não:
+Se for guardar uma regra desta nota, guarde esta: **toda função `async` devolve uma Promise**, mesmo quando o `return` parece um valor comum.
 
 ```ts
 async function dobro(n: number): Promise<number> {
-  return n * 2;
+  return n * 2;            // parece devolver um número...
 }
 
-const x = dobro(5);        // Promise<number> 😱
-const y = await dobro(5);  // 10 ✅
+const x = dobro(5);        // ...mas x é uma Promise<number>
+const y = await dobro(5);  // y é 10: o await "abre o embrulho"
 ```
 
-A função só devolve `n * 2`, um número simples. Mas como ela é `async`, o resultado chega embrulhado numa Promise. Por isso quem chama **também** precisa de `await` pra abrir o embrulho e pegar o valor.
+Daí sai uma consequência: o `async` contagia pra cima. Se uma função usa `await`, ela precisa ser `async`. Quem chama essa função precisa de `await` pra pegar o valor, então também vira `async`, e assim por diante até o topo do programa.
 
-Isso tem uma consequência: o `async` "contagia" pra cima. Se uma função usa `await`, ela precisa ser `async`. E quem chama ela precisa de `await`, então também vira `async`. E assim por diante. As regras, juntas: o `await` só funciona **dentro de uma função `async`** (ou no topo de um módulo, como você vai ver adiante); uma função `async` **sempre** devolve uma Promise; e quem chama precisa de `await` pra pegar o valor.
+> [!warning] Erro comum
+> Esquecer o `await` quase nunca dá erro: dá um **valor errado**. O caso clássico é `if (existe(arquivo))` sem `await`. A função devolve uma Promise, que é um objeto, e todo objeto é verdadeiro num `if`. Resultado: o código acha que o arquivo existe mesmo quando não existe. A regra `no-floating-promises` do typescript-eslint, configurada no seu [[Linter]], acusa esse esquecimento. Ligue-a em todo projeto.
 
-E o erro que isso gera é traiçoeiro, porque muitas vezes ele **não dá erro**. Sem o `await`, o código segue em frente com uma Promise no lugar do valor. O caso mais perigoso: um `if (existe())` sem `await` é **sempre verdadeiro**. Por quê? Porque uma Promise é um objeto, e todo objeto é truthy. O seu código acha que o arquivo existe, mesmo quando não existe. A regra `no-floating-promises` do [[Linter]] (com typescript-eslint) existe justamente pra pegar isso, e vale ligar.
+## Tratando erros sem esconder bugs
 
-## Quando dá errado
-
-Quando uma Promise falha (é **rejeitada**), o `await` transforma isso num erro comum, lançado naquela linha. E você trata como qualquer outro erro, com `try/catch`:
+Quando uma Promise falha (é **rejeitada**), o `await` transforma a falha num erro comum, lançado naquela linha. Você trata com `try/catch`, como qualquer outro erro:
 
 ```ts
-async function salvarSeguro(dados: unknown) {
+import { writeFile } from "node:fs/promises";
+
+async function salvar(dados: unknown) {
   try {
     await writeFile("tarefas.json", JSON.stringify(dados, null, 2));
-    console.log("Salvo!");
   } catch (erro) {
-    // erro é unknown: confira antes de usar
+    // Em JavaScript dá pra lançar qualquer coisa (até um texto),
+    // por isso o erro chega como unknown: confira antes de usar.
     const msg = erro instanceof Error ? erro.message : String(erro);
     console.error(`Não consegui salvar: ${msg}`);
-  } finally {
-    console.log("Tentativa terminada");
   }
 }
 ```
 
-Repare no tipo do `erro`: ele é `unknown`. É que em JavaScript dá pra lançar qualquer coisa como erro, até um texto ou um número. Por isso o `instanceof Error` antes de ler o `.message`.
-
-Agora, o conselho mais importante sobre erros: **trate só o erro que você espera, e deixe os outros subirem.**
+O conselho mais importante sobre erros é este: **trate só o erro que você espera e deixe os outros subirem**.
 
 ```ts
 async function carregar(): Promise<Tarefa[]> {
   try {
-    return JSON.parse(await readFile("tarefas.json", "utf-8")) as Tarefa[];
+    const texto = await readFile("tarefas.json", "utf-8");
+    return JSON.parse(texto) as Tarefa[];
   } catch (erro) {
-    if (erro instanceof Error && "code" in erro && erro.code === "ENOENT") return []; // primeiro uso
-    throw erro; // qualquer outro erro: deixa subir
+    // Arquivo que ainda não existe (primeiro uso) é esperado: lista vazia.
+    if (erro instanceof Error && "code" in erro && erro.code === "ENOENT") return [];
+    throw erro; // JSON corrompido, falta de permissão...: isso é problema de verdade
   }
 }
 ```
 
-Na primeira vez que o programa roda, o arquivo não existe, e isso é **esperado**: vira uma lista vazia. Mas um JSON corrompido é um problema de verdade. Se você engolisse esse erro também, o programa ia achar que não tinha tarefa nenhuma, salvar uma lista vazia por cima, e você perderia tudo sem nenhum aviso.
+Por que não engolir tudo? Imagine que o JSON corrompeu. Se o `catch` devolvesse `[]` pra qualquer erro, o programa acharia que não há tarefas, salvaria uma lista vazia por cima e você perderia tudo sem nenhum aviso. Deixando o erro subir, o programa para e mostra o que aconteceu.
 
-Por isso, desconfie de um `catch {}` vazio. Ele esconde bugs: o programa segue como se nada tivesse acontecido, e o problema aparece bem depois, sem pista nenhuma.
+> [!warning] Erro comum
+> Um `catch {}` vazio é um bug esperando pra acontecer. O programa segue como se nada tivesse dado errado, e o problema aparece bem depois, sem nenhuma pista de onde veio.
 
-E um detalhe técnico que pega até gente experiente: dentro de um `try`, escreva `return await x`, e não só `return x`. Sem o `await`, a Promise sai da função antes de terminar, e se ela falhar depois, o seu `catch` não está mais lá pra pegar.
+> [!info]- Aprofundamento: `return await` dentro do `try`
+> Dentro de um `try`, escreva `return await algo()`, e não só `return algo()`. Sem o `await`, a Promise sai da função antes de terminar. Se ela falhar depois, o seu `catch` já não está mais lá pra pegar o erro.
 
-## Um de cada vez, ou todos juntos
+## Um de cada vez ou todos juntos
 
-Este é o cuidado de desempenho. Olhe estas duas versões:
+Como o `await` deixa o código parecido com código normal, é fácil esquecer que algumas coisas podiam rodar ao mesmo tempo. Compare:
 
 ```ts
-// ❌ 3 segundos: espera um terminar pra começar o outro
+// Em sequência: se cada busca leva 1 s, o total é 3 s
 const a = await buscar("a");
 const b = await buscar("b");
 const c = await buscar("c");
 
-// ✅ 1 segundo: começa os três e espera todos
+// Todas juntas: começam ao mesmo tempo, o total é ~1 s
 const [a2, b2, c2] = await Promise.all([buscar("a"), buscar("b"), buscar("c")]);
 ```
 
-Se cada busca demora um segundo, a primeira versão leva três: ela espera a primeira terminar pra só então começar a segunda. Como o `await` deixa o código tão parecido com código normal, é fácil esquecer que dava pra fazer as três ao mesmo tempo. O `Promise.all` começa todas juntas e espera todas terminarem.
-
-Um `await` atrás do outro só faz sentido quando o próximo passo **depende** do anterior:
+`Promise.all` dispara todas as operações e espera todas terminarem. Use quando elas são **independentes**. Quando a próxima depende do resultado da anterior, a sequência é o certo:
 
 ```ts
 const usuario = await buscarUsuario(id);
 const pedidos = await buscarPedidos(usuario.id); // precisa do usuário primeiro
 ```
 
-Com laços, tem uma armadilha extra:
+> [!warning] Erro comum
+> `forEach` não espera funções `async`. Ele chama o callback pra cada item, recebe uma Promise de volta e joga fora.
+> ```ts
+> arquivos.forEach(async (f) => { await processar(f); });
+> console.log("fim"); // aparece ANTES de processar terminar
+> ```
+> Use `for (const f of arquivos) await processar(f);` pra um de cada vez (quando a ordem importa ou o trabalho é pesado), ou `await Promise.all(arquivos.map(processar))` pra todos juntos.
 
-```ts
-// ❌ forEach não espera: dispara tudo e segue em frente
-arquivos.forEach(async (f) => { await processar(f); });
-console.log("fim"); // aparece ANTES de processar
+> [!info]- Aprofundamento: e se uma das promessas falhar?
+> `Promise.all` falha inteiro na primeira rejeição. Quando você quer o resultado de todas, mesmo que algumas falhem (como testar vários sites), use `Promise.allSettled`: ele devolve, pra cada uma, `{ status: "fulfilled", value }` ou `{ status: "rejected", reason }`.
 
-// ✅ um de cada vez (quando a ordem importa ou é pesado)
-for (const f of arquivos) {
-  await processar(f);
-}
+## await no topo do arquivo
 
-// ✅ todos juntos
-await Promise.all(arquivos.map((f) => processar(f)));
-```
-
-Por que o `forEach` não espera? Ele chama a função pra cada item e simplesmente ignora o que ela devolve. Como a função é `async`, ela devolve uma Promise, e o `forEach` joga a Promise fora sem esperar.
-
-## await fora de função
-
-Em módulos ES (com `"type": "module"` no `package.json`), dá pra usar o `await` direto no arquivo, fora de qualquer função. Isso se chama *top-level await*:
+Em módulos ES (com `"type": "module"` no `package.json`, o padrão em projetos novos), você pode usar `await` direto no arquivo, fora de qualquer função. Isso se chama **top-level await**:
 
 ```ts
 const config = JSON.parse(await readFile("config.json", "utf-8"));
 ```
 
-Em projetos mais antigos, que não permitem isso, o padrão é colocar tudo numa função `main`:
+Em projetos que não permitem isso, o padrão é uma função `main` com um `.catch` no fim, pra nenhum erro passar em silêncio:
 
 ```ts
 async function main() {
@@ -168,91 +168,114 @@ async function main() {
 
 main().catch((erro) => {
   console.error(erro);
-  process.exitCode = 1;
+  process.exitCode = 1; // o terminal fica sabendo que o programa falhou
 });
 ```
 
-O `.catch` no fim garante que qualquer erro que ninguém tratou seja mostrado, e que o programa termine sinalizando falha.
+Uma última dica: pra não esperar pra sempre uma resposta que não vem, dê um prazo. `await fetch(url, { signal: AbortSignal.timeout(5000) })` desiste depois de 5 segundos.
 
-Mais duas dicas rápidas. Pra não esperar pra sempre uma resposta que não vem, use um timeout: `await fetch(url, { signal: AbortSignal.timeout(5000) })` desiste depois de 5 segundos. E uma questão de estilo: misturar `.then` e `await` no mesmo trecho funciona, mas confunde quem lê. Escolha um.
+## Resumo
 
-## O essencial
+- Função `async` **sempre** devolve uma Promise; quem chama precisa de `await` pra pegar o valor.
+- `await` pausa só aquela função, nunca o programa inteiro.
+- Esquecer o `await` costuma dar valor errado, não erro: ligue o `no-floating-promises`.
+- No `catch`, trate só o erro esperado e deixe o resto subir.
+- Operações independentes vão juntas com `Promise.all`; e `forEach` não espera `async`.
 
-1. `async` sempre devolve uma Promise. Quem chama precisa de `await`.
-2. `await` pausa só aquela função, não o programa.
-3. Esquecer o `await` muitas vezes não dá erro: dá um valor errado. Ligue o `no-floating-promises`.
-4. Erros com `try/catch`: trate só o esperado e deixe o resto subir.
-5. Operações independentes: `Promise.all`. E `forEach` não espera `async`.
+## Pratique
 
-## Agora é com você
+**Desafio (40 min).** Seu time quer um verificador de sites pra rodar antes de cada deploy. Crie `~/lab/verificador/verificar.ts`, que recebe URLs por argumento e testa todas:
 
-Construa um **verificador de sites** no terminal. Ele recebe URLs por argumento (`npx tsx verificar.ts https://github.com https://naoexiste.tld`), faz um `fetch` em cada uma com timeout de 5 segundos e mede quanto tempo levou (`performance.now()`). Rode **todas em paralelo** com `Promise.allSettled`, que espera todas terminarem mesmo que algumas falhem. Mostre uma tabela com `console.table` (a URL, o status ou o erro, e o tempo em ms), e termine com código de saída `1` se alguma falhou. Você terminou quando, com 3 URLs, o tempo total for próximo do da mais lenta (e não a soma das três), e a URL inválida aparecer como erro sem derrubar as outras.
+```bash
+npx tsx verificar.ts https://github.com https://developer.mozilla.org https://naoexiste.tld
+```
 
-Daqui, siga pra [[Ler e Escrever Arquivos]], [[Fetch API]], [[Servidor HTTP com Node.js]] e [[Event Loop]].
+Pra cada URL, faça um `fetch` com timeout de 5 segundos e meça o tempo com `performance.now()`. Rode **todas em paralelo** com `Promise.allSettled`, mostre uma tabela com `console.table` (URL, status ou erro, tempo em ms) e termine com código de saída `1` se alguma falhou.
 
----
+> [!todo] Pronto quando
+> - com 3 URLs, o tempo total fica perto do da mais lenta, e não da soma das três;
+> - a URL inválida aparece na tabela como erro, sem derrubar as outras;
+> - `echo $?` depois de rodar mostra `1` quando alguma falha e `0` quando todas passam.
 
-## 🧠 Me teste
+> [!tip]- Dica
+> Monte um array de funções `async` que devolvem `{ url, status, ms }`, passe pro `Promise.allSettled` e depois transforme cada resultado `rejected` numa linha com o erro.
 
-> [!question]- O que uma função `async` sempre devolve?
-> Uma Promise, mesmo que você retorne um valor comum.
+> [!success]- Solução
+> ```ts
+> // verificar.ts — rode com: npx tsx verificar.ts <url> <url> ...
+> const urls = process.argv.slice(2);
+>
+> async function verificar(url: string) {
+>   const inicio = performance.now();
+>   const resposta = await fetch(url, { signal: AbortSignal.timeout(5000) });
+>   return { url, status: resposta.status, ms: Math.round(performance.now() - inicio) };
+> }
+>
+> // Todas ao mesmo tempo; allSettled espera todas, mesmo as que falham
+> const resultados = await Promise.allSettled(urls.map(verificar));
+>
+> const linhas = resultados.map((r, i) =>
+>   r.status === "fulfilled"
+>     ? r.value
+>     : { url: urls[i], status: `erro: ${r.reason instanceof Error ? r.reason.message : r.reason}`, ms: "-" },
+> );
+> console.table(linhas);
+>
+> // Falhou se alguma rejeitou ou respondeu com status de erro (4xx/5xx)
+> const falhou = resultados.some((r) => r.status === "rejected" || r.value.status >= 400);
+> process.exitCode = falhou ? 1 : 0;
+> ```
+> O erro mais comum é usar `Promise.all`: a primeira URL que falha derruba todas, e a tabela nem aparece. O segundo é fazer `for...of` com `await`, que funciona mas leva a soma dos tempos.
 
-> [!question]- O `await` trava o programa inteiro?
-> Não. Pausa só a função `async` onde está; o resto do programa (outros eventos, outras Promises) continua rodando.
+No [[Gerenciador de Tarefas no Terminal]], toda leitura e escrita do arquivo de tarefas usa este padrão de `carregar` com `ENOENT`.
 
-> [!question]- Como tratar erro de um `await`?
-> Com `try/catch` em volta: uma Promise rejeitada vira um `throw` na linha do `await`.
+## Me teste
 
-> [!question]- Por que `if (existe())` sem `await` é sempre verdadeiro?
-> Porque `existe()` devolve uma Promise, que é um objeto, e todo objeto é truthy.
+> [!question]- O que uma função `async` sempre devolve, mesmo com `return 2`?
+> Uma Promise. Com `return 2`, ela devolve uma `Promise<number>` que resolve com 2; quem chama usa `await` pra pegar o número.
 
-> [!question]- Por que `lista.forEach(async x => await f(x))` não espera?
-> Porque o `forEach` ignora as Promises que a função devolve. Use `for...of` com `await` ou `Promise.all(lista.map(f))`.
+> [!question]- O `await` trava o programa inteiro enquanto espera?
+> Não. Ele pausa só a função `async` onde está. O resto do programa continua atendendo outros eventos, organizado pelo Event Loop.
 
-> [!question]- Quando é errado fazer vários `await` em sequência?
-> Quando as operações não dependem uma da outra: o tempo vira a soma. Nesse caso, `Promise.all`.
+> [!question]- Por que `if (existe(arquivo))` sem `await` é sempre verdadeiro?
+> Porque `existe()` é `async` e devolve uma Promise. Uma Promise é um objeto, e todo objeto é verdadeiro num `if`, então a condição passa mesmo quando o arquivo não existe.
 
-> [!question]- O que é top-level await?
-> Poder usar `await` direto no topo de um arquivo de módulo ES, fora de qualquer função.
+> [!question]- Por que um `catch` que devolve `[]` pra qualquer erro é perigoso num carregador de arquivo?
+> Porque esconde erros reais, como um JSON corrompido. O programa acha que não há dados, pode salvar uma lista vazia por cima e apagar tudo sem avisar. O certo é tratar só o `ENOENT` (arquivo ainda não existe) e relançar o resto.
 
 > [!question]+ `async function idade() { return 30 }`. O que `idade()` devolve?
 > - a) `30`
-> - b) `Promise<number>` que resolve com 30
-> - c) `undefined`
-> - d) Erro, porque falta `await`
+> - b) `undefined`
+> - c) Uma `Promise<number>` que resolve com 30
+> - d) Um erro, porque falta `await`
 >
 > > [!check]- Resposta
-> > **b)** Função `async` **sempre** devolve uma Promise, mesmo retornando um valor simples. Pra pegar o 30, use `await idade()`.
+> > **c)** Função `async` sempre devolve uma Promise, mesmo retornando um valor simples. A confusão mais comum é a a): o 30 só aparece com `await idade()`.
 
-> [!question]+ Por que `lista.forEach(async x => await salvar(x))` termina antes de salvar tudo?
-> - a) Porque `forEach` não espera as Promises que o callback devolve
+> [!question]+ Por que `lista.forEach(async (x) => await salvar(x))` termina antes de salvar tudo?
+> - a) Porque `forEach` ignora as Promises que o callback devolve
 > - b) Porque `await` não funciona dentro de arrow function
 > - c) Porque `salvar` precisa de `.then`
 > - d) Porque `forEach` roda em outra thread
 >
 > > [!check]- Resposta
-> > **a)** `forEach` chama o callback e ignora o que ele devolve. Use `for...of` com `await` (em sequência) ou `await Promise.all(lista.map(salvar))` (em paralelo).
+> > **a)** `forEach` chama o callback e descarta o que ele devolve, inclusive a Promise. Use `for...of` com `await` (em sequência) ou `await Promise.all(lista.map(salvar))` (em paralelo). A b) é falsa: `await` funciona em qualquer função `async`, arrow ou não.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | O que faz |
 |---|---|
-| `async function f(): Promise<T>` | Função assíncrona |
-| `const v = await p` | Espera o valor |
-| `try { await p } catch (e) { }` | Trata o erro |
-| `await Promise.all([a(), b()])` | Em paralelo |
-| `for (const x of xs) await f(x)` | Em sequência |
-| `main().catch(...)` | Erro do topo do programa |
-| `AbortSignal.timeout(5000)` | Desistir depois de 5 s |
+| `async function f(): Promise<T>` | Declara uma função assíncrona |
+| `const v = await p` | Espera a Promise e pega o valor |
+| `try { await p } catch (e) { }` | Trata a rejeição como erro |
+| `await Promise.all([a(), b()])` | Roda junto; falha na primeira rejeição |
+| `await Promise.allSettled([a(), b()])` | Roda junto; devolve o resultado de todas |
+| `for (const x of xs) await f(x)` | Um de cada vez |
+| `AbortSignal.timeout(5000)` | Desiste depois de 5 s |
 
-**Pra ler:** o capítulo [Async/await](https://javascript.info/async-await) do javascript.info é a melhor explicação passo a passo, com exercícios no fim. A [referência do MDN sobre async function](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/async_function) está em português. E a página da regra [no-floating-promises](https://typescript-eslint.io/rules/no-floating-promises/) mostra exemplos de todos os jeitos de esquecer um `await`.
+- [MDN: async function](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/async_function): a referência oficial, em português, com todos os detalhes de comportamento.
+- [typescript-eslint: no-floating-promises](https://typescript-eslint.io/rules/no-floating-promises/): mostra todos os jeitos de esquecer um `await` e como a regra pega cada um.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Promises]] · **Depois:** [[Ler e Escrever Arquivos]] · **Relacionados:** [[Event Loop]], [[Fetch API]], [[Linter]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

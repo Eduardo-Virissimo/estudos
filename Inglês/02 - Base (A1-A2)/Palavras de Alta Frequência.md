@@ -1,199 +1,232 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h30
+revisao: 15 min
+pre-requisitos:
+  - "[[Como Aprender Inglês]]"
+proximo: "[[Falsos Cognatos]]"
+relacionados:
+  - "[[Sentence Mining]]"
+  - "[[Leitura Extensiva]]"
+  - "[[Input Compreensível]]"
+tags:
+  - ingles/base
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Palavras de Alta Frequência
 
-**Quanto focar: 🔥 essencial.** Poucas palavras cobrem quase tudo que você ouve e lê. É o vocabulário que mais rende, então priorize.
+> [!abstract] Por que isso importa
+> Você abre a documentação de uma biblioteca e trava em três palavras por linha. Quase nunca são termos técnicos: são *however*, *instead*, *still*, *get*. Umas mil palavras formam a maior parte de qualquer texto, de README a reunião, e aprender essas primeiro é o atalho mais curto pra ler documentação e acompanhar conversas sem dicionário aberto.
 
-**⏱️ Quanto tempo: cerca de 1h45.** Uns 10 min de leitura, 25 min nos exercícios, 5 min no Me teste e 1h no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- usar uma lista de frequência (Oxford 3000 ou NGSL) como mapa pra decidir quais palavras novas valem um flashcard;
+- escolher entre *make* e *do* e reconhecer os sentidos mais comuns de *get*, *take*, *have* e *go*;
+- montar cartões com frases reais em vez de listas soltas de tradução.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
+## Poucas palavras cobrem quase tudo
 
-**Onde praticar:** 🏋️ os exercícios da nota · 🧪 o desafio de "Agora é com você".
+Pegue qualquer texto em inglês e conte quantas vezes aparecem *the*, *of*, *and*, *to*. Depois procure *notwithstanding*. As primeiras estão em quase toda frase; a última, talvez uma vez num livro inteiro.
 
-Pegue qualquer texto em inglês, uma notícia, um README, uma página de livro, e conte quantas vezes aparece a palavra *the*. Depois *of*, *and*, *to*. Agora procure uma palavra como *notwithstanding*. As primeiras aparecem em quase toda frase. A última, talvez uma vez num livro inteiro.
-
-Essa diferença muda completamente a estratégia de aprender vocabulário. As palavras de uma língua não aparecem na mesma quantidade: umas **mil** palavras (*the*, *get*, *thing*, *because*...) formam cerca de **80%** de tudo o que você lê e ouve num texto comum. Então aprender as mais frequentes primeiro rende muito, muito mais do que estudar palavras aleatórias, ou as "bonitas", ou as de uma lista de vocabulário qualquer.
-
-Mas tem um cuidado que esta nota faz questão de explicar: aprenda cada uma **dentro de frases**, nunca em lista solta. Porque as palavras mais frequentes são justamente as que têm **mais sentidos diferentes**, e o sentido só aparece na frase. Ajuda ter passado pelo [[Como Aprender Inglês]] e pelo [[Sentence Mining]].
-
-## Por que a frequência importa tanto
-
-Olhe o tamanho do retorno:
+As palavras de uma língua não aparecem na mesma quantidade, e o retorno de aprender as mais frequentes é enorme. Os números exatos variam conforme o tipo de texto (conversa usa menos palavras diferentes que um artigo técnico), mas a ordem de grandeza é esta:
 
 | Palavras que você conhece | Do texto comum, você reconhece mais ou menos |
 |---|---|
-| as 100 mais frequentes | metade das palavras |
+| as 100 mais frequentes | perto de metade |
 | as 1.000 mais frequentes | uns 80% |
-| as 3.000 mais frequentes | uns 90 a 95% |
+| as 3.000 mais frequentes | uns 90% ou mais |
 
-Repare no salto da primeira linha: só as **cem** primeiras palavras já cobrem metade de qualquer texto. São as palavrinhas que aparecem em toda frase, como *the*, *of*, *and*, *to*. E com mil, você reconhece quatro de cada cinco palavras que vê.
+O número que importa é **95%**. Quando você conhece uns 95% das palavras de um texto, entende o sentido geral e passa a **deduzir** as que faltam pelo contexto. É aí que o [[Input Compreensível]] e a [[Leitura Extensiva]] começam a ensinar sozinhos: você aprende palavra nova só lendo e ouvindo.
 
-E existe um número mágico: uns **95%**. Quando você conhece 95% das palavras de um texto, uma coisa muda. Você entende o sentido geral, e as palavras que faltam passam a ser **deduzíveis** pelo contexto, sem dicionário. É exatamente nesse ponto que o [[Input Compreensível]] e a [[Leitura Extensiva]] começam a funcionar sozinhos: você passa a aprender palavras novas só lendo e ouvindo, sem estudar.
+> [!warning] Erro comum
+> Gastar flashcards com palavras raras porque são "bonitas" ou apareceram uma vez numa série. Cada cartão custa revisão por meses. Gaste esse esforço com palavras que você vai encontrar de novo amanhã.
 
-Pra saber quais são as mais frequentes, existem listas prontas, e elas servem como um **mapa**. A **Oxford 3000** tem as três mil palavras mais importantes pra quem está aprendendo, cada uma com o nível do CEFR. A **NGSL** (*New General Service List*) tem umas 2.800 palavras que cobrem cerca de 92% dos textos gerais.
+## A lista é um mapa, não uma tarefa
 
-Mas não tente decorar a lista inteira, porque você vai desistir em uma semana. Use ela pra **conferir**. Apareceu uma palavra nova no seu input? Veja se ela está na lista. Se está, vale um flashcard, porque você vai encontrar ela de novo muitas vezes. Se não está entre as três mil, só aprenda se ela apareceu no seu material e você precisou dela.
+Pra saber quais palavras são as mais frequentes, existem listas prontas:
+
+- **Oxford 3000**: as três mil palavras mais importantes pra quem aprende inglês, cada uma com o nível do CEFR (A1 a B2).
+- **NGSL** (*New General Service List*): umas 2.800 palavras escolhidas por frequência em textos gerais.
+
+Não tente decorar a lista inteira: você desiste em uma semana. Use pra **conferir**. Apareceu uma palavra nova no que você está lendo?
+
+```text
+Palavra nova: "deprecated"   → não está na Oxford 3000; é termo técnico:
+                               vale cartão só porque aparece em toda documentação
+Palavra nova: "although"     → está na lista: cartão hoje
+Palavra nova: "notwithstanding" → fora da lista e rara: entenda e siga em frente
+```
+
+O exemplo mostrou a regra: na lista, vira cartão; fora dela, só se o seu material de trabalho usa muito.
 
 ## Os verbos coringa
 
-Agora vem o motivo de a lista solta não funcionar. Os verbos mais frequentes são também os que **mais mudam de sentido** conforme a frase:
+Os verbos mais frequentes são também os que **mais mudam de sentido** conforme a frase. É por isso que traduzir cada um com uma palavra só não funciona.
 
 | Verbo | Sentidos mais comuns | Exemplos |
 |---|---|---|
-| **get** | receber, conseguir, ficar, chegar, entender | *I **got** an email.* · *It's **getting** late.* · *I **get** it.* · *I **got** home at 8.* |
-| **make** | fazer (criar, produzir) | *make a decision, make a mistake, make money, make sure* |
-| **do** | fazer (uma atividade, uma tarefa) | *do homework, do the dishes, do a favor, do your best* |
-| **take** | pegar, levar (tempo), tomar | *take a break, take a photo, It **takes** 5 minutes, take a shower* |
-| **have** | ter, comer ou beber, viver uma experiência | *have lunch, have a meeting, have fun, have a look* |
-| **go** | ir, ficar (mudança), dar certo ou errado | *go home, go wrong, How did it **go**?* |
+| **get** | receber, conseguir, ficar, chegar, entender | *I **got** your email.* · *It's **getting** late.* · *I **get** it.* · *I **got** home at 8.* |
+| **take** | pegar, levar (tempo), fazer uma pausa | *take a break* · *It **takes** five minutes to build.* |
+| **have** | ter, comer ou beber, participar | *have lunch* · *have a meeting* · *have a look* |
+| **go** | ir, dar certo ou errado | *go home* · *Something **went** wrong.* · *How did it **go**?* |
 
-O *get* é o campeão. Ele sozinho tem tantos sentidos que traduzir ele como "obter" não ajuda em quase nada. *I get it* é "entendi". *Get better* é "melhorar". *Get up* é "levantar". *Get home* é "chegar em casa". Uma lista que diz "*get* = obter" te deixa sem entender nenhuma dessas.
+O *get* é o campeão: uma lista que diz "*get* = obter" te deixa sem entender *I get it* (entendi), *get better* (melhorar) e *get home* (chegar em casa).
 
-E existe uma dupla que confunde todo mundo que fala português, porque as duas viram "fazer": o ***make*** e o ***do***. A regra geral é que o *make* é **criar** algo que não existia (*make a cake*, *make a decision*), e o *do* é **realizar** uma atividade (*do homework*, *do the dishes*). Mas muitas combinações são fixas e não seguem a lógica: por que *make a mistake* e *do a favor*? Ninguém sabe dizer. Por isso, decore a **dupla inteira**, e não a palavra sozinha (a nota [[Collocations]] fala dessas combinações).
+E tem uma dupla que confunde todo mundo que fala português, porque as duas viram "fazer":
+
+- ***make*** é **criar** algo que não existia: *make a decision*, *make a plan*, *make a mistake*.
+- ***do*** é **realizar** uma atividade ou tarefa: *do homework*, *do the dishes*, *do your best*.
+
+A regra ajuda, mas muitas combinações são simplesmente fixas: por que *make a mistake* e *do a favor*? Não tem lógica que explique. Decore a **dupla inteira**, não o verbo sozinho. As [[Collocations]] tratam dessas combinações.
+
+> [!warning] Erro comum
+> *I need to make my homework*. Tarefa é atividade, então é ***do** my homework*. E *make sure* ("garanta que"), que aparece em toda documentação, é fixo com *make*.
 
 ## Frases, não listas
 
-Juntando tudo: "*get* = obter", numa lista, não te ajuda a entender *get up*, *get it* ou *get better*. Cada palavra frequente tem vários sentidos, e o sentido só aparece **dentro da frase**. É por isso que o [[Sentence Mining]] guarda frases, e não palavras.
+Juntando tudo: cada palavra frequente tem vários sentidos, e o sentido só aparece **dentro da frase**. Isso vale ainda mais pras palavrinhas de ligação, que estão em toda linha e quase nunca têm uma tradução só.
 
-E isso vale ainda mais pras **palavras de ligação**, que aparecem em toda frase e quase nunca se traduzem sozinhas:
+- *It depends **on** the version.* (Depende **da** versão.)
+- *The file is **on** the server.* (O arquivo está **no** servidor.)
+- *The meeting is **on** Monday.* (A reunião é **na** segunda.)
 
-*the, a, to, of, and, in, that, it, for, on, with, as, at, by, from, but, or, if, so, because, about, than, then, when, which, who, what, there, this, these, some, all, more, just, also, only, very, not*
+O exemplo mostrou uma palavra com três traduções. Um cartão "*on* = em" não ensinaria nenhuma delas; três frases ensinam. É por isso que o [[Sentence Mining]] guarda frases, não palavras.
 
-Qual é a tradução de *on*? Depende completamente da frase. *It depends **on** the size* é "depende **do** tamanho". *The book is **on** the table* é "**em cima da** mesa". ***On** Monday* é "**na** segunda". Uma palavra, três traduções diferentes. Só a frase ensina.
+Cuidado também com a tentação de **pular as palavras "fáceis"**. *Just*, *still*, *already* e *even* parecem simples demais, e estão entre as mais difíceis de usar bem:
 
-E um alerta sobre uma tentação: **pular as palavras "fáceis"**. Palavras como *just*, *still*, *already* e *even* parecem simples demais pra merecer atenção, e estão entre as mais difíceis de usar bem. *I **just** finished* é "acabei de terminar". *It's **still** broken* é "ainda está quebrado". *I **already** did it* é "já fiz". Elas merecem cartões, cada uma dentro de uma frase.
+- *I **just** pushed the fix.* (Acabei de subir a correção.)
+- *The build is **still** failing.* (O build ainda está falhando.)
+- *I **already** merged it.* (Já fiz o merge.)
 
-## O essencial
+Cada uma merece o seu cartão, com a sua frase.
 
-1. Umas mil palavras formam cerca de 80% de qualquer texto. Aprenda as mais frequentes primeiro.
-2. Com 95% das palavras conhecidas, você deduz o resto pelo contexto, e o input começa a ensinar sozinho.
-3. Use a Oxford 3000 ou a NGSL como mapa, pra conferir, não pra decorar.
-4. Os verbos frequentes têm muitos sentidos (*get*!). *Make* cria, *do* realiza, e muitas duplas são fixas.
-5. Sempre dentro de frases, inclusive as palavras "fáceis" como *just*, *still* e *already*.
+## Resumo
 
-## Exercícios
+- Aprenda primeiro as palavras mais frequentes: umas mil formam a maior parte de qualquer texto comum.
+- Perto de 95% de palavras conhecidas, você deduz o resto pelo contexto e o input começa a ensinar sozinho.
+- Oxford 3000 e NGSL são mapas pra conferir, não listas pra decorar.
+- Verbos frequentes têm muitos sentidos (*get*!); *make* cria, *do* realiza, e muitas duplas são fixas.
+- Sempre em frases, inclusive *on*, *just*, *still* e *already*.
 
-> Escreva as respostas (no papel ou em "Minhas anotações") **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a explicação lá em cima e refaça o bloco amanhã.
+## Pratique
 
-#### 1. Complete com a palavra de ligação
+### Exercícios
 
-*at · on · because · than · about · if · so · with · but · for*
+Escreva as respostas **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a seção daquele assunto e refaça o bloco amanhã.
 
-1. I'm not very good ___ math.
-2. It depends ___ the version.
-3. I stayed home ___ I was sick.
-4. TypeScript is safer ___ JavaScript.
-5. What is the video ___?
-6. ___ it fails, try again.
-7. I was tired, ___ I went to bed.
-8. Can you help me ___ this?
-9. I like it, ___ it's expensive.
-10. Thanks ___ your help!
-
-> [!success]- Gabarito
-> 1. at · 2. on · 3. because · 4. than · 5. about · 6. If · 7. so · 8. with · 9. but · 10. for
-
-#### 2. make ou do?
-
-1. ___ a mistake · 2. ___ homework · 3. ___ a decision · 4. ___ me a favor · 5. ___ sure · 6. ___ money · 7. ___ your best · 8. ___ a plan · 9. ___ the dishes · 10. ___ a noise
+**1. Complete com:** *on · because · than · about · if · so · with · for*
+1. It depends ___ the version.
+2. I stayed home ___ I was sick.
+3. TypeScript is safer ___ JavaScript.
+4. What is the video ___?
+5. ___ it fails, try again.
+6. I was tired, ___ I went to bed.
+7. Can you help me ___ this?
+8. Thanks ___ your help!
 
 > [!success]- Gabarito
-> 1. make · 2. do · 3. make · 4. do · 5. make · 6. make · 7. do · 8. make · 9. do · 10. make
+> 1. on · 2. because · 3. than · 4. about · 5. If · 6. so · 7. with · 8. for
 
-#### 3. Qual sentido de *get*?
+**2. Make ou do?** ___ a mistake · ___ homework · ___ a decision · ___ me a favor · ___ sure · ___ your best · ___ a plan · ___ the dishes
 
-Traduza o *get* em cada frase.
+> [!success]- Gabarito
+> make · do · make · do · make · do · make · do
 
+**3. Traduza o *get*.**
 1. I **got** your message.
 2. It's **getting** cold.
 3. I don't **get** it.
 4. What time did you **get** home?
-5. Can you **get** me a coffee?
-6. She **got** a new job.
+5. She **got** a new job.
 
 > [!success]- Gabarito
-> 1. recebi · 2. está ficando · 3. não entendo · 4. chegou · 5. pegar/trazer · 6. conseguiu
+> 1. recebi · 2. está ficando · 3. não entendo · 4. chegou · 5. conseguiu
 
-#### 4. take, have ou go?
-
+**4. Take, have ou go?**
 1. I need to ___ a break.
-2. Let's ___ lunch together.
+2. Can I ___ a look at your code?
 3. How did the interview ___?
 4. It ___ about two hours to build.
-5. Can I ___ a look at your code?
-6. Something ___ wrong with the deploy.
+5. Something ___ wrong with the deploy.
 
 > [!success]- Gabarito
-> 1. take · 2. have · 3. go · 4. takes · 5. have (também *take a look*) · 6. went
+> 1. take · 2. have (também *take a look*) · 3. go · 4. takes · 5. went
 
-#### 5. Ache as palavras frequentes num texto real
-
-Leia o parágrafo e conte quantas palavras você **não** conhece. Depois calcule a porcentagem que conhece.
+**5. Meça a sua cobertura.** Leia o parágrafo e conte quantas palavras você **não** conhece.
 
 > *When you start a new project, it is a good idea to think about the structure first. Make a small plan, write down the main parts, and decide which tools you will use. Then build one part at a time and test it before you move on. This takes a little more time at the beginning, but it saves a lot of time later.*
 
 > [!success]- Como avaliar
-> O parágrafo tem 64 palavras, quase todas entre as 1.000 mais frequentes. Se você conhece 61 ou mais (~95%), está pronto para ler conteúdo deste nível. As menos frequentes aqui são *structure* e *saves*. Se você tropeçou em palavras como *which*, *then* ou *before*, elas são prioridade nº 1 no seu baralho.
+> O parágrafo tem 64 palavras, quase todas entre as mais frequentes. Se você desconhece 3 ou menos (uns 95%), está pronto pra ler material deste nível sem dicionário. Se tropeçou em *which*, *then* ou *before*, elas são prioridade no seu baralho.
 
-## Agora é com você
+### Desafio
 
-Descubra o seu "buraco" nas mil palavras mais frequentes. Abra uma lista de frequência (os links estão no fim da nota) e percorra as primeiras 500 palavras. Marque as que você **não** saberia usar numa frase: não basta reconhecer, tem que saber usar. Depois, pra 20 delas, ache uma frase real (no YouGlish, num vídeo, num README) e crie um cartão com a frase. Você terminou quando tiver 20 cartões, com frases reais, das palavras frequentes que você não dominava.
+**Desafio (40 min).** Descubra o seu buraco nas palavras mais frequentes. Abra a Oxford 3000 filtrada no nível A2 e percorra as primeiras 200 palavras. Marque as que você **não** saberia usar numa frase (reconhecer não basta). Pra 15 delas, ache uma frase real, de preferência de documentação ou de um vídeo técnico, e crie um cartão com a frase na frente e a palavra destacada.
 
-Depois, transforme isso num projeto de longo prazo: **o baralho das mil.** É um baralho seu no Anki, o "Inglês · Frequência", com as palavras mais frequentes que você ainda não usa, cada uma com uma frase real. Pense nele como o esqueleto do vocabulário: depois dele, todo o resto se aprende lendo. Monte cada cartão com a frase na frente, a palavra destacada, e no verso o sentido e um áudio (copiado do YouGlish, ou gerado por uma voz sintética). Adicione cinco cartões novos por dia, vindos da lista de frequência e do que você leu, e faça a revisão diária que o Anki mostra. São uns 15 minutos por dia, por dois ou três meses. Você terminou quando as mil mais frequentes estiverem no baralho, ou já forem automáticas pra você. Pra ir além, acompanhe a sua cobertura: a cada mês, refaça o exercício 5 com um texto novo e anote a porcentagem. E use o [[Sentence Mining]] pra ir trocando frases inventadas por frases que você realmente encontrou.
+> [!todo] Pronto quando
+> - você tem a lista das palavras marcadas;
+> - 15 cartões estão criados, cada um com uma frase real e a palavra destacada;
+> - nenhum cartão tem só "palavra = tradução".
 
-Daqui, siga pros [[Falsos Cognatos]], pro [[Vocabulário Técnico]] e pra [[Leitura Extensiva]].
+> [!tip]- Dica
+> Pra achar frase real rápido, busque a palavra entre aspas junto com o nome de uma ferramenta que você usa, como `"although" site:nodejs.org`. A documentação oficial tem frases curtas e do seu contexto.
 
----
+> [!success]- Solução
+> Um cartão bem feito, de exemplo:
+> - **Frente:** *This option is **still** experimental and may change.*
+> - **Verso:** *still* = ainda. "Esta opção ainda é experimental e pode mudar."
+>
+> O erro mais comum é marcar só as palavras que você nunca viu. As que você "meio que conhece", como *still*, *even* e *instead*, são justamente as que travam na hora de falar.
 
-## 🧠 Me teste
+Depois do desafio, transforme isso num hábito: 5 cartões novos por dia, tirados da lista e do que você leu, até a revisão diária mostrar que as mil mais frequentes já saem no automático.
 
-> [!question]- Por que aprender por frequência rende mais?
-> Porque as ~1.000 palavras mais comuns formam cerca de 80% de um texto comum. Elas te dão a maior cobertura pelo menor esforço.
+## Me teste
 
-> [!question]- Qual a diferença entre *make* e *do*?
-> *Make* = criar/produzir algo (*make a plan*). *Do* = realizar uma atividade (*do homework*). Muitas combinações são fixas e se decoram em dupla.
+> [!question]- Por que aprender pela frequência rende mais do que por listas temáticas?
+> Porque umas mil palavras formam a maior parte de qualquer texto comum. Elas dão a maior cobertura pelo menor esforço; uma lista temática gasta esforço com palavras que você quase não vai reencontrar.
 
-> [!question]- Cite 4 sentidos de *get*.
-> Receber (*got a message*), ficar (*getting late*), entender (*I get it*), chegar (*get home*). Também: conseguir, pegar.
+> [!question]- O que muda quando você conhece uns 95% das palavras de um texto?
+> Você entende o sentido geral e passa a deduzir as palavras que faltam pelo contexto, aprendendo vocabulário novo só lendo e ouvindo.
 
-> [!question]- Por que não estudar palavras em lista solta?
-> Palavras frequentes têm vários sentidos e dependem do contexto. Sem frase, você não sabe usar e esquece rápido.
+> [!question]- Como usar a Oxford 3000 sem tentar decorá-la?
+> Como mapa: quando aparece uma palavra nova no seu material, confira se ela está na lista. Se está, vale um cartão; se não está e é rara, entenda e siga em frente.
 
-> [!question]- O que acontece quando você conhece 95% das palavras de um texto?
-> Você entende o sentido geral e deduz o resto pelo contexto, e passa a aprender palavras novas só lendo.
+> [!question]- Cite quatro sentidos de *get*, cada um com uma frase.
+> Receber (*I got your email*), ficar (*It's getting late*), entender (*I get it*), chegar (*I got home at 8*). Também conseguir (*She got a new job*).
 
 > [!question]+ Qual frase está certa?
 > - a) *I need to make my homework.*
-> - b) *I need to do my homework.*
-> - c) *I need to do a cake.*
-> - d) *I need to do a decision.*
+> - b) *I need to do a decision.*
+> - c) *I need to do my homework.*
+> - d) *I need to do a plan.*
 >
 > > [!check]- Resposta
-> > **b)** *Do* = tarefas e atividades (*homework*, *the dishes*, *a test*). *Make* = criar ou produzir algo (*a cake*, *a decision*, *a mistake*).
+> > **c)** *Do* é pra tarefas e atividades. A a) é a confusão mais comum, porque as duas viram "fazer" em português; decisões e planos são criados, então *make a decision*, *make a plan*.
 
----
+> [!question]+ Qual o melhor cartão pra aprender *on*?
+> - a) *on* = em
+> - b) *on* = em cima de, sobre
+> - c) *It depends **on** the version.* (Depende da versão.)
+> - d) Uma lista com todas as traduções possíveis de *on*
+>
+> > [!check]- Resposta
+> > **c)** Palavras frequentes têm vários sentidos, e só a frase mostra qual. A a) parece eficiente, mas não te ajuda a entender *depends on* nem *on Monday*.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Verbo | Combinações pra decorar |
 |---|---|
-| make | a mistake · a decision · sure · money · a plan |
+| make | a mistake · a decision · sure · a plan |
 | do | homework · a favor · your best · the dishes |
-| take | a break · a photo · time (*it takes*) |
-| have | lunch · a meeting · a look · fun |
-| get | a message · home · it · better · late |
+| take | a break · time (*it takes*) |
+| have | lunch · a meeting · a look |
+| get | a message · home · it · better |
 | go | home · wrong · well (*How did it go?*) |
 
-**Pra usar:** a [Oxford 3000](https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000) tem as palavras essenciais, cada uma com o nível CEFR. A [NGSL](https://www.newgeneralservicelist.com/) é uma lista de frequência gratuita, com versões prontas pra importar no Anki. E o [YouGlish](https://youglish.com/) dá uma frase real e o áudio pra cada cartão.
+- [Oxford 3000 e 5000](https://www.oxfordlearnersdictionaries.com/wordlists/oxford3000-5000): a lista oficial, filtrável por nível CEFR, com a definição e o áudio de cada palavra.
 
-## Minhas anotações
+## Conexões
 
-**Meu buraco nas 500 primeiras:**
-- 
-
-**Minha cobertura no exercício 5 (data e %):**
--
+**Antes:** [[Como Aprender Inglês]] · **Depois:** [[Falsos Cognatos]] · **Relacionados:** [[Sentence Mining]], [[Leitura Extensiva]], [[Input Compreensível]]

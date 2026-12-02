@@ -6,7 +6,7 @@
 
 import { type App, TFile, normalizePath } from "obsidian";
 import { parseISO } from "../domain/dates.ts";
-import { parsePerguntas, parseTempo, parseTempoRever, parseTrilha } from "../domain/parse.ts";
+import { lerImportancia, parsePerguntas, parseTrilha, tempoDaNota } from "../domain/parse.ts";
 import { normalizarCaixa } from "../domain/review.ts";
 import { NIVEIS, type DiaDiario, type Nivel, type NotaEstudo, type Pergunta, type Snapshot, type Trilha } from "../domain/types.ts";
 import type { Settings } from "../settings.ts";
@@ -68,6 +68,7 @@ export class Indexer {
         area: areaPorCaminho.get(f.path) ?? null,
         tempo: lido.tempo,
         tempoRever: lido.tempoRever,
+        importancia: lerImportancia(fm),
       });
     }
 
@@ -86,11 +87,12 @@ export class Indexer {
     const c = this.cacheCorpo.get(f.path);
     if (c && c.mtime === f.stat.mtime) return c;
     const texto = await this.app.vault.cachedRead(f);
+    const { tempo, revisao } = tempoDaNota(this.fm(f), texto);
     const lido = {
       mtime: f.stat.mtime,
       perguntas: parsePerguntas(texto).map((p) => ({ ...p, caminho: f.path, nota: rotulo(f) })),
-      tempo: parseTempo(texto),
-      tempoRever: parseTempoRever(texto),
+      tempo,
+      tempoRever: revisao,
     };
     this.cacheCorpo.set(f.path, lido);
     return lido;

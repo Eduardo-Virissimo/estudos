@@ -1,26 +1,38 @@
 ---
-nivel: escrito
-foco: importante
+tipo: nota
+importancia: media
+tempo: 1h05
+revisao: 15 min
+pre-requisitos:
+  - "[[Arrays]]"
+  - "[[Pilhas]]"
+proximo: "[[Deque]]"
+relacionados:
+  - "[[BFS (Busca em Largura)]]"
+  - "[[Heap (Estrutura de Dados)]]"
+  - "[[Listas Ligadas]]"
+  - "[[Complexidade Amortizada]]"
 projeto:
   - "[[Estruturas de Dados do Zero]]"
+tags:
+  - programacao/estruturas-de-dados
+nivel: escrito
 revisado:
 ---
 
 # Filas
 
-**Quanto focar: 📌 importante.** Aparecem em BFS e em processamento de tarefas. Entenda e implemente uma vez.
+> [!abstract] Por que isso importa
+> Numa promoção, a loja recebe mil pedidos por minuto, mas só consegue emitir nota fiscal de dez por segundo. O que segura o sistema de pé é uma fila. Ela também é o motor da busca em largura, que cai em entrevista. E no JavaScript existe uma armadilha: o jeito óbvio de fazer fila com array fica lento justamente quando o volume cresce.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 5 min no Me teste e 45 min no desafio.
+**Ao final, você consegue:**
+- explicar por que `push` com `shift` vira O(n²) numa fila grande e medir isso;
+- escrever uma `Fila<T>` com enfileirar e desenfileirar em O(1);
+- reconhecer quando um problema pede fila (ordem de chegada, BFS, produtor e consumidor).
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Primeiro a chegar, primeiro a sair
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Estruturas de Dados do Zero]], projeto do Estágio 2.
-
-Fila de padaria. Quem chegou primeiro é atendido primeiro, quem chega agora vai pro fim, e ninguém fura. É tão natural que parece não ter nada pra aprender. Só que ela está em todo sistema de verdade: os pedidos de uma loja virtual esperando processamento, os arquivos esperando a impressora, as mensagens que um servidor recebe mais rápido do que consegue tratar, os e-mails que um sistema manda um de cada vez pra não ser bloqueado.
-
-A regra é **FIFO** (*first in, first out*, o primeiro a entrar é o primeiro a sair), o espelho da [[Pilhas|pilha]]. E a nota tem uma lição só, que vale ouro no JavaScript: **o jeito óbvio de fazer fila com array é lento**, e você vai ver por quê e como consertar. Ajuda ter passado por [[Arrays]].
-
-## O jeito óbvio, e o problema escondido
+Fila de padaria: quem chegou primeiro é atendido primeiro, quem chega agora vai pro fim, e ninguém fura. A regra se chama **FIFO** (*first in, first out*), o espelho da [[Pilhas|pilha]], que é LIFO (o último a entrar sai primeiro).
 
 Com um array, a fila parece pronta: `push` põe no fim, `shift` tira do começo.
 
@@ -33,15 +45,18 @@ pedidos.push("pedido 3");
 pedidos.shift(); // "pedido 1": o primeiro que chegou
 ```
 
-Funciona, e com algumas dezenas de itens está ótimo. O problema é o que a nota de [[Arrays]] mostrou: tirar do **começo** obriga a puxar todo mundo uma casa pra trás. Cada `shift` é O(n). Uma fila de 100 mil pedidos processada inteira com `shift` faz cerca de 5 bilhões de movimentos. Na prática os motores de JavaScript têm truques que às vezes disfarçam isso, mas você não pode contar com eles, e o dia em que o processamento trava em produção é o dia em que você descobre.
+Funciona, e com algumas dezenas de itens está ótimo. O problema é o que a nota de [[Arrays]] mostrou: tirar do **começo** obriga a puxar todo mundo uma casa pra trás. Cada `shift` é O(n), e esvaziar uma fila de n itens custa O(n²).
 
-## A fila com um ponteiro de início
+> [!warning] Erro comum
+> Achar que "com poucos itens funcionou, então está bom". Medindo no Node 24: esvaziar 100 mil itens com `shift` levou cerca de 0,4 segundo; com 300 mil (três vezes mais), cerca de 10 segundos, umas 25 vezes mais. É o O(n²) aparecendo. O dia em que o volume cresce em produção é o dia em que o processamento trava.
 
-A ideia pra consertar é simples: **não tire nada do array**. Guarde um índice que diz onde a fila começa, e ande com ele.
+## A fila com um índice de início
+
+O conserto é simples: **não tire nada do array**. Guarde um índice que diz onde a fila começa e ande com ele.
 
 ```ts
-class Fila<T> {
-  private itens: T[] = [];
+export class Fila<T> {
+  private itens: (T | undefined)[] = [];
   private inicio = 0;
 
   enfileirar(item: T): void {
@@ -51,9 +66,9 @@ class Fila<T> {
   desenfileirar(): T | undefined {
     if (this.vazia()) return undefined;
     const item = this.itens[this.inicio];
-    this.itens[this.inicio] = undefined as T; // solta a referência pro coletor de lixo
+    this.itens[this.inicio] = undefined; // solta a referência pro coletor de lixo
     this.inicio++;
-    // de vez em quando, joga fora a parte já consumida
+    // quando mais da metade do array já foi consumida, joga essa parte fora
     if (this.inicio > 1000 && this.inicio * 2 > this.itens.length) {
       this.itens = this.itens.slice(this.inicio);
       this.inicio = 0;
@@ -65,101 +80,120 @@ class Fila<T> {
     return this.vazia() ? undefined : this.itens[this.inicio];
   }
 
-  get tamanho(): number { return this.itens.length - this.inicio; }
-  vazia(): boolean { return this.tamanho === 0; }
+  get tamanho(): number {
+    return this.itens.length - this.inicio;
+  }
+
+  vazia(): boolean {
+    return this.tamanho === 0;
+  }
 }
 ```
 
-Desenfileirar agora é só ler uma posição e somar 1: O(1). O `if` do meio é o detalhe que separa a versão de exercício da versão de verdade. Sem ele, a parte já atendida do array fica lá pra sempre, ocupando memória. Com ele, quando mais da metade é lixo, você copia só o que importa. A cópia é O(n), mas acontece raramente, e o custo médio continua O(1). É o mesmo raciocínio do array que dobra de tamanho, a [[Complexidade Amortizada]].
+Desenfileirar agora é ler uma posição e somar 1: O(1). O `if` do meio separa a versão de exercício da versão de verdade. Sem ele, a parte já atendida fica no array pra sempre, ocupando memória. Com ele, a cópia (O(n)) só acontece quando metade é lixo, então é rara e o custo médio continua O(1). É o mesmo raciocínio do array que dobra de tamanho, a [[Complexidade Amortizada]].
 
-O outro jeito clássico é usar uma [[Listas Ligadas|lista ligada]] com cabeça e cauda: enfileira na cauda, desenfileira na cabeça, tudo O(1) sem truque nenhum. É mais elegante e um pouco mais lento na prática, porque cada item vira um objeto.
+O outro jeito clássico é uma [[Listas Ligadas|lista ligada]] com cabeça e cauda: enfileira na cauda, desenfileira na cabeça, tudo O(1) sem truque. É mais elegante, mas cada item vira um objeto, o que costuma ser um pouco mais lento.
 
 ## A fila que deixa o sistema respirar
 
-Por que filas aparecem tanto em sistemas? Porque elas **desacoplam** quem produz trabalho de quem faz o trabalho. A loja recebe mil pedidos num minuto de promoção, mas só consegue emitir nota fiscal de dez por segundo. Sem fila, os pedidos se perdem ou o sistema cai. Com fila, eles esperam a vez.
+Filas aparecem tanto em sistemas porque **desacoplam** quem produz trabalho de quem faz o trabalho. Voltando à promoção: sem fila, os pedidos se perdem ou o sistema cai. Com fila, eles esperam a vez.
 
 ```ts
 const fila = new Fila<Pedido>();
 
 // quem produz: chega a qualquer hora, em qualquer quantidade
-function receberPedido(p: Pedido) { fila.enfileirar(p); }
+function receberPedido(p: Pedido) {
+  fila.enfileirar(p);
+}
 
-// quem consome: no seu ritmo, um de cada vez
+// quem consome: no próprio ritmo, um de cada vez
 async function trabalhador() {
   while (true) {
     const p = fila.desenfileirar();
     if (p) await emitirNota(p);
-    else await esperar(100); // fila vazia: descansa um pouco
+    else await new Promise((r) => setTimeout(r, 100)); // fila vazia: espera 100 ms
   }
 }
 ```
 
-No mundo real essa fila não fica na memória do programa (se ele reiniciar, perde tudo), mas num serviço feito pra isso, como o Redis ou o RabbitMQ, que você encontra no Estágio 5. A ideia, porém, é exatamente esta.
+No mundo real essa fila não fica na memória do programa (se ele reiniciar, perde tudo), e sim num serviço feito pra isso, como Redis ou RabbitMQ. A ideia, porém, é exatamente esta.
 
-E a fila tem uma propriedade importante pra algoritmos: ela processa as coisas **na ordem em que foram descobertas**. É isso que faz a [[BFS (Busca em Largura)]] explorar um grafo nível por nível e achar o caminho mais curto. A BFS é, no fundo, uma fila e um laço.
+A fila também tem uma propriedade importante pra algoritmos: ela processa as coisas **na ordem em que foram descobertas**. É isso que faz a [[BFS (Busca em Largura)]] explorar um grafo nível por nível e achar o caminho com menos passos. A BFS é, no fundo, uma fila e um laço.
 
 ## Variações que você vai encontrar
 
-Duas variações têm nota própria. A **fila de duas pontas**, que deixa entrar e sair pelos dois lados, é o [[Deque]]. E a **fila de prioridade**, em que quem sai primeiro não é quem chegou antes, mas quem tem mais urgência (o pronto-socorro), é feita com um [[Heap (Estrutura de Dados)|heap]].
+A **fila de duas pontas**, que deixa entrar e sair pelos dois lados, é o [[Deque]]. A **fila de prioridade**, em que sai primeiro quem é mais urgente e não quem chegou antes (o pronto-socorro), é feita com um [[Heap (Estrutura de Dados)|heap]].
 
-Uma terceira aparece em entrevista: a **fila com duas pilhas**. Você empilha tudo numa pilha de entrada; quando precisa tirar e a pilha de saída está vazia, despeja a entrada inteira na saída, e a ordem se inverte, virando FIFO. Cada item é movido uma vez só, então o custo médio é O(1). Vale tentar escrever, é um ótimo exercício de pensar em custo.
+E uma terceira cai em entrevista: a **fila com duas pilhas**. Você empilha tudo numa pilha de entrada. Quando precisa tirar e a pilha de saída está vazia, despeja a entrada inteira na saída: a ordem se inverte e vira FIFO. Cada item é movido uma vez só, então o custo médio é O(1).
 
-## O essencial
+## Resumo
 
-1. Fila é FIFO: o primeiro a entrar é o primeiro a sair.
-2. `array.shift()` é O(n); uma fila grande processada com `shift` fica O(n²).
-3. Fila eficiente: array com um índice de início (limpando de vez em quando) ou lista ligada com cabeça e cauda.
-4. Filas desacoplam quem produz de quem consome e deixam o sistema aguentar picos.
-5. BFS é uma fila; prioridade é um heap; duas pontas é um deque.
+- Fila é FIFO, e `array.shift()` é O(n): esvaziar uma fila grande com `shift` fica O(n²).
+- Fila eficiente: array com índice de início (limpando de vez em quando) ou lista ligada com cabeça e cauda.
+- Filas desacoplam quem produz de quem consome e deixam o sistema aguentar picos.
+- BFS usa fila; prioridade usa heap; duas pontas é deque.
 
-## Agora é com você
+## Pratique
 
-Escreva a `Fila<T>` em 📦 `estruturas-do-zero/src/fila.ts` ([[Estruturas de Dados do Zero]]), sem usar `shift`, com testes que cobrem a fila vazia e enfileirar depois de esvaziar. Depois escreva o `benchmark.ts` do projeto: enfileire 100 mil números e desenfileire todos, uma vez com a sua `Fila` e outra com `push`/`shift` num array puro, medindo com `performance.now()`. Rode com 100 mil e depois com 300 mil e veja qual dos dois tempos triplica e qual faz pior que isso. Anote os números no README. Se sobrar fôlego, faça a versão com duas pilhas e meça também.
+**Desafio (35 min).** No [[Estruturas de Dados do Zero]], coloque a `Fila<T>` desta nota em `src/fila.ts` e crie `benchmark.ts` na raiz: enfileire n números e desenfileire todos, uma vez com a sua `Fila` e outra com `push`/`shift` num array puro, medindo cada um com `performance.now()`. Rode com n = 100 mil e n = 300 mil (`npx tsx benchmark.ts`) e anote os quatro tempos no README.
 
-Daqui, siga pra [[Deque]] e, quando chegar nos algoritmos, pra [[BFS (Busca em Largura)]].
+> [!todo] Pronto quando
+> - o benchmark imprime uma tabela com n, o tempo da `Fila` e o tempo do `shift`;
+> - de 100 mil pra 300 mil, o tempo da `Fila` cresce perto de 3 vezes e o do `shift` cresce bem mais que isso;
+> - um teste em `testes/fila.test.ts` cobre desenfileirar de uma fila vazia e enfileirar de novo depois de esvaziar.
 
----
+> [!tip]- Dica
+> Escreva uma função `medir(nome, fn)` que guarda `performance.now()` antes e depois de chamar `fn` e devolve os milissegundos. Assim cada cenário vira uma linha.
 
-## 🧠 Me teste
+> [!success]- Solução
+> ```ts
+> // benchmark.ts — rode com: npx tsx benchmark.ts
+> import { Fila } from "./src/fila.js";
+>
+> function medir(fn: () => void): number {
+>   const inicio = performance.now();
+>   fn();
+>   return Math.round(performance.now() - inicio);
+> }
+>
+> const linhas = [];
+> for (const n of [100_000, 300_000]) {
+>   const comFila = medir(() => {
+>     const f = new Fila<number>();
+>     for (let i = 0; i < n; i++) f.enfileirar(i);
+>     while (!f.vazia()) f.desenfileirar();
+>   });
+>   const comShift = medir(() => {
+>     const a: number[] = [];
+>     for (let i = 0; i < n; i++) a.push(i);
+>     while (a.length) a.shift(); // cada shift move todo o resto
+>   });
+>   linhas.push({ n, "Fila (ms)": comFila, "shift (ms)": comShift });
+> }
+> console.table(linhas);
+> ```
+> A `Fila` faz um trabalho constante por item, então triplicar n triplica o tempo (ou menos, de tão rápido). O `shift` move todos os restantes a cada chamada: triplicar n multiplica o trabalho por cerca de 9, e na prática pode ser até pior. O erro mais comum é medir com poucos itens (mil, dez mil): aí os dois parecem iguais e o benchmark não prova nada.
+
+## Me teste
 
 > [!question]- Qual a diferença entre fila e pilha?
-> A fila é FIFO (o primeiro a entrar sai primeiro, como numa padaria); a pilha é LIFO (o último a entrar sai primeiro, como pratos empilhados).
-
-> [!question]- Por que uma fila feita com `push` e `shift` fica lenta com muitos itens?
-> Porque `shift` remove do começo do array e desloca todos os outros: O(n) por operação, O(n²) pra esvaziar uma fila de n itens.
+> A fila é FIFO: o primeiro a entrar sai primeiro, como na padaria. A pilha é LIFO: o último a entrar sai primeiro, como pratos empilhados.
 
 > [!question]- Como funciona a fila com índice de início, e por que ela precisa de limpeza?
-> Ela nunca remove do array, só avança um índice `inicio`. Sem limpeza, a parte já consumida fica ocupando memória pra sempre; de tempos em tempos copia-se só o trecho ativo.
+> Ela nunca remove do array, só avança o índice `inicio`. Sem limpeza, a parte já consumida ocuparia memória pra sempre; por isso, quando mais da metade é lixo, copia-se só o trecho ativo.
 
-> [!question]- Por que sistemas usam filas entre quem recebe e quem processa o trabalho?
-> Pra desacoplar os ritmos: picos de entrada esperam na fila em vez de derrubar o sistema ou se perder, e o consumidor processa no próprio ritmo.
+> [!question]- Por que sistemas põem uma fila entre quem recebe e quem processa o trabalho?
+> Pra desacoplar os ritmos: um pico de entrada espera na fila em vez de derrubar o sistema ou se perder, e o consumidor processa no próprio ritmo.
 
 > [!question]+ Qual estrutura faz a BFS explorar um grafo nível por nível?
-> - a) Uma pilha
-> - b) Um heap
-> - c) Uma fila
+> - a) Uma fila
+> - b) Uma pilha
+> - c) Um heap
 > - d) Um Set
 >
 > > [!check]- Resposta
-> > **c)** A fila processa os nós na ordem em que foram descobertos: primeiro todos os vizinhos do início, depois os vizinhos deles. Com uma pilha, você teria DFS. O Set entra na BFS também, mas pra marcar visitados, não pra definir a ordem.
+> > **a)** A fila processa os nós na ordem em que foram descobertos: primeiro todos os vizinhos do início, depois os vizinhos deles. Com uma pilha, você teria uma DFS. O Set até aparece na BFS, mas pra marcar visitados, não pra definir a ordem.
 
----
+## Conexões
 
-## Pra consultar depois
-
-| Jeito | Enfileirar | Desenfileirar |
-|---|---|---|
-| Array com `push`/`shift` | O(1) | **O(n)** |
-| Array com índice de início | O(1) | O(1) amortizado |
-| Lista ligada com cauda | O(1) | O(1) |
-| Duas pilhas | O(1) | O(1) amortizado |
-
-**Pra ler e ver:** o capítulo de filas do [Hello Algo](https://www.hello-algo.com/en/chapter_stack_and_queue/queue/) mostra as implementações com array circular e com lista ligada, em TypeScript. O [Implement Queue using Stacks](https://leetcode.com/problems/implement-queue-using-stacks/) do LeetCode é o exercício das duas pilhas.
-
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Arrays]], [[Pilhas]] · **Depois:** [[Deque]] · **Relacionados:** [[BFS (Busca em Largura)]], [[Heap (Estrutura de Dados)]], [[Listas Ligadas]], [[Complexidade Amortizada]] · **Projeto:** [[Estruturas de Dados do Zero]]

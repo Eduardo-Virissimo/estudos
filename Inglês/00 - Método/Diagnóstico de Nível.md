@@ -1,125 +1,134 @@
 ---
+tipo: metodo
+importancia: media
+tempo: 1h10
+revisao: 10 min
+pre-requisitos:
+  - "[[Como Aprender Inglês]]"
+proximo: "[[Rotina de Estudo de Inglês]]"
+relacionados:
+  - "[[Input Compreensível]]"
+  - "[[Leitura Extensiva]]"
+tags:
+  - ingles/metodo
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Diagnóstico de Nível
 
-**Quanto focar: 📌 importante.** Você faz uma vez no começo e repete de tempos em tempos. Importante pra escolher material, mas não é algo pra estudar a fundo.
+> [!abstract] Por que isso importa
+> A vaga no LinkedIn pede "inglês intermediário/avançado (B2)", e você não sabe se é ou não. "Fiz três anos de curso" não responde, e "intermediário" significa uma coisa pra cada pessoa. Saber o seu nível de verdade, habilidade por habilidade, serve pra responder isso com segurança e, principalmente, pra **escolher o material certo**: nem fácil que não ensina, nem difícil que desanima.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 10 min de leitura, 5 min no Me teste e 1h no desafio.
+**Ao final, você consegue:**
+- dizer o seu nível CEFR em leitura, escuta, fala e escrita, e qual das quatro é a mais fraca;
+- decidir em dois minutos se um livro, vídeo ou podcast está no seu nível;
+- definir um alvo de nível realista pro tipo de vaga que você quer.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Os níveis descrevem o que você faz
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-"Qual o seu nível de inglês?" A maioria das pessoas responde com o tempo de curso ("fiz três anos") ou com uma palavra vaga ("intermediário"). Nenhuma das duas respostas ajuda muito. Três anos de curso podem ter deixado alguém lendo bem e sem conseguir falar uma frase. E "intermediário" quer dizer coisas diferentes pra cada pessoa.
-
-Saber o seu nível de verdade não é sobre ter um número pra colocar no currículo. É sobre uma coisa bem mais prática: **escolher o material certo**. Aquele em que você entende quase tudo, e ainda aprende alguma coisa nova. Se o material for fácil demais, você não aprende. Se for difícil demais, você não entende, e também não aprende (é o primeiro dos erros da nota [[Como Aprender Inglês]]).
-
-Pra isso existe o **CEFR**, o Quadro Europeu Comum de Referência, que divide o inglês em seis níveis: **A1 e A2** (básico), **B1 e B2** (independente), **C1 e C2** (proficiente). E duas ideias desta nota mudam o jeito de se avaliar: cada nível é uma lista do que você **consegue fazer**, não das regras que você sabe; e o seu nível costuma ser **diferente em cada habilidade**.
-
-## Os seis níveis
+O **CEFR** (Quadro Europeu Comum de Referência) é a régua que vagas, cursos e testes usam no mundo inteiro. Ele divide o inglês em seis níveis, em três pares: **A1 e A2** (básico), **B1 e B2** (independente), **C1 e C2** (proficiente).
 
 | Nível | Você consegue... |
 |---|---|
 | **A1** | se apresentar e entender frases bem simples, faladas devagar |
 | **A2** | falar da rotina, fazer compras, contar o que fez ontem |
-| **B1** | se virar numa viagem, contar uma história, dar uma opinião simples sobre temas conhecidos |
-| **B2** | conversar com nativos sem esforço dos dois lados, entender séries e argumentar |
-| **C1** | usar a língua com flexibilidade no trabalho, entender o que está implícito e o humor |
+| **B1** | se virar numa viagem, contar uma história, dar opinião simples sobre temas conhecidos |
+| **B2** | conversar com nativos sem esforço dos dois lados, entender séries, argumentar |
+| **C1** | usar a língua com flexibilidade no trabalho, pegar o implícito e o humor |
 | **C2** | entender praticamente tudo e se expressar com precisão fina |
 
-Repare que nenhuma linha da tabela fala de gramática. Não tem "sabe o *present perfect*" nem "conhece os phrasal verbs". Cada nível é descrito pelo que você **faz** com a língua. É exatamente por isso que "fiz três anos de curso" não diz o seu nível: o que diz é o que você consegue fazer hoje, sem ajuda.
+Repare que nenhuma linha fala de gramática. O nível é o que você **faz** com a língua, não o que estudou. Veja a mesma pergunta de entrevista, *What did you work on last week?*, respondida em três níveis:
 
-Pra quem programa, duas referências práticas ajudam a ter um alvo. Pra **ler documentação técnica**, A2 ou B1 já resolvem, porque o vocabulário técnico é muito repetitivo (a mesma meia dúzia de palavras aparece em toda documentação). E pra **trabalhar como dev numa empresa internacional**, o alvo comum é o **B2**, porque aí entram as reuniões, as conversas no café virtual, as discussões de código.
+- **A2:** *I worked on a website. I fixed some bugs. It was good.* (Trabalhei num site. Corrigi uns bugs. Foi bom.)
+- **B1:** *I spent most of the week fixing bugs on the login page, because users couldn't reset their passwords.* (Passei a maior parte da semana corrigindo bugs na página de login, porque os usuários não conseguiam redefinir a senha.)
+- **B2:** *Most of my week went into tracking down a bug in the password reset flow. It turned out the token was expiring before the e-mail even arrived.* (Quase toda a semana foi pra caçar um bug no fluxo de redefinir senha. No fim, o token expirava antes de o e-mail chegar.)
 
-## Um nível pra cada habilidade
+As três estão certas. O que muda é quanto da situação real cada uma consegue contar. Pra quem programa, dois alvos ajudam: pra **ler documentação**, B1 já resolve bem, porque o vocabulário técnico se repete muito. Pra **trabalhar num time internacional**, o alvo comum é **B2**: é o nível das reuniões, das dailies e das discussões de código.
 
-Aqui está a ideia que mais muda o jeito de estudar: é completamente normal **ler** em B2 e **falar** em A2. As quatro habilidades (leitura, escuta, fala e escrita) andam em velocidades diferentes. E isso é especialmente comum em quem aprendeu inglês lendo coisas de tecnologia: lê documentação sem dificuldade, e trava pra dizer "bom dia" numa chamada.
+## Cada habilidade tem o seu nível
 
-Por isso, avalie cada habilidade separadamente, e coloque mais energia onde estiver mais baixo. Uma pessoa que lê bem e não fala nada não precisa de mais leitura, por mais confortável que ela seja. Precisa de [[Shadowing]] e de [[Output com Correção]].
+É completamente normal **ler** em B2 e **falar** em A2. As quatro habilidades (leitura, escuta, fala e escrita) andam em velocidades diferentes. Isso é ainda mais comum em quem aprendeu inglês lendo coisa de tecnologia: lê documentação sem esforço e trava no *good morning* da daily.
 
-E um cuidado ao se avaliar: é muito fácil **se superestimar na escuta**. Entender uma série com legenda não é o mesmo que entender sem. Com a legenda, você está lendo, não ouvindo. Pra avaliar a escuta de verdade, teste sem legenda nenhuma.
+Por isso, avalie cada uma separada e ponha mais energia na mais fraca. Quem lê bem e não fala não precisa de mais leitura, por mais confortável que ela seja. Precisa de [[Shadowing]] e [[Output com Correção]].
 
-## O teste dos dois minutos
+> [!warning] Erro comum
+> Se superestimar na escuta. Entender uma série **com legenda** não prova que você entende inglês falado: com a legenda, você está lendo. Teste a escuta sempre sem legenda nenhuma.
 
-Você não precisa de um teste oficial pra escolher material. Pra qualquer livro, vídeo ou podcast, existe um teste rápido.
+## O teste dos dois minutos pra escolher material
 
-Pra **leitura**: leia uma página e conte as palavras que você não conhece. **Até duas ou três por página** é o nível ótimo pra ler por prazer ([[Leitura Extensiva]]). **Mais de dez** é difícil demais: você vai passar a leitura inteira no dicionário, e vai desistir no terceiro capítulo.
+Você não precisa de prova oficial pra escolher material. Pra qualquer livro, vídeo ou podcast, existe um teste rápido.
 
-Pra **escuta**: ouça um minuto. Entendeu a ideia geral e a maioria das frases? Está bom. Só pegou palavras soltas, aqui e ali? Desça um nível.
+Pra **leitura**: leia uma página e conte as palavras que você não conhece. **Até duas ou três** é o ponto certo pra ler por prazer ([[Leitura Extensiva]]). **Mais de dez** é difícil demais: você vai passar a leitura no dicionário e largar no terceiro capítulo.
 
-O alvo é sempre o mesmo: um material em que você entende **quase tudo**, com um pouco de novidade. A nota [[Input Compreensível]] explica por que esse ponto é tão importante.
+Pra **escuta**: ouça um minuto, sem legenda. Entendeu a ideia geral e a maioria das frases? Está bom. Só pegou palavras soltas? Desça um nível.
 
-E refaça a autoavaliação a cada três meses. Ver o próprio progresso ("em agosto eu não entendia esse podcast, e agora entendo") é uma das coisas que mais mantém a motivação. E o material que ficou fácil é o sinal claro de que chegou a hora de subir de nível.
+O alvo é sempre o mesmo: material em que você entende **quase tudo**, com um pouco de novidade. A nota [[Input Compreensível]] explica por que esse ponto é tão importante.
 
-## O essencial
+Refaça a autoavaliação **a cada três meses**. Ver o progresso ("em agosto eu não entendia este podcast, agora entendo") é uma das coisas que mais mantêm a motivação. E material que ficou fácil é o sinal de que chegou a hora de subir.
 
-1. CEFR: A1 e A2 (básico), B1 e B2 (independente), C1 e C2 (proficiente).
-2. O nível é o que você consegue fazer, não o que você estudou.
-3. Cada habilidade tem o seu nível. Coloque energia na mais fraca.
-4. Teste rápido: até 2-3 palavras novas por página; na escuta, entender a ideia geral sem legenda.
-5. Refaça a cada três meses.
+## Resumo
 
-## Agora é com você
+- O nível é o que você consegue fazer com a língua, não quanto tempo estudou.
+- CEFR: A1 e A2 (básico), B1 e B2 (independente), C1 e C2 (proficiente). Time internacional costuma pedir B2.
+- Cada habilidade tem o seu nível. Ponha energia na mais fraca.
+- Teste rápido: até 2 ou 3 palavras novas por página; na escuta, a ideia geral sem legenda.
+- Refaça a cada três meses.
 
-Descubra o seu nível em 40 minutos. Faça o teste gratuito do [EF SET](https://www.efset.org/), que avalia leitura e escuta e dá o resultado no CEFR. Depois, grave dois minutos falando sobre o seu dia, sem roteiro, e ouça: em qual linha da tabela você se encaixa? Escreva um parágrafo sobre o que você estuda, e compare do mesmo jeito. E anote os quatro níveis aqui embaixo, em "Minhas anotações", com a data. Você terminou quando tiver um nível pra cada habilidade, e souber qual é a mais fraca.
+## Como aplicar esta semana
 
-Daqui, siga pra [[Rotina de Estudo de Inglês]] e pro [[Input Compreensível]].
+**Desafio (40 min, mais o tempo do teste online).** Descubra o seu nível nas quatro habilidades. Faça o teste gratuito do [EF SET](https://www.efset.org/), que avalia leitura e escuta e dá o resultado na escala CEFR. Depois, grave dois minutos respondendo, sem roteiro, *What did you work on last week?* (ou *What did you study last week?*). Ouça e compare com os três exemplos da nota. Escreva um parágrafo sobre um projeto seu e compare do mesmo jeito, usando a tabela dos níveis. Anote os quatro níveis com a data, num lugar que você vá achar daqui a três meses.
 
----
+> [!todo] Pronto quando
+> - você tem um nível anotado pra cada uma das quatro habilidades, com a data;
+> - você sabe qual é a mais fraca;
+> - você escolheu uma técnica pra ela (a tabela de problemas da nota [[Como Aprender Inglês]] ajuda).
 
-## 🧠 Me teste
+> [!tip]- Dica
+> Pra fala e escrita, que o teste não mede, compare pelo que a sua resposta **conseguiu contar**: só fatos soltos e frases curtas é A2; uma história com causa e consequência é B1; detalhes, nuance e o "no fim das contas" é B2.
 
-> [!question]- Quais são os 6 níveis do CEFR e como se agrupam?
+> [!success]- Solução
+> Um exemplo de diagnóstico, de alguém que aprendeu inglês lendo tutoriais:
+> - Leitura: B2 (EF SET) · Escuta: B1 (EF SET) · Fala: A2 · Escrita: B1. Data: 30/11.
+> - Mais fraca: fala. A gravação teve frases curtas e muitas pausas, parecida com o exemplo A2.
+> - Plano: [[Shadowing]] três vezes por semana e um áudio corrigido por semana, com [[Output com Correção]].
+>
+> O erro mais comum aqui é usar o resultado do teste online como nível "geral". Ele mede leitura e escuta; fala e escrita você precisa avaliar à parte.
+
+## Me teste
+
+> [!question]- Quais são os seis níveis do CEFR e como se agrupam?
 > A1 e A2 (básico), B1 e B2 (independente), C1 e C2 (proficiente).
 
-> [!question]- Como saber em 2 minutos se um livro está no nível certo?
-> Ler uma página e contar as palavras desconhecidas: até 2–3 por página é ideal pra leitura por prazer; mais de 10 é difícil demais.
-
-> [!question]- Por que avaliar as 4 habilidades separadas?
-> Porque o nível costuma ser diferente em cada uma (ex.: ler B2, falar A2), e o estudo deve focar na mais fraca.
-
-> [!question]- Qual nível costuma ser pedido para trabalhar como dev numa empresa internacional?
-> B2: conversar sem esforço, participar de reuniões e entender o time.
+> [!question]- Por que avaliar as quatro habilidades separadas?
+> Porque o nível costuma ser diferente em cada uma (ler em B2 e falar em A2, por exemplo), e o estudo deve focar na mais fraca.
 
 > [!question]- Por que entender uma série com legenda não prova que a sua escuta é boa?
-> Porque com legenda você está lendo; a escuta só se avalia sem legenda.
+> Porque com legenda você está lendo. A escuta só se avalia sem legenda.
 
-> [!question]+ Você abre um livro e, numa página, não conhece umas 10 palavras. O livro está:
-> - a) No nível certo pra leitura extensiva
-> - b) Difícil demais pra leitura extensiva: procure um mais fácil
-> - c) Fácil demais
-> - d) Bom, se você procurar todas no dicionário
+> [!question]- Qual nível costuma ser pedido pra trabalhar como dev num time internacional?
+> B2: conversar sem esforço, participar de reuniões e discussões de código.
+
+> [!question]+ Numa página de um livro, você não conhece umas dez palavras. Pra leitura extensiva, o livro está:
+> - a) No nível certo
+> - b) Fácil demais
+> - c) Bom, desde que você procure todas no dicionário
+> - d) Difícil demais: procure um mais fácil
 >
 > > [!check]- Resposta
-> > **b)** Pra ler com fluidez, o ideal é até umas 2-3 palavras novas por página (cerca de 98% de compreensão). 10 por página vira leitura intensiva, cansativa.
+> > **d)** Pra ler com fluidez, o ideal é até duas ou três palavras novas por página. A c) é a armadilha: procurar dez palavras por página transforma a leitura em decifração, e você larga o livro.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Pergunta | Resposta rápida |
 |---|---|
-| Ler documentação | A2–B1 |
+| Ler documentação | B1 já resolve bem |
 | Trabalhar em time internacional | B2 |
-| Material ideal | Você entende ~95%+ das palavras |
-| Refazer o diagnóstico | A cada 3 meses |
+| Livro no nível certo | até 2 ou 3 palavras novas por página |
+| Refazer o diagnóstico | a cada 3 meses |
 
-**Pra ler:** o [EF SET](https://www.efset.org/) é o teste gratuito mais usado, com resultado no CEFR. E os [descritores oficiais do CEFR](https://www.coe.int/en/web/common-european-framework-reference-languages), do Conselho da Europa, trazem a lista completa do que cada nível consegue fazer, separada por habilidade.
+- [Descritores do CEFR, do Conselho da Europa](https://www.coe.int/en/web/common-european-framework-reference-languages): a lista oficial do que cada nível consegue fazer, separada por habilidade, boa pra se avaliar na fala e na escrita.
 
-## Minhas anotações
+## Conexões
 
-**Meu nível (data: ____):**
-- Listening: 
-- Reading: 
-- Speaking: 
-- Writing: 
-
-**Habilidade mais fraca e o que vou fazer:**
--
-
-**O que eu entendi, com as minhas palavras:**
-- 
+**Antes:** [[Como Aprender Inglês]] · **Depois:** [[Rotina de Estudo de Inglês]] · **Relacionados:** [[Input Compreensível]] · [[Leitura Extensiva]]

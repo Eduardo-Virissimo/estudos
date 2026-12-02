@@ -1,213 +1,199 @@
 ---
+tipo: nota
+importancia: media
+tempo: 50 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Terminal]]"
+proximo: "[[GitHub e Pull Requests]]"
+relacionados:
+  - "[[Git Básico]]"
+  - "[[Bash]]"
+  - "[[Docker]]"
+tags:
+  - programacao/ferramentas
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # SSH
 
-**Quanto focar: 📌 importante.** Você vai usar pra conectar no GitHub e, mais pra frente, em servidores. Saiba gerar chave e conectar; a parte avançada fica pra quando aparecer.
+> [!abstract] Por que isso importa
+> No primeiro dia no time, o onboarding pede: "gere uma chave SSH e cadastre no GitHub da empresa". Meses depois, alguém pede pra você olhar o log da API no servidor de homologação. Nos dois casos é SSH. Quem entende o par de chaves resolve um `Permission denied (publickey)` sozinho e sabe que nunca deve colar a chave privada no chat do time.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 10 min no Me teste e 30 min no desafio.
-
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Em algum momento, o seu programa vai sair do seu computador e morar num servidor: uma máquina em algum datacenter, sem tela e sem teclado, que fica ligada 24 horas por dia. E aí surge a pergunta: como você entra nela? Como roda um comando, olha um log, atualiza o programa, se ela está a centenas de quilômetros?
-
-A resposta é o **SSH** (*Secure Shell*): um jeito de abrir um terminal em outro computador, pela rede, com tudo **criptografado**. Os comandos, as senhas e os arquivos viajam embaralhados, e ninguém no meio do caminho (o Wi-Fi do café, o provedor de internet) consegue ler.
-
-E mesmo antes de ter um servidor, você já vai usar SSH: é o jeito mais comum de se autenticar no GitHub sem digitar senha a cada `git push`.
-
-Tudo no SSH gira em torno de uma ideia que, quando você entende, o resto fica fácil: **o par de chaves.** Uma chave privada, que nunca sai do seu computador, e uma pública, que você entrega pros lugares onde quer entrar.
+**Ao final, você consegue:**
+- gerar um par de chaves e dizer qual vai pro GitHub ou pro servidor e qual nunca sai do seu computador;
+- conectar num servidor e criar apelidos no `~/.ssh/config` pra não digitar usuário, endereço e porta toda vez;
+- diagnosticar `Permission denied (publickey)` e reagir certo ao aviso `REMOTE HOST IDENTIFICATION HAS CHANGED`.
 
 ## O cadeado e a chave
 
-Em vez de senha, o SSH usa um par de chaves, que você gera no seu computador:
+O **SSH** (*Secure Shell*) abre um terminal em outro computador pela rede, com tudo **criptografado**: ninguém no Wi-Fi do café ou no provedor consegue ler o que passa. E em vez de senha, ele usa um **par de chaves** que você gera no seu computador:
 
 ```bash
 ssh-keygen -t ed25519 -C "seu@email.com"
+# -t ed25519 → o tipo de chave moderno e recomendado
+# -C         → só um comentário, pra você reconhecer a chave depois
 ```
 
-O `ed25519` é o tipo de chave (o moderno e recomendado), e o `-C` é só um comentário pra você reconhecer a chave depois. O comando cria dois arquivos em `~/.ssh/`:
+O comando cria dois arquivos em `~/.ssh/` (no Windows, `C:\Users\voce\.ssh\`): `id_ed25519`, a chave **privada**, e `id_ed25519.pub`, a chave **pública**.
 
-- **`id_ed25519`**, a chave **privada**.
-- **`id_ed25519.pub`**, a chave **pública** (repare no `.pub`).
+Pense num **cadeado e na sua chave**. A pública é o cadeado: você faz quantas cópias quiser e entrega pro GitHub e pros servidores, que o instalam na porta. A privada é a única chave que abre esses cadeados, e ela nunca sai do seu bolso. Qualquer um pode ver o cadeado; só você abre.
 
-A melhor forma de entender a diferença entre elas é pensar em um **cadeado e a sua chave**. A chave pública é o **cadeado**: você pode fazer quantas cópias quiser e distribuir pros servidores e pro GitHub, que instalam ele na porta. A chave privada é a **única chave** que abre esses cadeados, e ela nunca sai do seu bolso. Qualquer pessoa pode ver o cadeado sem problema nenhum. Só você abre.
+Daí sai a resposta da pergunta clássica "qual vai pro servidor?": a **pública**, o `.pub`. Ela entra nas configurações de SSH do GitHub ou no arquivo `~/.ssh/authorized_keys` do servidor. No Linux e no macOS, `ssh-copy-id ana@192.168.0.10` faz isso por você; no Windows esse comando não vem instalado, então copie o conteúdo do `.pub` e cole numa linha nova do `authorized_keys` do servidor.
 
-Com essa imagem, a pergunta clássica "qual chave vai pro servidor?" se responde sozinha: a **pública**, o `.pub`. Ela vai pro arquivo `~/.ssh/authorized_keys` do servidor, ou nas configurações de SSH do GitHub. Já a privada, se você mandar pra alguém, essa pessoa entra em tudo como se fosse você. **Nunca compartilhe, nunca cole em lugar nenhum.**
+> [!warning] Erro comum
+> Colar a chave **privada** no GitHub, num chat ou num ticket. Quem tem esse arquivo entra em tudo como se fosse você. Se isso acontecer, apague a chave de todos os lugares onde ela estava cadastrada e gere outra. O que se compartilha é sempre o arquivo que termina em `.pub`.
 
-Pra instalar o seu "cadeado" num servidor, existe um comando pronto:
+Na geração, o `ssh-keygen` pede uma **passphrase** (frase-senha). Coloque: se alguém copiar sua chave privada, ainda vai precisar da frase. Pra não digitá-la a cada conexão, o **ssh-agent** guarda a chave destravada enquanto você está logado (o desafio mostra como ligar no Windows).
 
-```bash
-ssh-copy-id ana@192.168.0.10
-```
+## Conectar, e o arquivo que poupa digitação
 
-Na hora de gerar a chave, o `ssh-keygen` pergunta por uma **passphrase**, uma frase-senha. Vale a pena colocar: se alguém um dia copiar o arquivo da sua chave privada, ainda vai precisar da frase pra usar. E pra você não ter que digitar essa frase a cada conexão, existe o `ssh-agent`, que guarda ela enquanto você está logado.
-
-Tem mais um detalhe que confunde no Linux e no macOS: o SSH **se recusa a usar** uma chave que outras pessoas do computador conseguem ler. Parece implicância, mas é proteção: se outros usuários podem ler a sua chave, ela não é mais secreta. As permissões certas são estas:
-
-```bash
-chmod 700 ~/.ssh               # a pasta: só você
-chmod 600 ~/.ssh/id_ed25519    # a chave privada: só você lê e escreve
-```
-
-## Conectando
-
-Com a chave no lugar, entrar num servidor é um comando:
+Com a chave instalada no servidor, entrar é um comando:
 
 ```bash
 ssh ana@192.168.0.10           # usuário@endereço
 ssh -p 2222 ana@192.168.0.10   # numa porta diferente (o padrão é a 22)
 ```
 
-Você roda o **cliente** (`ssh`), que conversa com o **servidor** SSH que está rodando na outra máquina, normalmente na porta 22. Se der certo, o prompt muda, e tudo o que você digitar a partir dali roda lá.
+Se der certo, o prompt muda, e tudo o que você digitar roda **lá**. Pra sair, `exit`.
 
-Digitar usuário, endereço e porta toda vez cansa rápido. Pra isso existe o arquivo `~/.ssh/config`, onde você cria **apelidos**:
+Digitar usuário, endereço e porta toda vez cansa. O arquivo `~/.ssh/config` cria **apelidos**:
 
 ```text
-Host meu-servidor
+Host homolog
     HostName 192.168.0.10
     User ana
-    Port 22
+    Port 2222
     IdentityFile ~/.ssh/id_ed25519
 ```
 
-E a partir daí, é só `ssh meu-servidor`.
+A partir daí, `ssh homolog` basta. E o mesmo apelido vale pro `scp`, que copia arquivos pela mesma conexão segura:
 
-Pra testar se o GitHub reconhece a sua chave:
+```bash
+scp relatorio.pdf homolog:/home/ana/   # envia
+scp -r homolog:/var/log/app ./logs     # baixa uma pasta inteira (-r)
+```
+
+Pro GitHub, o teste é este:
 
 ```bash
 ssh -T git@github.com
-# Hi seu-usuario! You've successfully authenticated...
+# Hi seu-usuario! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-O erro que você mais vai ver no começo é este: `Permission denied (publickey)`. Ele quer dizer que o servidor não aceitou nenhuma das suas chaves. As suspeitas, em ordem: a chave pública não está no `authorized_keys` do servidor (ou não foi cadastrada no GitHub); as permissões de `~/.ssh` estão erradas; ou o SSH está oferecendo outra chave. Pra ver o que está acontecendo, rode com `-v` (de *verbose*): `ssh -v ana@servidor` mostra cada chave que foi tentada.
+Com a chave cadastrada, o repositório precisa usar a URL SSH (`git@github.com:usuario/repo.git`), não a HTTPS. `git remote -v` mostra qual está em uso.
+
+> [!warning] Erro comum
+> `Permission denied (publickey)`: o servidor não aceitou nenhuma das suas chaves. Suspeitas, em ordem: a pública não está no `authorized_keys` (ou não foi cadastrada no GitHub); no Linux e no macOS, as permissões estão abertas demais, e o SSH se recusa a usar uma chave que outros usuários conseguem ler (`chmod 700 ~/.ssh` e `chmod 600 ~/.ssh/id_ed25519` resolvem); ou o SSH está oferecendo outra chave. Rode `ssh -v` no mesmo comando: ele mostra cada chave tentada e onde falhou.
 
 ## O aviso que você nunca ignora
 
-Esta é a parte mais importante da nota do ponto de vista de segurança.
-
-Na primeira vez que você conecta num servidor, o SSH mostra a **impressão digital** dele (o *fingerprint*, um código único daquele servidor) e pergunta se você confia. Se você responder sim, ele guarda essa impressão em `~/.ssh/known_hosts`. Nas próximas vezes, o SSH confere em silêncio se é o mesmo servidor. Até que um dia aparece isto:
+Na primeira conexão com um servidor, o SSH mostra a **impressão digital** dele (o *fingerprint*, um código único daquela máquina) e pergunta se você confia. Respondendo `yes`, ela vai pro `~/.ssh/known_hosts`, e nas próximas vezes o SSH confere em silêncio se é o mesmo servidor. Até que um dia aparece:
 
 ```text
 WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!
 ```
 
-A impressão digital mudou. Isso pode significar duas coisas. Uma é inofensiva: o servidor foi reinstalado e ganhou uma identidade nova. A outra não: **alguém está se passando pelo servidor** pra interceptar a sua conexão, um ataque chamado *man-in-the-middle*. O SSH não tem como saber qual das duas é, então ele para tudo e avisa.
+A impressão digital mudou. Pode ser inofensivo (o servidor foi reinstalado e ganhou identidade nova) ou pode ser alguém se passando pelo servidor pra interceptar a conexão, o ataque *man-in-the-middle*. O SSH não sabe qual dos dois é, então para tudo.
 
-A tentação é pesquisar o erro, achar o comando que faz ele sumir, e seguir em frente. **Não faça isso às cegas.** Confirme com quem cuida do servidor se ele foi mesmo reinstalado. Só então remova a entrada antiga:
-
-```bash
-ssh-keygen -R endereco-do-servidor
-```
-
-## Mais coisas que passam pelo SSH
-
-Já que existe uma conexão segura entre os dois computadores, dá pra mandar mais do que comandos por ela. O `scp` copia arquivos:
+A tentação é achar no Google o comando que faz o aviso sumir. **Não faça isso às cegas.** Confirme com quem cuida do servidor que ele foi reinstalado e só então remova a entrada antiga:
 
 ```bash
-scp relatorio.pdf ana@servidor:/home/ana/   # envia um arquivo
-scp -r ana@servidor:/var/log/app ./logs      # baixa uma pasta inteira
+ssh-keygen -R 192.168.0.10   # apaga a impressão antiga desse servidor do known_hosts
 ```
 
-E existe um truque mais avançado, que parece mágica na primeira vez: o **túnel**. Ele faz uma porta do servidor aparecer como se estivesse no seu computador.
+No caso do GitHub, as impressões digitais oficiais estão publicadas na documentação dele: compare antes de responder `yes`.
 
-```bash
-ssh -L 5433:localhost:5432 ana@servidor
-```
+> [!info]- Aprofundamento: túnel e servidor sem senha
+> `ssh -L 5433:localhost:5432 homolog` cria um **túnel**: enquanto o comando roda, conectar em `localhost:5433` no seu computador é o mesmo que conectar no Postgres da porta 5432 do servidor, com tudo criptografado. É assim que se acessa um banco sem expô-lo na internet.
+> Num servidor seu, depois de confirmar que a chave funciona, dá pra desligar o login por senha com `PasswordAuthentication no` no `/etc/ssh/sshd_config`. Quem não tem chave cadastrada não entra, nem tentando milhões de senhas.
 
-Enquanto esse comando estiver rodando, conectar em `localhost:5433` no seu computador é o mesmo que conectar no banco de dados que está na porta 5432 do servidor, com tudo passando pela conexão criptografada. É assim que se acessa um banco de produção sem deixar ele exposto pra internet.
+## Resumo
 
-Por fim, num servidor que é seu, depois de testar que a chave funciona, dá pra **desligar o login por senha** (`PasswordAuthentication no` no arquivo `sshd_config`). Chaves são muito mais difíceis de quebrar que senhas, e assim quem não tem uma chave cadastrada simplesmente não entra, nem tentando milhões de senhas.
+- A chave privada nunca sai do seu computador; a pública (`.pub`) vai pro GitHub e pro `authorized_keys` do servidor.
+- `ssh usuario@endereco` conecta; o `~/.ssh/config` cria apelidos que valem pro `ssh` e pro `scp`.
+- `Permission denied (publickey)`: chave não cadastrada, permissões abertas ou chave errada. `ssh -v` mostra qual.
+- `REMOTE HOST IDENTIFICATION HAS CHANGED` é um alarme: confirme antes de rodar `ssh-keygen -R`.
+- Passphrase na chave e ssh-agent pra não digitá-la toda hora.
 
-Uma curiosidade: o SSH foi criado em 1995 por Tatu Ylönen, na Finlândia, depois que um ataque roubou senhas na rede da universidade dele. Ele substituiu o Telnet, que mandava tudo, inclusive as senhas, como texto puro pela rede. Hoje a versão livre, o **OpenSSH**, já vem instalada no Linux, no macOS e no Windows.
+## Pratique
 
-## O essencial
+**Desafio (35 min).** Passe um repositório seu do GitHub (o do vault serve) a usar SSH no Windows. Gere uma chave `ed25519` **com passphrase**, deixe o ssh-agent do Windows guardando ela, cadastre a pública no GitHub (Settings > SSH and GPG keys > New SSH key) e troque o remote do repositório de HTTPS pra SSH. Por fim, faça um commit e um push.
 
-1. A chave privada nunca sai do seu computador. A pública (`.pub`) é a que vai pro servidor e pro GitHub.
-2. `ssh usuario@endereco` conecta; o `~/.ssh/config` cria apelidos.
-3. `Permission denied (publickey)`: confira o `authorized_keys`, as permissões (700/600) e use `ssh -v`.
-4. `REMOTE HOST IDENTIFICATION HAS CHANGED` é um alarme. Confirme antes de apagar a entrada.
+> [!todo] Pronto quando
+> - `ssh -T git@github.com` responde `Hi seu-usuario!`;
+> - `git remote -v` mostra uma URL começando com `git@github.com:`;
+> - o `git push` sai sem pedir usuário, senha nem a passphrase (ela foi pedida uma vez só, no `ssh-add`).
 
-## Agora é com você
+> [!tip]- Dica
+> No Windows, o serviço `ssh-agent` vem **desligado**: ele precisa ser ligado uma vez num PowerShell de administrador. E o Git for Windows usa o SSH que vem com ele, não o do Windows; se o push continuar pedindo a passphrase, é porque ele não está falando com o agente que você ligou.
 
-Gere a sua chave com `ssh-keygen -t ed25519`, olhe a pública com `cat ~/.ssh/id_ed25519.pub`, cadastre no GitHub e teste com `ssh -T git@github.com`. Se tiver acesso a um servidor ou a uma máquina virtual, instale a chave com `ssh-copy-id`, conecte sem senha, e crie um apelido no `~/.ssh/config`.
+> [!success]- Solução
+> ```powershell
+> # 1. Gerar a chave (aceite o caminho padrão e digite uma passphrase)
+> ssh-keygen -t ed25519 -C "seu@email.com"
+>
+> # 2. Ligar o agente (PowerShell como administrador, só uma vez)
+> Get-Service ssh-agent | Set-Service -StartupType Automatic
+> Start-Service ssh-agent
+>
+> # 3. Num PowerShell comum: guardar a chave no agente (pede a passphrase uma vez)
+> ssh-add $env:USERPROFILE\.ssh\id_ed25519
+>
+> # 4. Fazer o Git usar o SSH do Windows, que fala com esse agente
+> git config --global core.sshCommand "C:/Windows/System32/OpenSSH/ssh.exe"
+>
+> # 5. Copiar a pública e colar no GitHub (Settings > SSH and GPG keys)
+> Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | Set-Clipboard
+> ssh -T git@github.com
+>
+> # 6. Trocar o remote (na pasta do repositório)
+> git remote set-url origin git@github.com:seu-usuario/seu-repo.git
+> git remote -v
+> ```
+> Funciona porque o GitHub confere a sua chave privada contra a pública cadastrada, e o agente entrega a chave já destravada. O erro mais comum é pular o passo 4: o Git usa o próprio SSH, que não enxerga o agente do Windows, e a passphrase volta a ser pedida a cada push. Se quiser o selo "Verified" nos commits, o GitHub aceita a mesma chave pra assinar; a documentação de SSH dele mostra o passo a passo.
 
-Depois, um projeto que mexe no seu próprio dia a dia: **passar o vault a usar SSH no GitHub, com commits Verified.** Gere uma chave `ed25519` com passphrase e deixe o `ssh-agent` do Windows guardando ela (`Get-Service ssh-agent` mostra se ele está rodando). Cadastre a pública no GitHub e confira com `ssh -T git@github.com`. Troque o remote do vault pra SSH com `git remote set-url origin git@github.com:Eduardo-Virissimo/estudos.git`, e faça um push sair pelo plugin Git do Obsidian. Se algo estiver errado, o push simplesmente para, então você só termina quando entendeu de verdade. Pra ir além, use a mesma chave pra **assinar os commits** (`git config gpg.format ssh`, `user.signingkey` e `commit.gpgsign true`) e veja o selo **Verified** aparecer no GitHub, e atualize a seção de Git do `Configs/README.md` com o jeito novo. Você terminou quando o push sair sem pedir login e o último commit aparecer como Verified.
+## Me teste
 
-O próximo passo é [[GitHub e Pull Requests]].
-
----
-
-## 🧠 Me teste
-
-> [!question]- Qual chave vai pro servidor: a pública ou a privada?
-> A **pública** (`.pub`). A privada nunca sai da sua máquina.
-
-> [!question]- Por que não ignorar o aviso `REMOTE HOST IDENTIFICATION HAS CHANGED`?
-> O fingerprint salvo em `known_hosts` mudou: pode ser um servidor reinstalado ou um ataque *man-in-the-middle*. Confirme antes de rodar `ssh-keygen -R host`.
-
-> [!question]- O que faz `ssh -L 5433:localhost:5432 ana@servidor`?
-> Cria um túnel: tudo que você mandar pra porta **5433 local** chega na porta **5432 do servidor** (ex.: acessar o Postgres remoto como se fosse local).
+> [!question]- Por que a chave pública pode ser compartilhada e a privada não?
+> A pública é o "cadeado": só serve pra conferir quem tem a chave certa, então pode estar em qualquer servidor. A privada é a "chave" que abre todos esses cadeados; quem tem o arquivo entra como você.
 
 > [!question]- Deu `Permission denied (publickey)`. O que checar?
-> 1) A pública está em `~/.ssh/authorized_keys` no servidor? 2) Permissões 700/600? 3) `ssh -v` pra ver qual chave foi tentada.
+> Se a pública está no `authorized_keys` do servidor (ou cadastrada no GitHub), se as permissões estão certas no Linux/macOS (700 na pasta `~/.ssh`, 600 na chave privada) e, com `ssh -v`, qual chave o SSH está oferecendo.
 
-> [!question]- Pra que colocar passphrase na chave?
-> Se alguém copiar o arquivo da chave, ainda vai precisar da frase. O `ssh-agent` evita digitar toda hora.
+> [!question]- Pra que serve o `~/.ssh/config`?
+> Pra criar apelidos com usuário, endereço, porta e chave de cada servidor. Com um `Host homolog` configurado, `ssh homolog` e `scp arq homolog:/caminho` funcionam sem repetir os dados.
 
-> [!question]- Porta padrão do SSH
-> 22
+> [!question]- Apareceu `REMOTE HOST IDENTIFICATION HAS CHANGED`. O que fazer?
+> Parar e confirmar com quem cuida do servidor se ele foi reinstalado, porque também pode ser um ataque *man-in-the-middle*. Só depois de confirmado, remover a entrada antiga com `ssh-keygen -R endereco`.
 
-> [!question]- `ssh-keygen -t ed25519`
-> gera um par de chaves moderno
-
-> [!question]- `ssh-copy-id user@host`
-> instala sua chave pública no servidor
-
-> [!question]- `scp arq user@host:/caminho`
-> copia arquivo via SSH
-
-> [!question]- Permissões de `~/.ssh` e da chave privada
-> 700 na pasta, 600 na chave
-
-> [!question]- `ssh -T git@github.com`
-> testa sua autenticação SSH no GitHub
-
-> [!question]+ Pra acessar um servidor sem senha, qual arquivo você copia para ele?
+> [!question]+ Pra acessar um servidor sem senha, qual arquivo vai pra ele?
 > - a) `~/.ssh/id_ed25519`
-> - b) `~/.ssh/id_ed25519.pub`
-> - c) `~/.ssh/known_hosts`
-> - d) `~/.ssh/config`
+> - b) `~/.ssh/known_hosts`
+> - c) `~/.ssh/config`
+> - d) `~/.ssh/id_ed25519.pub`
 >
 > > [!check]- Resposta
-> > **b)** Vai a **pública** (`.pub`), que entra no `authorized_keys` do servidor. A privada nunca sai do seu PC: quem tem ela entra como você.
+> > **d)** Vai a pública (`.pub`), que entra no `authorized_keys` do servidor. A a) é o erro perigoso: a privada nunca sai do seu computador.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
-| `ssh user@host` | Conecta a um servidor |
-| `ssh-keygen -t ed25519` | Gera um par de chaves |
-| `ssh-copy-id user@host` | Instala sua chave pública no servidor |
-| `scp origem destino` | Copia arquivos via SSH |
-| `sftp user@host` | Sessão interativa de transferência |
-| `ssh -L local:host:remota` | Cria um túnel |
-| `ssh -i caminho/chave` | Escolhe qual chave usar |
-| `ssh -v` | Mostra os detalhes, pra depurar |
+| `ssh-keygen -t ed25519 -C "email"` | Gera um par de chaves |
+| `ssh usuario@host` / `ssh -p 2222 ...` | Conecta / numa porta diferente |
+| `ssh-copy-id usuario@host` | Instala a pública no servidor (Linux/macOS) |
+| `ssh-add caminho/da/chave` | Guarda a chave no ssh-agent |
+| `ssh -T git@github.com` | Testa a autenticação no GitHub |
+| `ssh -v ...` | Mostra os detalhes, pra depurar |
+| `scp origem destino` / `scp -r` | Copia arquivo / pasta pelo SSH |
 | `ssh-keygen -R host` | Remove um servidor do `known_hosts` |
+| `ssh -L local:localhost:remota host` | Cria um túnel |
 
-**Pra ler:** a [documentação do GitHub sobre SSH](https://docs.github.com/pt/authentication/connecting-to-github-with-ssh) está em português e leva pela mão, do gerar a chave até testar. Pra entender a fundo, *SSH Mastery*, de Michael W. Lucas, é curto e prático. E os [manuais do OpenSSH](https://www.openssh.com/manual.html) são a referência oficial.
+- [GitHub Docs: conectar com SSH](https://docs.github.com/pt/authentication/connecting-to-github-with-ssh): em português, do gerar a chave ao testar, com abas pra Windows, macOS e Linux.
+- [Manuais do OpenSSH](https://www.openssh.com/manual.html): a referência oficial de cada comando e opção.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Terminal]] · **Depois:** [[GitHub e Pull Requests]] · **Relacionados:** [[Git Básico]], [[Bash]], [[Docker]]

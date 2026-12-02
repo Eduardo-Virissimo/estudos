@@ -1,4 +1,4 @@
-// A aba "Ficha do herói". Guarda o estado da tela e liga as seções às ações.
+// A aba "Painel de estudo". Guarda o estado da tela e liga as seções às ações.
 
 import { Component, ItemView, Notice, type WorkspaceLeaf } from "obsidian";
 import { aposEsquecer, aposLembrar } from "../domain/review.ts";
@@ -10,8 +10,8 @@ import { ConquistasModal } from "./conquistasModal.ts";
 import { TopicosModal } from "./topicosModal.ts";
 
 export const VIEW_FICHA = "estudos-rpg-ficha";
-/** Ícone registrado pelo plugin (troféu em pixel, ver main.ts). */
-export const ICONE_FICHA = "estudos-rpg-icone";
+/** Ícone da ficha na barra lateral e na aba (Lucide, já vem com o Obsidian). */
+export const ICONE_FICHA = "graduation-cap";
 
 export class FichaView extends ItemView {
   private estado: EstadoUI = { revisando: null, perguntaIdx: 0, mostrarResposta: false, escolha: null, trilha: null };
@@ -24,7 +24,7 @@ export class FichaView extends ItemView {
   }
 
   override getViewType() { return VIEW_FICHA; }
-  override getDisplayText() { return "Ficha do herói"; }
+  override getDisplayText() { return "Painel de estudo"; }
   override getIcon() { return ICONE_FICHA; }
 
   override async onOpen() {

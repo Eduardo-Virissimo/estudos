@@ -1,202 +1,233 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h15
+revisao: 15 min
+pre-requisitos:
+  - "[[Git Básico]]"
+  - "[[SSH]]"
+proximo: "[[Branches, Merge e Conflitos]]"
+relacionados:
+  - "[[Conventional Commits]]"
+  - "[[Code Review]]"
+  - "[[Inglês em Commits, Issues e PRs]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
+tags:
+  - programacao/git
+nivel: escrito
 revisado:
 ---
 
 # GitHub e Pull Requests
 
-**Quanto focar: 🔥 essencial.** É como o time trabalha e onde o recrutador olha o seu código. Domine o fluxo de PR.
+> [!abstract] Por que isso importa
+> Num time, quase nenhum código entra na `main` sem passar por um pull request: você propõe a mudança, alguém revisa, você ajusta, e só então ela entra. Na primeira semana de trabalho você vai abrir PRs e revisar os dos outros. E o seu perfil no GitHub é onde o recrutador olha o seu código antes da entrevista.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 15 min de leitura, 10 min no Me teste e 50 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- ligar um projeto local ao GitHub e manter os dois sincronizados com `push`, `pull` e `fetch`;
+- abrir um PR pequeno, com descrição que responde o quê, por quê e como testar, e fechar a issue sozinho no merge;
+- contribuir num repositório que não é seu, com fork e PR.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Local e remoto não se sincronizam sozinhos
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3.
+Até aqui o seu repositório morava só no seu computador. Se o disco morre, o histórico vai junto. O **GitHub** guarda uma cópia na internet: vira backup, portfólio e lugar onde o time colabora.
 
-Até aqui, o seu repositório Git morava num lugar só: o seu computador. Se o disco morrer amanhã, o histórico inteiro vai junto. Se você quiser mostrar o projeto pra alguém, não tem como. E se outra pessoa quiser ajudar, ela não tem onde pegar o código.
-
-O **GitHub** resolve as três coisas de uma vez. Ele guarda repositórios Git na internet, e por isso serve de backup, de portfólio, e de lugar onde times colaboram. Você liga o repositório do seu computador ao do GitHub, envia os seus commits com `git push`, e baixa os dos outros com `git pull`.
-
-E quando você trabalha num projeto de time, aparece a peça mais importante desta nota: o **Pull Request**, ou PR. Pra propor uma mudança, você não mexe direto na `main`. Cria uma branch, envia, e abre um PR: uma página onde outras pessoas veem exatamente o que mudou, comentam, pedem ajustes e aprovam, antes de tudo ser juntado. É o jeito como quase todo software profissional é construído hoje. Ajuda ter passado pelo [[Git Básico]] e pelo [[SSH]].
-
-## Dois lugares, sincronizados à mão
-
-Depois de ligar ao GitHub, o seu repositório passa a existir em dois lugares: o **local**, no seu computador, e o **remoto**, no GitHub, que por convenção se chama `origin`. E um detalhe que confunde no começo: eles **não se sincronizam sozinhos**. Você manda e busca as mudanças com comandos.
-
-Pra ligar um projeto local a um repositório novo no GitHub:
+Depois de ligar os dois, o repositório existe no **local** (seu computador) e no **remoto** (GitHub), que por convenção se chama `origin`. E eles **não se sincronizam sozinhos**: você manda e busca mudanças com comandos.
 
 ```bash
-# crie um repositório VAZIO no site (sem README) e então:
+# Crie um repositório VAZIO no site (sem README) e então:
 git remote add origin git@github.com:usuario/tarefas.git
-git push -u origin main   # -u liga a branch local à remota (só na primeira vez)
+git push -u origin main   # -u liga a main local à remota (só na primeira vez)
 
-# ou, com o GitHub CLI, tudo de uma vez:
+# Ou, com o GitHub CLI, cria o repositório e envia de uma vez:
 gh repo create tarefas --public --source=. --push
 ```
 
-E no dia a dia, quatro comandos:
+No dia a dia, quatro comandos:
 
 ```bash
-git push        # envia seus commits pro GitHub
+git push        # envia os seus commits
 git pull        # baixa os commits dos outros E junta com os seus
 git fetch       # só baixa, sem mexer nos seus arquivos
 git remote -v   # mostra pra onde o origin aponta
 ```
 
-A diferença entre `pull` e `fetch` vale entender. O `pull` é, na verdade, um `fetch` seguido de um merge: ele baixa e já junta com o seu trabalho. O `fetch` só traz as novidades, pra você olhar antes de decidir juntar.
+O `pull` é um `fetch` seguido de um merge: baixa e já junta. O `fetch` só traz as novidades, pra você olhar antes de decidir.
 
-Uma regra de ouro: **rode `git pull` antes de começar a trabalhar.** Assim você não passa uma tarde construindo em cima de código velho. E se um dia o `push` for recusado com uma mensagem dizendo `fetch first`, é exatamente isso que aconteceu: o GitHub tem commits que você não tem. Rode `git pull`, resolva os conflitos se houver, e depois tente o `push` de novo.
+Pra entrar, o GitHub não aceita mais senha no terminal. Você usa uma chave **SSH** cadastrada no site ([[SSH]]) ou o **GitHub CLI** (`gh auth login`, que guarda um token por você).
 
-Sobre o login: o GitHub não aceita mais senha no terminal. Você usa **SSH** (uma chave no seu computador, cadastrada no GitHub, com o passo a passo em [[SSH]]) ou o **GitHub CLI** (`gh auth login`, que guarda um token pra você).
+> [!warning] Erro comum
+> Trabalhar a tarde toda e o `push` ser recusado:
+> ```text
+>  ! [rejected]        main -> main (fetch first)
+> hint: Updates were rejected because the remote contains work that you do not
+> hint: have locally.
+> ```
+> O GitHub tem commits que você não tem. Rode `git pull`, resolva conflitos se houver, e tente o `push` de novo. Pra não chegar nisso, rode `git pull` **antes** de começar a trabalhar.
 
-## O caminho de um Pull Request
+> [!info]- Aprofundamento: "Need to specify how to reconcile divergent branches"
+> Se o `git pull` parar com essa mensagem, é porque você e o remoto têm commits diferentes e o Git quer saber como juntar. Diga uma vez: `git config --global pull.rebase false` (junta com merge, o mais simples pra começar). A alternativa com rebase está em [[Rebase e Cherry Pick]].
+
+## O caminho de um pull request
 
 Em projeto de time, ninguém commita direto na `main`. O caminho é este:
 
 ```bash
-git switch -c feat/listar-tarefas       # 1. branch nova, a partir da main
+git switch main && git pull               # parte da main atualizada
+git switch -c feat/filtro-prioridade      # 1. branch nova
 # ... edita e commita ...
-git push -u origin feat/listar-tarefas  # 2. envia a branch
-gh pr create --fill                     # 3. abre o PR (ou pelo botão no site)
+git push -u origin feat/filtro-prioridade # 2. envia a branch
+gh pr create --fill                       # 3. abre o PR (ou pelo botão no site)
 ```
 
-Depois de aberto, o PR ganha vida própria. Alguém revisa: comenta linhas específicas, sugere mudanças, aprova ou pede ajustes. Você faz os ajustes **na mesma branch**, com novos commits e `git push`, e o PR se atualiza sozinho, sem precisar abrir outro. Quando estiver aprovado, você faz o merge na `main` e apaga a branch.
+O **pull request** é uma página onde o time vê exatamente o que mudou, comenta linhas específicas, pede ajustes e aprova. Você faz os ajustes **na mesma branch**, com novos commits e `git push`, e o PR se atualiza sozinho. Aprovado, alguém faz o merge na `main` e a branch é apagada.
 
-E depois do merge, atualize o seu computador:
+Depois do merge, atualize o seu computador:
 
 ```bash
-git switch main && git pull           # traz o merge pra sua main local
-git branch -d feat/listar-tarefas     # apaga a branch local
+git switch main && git pull               # traz o merge pra sua main local
+git branch -d feat/filtro-prioridade      # apaga a branch local
 ```
 
-Por que todo esse processo, em vez de commitar direto? Porque **um segundo par de olhos pega bugs que você não viu**. E porque a `main` fica sempre funcionando: nada entra nela sem ser revisado. Pra ninguém pular essa etapa sem querer, proteja a `main` no GitHub (Settings → Branches → exigir PR), como a nota [[Git Flow]] mostra.
+Por que tanto processo? Porque **um segundo par de olhos pega bugs que você não viu**, e porque a `main` fica sempre funcionando. Pra ninguém pular a etapa sem querer, o time protege a `main` no GitHub exigindo PR, como mostra [[Git Flow]].
 
-Um problema comum: se a `main` andou enquanto você trabalhava na sua branch, o PR fica com conflito. A solução é trazer a `main` pra sua branch e resolver lá, como em [[Branches, Merge e Conflitos]].
+Se a `main` andou enquanto você trabalhava, o PR pode ficar com conflito. Você traz a `main` pra sua branch e resolve lá, como em [[Branches, Merge e Conflitos]].
 
 ## Um PR que dá vontade de revisar
 
-Abrir um PR é fácil. Abrir um PR que alguém consegue revisar de verdade é outra coisa. Algumas regras fazem toda a diferença.
+Abrir um PR é fácil. Abrir um que alguém consegue revisar de verdade pede quatro coisas.
 
-Seja **pequeno**: até umas 300 linhas mudadas. Um PR de 2.000 linhas não é revisado, é aprovado no desespero, porque ninguém tem energia pra ler tudo aquilo com atenção. Tenha **um assunto só**: uma correção de bug e uma refatoração vão em PRs separados. Dê um **título claro**, como `feat: adiciona filtro por prioridade`, no padrão dos [[Conventional Commits]]. E escreva uma **descrição que responda três perguntas**: o que muda, por que muda, e como testar (com um print, se mudar alguma tela).
+Seja **pequeno**: até umas 300 linhas mudadas. PR de 2.000 linhas não é revisado, é aprovado no cansaço. Tenha **um assunto só**: correção e refatoração vão em PRs separados. Dê um **título claro**, como `feat: adiciona filtro por prioridade` ([[Conventional Commits]]). E escreva uma descrição que responda **o quê, por quê e como testar**:
 
 ```markdown
 ## O que muda
 Adiciona `--prioridade alta|média|baixa` ao comando `list`.
 
 ## Por quê
-Com 30+ tarefas, ficou difícil achar as urgentes. Fecha #12.
+Com 30+ tarefas, ficou difícil achar as urgentes.
 
 ## Como testar
 1. `npm run dev -- add "Teste" --prioridade alta`
 2. `npm run dev -- list --prioridade alta` → só a tarefa nova aparece
+
+Closes #12
 ```
 
-O `Fecha #12` (ou `Closes #12`) no meio da descrição faz uma coisa útil: fecha a issue número 12 automaticamente quando o PR for juntado. Um PR sem descrição nenhuma obriga o revisor a adivinhar o objetivo, e a revisão fica rasa.
+O `Closes #12` fecha a issue 12 automaticamente quando o PR entra na branch principal. Uma **issue** é um item da lista de tarefas e bugs do repositório.
 
-E quando for a sua vez de revisar o PR de outra pessoa, três atitudes ajudam muito. Comente sobre o **código**, nunca sobre a pessoa, e prefira perguntas: "o que acontece se a lista vier vazia?" funciona melhor que "isso está errado". Separe o que **bloqueia** (um bug, uma falha de segurança) do que é só **sugestão**; um `nit:` no começo do comentário avisa que é detalhe de gosto. E elogie o que ficou bom. A nota [[Code Review]] aprofunda.
+> [!warning] Erro comum
+> Escrever "Fecha #12" em português e esperar que a issue feche. O GitHub só entende as palavras em inglês: `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved`. Com "Fecha", o número vira só um link, e a issue fica aberta.
 
-## Nunca suba segredos
-
-Isto merece uma seção só pra ele. Um arquivo `.env` ou um token num repositório público é encontrado por robôs em **minutos**. Existem programas varrendo o GitHub o tempo todo, procurando chaves e senhas expostas, pra usar antes que o dono perceba.
-
-Se aconteceu com você, o primeiro passo é **revogar a chave**: gerar uma nova e invalidar a antiga, no serviço de onde ela veio. Apagar o commit **não resolve**. O segredo continua no histórico, e alguém pode muito bem já ter copiado. A nota [[Gestão de Secrets]] fala disso com mais calma.
+Quando for a sua vez de revisar, comente o **código**, nunca a pessoa, e prefira perguntas: "o que acontece se a lista vier vazia?" funciona melhor que "isso está errado". Separe o que **bloqueia** (bug, segurança) do que é **sugestão**; um `nit:` no começo avisa que é detalhe de gosto. A nota [[Code Review]] aprofunda.
 
 ## Contribuindo no que não é seu
 
-Num projeto de outra pessoa, você não tem permissão pra criar branches no repositório dela. A solução é o **fork**: uma cópia do repositório inteiro, só que na **sua** conta.
+Num projeto de outra pessoa, você não pode criar branches no repositório dela. A saída é o **fork**: uma cópia do repositório inteiro na **sua** conta.
 
 ```bash
 gh repo fork dono/projeto --clone   # cópia na sua conta + clone local
-# branch → commits → push no seu fork → PR pro repositório original
+# branch → commits → push no SEU fork → PR pro repositório original
 ```
 
-Você trabalha no seu fork, e abre o PR de lá pro repositório original. E uma boa educação de código aberto: antes de mandar um PR grande num projeto alheio, abra (ou comente) uma **issue**, que é a lista de tarefas e bugs do repositório, pra combinar a ideia com quem cuida do projeto. Ninguém gosta de receber um PR enorme sobre algo que não estava nos planos.
+Antes de mandar um PR grande num projeto alheio, abra ou comente uma issue pra combinar a ideia com quem cuida dele. Ninguém gosta de receber um PR enorme sobre algo que não estava nos planos.
 
-E não esqueça do README, a "capa" do repositório. É a primeira coisa que qualquer pessoa vê, inclusive recrutadores. O mínimo: o que é, como instalar, como usar, e um print ou um GIF. A nota [[Portfólio e GitHub]] fala disso.
+E capriche no **README**, a capa do repositório: o que é, como instalar, como usar e um print. É a primeira coisa que um recrutador vê ([[Portfólio e GitHub]]).
 
-## O essencial
+> [!warning] Erro comum
+> Subir um `.env` ou um token num repositório público. Robôs varrem o GitHub o tempo todo atrás de chaves, e encontram em minutos. O primeiro passo é **revogar** a chave no serviço de onde ela veio e gerar outra. Apagar o commit não resolve: alguém pode já ter copiado. Mais em [[Gestão de Secrets]].
 
-1. Local e remoto (`origin`) não se sincronizam sozinhos: `push` envia, `pull` baixa e junta, `fetch` só baixa.
-2. `git pull` antes de começar. Push recusado com `fetch first`: faça pull primeiro.
-3. PR: branch, push, abrir o PR, revisão, ajustes na mesma branch, merge.
-4. PR bom: pequeno, um assunto, título claro, descrição com o quê, por quê e como testar.
-5. Segredo vazado: revogue primeiro. Apagar o commit não basta.
+## Resumo
 
-## Agora é com você
+- PR é o caminho do código num time: branch, push, PR, revisão, ajustes na mesma branch, merge.
+- Local e `origin` não se sincronizam sozinhos: `push` envia, `pull` baixa e junta, `fetch` só baixa.
+- `git pull` antes de começar; push recusado com `fetch first` pede um `pull` primeiro.
+- PR bom: pequeno, um assunto, título claro, descrição com o quê, por quê e como testar; `Closes #N` em inglês.
+- Segredo vazado: revogue primeiro. Apagar o commit não basta.
 
-Faça o ciclo completo de um PR, sozinho. Publique um repositório seu no GitHub (pode ser o modelo de [[Configurando um Projeto TypeScript]]) e escreva um README com o que é, como rodar e como usar. Crie uma issue "Adicionar X", uma branch, faça dois commits, e abra um PR com `Fecha #1` na descrição. Depois revise o seu próprio PR, comentando uma linha, corrija com um novo commit, e faça o merge. Por fim, atualize a `main` local e apague a branch. Você terminou quando a issue tiver sido fechada sozinha pelo merge, o PR mostrar a conversa, e a `main` local estar igual à remota (`git status` dizendo "up to date").
+## Pratique
 
-E se quiser fazer o seu primeiro PR num projeto **real**, de outra pessoa, o [First Contributions](https://github.com/firstcontributions/first-contributions) existe exatamente pra isso, e te guia passo a passo.
+**Desafio (40 min).** Publique no GitHub o repositório de `~/lab/git-basico` (ou o seu projeto TypeScript) e faça o ciclo completo de um PR sozinho. Crie uma issue "Adicionar seção Como usar no README". Numa branch `docs/como-usar`, faça dois commits e abra o PR com descrição no formato da nota e `Closes #1`. Comente uma linha do seu próprio PR, corrija com um novo commit e faça o merge pelo site. Por fim, atualize a `main` local e apague a branch.
 
-Daqui, siga pras [[Branches, Merge e Conflitos]], pro [[Code Review]], pro [[GitHub Actions]] e pro [[Portfólio e GitHub]].
+> [!todo] Pronto quando
+> - a issue #1 aparece como fechada pelo PR, sem você fechar à mão;
+> - o PR mostra o comentário e o commit de correção depois dele;
+> - `git status` na `main` local diz `Your branch is up to date with 'origin/main'` e `git branch` não lista mais `docs/como-usar`.
 
----
+> [!tip]- Dica
+> A issue só fecha sozinha se o PR for juntado na branch principal do repositório, e se a palavra-chave estiver em inglês. Depois do merge pelo site, a sua `main` local ainda não sabe de nada: falta um `pull`.
 
-## 🧠 Me teste
+> [!success]- Solução
+> ```bash
+> cd ~/lab/git-basico
+> gh repo create git-basico --public --source=. --push   # cria e envia a main
+> gh issue create --title "Adicionar seção Como usar no README" --body "Explicar como rodar."
+>
+> git switch -c docs/como-usar
+> echo "## Como usar" >> README.md && git commit -am "docs: adiciona seção Como usar"
+> echo "Rode os comandos no terminal." >> README.md && git commit -am "docs: explica como rodar"
+> git push -u origin docs/como-usar
+> gh pr create --title "docs: adiciona seção Como usar" --body "Explica como rodar o projeto. Closes #1"
+>
+> # comente uma linha pelo site, depois corrija:
+> echo "Exemplo: npm run dev" >> README.md && git commit -am "docs: adiciona exemplo"
+> git push                                  # o PR se atualiza sozinho
+>
+> # merge pelo botão do site, então:
+> git switch main && git pull
+> git branch -d docs/como-usar
+> ```
+> O erro mais comum é abrir um PR novo pra cada correção. Não precisa: todo push na mesma branch entra no mesmo PR.
+
+No [[Gerenciador de Tarefas no Terminal]], as etapas 5 e 6 usam isto: publicar a 1.0.0 com README e fazer cada extra entrar por PR.
+
+## Me teste
 
 > [!question]- Qual a diferença entre `git fetch` e `git pull`?
-> `fetch` só baixa os commits do remoto; `pull` baixa e já junta (merge) na sua branch atual.
+> `fetch` só baixa os commits do remoto, sem mexer nos seus arquivos. `pull` baixa e já junta na sua branch atual (é um `fetch` seguido de merge).
 
-> [!question]- O que é um Pull Request?
-> Uma proposta de juntar uma branch em outra, com uma página pra ver o diff, discutir, revisar e aprovar antes do merge.
+> [!question]- O que faz o `-u` em `git push -u origin feat/x`?
+> Liga a branch local à remota, pra os próximos `push` e `pull` funcionarem sem dizer os nomes.
 
-> [!question]- O que faz `git push -u origin minha-branch`?
-> Envia a branch pro remoto e liga a branch local à remota, pra os próximos `push`/`pull` não precisarem dos nomes.
-
-> [!question]- O que deve ter na descrição de um PR?
-> O que muda, por que muda e como testar (e prints, se mudar a tela).
-
-> [!question]- Por que um PR de 2.000 linhas é um problema?
-> Porque ninguém consegue revisar com atenção: acaba aprovado sem ser lido de verdade.
+> [!question]- O revisor pediu um ajuste no seu PR. Você abre outro PR?
+> Não. Você commita o ajuste na mesma branch e dá `git push`; o PR se atualiza sozinho.
 
 > [!question]- Qual a diferença entre fork e branch?
-> Branch é uma linha de trabalho dentro do mesmo repositório; fork é uma cópia do repositório inteiro na sua conta, usada pra contribuir onde você não tem permissão.
+> Branch é uma linha de trabalho dentro do mesmo repositório. Fork é uma cópia do repositório inteiro na sua conta, usada pra contribuir onde você não tem permissão de escrita.
 
-> [!question]- Subiu um token pro GitHub sem querer. Apagar o commit resolve?
-> Não. O token pode já ter sido copiado; é preciso revogá-lo e gerar outro.
-
-> [!question]+ Qual a diferença entre `git fetch` e `git pull`?
-> - a) Nenhuma
-> - b) `fetch` baixa as novidades sem mexer nos seus arquivos; `pull` baixa e já faz merge
-> - c) `fetch` envia, `pull` recebe
-> - d) `pull` só baixa branches novas
+> [!question]+ Qual linha na descrição do PR fecha a issue 12 quando ele for juntado na `main`?
+> - a) `Fecha #12`
+> - b) `Issue: 12`
+> - c) `Closes #12`
+> - d) `#12 done`
 >
 > > [!check]- Resposta
-> > **b)** `pull` = `fetch` + `merge` (ou rebase). Com `fetch` você vê o que mudou antes de juntar.
+> > **c)** O GitHub reconhece palavras-chave em inglês (`closes`, `fixes`, `resolves` e variações) seguidas do número. A a) é a armadilha: em português, o `#12` vira só um link e a issue continua aberta.
 
-> [!question]+ Você subiu um token pro GitHub sem querer. Qual o primeiro passo?
-> - a) Apagar o commit com `reset` e force push
-> - b) Revogar o token e gerar outro
+> [!question]+ Você subiu um token sem querer num repositório público. Qual o primeiro passo?
+> - a) Revogar o token e gerar outro
+> - b) Apagar o commit com `reset` e `push --force`
 > - c) Deixar o repositório privado
 > - d) Adicionar o arquivo no `.gitignore`
 >
 > > [!check]- Resposta
-> > **b)** O token pode já ter sido copiado (robôs varrem o GitHub em minutos). Reescrever o histórico vem depois. O que protege é **revogar**.
+> > **a)** Robôs acham tokens em minutos, então ele pode já ter sido copiado. Reescrever o histórico ou esconder o repositório vem depois, se vier: o que protege é revogar.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
 | `git remote add origin url` | Liga ao GitHub |
-| `git push -u origin main` | Primeiro envio |
-| `git push` / `git pull` | Enviar / baixar e juntar |
-| `git fetch` | Só baixar |
-| `gh repo create nome --source=. --push` | Criar o repo e enviar |
-| `gh pr create --fill` | Abrir um PR |
-| `gh pr checkout 12` | Baixar o PR 12 pra testar |
+| `git push -u origin nome` | Primeiro envio de uma branch |
+| `git push` / `git pull` / `git fetch` | Envia / baixa e junta / só baixa |
+| `gh repo create nome --source=. --push` | Cria o repositório e envia |
+| `gh pr create --fill` | Abre um PR com os dados dos commits |
+| `gh pr checkout 12` | Baixa o PR 12 pra testar |
 | `gh repo fork dono/repo --clone` | Fork + clone |
 
-**Pra ler:** a página [Sobre pull requests](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), da documentação do GitHub, está em português e cobre o processo inteiro. O [manual do GitHub CLI](https://cli.github.com/manual/) vale pra quem prefere fazer tudo pelo terminal. E o [First Contributions](https://github.com/firstcontributions/first-contributions) guia o seu primeiro PR num projeto real.
+- [GitHub Docs: Sobre pull requests](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests): o processo inteiro, em português.
+- [GitHub Docs: Vincular um PR a uma issue](https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue): a lista oficial das palavras-chave que fecham issues.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Git Básico]], [[SSH]] · **Depois:** [[Branches, Merge e Conflitos]] · **Relacionados:** [[Conventional Commits]], [[Code Review]], [[Inglês em Commits, Issues e PRs]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

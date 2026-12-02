@@ -1,208 +1,239 @@
 ---
+tipo: nota
+importancia: media
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Objetos e Arrays no JavaScript]]"
+proximo: "[[Datas e Fusos Horários]]"
+relacionados:
+  - "[[Set]]"
+  - "[[Hash Table]]"
+  - "[[Big O]]"
+tags:
+  - programacao/typescript
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Map e Set no JavaScript
 
-**Quanto focar: 📌 importante.** Aparecem menos que objeto e array, mas resolvem muito bem busca rápida e valores únicos. Entenda e use quando fizer sentido.
+> [!abstract] Por que isso importa
+> Um endpoint que cruza duas listas grandes com `includes` dentro de um laço funciona no teste com dez itens e trava em produção com cem mil. Na revisão do PR, alguém vai comentar: "troca por um `Set`". `Map` e `Set` são as estruturas prontas do JavaScript pra busca rápida, valores únicos e contagem, e aparecem em pergunta de entrevista o tempo todo.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 5 min no Me teste e 40 min no desafio.
+**Ao final, você consegue:**
+- tirar os repetidos de uma lista e comparar dois grupos com `Set`;
+- contar, indexar por id e agrupar dados com `Map`;
+- decidir entre `Map` e objeto, e salvar um `Map` em JSON sem perder os dados.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Set: cada valor uma vez só
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Você tem a lista de quem participou das sessões de estudo do mês, com cem mil registros e muitos nomes repetidos, e quer saber duas coisas. Quantas pessoas **diferentes** participaram? E quantas vezes cada uma apareceu? Com um array comum, a primeira pergunta vira um laço que, pra cada nome, confere se ele já foi visto, olhando a lista inteira de novo. A segunda vira um objeto com chaves esquisitas. Funciona, mas é lento e desajeitado.
-
-O JavaScript tem duas estruturas feitas exatamente pra esses problemas. O **`Set`** é uma coleção de **valores únicos**: serve pra tirar os repetidos e pra perguntar "isto existe aqui?" quase instantaneamente, mesmo com milhões de itens. O **`Map`** é um dicionário **chave → valor**, em que a chave pode ser de qualquer tipo: serve pra contar, indexar e agrupar.
-
-Elas são as versões prontas, no JavaScript, de duas estruturas que você vai estudar a fundo no Estágio 2, o [[Set]] e a [[Hash Table]]. E o motivo de valer a pena conhecer as duas agora tem a ver com velocidade, e vai ficar claro na segunda seção. Ajuda ter passado por [[Objetos e Arrays no JavaScript]].
-
-## Set: cada coisa uma vez só
-
-Um `Set` é como a lista de convidados de uma festa: cada nome aparece **uma vez só**, não importa quantas vezes você tente adicionar.
+Imagine a lista de quem participou das sessões de estudo do mês: cem mil registros, muitos nomes repetidos. Quantas pessoas **diferentes** vieram? Um **`Set`** responde isso, porque é uma coleção de **valores únicos**. Como uma lista de convidados: cada nome entra uma vez, não importa quantas vezes você tente adicionar.
 
 ```ts
 const tags = new Set<string>(["ts", "node", "ts"]);
 tags.size;          // 2: o "ts" repetido sumiu
-tags.add("git");
-tags.has("node");   // true
-tags.delete("ts");
-for (const t of tags) console.log(t);
-```
+tags.add("git");    // adiciona
+tags.has("node");   // true: "existe aqui?"
+tags.delete("ts");  // remove
+for (const t of tags) console.log(t); // percorre na ordem de inserção
 
-E a primeira pergunta do começo, "quantas pessoas diferentes?", se resolve numa linha só:
-
-```ts
+// O truque mais usado: tirar repetidos de uma lista
 const unicos = [...new Set([3, 1, 3, 2, 1])]; // [3, 1, 2]
 ```
 
-O `Set` remove os repetidos, e o spread (`...`) transforma de volta numa lista. É um dos truques mais úteis do JavaScript.
-
-Outro uso natural é **comparar dois grupos**. Quem estudou ontem e voltou hoje? Quem saiu? Quem chegou?
+O `Set` descarta os repetidos, e o spread (`...`) transforma de volta em array. Outro uso natural é **comparar dois grupos**:
 
 ```ts
 const ontem = new Set(["ana", "bia", "caio"]);
 const hoje = new Set(["bia", "caio", "duda"]);
 
-const ficaram  = [...hoje].filter((u) => ontem.has(u));  // ["bia", "caio"]
+const voltaram = [...hoje].filter((u) => ontem.has(u));  // ["bia", "caio"]
 const sairam   = [...ontem].filter((u) => !hoje.has(u)); // ["ana"]
-const chegaram = [...hoje].filter((u) => !ontem.has(u)); // ["duda"]
 ```
 
-A partir do Node 22, essas operações já vêm prontas: `hoje.intersection(ontem)`, `ontem.difference(hoje)` e `hoje.union(ontem)`.
+O exemplo mostrou o padrão: transforme um grupo em `Set` e pergunte `has` pra cada item do outro.
 
-Uma armadilha: o `Set` não remove objetos "iguais". `new Set([{ a: 1 }, { a: 1 }])` tem **dois** itens. Os dois objetos parecem idênticos, mas são objetos diferentes na memória, e o `Set` compara por referência, não por conteúdo (lembra das referências em [[Objetos e Arrays no JavaScript]]?). Pra tirar repetidos de uma lista de objetos, use um `Map` com o id como chave.
+> [!warning] Erro comum
+> `new Set([{ id: 1 }, { id: 1 }])` tem **dois** itens. O `Set` compara objetos por **referência** (endereço na memória), não por conteúdo, como você viu em [[Objetos e Arrays no JavaScript]]. Pra tirar repetidos de uma lista de objetos, use um `Map` com o id como chave (próxima seção).
+
+> [!info]- Aprofundamento: união, interseção e diferença prontas
+> Desde o Node 22, o `Set` tem métodos de conjunto: `hoje.intersection(ontem)`, `ontem.difference(hoje)` e `hoje.union(ontem)`, que devolvem um `Set` novo. Se o TypeScript disser que o método não existe, o `target`/`lib` do seu `tsconfig.json` está antigo: use `ESNext`.
 
 ## Por que o has é tão rápido
 
-Esta é a razão principal de usar um `Set`, então vale entender. Numa lista, perguntar "este valor está aqui?" obriga o computador a olhar **item por item**, do começo, até achar:
+Essa é a razão principal de usar um `Set`. Numa lista, perguntar "este valor está aqui?" obriga o computador a olhar **item por item** até achar. Num `Set`, ele vai direto.
 
 ```ts
-const lista = Array.from({ length: 100_000 }, (_, i) => i);
-lista.includes(99_999);  // olha 100 mil itens
+const ids = Array.from({ length: 100_000 }, (_, i) => i);
+ids.includes(99_999);     // olha até 100 mil itens: O(n)
 
-const conjunto = new Set(lista);
-conjunto.has(99_999);    // vai direto
+const idsSet = new Set(ids);
+idsSet.has(99_999);       // vai direto: O(1)
 ```
 
-Pense em procurar um nome numa pilha de papéis bagunçada, contra procurar numa agenda organizada por letra. Na pilha, você olha papel por papel. Na agenda, vai direto na letra certa, e não importa se ela tem cem nomes ou cem mil. O `Set` é a agenda.
+Pense numa pilha de papéis bagunçada contra uma agenda organizada por letra. Na pilha, você olha papel por papel. Na agenda, abre na letra certa, tenha ela cem nomes ou cem mil. O `Set` é a agenda (por dentro ele é uma [[Hash Table]]).
 
-Uma checagem sozinha não faz diferença que você perceba: as duas são rápidas. O problema aparece **dentro de um laço**, quando essa pergunta se repete milhares de vezes. Aí a diferença vira segundos contra milissegundos. A regra prática: **se você vai perguntar "existe?" muitas vezes, transforme a lista num `Set` antes.** A nota de [[Big O]] explica isso com números.
+Uma checagem sozinha não faz diferença perceptível. O problema aparece **dentro de um laço**: cruzar duas listas de 100 mil com `includes` são bilhões de comparações; com `Set`, 100 mil. A regra: **vai perguntar "existe?" muitas vezes? Transforme a lista num `Set` antes.** A nota de [[Big O]] explica essa conta.
 
 ## Map: cada chave leva a um valor
 
-Um `Map` guarda pares: cada **chave** aponta pra um **valor**. É como uma agenda de telefones, em que o nome leva ao número.
+A segunda pergunta do começo era "quantas vezes cada pessoa veio?". Pra isso existe o **`Map`**: um dicionário em que cada **chave** aponta pra um **valor**, e a chave pode ser de qualquer tipo.
 
 ```ts
-const xpPorUsuario = new Map<string, number>();
-xpPorUsuario.set("ana", 120);
-xpPorUsuario.set("bia", 80);
-
-xpPorUsuario.get("ana");   // 120
-xpPorUsuario.get("caio");  // undefined
-xpPorUsuario.has("bia");   // true
-xpPorUsuario.size;         // 2
-xpPorUsuario.delete("bia");
-
-for (const [usuario, xp] of xpPorUsuario) console.log(usuario, xp);
+const xp = new Map<string, number>();
+xp.set("ana", 120);
+xp.get("ana");    // 120
+xp.get("caio");   // undefined: a chave não existe
+xp.has("ana");    // true
+xp.size;          // 1
+for (const [nome, pontos] of xp) console.log(nome, pontos);
 ```
 
-Existem três usos que você vai encontrar o tempo todo, e o primeiro responde a segunda pergunta do começo, "quantas vezes cada pessoa apareceu?":
+Três usos aparecem o tempo todo:
 
 ```ts
-const palavras = ["ts", "js", "ts", "go", "ts"];
-
 // 1. CONTAR quantas vezes cada coisa aparece
+const presencas = ["ana", "bia", "ana", "caio", "ana"];
 const contagem = new Map<string, number>();
-for (const p of palavras) contagem.set(p, (contagem.get(p) ?? 0) + 1);
-// Map { "ts" => 3, "js" => 1, "go" => 1 }
+for (const nome of presencas) {
+  contagem.set(nome, (contagem.get(nome) ?? 0) + 1); // "quanto já tem, ou 0" + 1
+}
+// Map { "ana" => 3, "bia" => 1, "caio" => 1 }
 
 // 2. INDEXAR: achar por id sem percorrer a lista toda
+const tarefas = [{ id: 1, titulo: "Estudar", feita: true }, { id: 2, titulo: "Ler", feita: false }];
 const porId = new Map(tarefas.map((t) => [t.id, t]));
-porId.get(42);
+porId.get(2); // { id: 2, titulo: "Ler", feita: false }
 
-// 3. AGRUPAR
-const porStatus = Map.groupBy(tarefas, (t) => (t.feita ? "feitas" : "pendentes"));
+// 3. AGRUPAR (Node 21+)
+const grupos = Map.groupBy(tarefas, (t) => (t.feita ? "feitas" : "pendentes"));
 ```
 
-O contador merece atenção, porque é o padrão mais usado de todos. O `contagem.get(p) ?? 0` quer dizer "quanto já tem, ou 0 se ainda não apareceu", e aí soma 1. Se você esquecer o `?? 0`, na primeira vez que uma palavra aparece o `get` devolve `undefined`, e `undefined + 1` dá `NaN`. Todo o seu contador vira `NaN`.
+O contador é o padrão mais usado. O **indexar** resolve o mesmo problema de velocidade do `Set`: você monta o `Map` uma vez e depois vai direto pelo id. E como cada chave existe uma vez só, ele também tira objetos repetidos: `[...new Map(lista.map((x) => [x.id, x])).values()]`.
 
-E o indexar resolve o mesmo problema de velocidade do `Set`: em vez de percorrer a lista de tarefas toda vez que precisa de uma pelo id, você monta o `Map` uma vez e vai direto.
+> [!warning] Erro comum
+> Esquecer o `?? 0` no contador. Na primeira vez, `get` devolve `undefined`, e `undefined + 1` dá `NaN`. Todo o contador vira `NaN`, sem nenhum erro. (O TypeScript em modo `strict` costuma acusar isso antes, porque `get` devolve `number | undefined`.)
 
-Um erro comum de quem está começando é usar colchetes: `mapa["ana"] = 120`. Isso **não** usa o `Map`. Cria uma propriedade comum no objeto, que o `.get()` nem enxerga. Num `Map`, é sempre `.get()` e `.set()`.
+> [!warning] Erro comum
+> Usar colchetes: `contagem["ana"] = 3`. Isso **não** grava no `Map`: cria uma propriedade solta no objeto, que o `.get()` nem enxerga. No `Map`, é sempre `.get()` e `.set()`.
 
 ## Map ou objeto?
 
-Os dois guardam chave → valor, então quando usar cada um?
+Os dois guardam chave e valor. A diferença está no uso:
 
 | | Objeto `{}` | `Map` |
 |---|---|---|
-| Chave | só texto | qualquer tipo (número, objeto...) |
+| Chave | texto (ou symbol) | qualquer tipo |
 | Tamanho | `Object.keys(o).length` | `.size` |
-| Vira JSON direto | ✅ | ❌ |
+| Vira JSON direto | sim | não |
 | Bom pra | **formato fixo** (`{ titulo, xp }`) | **coleção que cresce e encolhe** |
 
-A regra que resolve quase todo caso: se as chaves são **campos** (titulo, xp, concluida), use um objeto. Se as chaves são **dados** (ids, nomes de usuário, datas), use um `Map`.
+A regra que resolve quase todo caso: se as chaves são **campos** (titulo, xp, concluida), use objeto. Se as chaves são **dados** (ids, nomes, datas), use `Map`.
 
-Só tem um detalhe na hora de salvar. O JSON não sabe representar um `Map`, então `JSON.stringify(mapa)` devolve `{}`, um objeto vazio, sem erro nenhum, e você perde os dados em silêncio. Converta antes:
+Na hora de salvar, cuidado: `JSON.stringify(mapa)` devolve `"{}"`, sem erro nenhum, e os dados somem em silêncio. Converta antes:
 
 ```ts
 const obj = Object.fromEntries(contagem);  // Map → objeto (pra salvar em JSON)
-const mapa = new Map(Object.entries(obj)); // objeto → Map
-const array = [...tags];                   // Set → lista
+const deVolta = new Map(Object.entries(obj)); // objeto → Map (ao carregar)
+const lista = [...tags];                      // Set → array
 ```
 
-E uma nota de versão: o `Map.groupBy` e o `Object.groupBy` existem a partir do Node 21. Em versões mais antigas, agrupe com um laço, usando `get` e `set`.
+## Resumo
 
-## O essencial
+- `Set` guarda valores únicos e responde `has` direto; `Map` guarda chave → valor com qualquer tipo de chave.
+- `[...new Set(lista)]` tira repetidos de valores simples; objetos se comparam por referência.
+- Vai perguntar "existe?" muitas vezes num laço? Troque `includes` por um `Set`.
+- Contador: `map.set(k, (map.get(k) ?? 0) + 1)`. No `Map`, nunca colchetes.
+- Chaves que são campos: objeto. Chaves que são dados: `Map`. Pra JSON, `Object.fromEntries`.
 
-1. `Set` guarda valores únicos. `[...new Set(lista)]` tira os repetidos.
-2. `set.has(x)` vai direto; `lista.includes(x)` olha item por item. Muitas perguntas "existe?", use um `Set`.
-3. `Map` guarda chave → valor, com qualquer tipo de chave. Use pra contar, indexar e agrupar.
-4. Ao contar, `map.get(k) ?? 0`. No `Map`, sempre `.get()` e `.set()`, nunca colchetes.
-5. Chaves que são campos: objeto. Chaves que são dados: `Map`. Pra JSON, `Object.fromEntries`.
+## Pratique
 
-## Agora é com você
+**Desafio (30 min).** O time quer saber quais palavras aparecem mais nas mensagens de commit do projeto, pra montar um guia de estilo. Crie `~/lab/palavras/contar.ts`, que recebe um texto (pode ser a saída de `git log --oneline` de qualquer repositório seu, colada numa constante) e mostra as 5 palavras mais frequentes, ignorando palavras muito comuns (`de`, `a`, `o`, `e`, `que`, `the`, `to`). Mostre também quantas palavras **diferentes** existem.
 
-Analise um texto. Pegue um parágrafo de uma nota sua e quebre em palavras (`.toLowerCase().split(/\W+/)`, ou um [[Regex]] que aceite acentos, já que o `\W` não aceita). Com um `Set`, descubra quantas palavras **diferentes** existem. Com um `Map`, ache as 5 palavras mais frequentes (pra ordenar, `[...mapa].sort((a, b) => b[1] - a[1])`). E com outro `Set`, ignore uma lista de palavras muito comuns, como `de`, `a`, `o`, `que` e `e`. Você terminou quando sair um ranking das 5 palavras mais usadas, sem as comuns, e você tiver usado `has` em vez de `includes`.
+> [!todo] Pronto quando
+> - `npx tsx contar.ts` mostra um ranking de 5 palavras com a contagem de cada uma;
+> - nenhuma palavra da lista de ignoradas aparece no ranking;
+> - o código usa `has` de um `Set` (e não `includes`) pra checar as ignoradas, e um `Map` pra contar.
 
-Daqui, siga pro [[Set]] e pra [[Hash Table]], que explicam como essas estruturas funcionam por dentro, e pro [[Big O]].
+> [!tip]- Dica
+> Quebre o texto com `.toLowerCase().split(/[^\p{L}\p{N}]+/u)`, que aceita acentos. Pra ordenar o `Map`, transforme em array de pares: `[...mapa]` vira `[["fix", 7], ...]`.
 
----
+> [!success]- Solução
+> ```ts
+> // contar.ts — rode com: npx tsx contar.ts
+> const texto = `
+> feat: adiciona filtro de tarefas
+> fix: corrige filtro de data
+> docs: atualiza readme
+> fix: corrige leitura do arquivo de tarefas
+> `;
+>
+> const ignoradas = new Set(["de", "a", "o", "e", "que", "do", "da", "the", "to"]);
+>
+> const palavras = texto
+>   .toLowerCase()
+>   .split(/[^\p{L}\p{N}]+/u)          // quebra em tudo que não é letra ou número
+>   .filter((p) => p && !ignoradas.has(p)); // tira vazias e ignoradas
+>
+> const contagem = new Map<string, number>();
+> for (const p of palavras) contagem.set(p, (contagem.get(p) ?? 0) + 1);
+>
+> const top5 = [...contagem].sort((a, b) => b[1] - a[1]).slice(0, 5);
+> console.log(`Palavras diferentes: ${new Set(palavras).size}`);
+> console.table(top5.map(([palavra, vezes]) => ({ palavra, vezes })));
+> ```
+> Funciona porque o `Set` de ignoradas responde `has` direto, e o `Map` acumula a contagem por palavra. O erro mais comum é esquecer o `?? 0` (tudo vira `NaN`) ou ordenar com `.sort()` sem função, que compara como texto.
 
-## 🧠 Me teste
+## Me teste
 
-> [!question]- Como remover duplicados de um array?
-> `[...new Set(lista)]`.
+> [!question]- Como tirar os repetidos de `[3, 1, 3, 2]` numa linha?
+> `[...new Set(lista)]`. O `Set` descarta os repetidos e o spread transforma de volta em array: `[3, 1, 2]`.
 
-> [!question]- Por que `set.has(x)` é mais rápido que `lista.includes(x)`?
-> `has` vai direto ao valor (tempo constante, O(1)); `includes` percorre a lista até achar (O(n)).
+> [!question]- Por que `set.has(x)` é mais rápido que `lista.includes(x)` numa lista grande?
+> Porque o `has` vai direto ao valor (O(1)), como abrir a agenda na letra certa. O `includes` olha item por item até achar (O(n)). A diferença pesa quando a pergunta se repete dentro de um laço.
 
-> [!question]- Quando usar `Map` em vez de um objeto?
-> Quando as chaves são dados que crescem e mudam (ids, nomes), ou não são strings. Objeto é melhor pra formato fixo de campos.
+> [!question]- Você precisa guardar a quantidade de acessos por id de usuário. Objeto ou `Map`? Por quê?
+> `Map`: as chaves são dados (ids), a coleção cresce e encolhe, e o id pode ser número. Objeto fica pra formato fixo de campos, como `{ titulo, xp }`.
 
-> [!question]- Como salvar um `Map` em JSON?
-> Convertendo antes: `JSON.stringify(Object.fromEntries(mapa))`.
+> [!question]- Por que o contador vira `NaN` sem o `?? 0`?
+> Porque na primeira vez que a chave aparece, `get` devolve `undefined`, e `undefined + 1` é `NaN`. O `?? 0` troca o `undefined` por zero.
 
-> [!question]- Por que o contador dá `NaN` sem o `?? 0`?
-> Porque na primeira vez o `get` devolve `undefined`, e `undefined + 1` é `NaN`.
-
-> [!question]- Por que um `Set` com dois objetos `{a: 1}` tem tamanho 2?
-> Porque compara por referência: são dois objetos diferentes na memória, mesmo com o mesmo conteúdo.
-
-> [!question]+ Qual o jeito mais simples de tirar os repetidos de `[1, 2, 2, 3]`?
-> - a) `lista.filter(x => x !== x)`
-> - b) `[...new Set(lista)]`
-> - c) `new Map(lista)`
-> - d) `lista.sort().unique()`
+> [!question]+ O que `JSON.stringify(new Map([["ana", 3]]))` devolve?
+> - a) `'{"ana":3}'`
+> - b) `'[["ana",3]]'`
+> - c) `'{}'`
+> - d) Lança um erro
 >
 > > [!check]- Resposta
-> > **b)** O `Set` só guarda valores únicos. O spread transforma de volta em array.
+> > **c)** O JSON não sabe representar um `Map` e devolve um objeto vazio, sem erro: os dados somem em silêncio. A a) é o que você queria, e só sai convertendo antes com `JSON.stringify(Object.fromEntries(mapa))`.
 
----
+> [!question]+ Quantos itens tem `new Set([{ id: 1 }, { id: 1 }])`?
+> - a) 1
+> - b) 2
+> - c) 0
+> - d) Dá erro de tipo
+>
+> > [!check]- Resposta
+> > **b)** São dois objetos diferentes na memória, e o `Set` compara por referência, não por conteúdo. A a) é a confusão comum. Pra tirar objetos repetidos, indexe num `Map` pelo id.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | O que faz |
 |---|---|
-| `new Set(lista)` | Conjunto sem duplicados |
+| `new Set(lista)` | Conjunto sem repetidos |
 | `set.add(x)` / `set.has(x)` / `set.delete(x)` | Adicionar / existe? / remover |
-| `[...new Set(lista)]` | Remover duplicados |
-| `new Map<K, V>()` | Dicionário |
+| `[...new Set(lista)]` | Tirar repetidos |
+| `new Map<K, V>()` | Dicionário chave → valor |
 | `map.set(k, v)` / `map.get(k)` | Gravar / ler |
-| `map.get(k) ?? 0` | Ler com valor padrão |
-| `new Map(lista.map(x => [x.id, x]))` | Indexar por id |
+| `map.set(k, (map.get(k) ?? 0) + 1)` | Contar |
+| `new Map(lista.map((x) => [x.id, x]))` | Indexar por id |
+| `Map.groupBy(lista, fn)` | Agrupar |
 | `Object.fromEntries(map)` | Map → objeto (pra JSON) |
 
-**Pra ler:** o capítulo [Map and Set](https://javascript.info/map-set) do javascript.info é curto e tem exercícios ótimos, inclusive um de achar anagramas com `Map`. Pra consultar os métodos, as páginas do MDN sobre [Map](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Map) e [Set](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Set), em português.
+- [MDN: Map](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Map): todos os métodos, com uma seção comparando `Map` e objeto.
+- [MDN: Set](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Set): a referência dos métodos, incluindo os de conjunto (`union`, `intersection`).
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Objetos e Arrays no JavaScript]] · **Depois:** [[Datas e Fusos Horários]] · **Relacionados:** [[Set]], [[Hash Table]], [[Big O]]

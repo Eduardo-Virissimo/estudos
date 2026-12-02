@@ -1,168 +1,206 @@
 ---
+tipo: nota
+importancia: media
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Vocabulário Técnico]]"
+proximo: "[[Ler Documentação]]"
+relacionados:
+  - "[[Inglês em Commits, Issues e PRs]]"
+  - "[[Inglês em Reuniões e Daily]]"
+  - "[[Pedir Ajuda e Esclarecimento]]"
+tags:
+  - ingles/programacao
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Siglas Técnicas
 
-**Quanto focar: 📌 importante.** Aparecem em code review e documentação. Conheça as principais e consulte o resto quando aparecer.
+> [!abstract] Por que isso importa
+> Você abre seu primeiro PR e o revisor comenta: *LGTM, just one nit. IMO we should wait, AFAIK the API is changing.* Cada palavra é inglês, mas a frase parece código. E numa reunião internacional, falar "a-pê-í" em vez de "ei-pi-ái" faz a pessoa do outro lado travar. Saber o que as siglas querem dizer e como se falam é o que te deixa acompanhar o review e a conversa sem pedir tradução.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 10 min de leitura, 5 min no Me teste e 40 min no desafio.
+**Ao final, você consegue:**
+- ler um comentário de code review cheio de abreviações (*LGTM*, *nit*, *PTAL*, *WIP*) e saber o que o revisor está pedindo;
+- pronunciar em inglês as siglas técnicas mais comuns (*API*, *CLI*, *SQL*, *JSON*);
+- perguntar numa reunião o que significa uma sigla que você não conhece.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## As abreviações da conversa
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+As siglas se dividem em dois grupos. O primeiro é o das **abreviações de conversa**: aparecem em comentários de PR, chats e e-mails entre colegas. São elas que deixam o comentário do começo confuso.
 
-Você abre um pull request de um projeto open source e lê os comentários: *LGTM, just one nit.* *PTAL when you have a sec.* *IMO we should wait, AFAIK the API is changing.* *TL;DR: WIP, ETA Friday.* Todas as palavras são inglês, e mesmo assim a frase parece escrita em código.
-
-Tecnologia é uma verdadeira sopa de siglas. Algumas você precisa entender pra ler qualquer documentação, outras pra acompanhar uma revisão de código, outras pra não travar numa reunião. E saber o que cada uma significa é só metade do trabalho: a outra metade é saber como ela se **fala** em inglês, porque "a-pê-í" numa reunião internacional soa estranho.
-
-A boa notícia é que elas se dividem em dois grupos bem diferentes, e entender essa divisão já ajuda muito. Existem as **siglas técnicas** (API, JSON, HTTP), que são conceitos que você vai estudar ao longo do roadmap. E existem as **abreviações de conversa** (LGTM, PTAL, IMO), que aparecem nos PRs e nos chats do dia a dia, e que são as que deixam aquele comentário do começo tão confuso. Ajuda ter passado pelo [[Vocabulário Técnico]].
-
-## As siglas da conversa
-
-São as que aparecem em comentários de PR, em chats e em e-mails de trabalho. Você vai encontrar estas todo dia:
-
-| Abreviação | Significa | Uso |
+| Abreviação | Por extenso | Quer dizer |
 |---|---|---|
-| **PR** / **MR** | Pull Request / Merge Request | uma proposta de mudança no código |
-| **LGTM** | Looks Good To Me | "pra mim está bom", aprovado |
+| **PR** / **MR** | Pull Request / Merge Request | proposta de mudança no código |
+| **LGTM** | Looks Good To Me | "pra mim está bom": aprovado |
 | **PTAL** | Please Take A Look | "pode dar uma olhada?" |
 | **WIP** | Work In Progress | "ainda não terminei" |
-| **nit** | nitpick | um detalhe pequeno, que não bloqueia |
+| **nit** | nitpick | detalhe pequeno, que não bloqueia |
 | **IMO** / **IMHO** | In My (Humble) Opinion | "na minha opinião" |
 | **AFAIK** | As Far As I Know | "até onde eu sei" |
 | **TL;DR** | Too Long; Didn't Read | "resumindo" |
 | **FYI** | For Your Information | "só pra você saber" |
-| **ETA** | Estimated Time of Arrival | "previsão de quando fica pronto" |
-| **TBD** | To Be Defined / Decided | "a definir" |
-| **RFC** | Request For Comments | uma proposta aberta pra discussão |
+| **ETA** | Estimated Time of Arrival | previsão de quando fica pronto |
+| **TBD** | To Be Determined | "a definir" |
 | **OOO** | Out Of Office | fora do escritório, de folga |
 
-Com essa tabela, o comentário do começo vira português: "Pra mim está bom, só um detalhe." "Pode dar uma olhada quando tiver um tempinho?" "Na minha opinião a gente devia esperar; até onde eu sei, a API está mudando." "Resumindo: ainda não terminei, previsão pra sexta."
+Com a tabela, o comentário do começo vira: "Pra mim está bom, só um detalhe. Na minha opinião a gente devia esperar; até onde eu sei, a API está mudando."
 
-Numa revisão de código, três delas importam mais que as outras. O **LGTM** quer dizer "aprovei". O **nit** quer dizer "é só um detalhe, faça se quiser". E o **WIP**, no título de um PR, é um aviso: "não revise ainda, estou trabalhando nisso".
+Num review, três importam mais que as outras. **LGTM** é "aprovei". **nit** é "detalhe; faça se quiser". E **WIP** no título de um PR é um aviso: "não revise ainda".
 
-E um cuidado com o contexto: essas siglas são de conversa informal entre colegas. *LGTM* num PR, sim. Num e-mail pro cliente, não.
+```text
+nit: rename `x` to `count`          -> sugestão opcional, não bloqueia o merge
+PTAL, I addressed your comments      -> "pode olhar de novo? já ajustei"
+[WIP] Add login page                 -> PR aberto, mas ainda em andamento
+```
+
+> [!warning] Erro comum
+> Usar essas siglas fora do lugar. Elas são de conversa informal entre colegas: *LGTM* num PR, sim; num e-mail pro cliente ou pro gestor de outra área, não. Ali, escreva por extenso.
 
 ## As siglas técnicas
 
-Estas são conceitos de verdade, e a maioria tem uma nota própria no roadmap:
+O segundo grupo são **conceitos de verdade**. Você não precisa decorar agora: cada uma ganha sentido quando você chega na nota dela.
 
-| Sigla | Por extenso | O que é | No Roadmap |
+| Sigla | Por extenso | O que é | Nota |
 |---|---|---|---|
-| **API** | Application Programming Interface | um contrato pra um programa conversar com outro | [[REST]] |
-| **CLI** | Command-Line Interface | programa usado pelo terminal | [[Terminal]] |
+| **API** | Application Programming Interface | o contrato pra um programa conversar com outro | [[REST]] |
+| **CLI** | Command-Line Interface | programa usado digitando comandos | [[Terminal]] |
 | **GUI** | Graphical User Interface | programa com janelas e botões | – |
 | **IDE** | Integrated Development Environment | editor com ferramentas embutidas | [[VS Code]] |
 | **SDK** | Software Development Kit | kit de bibliotecas pra usar uma plataforma | – |
-| **npm** | (originalmente) Node Package Manager | o gerenciador de pacotes do Node | [[Gerenciador de Pacotes]] |
 | **JSON** | JavaScript Object Notation | formato de dados em texto | [[JSON]] |
-| **HTTP(S)** | HyperText Transfer Protocol (Secure) | o protocolo da web | [[HTTP]] |
+| **HTTP** | HyperText Transfer Protocol | o protocolo da web | [[HTTP]] |
 | **URL** | Uniform Resource Locator | o endereço de um recurso | – |
-| **DOM** | Document Object Model | a página como uma árvore de objetos | [[DOM e Eventos]] |
 | **CRUD** | Create, Read, Update, Delete | as 4 operações básicas com dados | [[CRUD]] |
 | **SQL** | Structured Query Language | a linguagem dos bancos relacionais | [[SQL]] |
-| **ORM** | Object-Relational Mapping | traduz objetos do código ↔ tabelas do banco | [[ORM]] |
-| **CI/CD** | Continuous Integration / Delivery | testar e entregar automaticamente | [[CI/CD]] |
-| **SSH** | Secure Shell | acesso remoto seguro | [[SSH]] |
-| **OOP** | Object-Oriented Programming | orientação a objetos | [[Classes]] |
+| **ORM** | Object-Relational Mapping | traduz objetos do código em tabelas do banco | [[ORM]] |
+| **CI/CD** | Continuous Integration / Continuous Delivery (ou Deployment) | testar e entregar automaticamente | [[CI/CD]] |
 | **TDD** | Test-Driven Development | escrever o teste antes do código | [[TDD (Test Driven Development)]] |
-| **MVP** | Minimum Viable Product | a menor versão útil de um produto | – |
 | **LTS** | Long-Term Support | versão com suporte longo | [[Node.js]] |
-| **LLM** | Large Language Model | modelo de linguagem (IA) | [[LLMs]] |
+| **MVP** | Minimum Viable Product | a menor versão útil de um produto | – |
 
-Não precisa decorar essa tabela agora: cada sigla vai ganhar sentido quando você chegar na nota dela. Mas uma diferença vale aprender já, porque cai em entrevista: o **CLI** é um programa usado **digitando comandos**, como o `git` no terminal; o **GUI** é um programa com **janelas e botões**, como o GitHub Desktop. Muitas ferramentas têm as duas versões, e fazem a mesma coisa de jeitos diferentes.
+Uma diferença cai em entrevista: **CLI** é um programa usado digitando comandos, como o `git` no terminal; **GUI** é um programa com janelas e botões, como o GitHub Desktop. Muitas ferramentas têm as duas versões e fazem a mesma coisa.
+
+E o **npm**, o gerenciador de pacotes do Node, se escreve sempre em minúsculas: o nome oficial é só "npm". Ele tem nota própria em [[Gerenciador de Pacotes]].
 
 ## Como se fala
 
-Agora a metade que muita gente esquece. A maioria das siglas se **soletra em inglês**, letra por letra:
+A maioria das siglas se **soletra em inglês**, letra por letra. Algumas viram uma palavra:
 
-- **API** = "ei-pi-ái"
-- **CLI** = "si-el-ái"
-- **URL** = "iú-ar-él"
-- **SQL** = "és-kiu-él" (ou "síquel")
+| Soletrada | | Vira palavra | |
+|---|---|---|---|
+| **API** | "ei-pi-ái" | **JSON** | "djêi-son" |
+| **CLI** | "si-el-ái" | **CRUD** | "crâd" |
+| **URL** | "iú-ar-él" | **GUI** | "gúi" |
+| **npm** | "en-pi-ém" | **SQL** | "síquel" (ou soletrada: "és-kiu-él") |
 
-Algumas, em vez de soletradas, viram uma palavra:
+O que mais confunde quem fala português são as **vogais**: em inglês, o **a** é "ei", o **e** é "í" e o **i** é "ái". Por isso *API* é "ei-pi-ái", e não "a-pê-í".
 
-- **JSON** = "djêi-son"
-- **CRUD** = "crâd"
-- **GUI** = "gúi"
+> [!warning] Erro comum
+> Soletrar em português: "a-pê-í", "jota-son", "u-erre-ele". Numa reunião internacional, às vezes a pessoa simplesmente não entende do que você está falando. Treine o alfabeto em inglês; na dúvida, o site YouGlish mostra vídeos de devs falando a sigla.
 
-E o **npm** é soletrado: "en-pi-ém". Na dúvida, confira no [YouGlish](https://youglish.com/), que mostra vídeos reais de gente falando a palavra.
+Todo time tem siglas internas que não estão em lista nenhuma. Quando aparecer uma que você não conhece, pergunte sem vergonha:
 
-O erro mais comum aqui é **soletrar em português**: "a-pê-í", "jota-son", "u-erre-ele". Numa reunião internacional, soa estranho, e às vezes a pessoa simplesmente não entende do que você está falando. A solução é treinar o alfabeto em inglês, principalmente as **vogais**, que são as que mais confundem quem fala português: o **a** é "ei", o **e** é "í", e o **i** é "ái". É por isso que *API* é "ei-pi-ái".
+- *Sorry, what does **SLA** stand for?* (Desculpa, o que significa SLA?)
+- *Quick question: what's **OKR**?* (Pergunta rápida: o que é OKR?)
 
-E toda empresa e todo time têm as suas siglas internas, que não estão em lista nenhuma. Na primeira vez que aparecer uma que você não conhece, pergunte, sem vergonha:
+É uma pergunta normal e respeitada, inclusive entre nativos, que também não conhecem as siglas de um time novo. Fingir que entendeu e depois fazer a coisa errada é muito pior. Mais frases assim em [[Pedir Ajuda e Esclarecimento]].
 
-*Sorry, what does X stand for?*
+## Resumo
 
-É uma pergunta completamente normal numa reunião, e respeitada, inclusive entre nativos: eles também não conhecem as siglas de um time novo. Fingir que entendeu e depois fazer a coisa errada é muito pior ([[Pedir Ajuda e Esclarecimento]]).
+- Dois grupos: abreviações de conversa (*LGTM*, *nit*, *PTAL*) e siglas técnicas (*API*, *JSON*, *CI/CD*).
+- No review: *LGTM* = aprovei, *nit* = detalhe opcional, *WIP* = não revise ainda.
+- Soletre em inglês: a = "ei", e = "í", i = "ái". *API* é "ei-pi-ái".
+- Abreviação de chat é informal: por extenso em e-mail formal.
+- Sigla desconhecida: *Sorry, what does X stand for?*
 
-## O essencial
+## Pratique
 
-1. Dois grupos: siglas técnicas (conceitos, como API e JSON) e abreviações de conversa (LGTM, PTAL, IMO).
-2. No review: LGTM = aprovei, nit = detalhe opcional, WIP = não revise ainda.
-3. CLI se usa digitando comandos; GUI tem janelas e botões.
-4. Soletre em inglês: API = "ei-pi-ái". As vogais: a = "ei", e = "í", i = "ái".
-5. Sigla desconhecida: *Sorry, what does X stand for?*
+### Exercícios
 
-## Agora é com você
+**1. Reescreva em português:**
+1. *LGTM, just a couple of nits.*
+2. *PTAL when you have a sec.*
+3. *TL;DR: the deploy failed, ETA for the fix is Friday.*
+4. *AFAIK we don't support Node 18 anymore.*
+5. *FYI, I'm OOO tomorrow.*
 
-Reconheça as siglas em contexto real. Abra três pull requests já fechados de um projeto open source grande no GitHub (o TypeScript, o Node.js ou o VS Code são ótimos). Anote cada sigla e abreviação que aparecer nos comentários, e pra cada uma, escreva o significado e a frase onde ela apareceu. Depois, fale em voz alta, em inglês, as dez siglas técnicas da tabela que você mais vai usar. Você terminou quando conseguir entender os comentários dos três PRs sem precisar procurar nenhuma sigla.
+> [!success]- Gabarito
+> 1. Pra mim está bom, só uns detalhes. · 2. Dá uma olhada quando tiver um tempinho. · 3. Resumindo: o deploy falhou, a previsão pra correção é sexta. · 4. Até onde eu sei, a gente não dá mais suporte ao Node 18. · 5. Só pra você saber, amanhã estou de folga.
 
-Daqui, siga pra [[Ler Documentação]], pro [[Inglês em Commits, Issues e PRs]] e pro [[Inglês em Reuniões e Daily]].
+**2. Fale em voz alta e confira:** API · CLI · URL · JSON · SQL · SDK · IDE
 
----
+> [!success]- Gabarito
+> "ei-pi-ái" · "si-el-ái" · "iú-ar-él" · "djêi-son" · "síquel" ou "és-kiu-él" · "és-di-kêi" · "ái-di-í"
 
-## 🧠 Me teste
+### Desafio
 
-> [!question]- O que significa LGTM num code review?
-> *Looks Good To Me*: a pessoa aprovou a mudança.
+**Desafio (25 min).** Abra três pull requests já fechados de um projeto open source grande no GitHub (TypeScript, Node.js ou VS Code servem bem; filtre por *Closed* e escolha PRs com 10 comentários ou mais). Anote cada sigla ou abreviação que aparecer, com o significado e a frase onde ela estava. Depois, escolha um comentário e reescreva por extenso, sem nenhuma sigla.
+
+> [!todo] Pronto quando
+> - cada sigla dos três PRs tem significado e frase anotados;
+> - você relê os comentários e entende todos sem procurar nada;
+> - o comentário reescrito por extenso diz a mesma coisa que o original.
+
+> [!tip]- Dica
+> Siglas de conversa costumam estar no começo do comentário (*nit:*, *LGTM*, *PTAL*). Se achar uma que não está nesta nota, pesquise "*X* meaning code review": quase sempre é jargão comum.
+
+> [!success]- Solução
+> Exemplo de anotação:
+> - *LGTM* · Looks Good To Me · *LGTM once CI passes* → aprovado, assim que a integração contínua passar.
+> - *nit* · detalhe opcional · *nit: missing trailing comma* → falta uma vírgula no fim; não bloqueia.
+> - *repro* · reproduction · *Can you add a repro?* → pede um exemplo mínimo que reproduza o bug.
+>
+> Comentário reescrito: *LGTM, PTAL at the last nit* → *Looks good to me. Please take a look at the last small detail.*
+>
+> O erro mais comum é tratar *nit* como bloqueio e travar o PR por causa dele: é sugestão.
+
+## Me teste
+
+> [!question]- O que significa *LGTM* num code review?
+> *Looks Good To Me*: o revisor aprovou a mudança.
 
 > [!question]- Qual a diferença entre CLI e GUI?
-> CLI é um programa usado pelo terminal, com comandos de texto; GUI é um programa com interface gráfica (janelas, botões).
+> CLI é um programa usado pelo terminal, digitando comandos (como o `git`). GUI é um programa com interface gráfica, janelas e botões (como o GitHub Desktop).
 
-> [!question]- O que é um comentário marcado com *nit*?
-> Um detalhe pequeno (nitpick), geralmente de estilo, que não impede a aprovação.
-
-> [!question]- O que significa API?
-> *Application Programming Interface*: o contrato que define como um programa conversa com outro.
-
-> [!question]- O que significa WIP no título de um PR?
-> *Work In Progress*: ainda não está pronto pra revisão final.
+> [!question]- Como se fala *API* em inglês, e por que não é "a-pê-í"?
+> "Ei-pi-ái". Em inglês, o nome da letra *a* é "ei" e o da letra *i* é "ái"; soletrar com as letras do português confunde quem ouve.
 
 > [!question]- Como perguntar numa reunião o que uma sigla significa?
-> "Sorry, what does X stand for?"
+> *Sorry, what does X stand for?* É uma pergunta normal, até entre nativos.
 
 > [!question]+ No review, alguém comenta *nit: rename `x` to `count`*. O que significa?
 > - a) É um bug grave que bloqueia o merge
-> - b) É um detalhe pequeno, opcional
-> - c) É uma pergunta, não uma sugestão
-> - d) O revisor aprovou
+> - b) O revisor aprovou o PR inteiro
+> - c) É um detalhe pequeno, opcional
+> - d) É uma pergunta, não uma sugestão
 >
 > > [!check]- Resposta
-> > **b)** *Nit* (de *nitpick*) marca um detalhe pequeno, de estilo ou nome, que não bloqueia o PR. Quem aprova costuma escrever LGTM (*looks good to me*).
+> > **c)** *Nit* (de *nitpick*) marca um detalhe pequeno, de estilo ou nome, que não bloqueia o PR. A a) é a confusão mais comum de quem começa; quem aprova costuma escrever *LGTM*.
 
----
+> [!question]+ Um PR chamado *[WIP] Add payment page* aparece na sua fila. O que fazer?
+> - a) Esperar: ele ainda está em andamento e não está pronto pra revisão
+> - b) Revisar e aprovar, porque já está aberto
+> - c) Fechar, porque está com erro
+> - d) Fazer o merge, porque é urgente
+>
+> > [!check]- Resposta
+> > **a)** *WIP* é *Work In Progress*: o autor avisa que ainda está mexendo. Revisar agora (b) é gastar tempo num código que vai mudar.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Situação | Siglas |
 |---|---|
-| Código | API, CLI, SDK, IDE, JSON, DOM |
+| Code review | PR, LGTM, PTAL, nit, WIP |
+| Chat e e-mail | IMO, AFAIK, TL;DR, FYI, ETA, TBD, OOO |
+| Código | API, CLI, SDK, IDE, JSON |
 | Dados | CRUD, SQL, ORM |
 | Entrega | CI/CD, LTS, MVP |
-| Code review | PR, LGTM, PTAL, nit, WIP |
-| Chat | IMO, AFAIK, TL;DR, FYI, ETA, TBD |
 
-**Pra ouvir e ler:** o [YouGlish](https://youglish.com/) mostra como cada sigla é falada em vídeos reais, o jeito mais rápido de tirar a dúvida entre "és-kiu-él" e "síquel". E o [Conventional Comments](https://conventionalcomments.org/) explica o padrão de rótulos nos comentários de review (*nit*, *suggestion*, *question*...).
+- [Cambridge Dictionary](https://dictionary.cambridge.org/): pronúncia com áudio, britânica e americana, pra conferir como uma sigla ou palavra se fala.
+- [Conventional Comments](https://conventionalcomments.org/): o padrão de rótulos em comentário de review (*nit*, *suggestion*, *question*), usado por muitos times.
 
-## Minhas anotações
+## Conexões
 
-**Siglas que encontrei de verdade (sigla · onde):**
-- 
-
-**O que me confundiu / onde eu errei:**
--
+**Antes:** [[Vocabulário Técnico]] · **Depois:** [[Ler Documentação]] · **Relacionados:** [[Inglês em Commits, Issues e PRs]], [[Inglês em Reuniões e Daily]], [[Pedir Ajuda e Esclarecimento]]

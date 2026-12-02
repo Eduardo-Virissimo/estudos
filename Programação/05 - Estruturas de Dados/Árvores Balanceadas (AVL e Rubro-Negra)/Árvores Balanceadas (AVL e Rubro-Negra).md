@@ -1,28 +1,41 @@
 ---
+tipo: nota
+importancia: baixa
+tempo: 35 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Árvore Binária de Busca (BST)]]"
+proximo: "[[Heap (Estrutura de Dados)]]"
+relacionados:
+  - "[[Árvore Binária]]"
+  - "[[Busca Binária]]"
+  - "[[Hash Table]]"
+projeto:
+tags:
+  - programacao/estruturas-de-dados
 nivel: escrito
-foco: bom saber
 revisado:
 ---
 
 # Árvores Balanceadas (AVL e Rubro-Negra)
 
-**Quanto focar: 💤 bom saber.** Você não vai implementar no trabalho. Saiba que existem e por que um índice de banco não degrada; o resto pode esperar.
+> [!abstract] Por que isso importa
+> Você cria um índice numa tabela de 10 milhões de linhas e a consulta cai de segundos pra milissegundos, mesmo com os dados chegando em ordem. Quem garante isso é uma árvore que se arruma sozinha. Você não vai implementar uma no trabalho (elas vêm prontas), mas entender a ideia responde a pergunta de entrevista "por que a busca no índice não degrada?" e explica por que o JavaScript não tem um `TreeMap`.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 10 min de leitura, 5 min no Me teste e 30 min no desafio.
+**Ao final, você consegue:**
+- desenhar uma rotação à esquerda num trio de nós e mostrar que a ordem da BST continua valendo;
+- explicar em uma frase a regra da AVL e a ideia da rubro-negra, e quando cada uma é melhor;
+- escolher, em JavaScript, entre array ordenado, heap ou biblioteca quando precisar de dados ordenados.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## O problema: a BST que vira lista
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+A [[Árvore Binária de Busca (BST)]] guarda os menores à esquerda e os maiores à direita, e busca em O(log n) quando está bem distribuída. O problema: insira 10, 20, 30, 40 nessa ordem, e cada valor vai pra direita do anterior. A árvore vira uma linha, e a busca cai pra O(n).
 
-A nota da [[Árvore Binária de Busca (BST)]] terminou com um problema sério: insira dados que já chegam em ordem, e a árvore vira uma linha, com busca em O(n). E dados em ordem são o caso **comum**, não a exceção. Então como os bancos de dados e as bibliotecas garantem O(log n) sempre?
+Dados em ordem são o caso **comum**: ids que crescem, datas, timestamps. Uma **árvore balanceada** resolve isso se reorganizando a cada inserção e remoção, pra altura nunca passar de algo proporcional a log n.
 
-A resposta é uma árvore que **se arruma sozinha**. Toda vez que uma inserção ou remoção deixa um lado muito mais alto que o outro, ela faz um pequeno giro de nós, uma **rotação**, que abaixa o lado alto sem quebrar a regra da BST. As duas versões mais famosas são a **AVL** e a **rubro-negra**.
+## A rotação: o giro que conserta
 
-Uma palavra honesta antes de começar: esta nota é aprofundamento, e pode ser pulada no caminho pra primeira vaga. Você dificilmente vai implementar uma dessas na vida (elas vêm prontas). O que vale levar é a ideia: **rotação conserta o equilíbrio em O(1), e por isso a árvore nunca fica alta.** Se entender a rotação, já valeu a nota.
-
-## A rotação
-
-Pegue o caso mais simples de degeneração: inseriu 10, 20, 30, e a árvore ficou torta pra direita.
+A ferramenta de toda árvore balanceada é a **rotação**: um giro de dois nós que abaixa o lado alto sem quebrar a regra da BST. O caso mais simples, depois de inserir 10, 20, 30:
 
 ```text
   10                         20
@@ -32,107 +45,101 @@ Pegue o caso mais simples de degeneração: inseriu 10, 20, 30, e a árvore fico
         30
 ```
 
-A rotação à esquerda sobe o 20 pra raiz e desce o 10 pra esquerda dele. Confira a regra da BST: 10 < 20 < 30, tudo continua no lugar certo. Só mudaram duas ou três setas, então a rotação custa O(1).
-
-No código, é uma troca de ponteiros como as de [[Listas Ligadas]]:
+O 20 sobe pra raiz e o 10 desce pra esquerda dele. Confira: 10 < 20 < 30, tudo no lugar certo. No código, é troca de ponteiros, como em [[Listas Ligadas]]:
 
 ```ts
+// x é a raiz torta; devolve a nova raiz desta subárvore
 function rotacaoEsquerda(x: No): No {
   const y = x.direita!;   // o filho da direita vai subir
   x.direita = y.esquerda; // o que estava à esquerda de y passa pra direita de x
   y.esquerda = x;         // x desce pra esquerda de y
-  return y;               // y é a nova raiz desta subárvore
+  return y;
 }
 ```
 
-A linha do meio é a sutil. Se o `y` tinha um filho esquerdo, ele é maior que `x` (está à direita de `x`) e menor que `y` (está à esquerda de `y`), então o lugar dele agora é à direita de `x`. A rotação à direita é o espelho exato.
+A linha do meio é a sutil. Um filho esquerdo de `y` é maior que `x` (está à direita dele) e menor que `y`, então o lugar certo dele agora é à direita de `x`. Mudam só três setas, por isso a rotação custa **O(1)**. A rotação à direita é o espelho exato.
 
-Às vezes uma rotação só não basta. Se a árvore torta faz um "zigue-zague" (10, 30, 20: o 30 à direita do 10 e o 20 à esquerda do 30), você primeiro gira o 30 pra direita, endireitando o zigue-zague numa linha, e depois gira o 10 pra esquerda. Isso se chama **rotação dupla**.
+Às vezes uma rotação só não basta. Se os nós fazem zigue-zague (10, depois 30 à direita, depois 20 à esquerda do 30), você primeiro gira o 30 pra direita, endireitando a linha, e depois gira o 10 pra esquerda. Isso é a **rotação dupla**.
 
-## AVL: a mais rígida
+> [!warning] Erro comum
+> Esquecer de religar o pai. A `rotacaoEsquerda` devolve a nova raiz da subárvore; quem chamou precisa guardá-la (`pai.direita = rotacaoEsquerda(pai.direita)`). Sem isso, o pai continua apontando pro nó que desceu e metade da árvore some.
 
-A AVL (das iniciais dos inventores, Adelson-Velsky e Landis, em 1962, a primeira árvore balanceada da história) guarda em cada nó a **altura** da subárvore. A regra é: em todo nó, a diferença de altura entre a esquerda e a direita (o **fator de balanceamento**) é no máximo 1.
+## AVL e rubro-negra
 
-Depois de cada inserção, ela volta pelo caminho até a raiz recalculando as alturas. Se algum nó ficou com diferença 2, faz a rotação certa (simples ou dupla) ali mesmo. Como o caminho tem altura log n e cada rotação é O(1), inserir continua O(log n).
+A **AVL** (das iniciais de Adelson-Velsky e Landis, de 1962) guarda a altura em cada nó. A regra: em todo nó, a altura da esquerda e a da direita diferem em **no máximo 1**. Depois de cada inserção, ela sobe pelo caminho até a raiz e, se achar diferença 2, gira ali. É a mais baixa possível, então a melhor pra **buscar**, mas gira bastante.
 
-Por ser tão rígida, a AVL é a mais **baixa** possível, e por isso a mais rápida pra **buscar**. O preço é girar bastante nas inserções e remoções.
-
-## Rubro-negra: a mais usada
-
-A rubro-negra pinta cada nó de vermelho ou preto e mantém umas poucas regras sobre as cores. As principais são: um nó vermelho não pode ter filho vermelho, e todo caminho da raiz até um `null` passa pelo **mesmo número de nós pretos**. Não precisa decorar as regras. A consequência é que importa: o caminho mais longo nunca é mais que o **dobro** do mais curto. Ela é menos equilibrada que a AVL (um pouco mais alta), mas gira bem menos pra se manter.
-
-Esse equilíbrio "bom o suficiente, com pouca manutenção" fez dela a árvore padrão das bibliotecas: o `TreeMap` do Java, o `std::map` do C++ e o escalonador de processos do Linux usam rubro-negras.
+A **rubro-negra** pinta os nós de vermelho ou preto e mantém regras sobre as cores. Não precisa decorar as regras, só a consequência: o caminho mais longo nunca passa do **dobro** do mais curto. Ela fica um pouco mais alta que a AVL, mas gira bem menos nas inserções e remoções.
 
 | | AVL | Rubro-negra |
 |---|---|---|
-| Regra | alturas diferem no máximo 1 | regras de cor; caminho mais longo ≤ 2× o mais curto |
-| Altura | a menor possível (~1,44 log n no pior caso) | um pouco maior (≤ 2 log n) |
+| Regra | alturas diferem no máximo 1 | regras de cor; caminho mais longo até 2× o mais curto |
+| Altura | a menor possível | um pouco maior (até 2 log n) |
 | Melhor pra | muitas buscas, poucas mudanças | muitas inserções e remoções |
 | Onde está | alguns bancos em memória | `TreeMap` (Java), `std::map` (C++), kernel do Linux |
-| Custo | O(log n) em tudo | O(log n) em tudo |
 
-## E no JavaScript?
+As duas garantem **O(log n)** em busca, inserção e remoção. O "pouco mais alta, mas com menos manutenção" fez da rubro-negra a padrão das bibliotecas.
 
-Aqui vem uma surpresa: o JavaScript **não tem** árvore balanceada pronta. O `Map` e o `Set` são hash tables, sem ordem de valor. Quando você precisa de dados ordenados com inserções frequentes (um ranking que muda o tempo todo, uma agenda de eventos por horário), as opções são: manter um array ordenado e inserir com [[Busca Binária]] (ótimo até alguns milhares de itens, porque o `splice` é O(n) mas muito rápido na prática), usar um [[Heap (Estrutura de Dados)|heap]] se só importa o menor ou o maior, ou usar uma biblioteca.
+## E no JavaScript e no banco?
 
-E os bancos de dados? Eles usam a **B-tree**, uma prima destas: em vez de dois filhos por nó, centenas. Com isso a árvore fica baixíssima (uns 3 ou 4 andares pra milhões de linhas), e cada andar é uma leitura de disco. Quando você criar um índice no Postgres, no Estágio 4, é uma B-tree que você está criando.
+O JavaScript **não tem** árvore balanceada pronta. `Map` e `Set` são [[Hash Table|hash tables]]: O(1) em média, mas sem ordem de valor (só a de inserção). Quando você precisa de dados ordenados que mudam (um ranking, uma agenda por horário), as opções são:
 
-## O essencial
+- um **array ordenado**, achando a posição com [[Busca Binária]] e inserindo com `splice` (O(n), mas rápido na prática até alguns milhares de itens);
+- um [[Heap (Estrutura de Dados)|heap]], se só importa o menor ou o maior;
+- uma biblioteca, quando o volume justificar.
 
-1. Árvores balanceadas evitam a degeneração da BST se reorganizando a cada inserção e remoção.
-2. A rotação sobe um filho e desce o pai sem quebrar a regra da BST, em O(1).
-3. AVL: diferença de altura no máximo 1; mais baixa, melhor pra buscas.
-4. Rubro-negra: regras de cor; equilíbrio mais frouxo, menos rotações; é a das bibliotecas.
-5. Tudo O(log n) garantido. No JS não há uma pronta; bancos usam B-tree.
+E os bancos de dados usam a **B-tree**, uma prima destas com centenas de filhos por nó. Com isso a árvore fica com 3 ou 4 andares pra milhões de linhas, e cada andar é uma leitura de disco. O índice padrão que você cria no Postgres é uma B-tree.
 
-## Agora é com você
+## Resumo
 
-Sem implementar a árvore inteira: abra a [visualização de AVL da USFCA](https://www.cs.usfca.edu/~galles/visualization/AVLtree.html), insira 10, 20, 30, 40, 50, 25 e, antes de cada inserção, desenhe no papel como acha que a árvore vai ficar e qual rotação vai acontecer. Depois compare. Em seguida, faça o mesmo na [rubro-negra](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) com os mesmos números e anote qual das duas terminou mais baixa. Se quiser ir além, escreva `rotacaoEsquerda` e `rotacaoDireita` na sua `ArvoreBusca` de 📦 `estruturas-do-zero` e teste que a em-ordem não muda depois de girar.
+- Árvore balanceada se reorganiza a cada mudança pra altura ficar perto de log n: O(log n) garantido, mesmo com dados em ordem.
+- A rotação sobe um filho e desce o pai, em O(1), sem quebrar a ordem da BST.
+- AVL: alturas diferem no máximo 1; mais baixa, melhor pra buscas.
+- Rubro-negra: equilíbrio mais frouxo, menos rotações; é a das bibliotecas.
+- JavaScript não tem uma pronta (`Map` é hash); bancos usam B-tree.
 
-Daqui, siga pra [[Heap (Estrutura de Dados)]].
+## Pratique
 
----
+**Desafio (25 min).** Sem implementar a árvore inteira. Abra a [visualização de AVL da USFCA](https://www.cs.usfca.edu/~galles/visualization/AVLtree.html) e insira 10, 20, 30, 40, 50, 25, um de cada vez. Antes de cada inserção, desenhe no papel como a árvore vai ficar e qual rotação vai acontecer (nenhuma, simples ou dupla). Depois compare com a animação. Por fim, repita com os mesmos números na [rubro-negra](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) e anote qual das duas terminou mais baixa.
 
-## 🧠 Me teste
+> [!todo] Pronto quando
+> - você previu certo o formato final da AVL antes de ver a animação;
+> - você sabe dizer em qual inserção houve a rotação dupla e por quê;
+> - você anotou a altura final da AVL e da rubro-negra.
+
+> [!tip]- Dica
+> Depois de cada inserção, calcule a diferença de altura de cada nó no caminho até a raiz, de baixo pra cima. O primeiro nó com diferença 2 é onde a rotação acontece. Se o caminho até o novo nó faz curva (direita e depois esquerda), é dupla.
+
+> [!success]- Solução
+> Na AVL: 10, 20 não giram. O 30 deixa o 10 com diferença 2: rotação à esquerda, raiz 20. O 40 não gira. O 50 desequilibra o 30: rotação à esquerda ali, e o 40 fica com 30 e 50. O 25 desequilibra a raiz 20, com o caminho direita (40) e depois esquerda (30): **rotação dupla**, e o 30 vira a raiz.
+> ```text
+>         30
+>        /  \
+>      20    40
+>     /  \     \
+>   10    25    50
+> ```
+> Altura final 2. O erro mais comum é girar no nó errado: a rotação é sempre no **primeiro** nó desequilibrado, olhando de baixo pra cima.
+
+## Me teste
 
 > [!question]- Que problema as árvores balanceadas resolvem?
-> A degeneração da BST: com inserções em ordem, a BST simples vira uma lista e as operações ficam O(n). As balanceadas garantem altura O(log n).
+> A degeneração da BST: com inserções em ordem, ela vira uma lista e as operações ficam O(n). As balanceadas se reorganizam pra altura ficar perto de log n e garantir O(log n).
 
 > [!question]- O que uma rotação faz, e por que ela não quebra a BST?
-> Sobe um filho pro lugar do pai e desce o pai pro lado oposto, reposicionando uma subárvore do meio. Os valores continuam respeitando menor à esquerda, maior à direita.
-
-> [!question]- Qual a regra de equilíbrio da AVL?
-> Em todo nó, a altura das subárvores esquerda e direita difere em no máximo 1.
+> Sobe um filho pro lugar do pai e desce o pai pro lado oposto, passando a subárvore do meio de um pro outro. Todos os valores continuam com os menores à esquerda e os maiores à direita.
 
 > [!question]- Por que as bibliotecas preferem a rubro-negra à AVL?
-> Porque ela precisa de menos rotações pra se manter equilibrada nas inserções e remoções, e o equilíbrio dela (caminho mais longo até o dobro do mais curto) já garante O(log n).
+> Porque ela gira menos nas inserções e remoções, e o equilíbrio dela (caminho mais longo até o dobro do mais curto) já basta pra garantir O(log n).
 
 > [!question]+ Qual estrutura está por trás do `Map` do JavaScript?
 > - a) Uma árvore rubro-negra
-> - b) Uma hash table
+> - b) Uma B-tree
 > - c) Uma árvore AVL
-> - d) Uma B-tree
+> - d) Uma hash table
 >
 > > [!check]- Resposta
-> > **b)** O `Map` é uma hash table: O(1) em média, sem ordem de valor (só a ordem de inserção). Rubro-negra é o `TreeMap` do Java e o `std::map` do C++. O JavaScript não tem árvore balanceada pronta.
+> > **d)** O `Map` é uma hash table: O(1) em média, sem ordem de valor, só a de inserção. A a) é a confusão mais comum, porque o `TreeMap` do Java e o `std::map` do C++ são rubro-negras. O JavaScript não tem árvore balanceada pronta.
 
----
+## Conexões
 
-## Pra consultar depois
-
-| Termo | Significado |
-|---|---|
-| Rotação | troca pai e filho de lugar, O(1), mantém a ordem |
-| Rotação dupla | duas rotações pra desfazer um zigue-zague |
-| Fator de balanceamento | altura(esq) − altura(dir); na AVL, entre −1 e 1 |
-| B-tree | árvore com muitos filhos por nó, usada em índices de banco |
-
-**Pra ver:** as visualizações da USFCA de [AVL](https://www.cs.usfca.edu/~galles/visualization/AVLtree.html) e [rubro-negra](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) animam cada rotação; são as que o desafio usa. O capítulo de AVL do [Hello Algo](https://www.hello-algo.com/en/chapter_tree/avl_tree/) desenha os quatro casos de rotação com código.
-
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Árvore Binária de Busca (BST)]] · **Depois:** [[Heap (Estrutura de Dados)]] · **Relacionados:** [[Árvore Binária]], [[Busca Binária]], [[Hash Table]]

@@ -1,240 +1,185 @@
 ---
+tipo: nota
+importancia: media
+tempo: 50 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Artigos (a, an, the)]]"
+proximo: "[[Palavras de Alta Frequência]]"
+relacionados:
+  - "[[There Is e There Are]]"
+  - "[[Collocations]]"
+tags:
+  - ingles/base
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Plural e Contáveis × Incontáveis
 
-**Quanto focar: 📌 importante.** Pegadinhas como "informations" aparecem em texto técnico. Entenda e pratique uma vez.
+> [!abstract] Por que isso importa
+> Você termina uma revisão de código e escreve no PR: *Thanks for the feedbacks! I changed the codes and added some informations.* Três erros numa frase, todos do mesmo tipo: plural em palavras que, em inglês, não têm plural. E repare que são justamente as palavras que um dev usa o dia inteiro. Acertar isso deixa o seu PR, o seu README e o seu e-mail com cara de quem escreve inglês de verdade.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 10 min de leitura, 25 min nos exercícios, 5 min no Me teste e 25 min no desafio.
-
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
-
-**Onde praticar:** 🏋️ os exercícios da nota · 🧪 o desafio de "Agora é com você".
-
-Você termina uma revisão de código e escreve no PR: *Thanks for the feedbacks! I changed the codes and added some informations.* Três erros numa frase só, e nenhum deles de vocabulário ou de gramática "difícil". Todos do mesmo tipo: você colocou plural em palavras que, em inglês, simplesmente não têm plural.
-
-Isso acontece porque todo substantivo em inglês é de um de dois tipos. Ou ele é **contável**, dá pra contar (*one bug, two bugs*). Ou é **incontável**, e não tem plural nenhum (*information*, *software*, *code*, *advice*). E essa diferença muda tudo em volta da palavra: um incontável não leva *a/an*, não ganha *-s*, e usa ***much*** em vez de *many*.
-
-O problema, pra quem fala português, é que várias palavras que **são** contáveis em português ("as informações", "os códigos", "os conselhos") são **incontáveis** em inglês. É exatamente aí que mora o erro, e ele aparece muito, muito mesmo, em texto técnico. Ajuda ter passado pelos [[Artigos (a, an, the)]] e pelo [[There Is e There Are]].
+**Ao final, você consegue:**
+- escrever *feedback*, *code*, *information*, *advice* e *software* sem *-s* e sem *a/an*;
+- contar um incontável quando precisar (*a line of code*, *a piece of advice*);
+- escolher entre *many*, *much*, *a lot of*, *a few* e *a little* conforme a palavra.
 
 ## Dá pra contar?
 
-A pergunta que separa os dois tipos é: **dá pra contar um, dois, três?**
+Todo substantivo em inglês é de um de dois tipos. **Contável** dá pra contar: *one bug, two bugs*, *a file, three files*. Tem plural e aceita *a/an*. **Incontável** é visto como uma massa: *information*, *water*, *time*, *code*. Não tem plural e não aceita *a/an*.
 
-Os **contáveis** dão: *one bug, two bugs*, *a file, three files*, *a user, many users*. Eles têm plural, e aceitam *a/an*. Os **incontáveis** não dão: *information*, *water*, *time*, *code*. Você não diz "two informations". Eles não têm plural, e não aceitam *a/an*.
+Pense em "moedas" e "dinheiro". Moedas você conta: *three coins*. Dinheiro é uma quantidade; ninguém diz "três dinheiros". Em inglês, *coins* é contável e *money* é incontável.
 
-Pense na diferença entre "moedas" e "dinheiro". Moedas, dá pra contar: *three coins*. Mas "dinheiro" é uma massa, uma quantidade, e não um monte de coisas separadas. Ninguém diz "três dinheiros": diz "um pouco de dinheiro". Em inglês, *coins* é contável, e *money* é incontável. Os incontáveis são as coisas que o inglês enxerga como massa.
-
-E o plural dos contáveis segue regras simples, que vale ter à mão:
+O plural dos contáveis segue poucas regras:
 
 | Termina em | Regra | Exemplo |
 |---|---|---|
 | a maioria | + s | bugs, files, users |
 | -s, -sh, -ch, -x | + es | classes, branches, boxes |
-| consoante + y | y vira ies | queries, libraries, dependencies |
+| consoante + y | o y vira ies | queries, libraries, dependencies |
 | vogal + y | + s | keys, arrays, days |
-| -f / -fe (alguns) | vira ves | life → lives, half → halves |
 
-## Os incontáveis que pegam brasileiro
+Alguns plurais são irregulares e se aprendem pelo uso: *person → people*, *child → children*, *man → men*, *woman → women*. Em código, *index* costuma virar *indexes* (*indices* também existe), e *criterion* vira *criteria*.
 
-Agora a lista que mais importa, e o motivo de existir esta nota. Estas palavras são contáveis em português e **incontáveis** em inglês. Quando você precisar falar de "um" deles, use a expressão da direita:
+## Os incontáveis que pegam dev brasileiro
+
+O problema é que várias palavras contáveis em português ("as informações", "os códigos") são **incontáveis** em inglês. Quando precisar falar de "um" deles, use a expressão da direita:
 
 | Incontável em inglês | Como contar |
 |---|---|
 | *information* | *a piece of information* |
 | *advice* | *a piece of advice*, *a tip* |
-| *feedback* | *some feedback*, *a comment* |
+| *feedback* | *a comment*, *some feedback* |
 | *code* | *a line of code*, *a snippet* |
 | *software* / *hardware* | *a program*, *an app*, *a tool* |
 | *equipment* | *a piece of equipment* |
-| *homework* / *research* / *knowledge* | *a task*, *a study* |
-| *furniture* / *luggage* | *a piece of furniture*, *a bag* |
-| *news* (é singular!) | *a piece of news*: *The news **is** good.* |
-| *money* / *traffic* / *time* | *a dollar*, *a car*, *an hour* |
+| *homework* / *research* | *a task*, *a study* |
+| *news* | *a piece of news* |
 
-Repare em quantos são de tecnologia: *code*, *software*, *hardware*, *feedback*, *information*. Não é coincidência: são as palavras que um dev usa o dia inteiro. *I wrote many codes* é, provavelmente, o erro mais comum de dev brasileiro escrevendo em inglês. O certo é *I wrote **a lot of code***. E se quiser contar, conte as **linhas**: *I wrote fifty lines of code*.
+*I wrote many codes* é provavelmente o erro mais comum de dev brasileiro escrevendo em inglês. O certo é *I wrote **a lot of code***, e se quiser contar, conte as linhas: *I wrote fifty lines of code*.
 
-Os erros que saem disso são sempre os mesmos: *informations*, *advices*, *feedbacks*, *softwares*, *codes*. Nenhum deles tem plural: *I need **some information***, *Thanks for **the feedback***. E pelo mesmo motivo, *an advice* também está errado, porque incontável não leva *a/an*: o certo é ***some advice***, ou ***a piece of advice***.
+> [!warning] Erro comum
+> *informations*, *advices*, *feedbacks*, *softwares*, *codes*: nenhum deles tem plural. E pelo mesmo motivo *an advice* está errado, porque incontável não leva *a/an*. É ***some advice*** ou ***a piece of advice***, e *Thanks for **the feedback***.
 
-Duas palavras merecem um aviso separado, porque enganam no sentido contrário. ***People*** já é **plural** (é o plural de *person*), então é *people **are***, nunca *people is*. E ***news*** parece plural por causa do *-s*, mas é **singular** e incontável: *the news **is** good*, nunca *the news are*.
+Duas palavras enganam no sentido contrário. ***People*** já é plural (de *person*): *people **are***, nunca *people is*. E ***news*** parece plural, mas é singular e incontável: *the news **is** good*.
+
+O ***data*** é um caso à parte. Na origem é plural de *datum*, mas em tecnologia é tratado quase sempre como incontável: ***The data is** stored in the database.* Em código e documentação, *data is* domina.
 
 ## Muito, pouco, quanto
 
-As palavras de quantidade mudam conforme a palavra é contável ou não. Esta tabela resolve quase todos os casos:
+As palavras de quantidade mudam conforme o tipo:
 
 | | Contável (plural) | Incontável |
 |---|---|---|
 | Muito | *many bugs* | *much time* |
-| Pouco | *(a) few bugs* | *(a) little time* |
+| Pouco, alguns | *a few bugs* | *a little time* |
 | Quanto? | *How **many** files?* | *How **much** memory?* |
-| Os dois | *a lot of bugs* | *a lot of time* |
-| Algum (afirmativa) | *some bugs* | *some coffee* |
-| Algum, nenhum (pergunta e negativa) | *any bugs?* / *no bugs* | *any coffee?* / *no coffee* |
+| Serve pros dois | *a lot of bugs* | *a lot of time* |
 
-Se for guardar uma coisa só dessa tabela, guarde o ***a lot of***: ele é o coringa, funciona com os dois tipos, e é o mais natural em frases afirmativas. Inclusive, numa frase afirmativa, o *much* soa formal e esquisito: diga *I have a lot of time*, e não "I have much time". O *much* fica natural é em perguntas e negativas: *I don't have **much** time*.
+Se guardar uma coisa só, guarde o ***a lot of***: funciona com os dois tipos e é o mais natural em frase afirmativa. *I have much time* soa formal e esquisito; diga *I have a lot of time*. O *much* fica natural em pergunta e negativa: *I don't have **much** time*.
 
-E um detalhe que muda completamente o sentido: o *a* na frente do *few* e do *little*.
+O *a* na frente de *few* e *little* muda o sentido:
 
-- ***A few** / **a little*** = um pouco, com sentido **positivo**. *I have **a few** friends*: tenho alguns amigos, o suficiente.
-- ***Few** / **little*** = quase nada, com sentido **negativo**. *I have **few** friends*: tenho poucos amigos, quase nenhum.
+- *I have **a few** questions.* (tenho algumas perguntas: sentido positivo)
+- *Few people use this library.* (pouca gente usa: quase ninguém, sentido negativo)
 
-Uma letra só, e a frase passa de "tenho alguns amigos" pra "sou meio solitário".
+> [!warning] Erro comum
+> *How many money?* *Money* é incontável, então é ***How much money?*** O mesmo com tempo e memória: *How much time*, *How much memory*.
 
-E o erro que junta tudo isso: *How many money?* Como *money* é incontável, o certo é ***How much money?***
+## Resumo
 
-## Plurais irregulares
+- *Information, advice, feedback, code* e *software* são incontáveis: sem *-s* e sem *a/an*.
+- Contável dá pra contar (*a bug, two bugs*); incontável é massa (*code*, *money*).
+- Pra contar um incontável: *a piece of advice*, *a line of code*.
+- *Many* com contável, *much* com incontável; na dúvida, *a lot of*, que serve pros dois.
+- *People are*, *the news is*, *the data is*.
 
-Alguns plurais não seguem regra nenhuma, e se aprendem pelo uso: *man → men* · *woman → women* · *child → children* · *person → people* · *foot → feet* · *tooth → teeth* · *mouse → mice*. Por isso, *childs* e *persons* estão errados. (O *persons* até existe, mas só em texto jurídico e muito formal.)
+## Pratique
 
-E alguns termos técnicos que aparecem bastante: *index → indexes* (o mais comum em código) ou *indices* · *criterion → criteria* · *analysis → analyses* · *datum → data*.
+### Exercícios
 
-O ***data*** é um caso curioso. Tecnicamente, ele é o plural de *datum*, uma palavra latina. Mas em tecnologia ele é tratado quase sempre como incontável, como uma massa de informação: ***The data is** stored in the database.* Você vai ver as duas formas por aí, mas em código e documentação o *data is* domina.
+Escreva as respostas **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a seção daquele assunto e refaça o bloco amanhã.
 
-## O essencial
-
-1. Contável dá pra contar (*a bug, two bugs*); incontável é massa (*code*, *information*, *money*), sem plural e sem *a/an*.
-2. Os traiçoeiros de dev: *information, advice, feedback, code, software*. Nada de *-s*.
-3. Pra contar um incontável: *a piece of advice*, *a line of code*.
-4. *Many* com contável, *much* com incontável. Na dúvida, *a lot of*, que serve pros dois.
-5. *A few* = alguns (positivo); *few* = quase nenhum. *People are*, *the news is*.
-
-## Exercícios
-
-> Escreva as respostas (no papel ou em "Minhas anotações") **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a explicação lá em cima e refaça o bloco amanhã.
-
-#### 1. Escreva o plural
-
-1. bug · 2. class · 3. query · 4. key · 5. branch · 6. child · 7. person · 8. library · 9. box · 10. woman · 11. life · 12. dependency
+**1. Contável (C) ou incontável (I)?** file · information · advice · bug · software · app · feedback · comment · code · snippet · money · dollar
 
 > [!success]- Gabarito
-> 1. bugs · 2. classes · 3. queries · 4. keys · 5. branches · 6. children · 7. people · 8. libraries · 9. boxes · 10. women · 11. lives · 12. dependencies
+> C: file, bug, app, comment, snippet, dollar · I: information, advice, software, feedback, code, money
 
-#### 2. Contável (C) ou incontável (I)?
-
-1. file · 2. information · 3. advice · 4. bug · 5. software · 6. app · 7. feedback · 8. comment · 9. code · 10. snippet · 11. money · 12. dollar · 13. news · 14. equipment
-
-> [!success]- Gabarito
-> C: file, bug, app, comment, snippet, dollar
-> I: information, advice, software, feedback, code, money, news, equipment
-
-#### 3. much ou many?
-
+**2. much, many, a few ou a little?**
 1. How ___ tests are there?
 2. How ___ memory does it use?
-3. I don't have ___ experience.
-4. There aren't ___ users online.
-5. How ___ does it cost?
-6. We don't have ___ time.
+3. I don't have ___ experience with Docker.
+4. There are ___ bugs left, but nothing serious.
+5. She speaks ___ Spanish. (um pouco)
 
 > [!success]- Gabarito
-> 1. many · 2. much · 3. much · 4. many · 5. much · 6. much
+> 1. many · 2. much · 3. much · 4. a few · 5. a little
 
-#### 4. some, any, a few, a little
-
-1. Do you have ___ questions?
-2. I need ___ help with this.
-3. There are ___ bugs left, but nothing serious.
-4. Can I have ___ water?
-5. I don't have ___ money.
-6. She speaks ___ Spanish. (um pouco)
+**3. Corrija o erro:** *Thanks for the feedbacks!* · *Can you give me an advice?* · *I wrote many codes today.* · *The news are bad.* · *I need some informations.* · *We installed three softwares.*
 
 > [!success]- Gabarito
-> 1. any · 2. some · 3. a few · 4. some (em pedido/oferta usa *some*) · 5. any · 6. a little
+> *Thanks for the feedback!* · *Can you give me some advice?* (ou *a piece of advice*) · *I wrote a lot of code today.* · *The news is bad.* · *I need some information.* · *We installed three programs.*
 
-#### 5. Corrija o erro
+### Desafio
 
-1. Thanks for the feedbacks!
-2. Can you give me an advice?
-3. I wrote many codes today.
-4. The people is nice here.
-5. The news are bad.
-6. I need some informations.
-7. How many money do you have?
-8. We installed three softwares.
+**Desafio (20 min).** Você acabou de receber uma revisão de código e vai responder no PR. Escreva uma resposta de 6 frases: agradeça o feedback, diga o que mudou no código, peça uma informação que falta, peça um conselho sobre uma decisão e pergunte quanto tempo a revisão costuma levar. Use *feedback*, *code*, *information*, *advice*, *a lot of* e *how much* pelo menos uma vez.
 
-> [!success]- Gabarito
-> 1. Thanks for the feedback! · 2. Can you give me some advice? (ou *a piece of advice*) · 3. I wrote a lot of code today. · 4. The people are nice here. · 5. The news is bad. · 6. I need some information. · 7. How much money do you have? · 8. We installed three programs. (ou *three pieces of software*)
+> [!todo] Pronto quando
+> - nenhum incontável tem *-s* ou *a/an*;
+> - *how much* está com incontável e *many*, se aparecer, com contável no plural;
+> - a resposta soa como algo que você realmente postaria num PR.
 
-#### 6. Traduza
+> [!tip]- Dica
+> Antes de escrever cada substantivo, pergunte: dá pra dizer "two ___"? Se soa estranho (*two informations*), é incontável.
 
-1. Obrigado pelas informações.
-2. Quantos arquivos e quanto espaço?
-3. Escrevi poucas linhas de código.
-4. Você tem alguma dica?
-5. Tenho pouco tempo hoje.
+> [!success]- Solução
+> *Thanks for the feedback! I changed a lot of code in the parser and removed two unused functions. I added a few lines of code to handle empty files. I need some information about the API limits: is there a doc for that? I'd also like some advice: should I split this PR into two? How much time does a review usually take here?*
+>
+> O erro mais comum aqui é *a few codes* ou *an information*: conte linhas (*a few lines of code*) e use *some information*.
 
-> [!success]- Gabarito
-> 1. Thanks for the information.
-> 2. How many files and how much space?
-> 3. I wrote a few lines of code.
-> 4. Do you have any tips? (ou *any advice?*)
-> 5. I don't have much time today. (ou *I have little time today.*)
+## Me teste
 
-## Agora é com você
+> [!question]- Por que *I wrote many codes* está errado?
+> Porque *code*, no sentido de código-fonte, é incontável: não tem plural e não usa *many*. O certo é *I wrote a lot of code* ou, contando, *many lines of code*.
 
-Use os incontáveis falando do seu próprio trabalho. Escreva oito frases sobre o seu estudo ou o seu projeto usando *code*, *feedback*, *information*, *advice*, *software*, *research*, *a lot of* e *how much*. Peça a uma IA, ou a um parceiro de idioma, pra corrigir **só** a parte de contável e incontável. E anote aqui embaixo as palavras que você achava que eram contáveis. Você terminou quando tiver oito frases sem nenhum *-s* num incontável, e com o *much* e o *many* certos.
-
-Daqui, siga pras [[Palavras de Alta Frequência]] e pras [[Collocations]], no B2, onde aparecem mais combinações como *a piece of advice* e *a line of code*.
-
----
-
-## 🧠 Me teste
-
-> [!question]- Por que "I wrote many codes" está errado?
-> *Code* é incontável em inglês: *I wrote a lot of code* (ou *many lines of code*).
-
-> [!question]- Cite 5 incontáveis que brasileiro costuma pôr no plural.
-> *Information, advice, feedback, software, code* (também *news, equipment, homework, research*).
+> [!question]- Cite cinco incontáveis que brasileiro costuma pôr no plural.
+> *Information, advice, feedback, software, code* (também *news*, *equipment*, *homework*, *research*).
 
 > [!question]- Quando usar *much* e quando *many*?
-> *Many* com contáveis no plural (*many files*); *much* com incontáveis (*much time*), mais em pergunta e negativa.
-
-> [!question]- Qual a diferença entre *a few* e *few*?
-> *A few* = alguns (positivo). *Few* = poucos, quase nenhum (negativo).
-
-> [!question]- *The news is* ou *the news are*?
-> *The news is.* *News* é singular e incontável.
+> *Many* com contáveis no plural (*many files*); *much* com incontáveis (*much time*), mais natural em pergunta e negativa. Em frase afirmativa, *a lot of* serve pros dois.
 
 > [!question]+ Qual frase está certa?
 > - a) *I wrote many codes today.*
-> - b) *I wrote a lot of code today.*
-> - c) *I wrote many code today.*
-> - d) *I wrote a code today.*
+> - b) *I wrote many code today.*
+> - c) *I wrote a code today.*
+> - d) *I wrote a lot of code today.*
 >
 > > [!check]- Resposta
-> > **b)** *Code* (no sentido de código-fonte) é **incontável**: sem plural, sem *a*, e com *much*/*a lot of* em vez de *many*.
+> > **d)** *Code* é incontável: sem plural, sem *a*, com *a lot of* em vez de *many*. A a) é o erro mais comum de dev brasileiro, traduzindo "muitos códigos".
 
-> [!question]+ *There are ___ bugs left, we're almost done.* Qual completa com sentido positivo, "alguns"?
+> [!question]+ *There are ___ bugs left, we're almost done.* Qual completa com o sentido de "alguns"?
 > - a) *few*
 > - b) *a few*
 > - c) *much*
 > - d) *a little*
 >
 > > [!check]- Resposta
-> > **b)** *A few* = alguns (o suficiente, positivo). *Few* = poucos (quase nenhum, negativo). *Much* e *a little* são pra incontáveis.
+> > **b)** *A few* é "alguns", sentido positivo. A a), *few*, quer dizer "quase nenhum" e soa negativo. *Much* e *a little* são pra incontáveis.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | | Contável | Incontável |
 |---|---|---|
-| Plural | bugs, queries, children | — (sem -s) |
-| Artigo | a bug | — / some |
+| Plural | bugs, queries, children | sem plural |
+| Artigo | a bug | sem *a/an*; use *some* |
 | Muito | many / a lot of | much / a lot of |
 | Pouco | a few | a little |
-| Pergunta | How many? | How much? |
+| Quanto? | How many? | How much? |
 | Os traiçoeiros | | information · advice · feedback · code · software · news |
 
-**Pra ler:** a gramática A1-A2 do [British Council](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar) tem uma página sobre contáveis e incontáveis, com exercícios interativos. E a [gramática do Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/) traz listas maiores de incontáveis, pra quando aparecer uma dúvida específica.
+- [Cambridge Dictionary: Grammar](https://dictionary.cambridge.org/grammar/british-grammar/): procure "countable and uncountable nouns" para listas maiores e casos específicos.
 
-## Minhas anotações
+## Conexões
 
-**Minhas respostas dos exercícios / onde errei:**
-- 
-
-**Palavras que eu achava que eram contáveis:**
--
+**Antes:** [[Artigos (a, an, the)]] · **Depois:** [[Palavras de Alta Frequência]] · **Relacionados:** [[There Is e There Are]], [[Collocations]]

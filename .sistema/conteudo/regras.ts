@@ -1,0 +1,134 @@
+// Regras do modelo de nota (ver .sistema/specs/2026-11-30-conteudo-novo-design.md).
+// Funções puras: recebem o texto da nota e devolvem a lista de problemas (vazia = nota ok).
+// O CLI que lê os arquivos do vault fica em validar.ts.
+
+import { parsePerguntas } from "../estudos-rpg/src/domain/parse.ts";
+
+export interface Contexto {
+  /** Nomes (sem .md) de todas as notas do vault, pra conferir os [[links]]. */
+  notasExistentes: Set<string>;
+  /** Alvos de [[links]] das trilhas: tópicos que ainda não têm nota, mas estão no Roadmap. */
+  topicosDoRoadmap: Set<string>;
+}
+
+const TIPOS = ["nota", "projeto", "trilha", "metodo"];
+const IMPORTANCIAS = ["alta", "media", "baixa"];
+const EMOJI = /[\p{Extended_Pictographic}\p{Regional_Indicator}]/u; // bandeiras são 2 letras regionais
+/** Seções fixas depois do conteúdo, na ordem. `null` = opcional. */
+const CAUDA_NOTA: [string, boolean][] = [["Resumo", true], ["Pratique", true], ["Me teste", true], ["Consulta rápida", false], ["Conexões", true]];
+const SECOES_PROJETO = ["O que você vai construir", "Requisitos", "Etapas", "Pronto quando", "Conexões"];
+
+/** Frontmatter simples (chave: valor e listas com "  - item"). */
+export function lerFrontmatter(texto: string): { fm: Record<string, string>; linhasFm: number; corpo: string[] } {
+  const linhas = texto.replace(/\r\n/g, "\n").split("\n");
+  const fm: Record<string, string> = {};
+  if (linhas[0] !== "---") return { fm, linhasFm: 0, corpo: linhas };
+  const fim = linhas.indexOf("---", 1);
+  if (fim < 0) return { fm, linhasFm: 0, corpo: linhas };
+  let chave = "";
+  for (const l of linhas.slice(1, fim)) {
+    const kv = l.match(/^([\w-]+):\s*(.*)$/);
+    if (kv) { chave = kv[1]!; fm[chave] = (kv[2] ?? "").trim().replace(/^["']|["']$/g, ""); continue; }
+    const item = l.match(/^\s+-\s+(.*)$/);
+    if (item && chave) fm[chave] = `${fm[chave] ? `${fm[chave]}\n` : ""}${item[1]}`;
+  }
+  return { fm, linhasFm: fim + 1, corpo: linhas.slice(fim + 1) };
+}
+
+/** Linhas fora de blocos de código (com o número da linha no arquivo, a partir de 1). */
+function foraDeCodigo(corpo: string[], deslocamento: number): { n: number; texto: string }[] {
+  const out: { n: number; texto: string }[] = [];
+  let emCodigo = false;
+  corpo.forEach((texto, i) => {
+    if (/^\s*(```|~~~)/.test(texto)) { emCodigo = !emCodigo; return; }
+    if (!emCodigo) out.push({ n: i + deslocamento + 1, texto });
+  });
+  return out;
+}
+
+const semCodigoEmLinha = (t: string) => t.replace(/`[^`]*`/g, "");
+
+export function validarNota(caminho: string, texto: string, ctx: Contexto): string[] {
+  const erros: string[] = [];
+  const { fm, linhasFm, corpo } = lerFrontmatter(texto);
+  const tipo = fm.tipo ?? "";
+
+  if (!TIPOS.includes(tipo)) erros.push(`tipo ausente ou inválido ("${tipo}"); use ${TIPOS.join(", ")}`);
+  if (tipo !== "trilha") {
+    if (!IMPORTANCIAS.includes(fm.importancia ?? "")) erros.push(`importancia ausente ou inválida ("${fm.importancia ?? ""}"); use alta, media ou baixa`);
+    if (!fm.tempo) erros.push("propriedade tempo ausente");
+    if (!fm.revisao) erros.push("propriedade revisao ausente");
+  }
+
+  // Emoji: nas propriedades e no texto (fora de código).
+  texto.replace(/\r\n/g, "\n").split("\n").slice(0, linhasFm).forEach((l, i) => { if (EMOJI.test(l)) erros.push(`emoji nas propriedades, linha ${i + 1}`); });
+  const linhas = foraDeCodigo(corpo, linhasFm);
+  for (const { n, texto: l } of linhas) if (EMOJI.test(semCodigoEmLinha(l))) erros.push(`emoji na linha ${n}`);
+
+  // Títulos
+  const h2 = linhas.filter((l) => /^## /.test(l.texto)).map((l) => ({ n: l.n, nome: l.texto.slice(3).trim() }));
+  for (const h of h2) if (/^\d+\./.test(h.nome)) erros.push(`título numerado na linha ${h.n} ("${h.nome}"); o plugin numera sozinho`);
+
+  if (tipo === "nota" || tipo === "metodo") erros.push(...estruturaDeNota(linhas, h2, tipo));
+  if (tipo === "projeto") for (const s of SECOES_PROJETO) if (!h2.some((h) => h.nome === s)) erros.push(`seção "## ${s}" ausente (projeto)`);
+  if (tipo === "nota" || tipo === "metodo") erros.push(...meTeste(corpo.join("\n")));
+
+  // Links
+  for (const { texto: l } of linhas) {
+    // Dentro de tabela o apelido vem como [[Nota\|apelido]]: a barra invertida não faz parte do nome.
+    for (const m of semCodigoEmLinha(l).matchAll(/(!?)\[\[([^\]|#]+?)\\?(?:#[^\]|]*)?\\?(?:\|[^\]]*)?\]\]/g)) {
+      const alvo = (m[2] ?? "").trim();
+      if (m[1] && /\.(png|jpe?g|gif|svg|webp|pdf)$/i.test(alvo)) continue;
+      const nome = alvo.split("/").pop()!.replace(/\.md$/, "");
+      if (!ctx.notasExistentes.has(nome) && !ctx.topicosDoRoadmap.has(nome)) erros.push(`link pra nota que não existe nem está no Roadmap: [[${alvo}]]`);
+    }
+  }
+  return [...new Set(erros)];
+}
+
+function estruturaDeNota(linhas: { n: number; texto: string }[], h2: { n: number; nome: string }[], tipo: string): string[] {
+  const erros: string[] = [];
+  const iTitulo = linhas.findIndex((l) => /^# /.test(l.texto));
+  if (iTitulo < 0) return ["título (# ...) ausente"];
+  // Pula linhas vazias e o bloco de instruções %% ... %% do modelo (comentário do Obsidian).
+  let emComentario = false;
+  const depois = linhas.slice(iTitulo + 1).find((l) => {
+    const t = l.texto.trim();
+    if (t === "%%") { emComentario = !emComentario; return false; }
+    return !emComentario && t !== "";
+  });
+  if (!depois || !/^> \[!abstract\]/.test(depois.texto)) erros.push('"> [!abstract] Por que isso importa" deve vir logo depois do título');
+  const ao = linhas.find((l) => l.texto.trim() === "**Ao final, você consegue:**");
+  if (!ao) erros.push('linha "**Ao final, você consegue:**" ausente');
+
+  const cauda = CAUDA_NOTA.map(([nome, obrig]) => [nome === "Pratique" && tipo === "metodo" ? "Como aplicar esta semana" : nome, obrig] as const);
+  const iResumo = h2.findIndex((h) => h.nome === "Resumo");
+  if (iResumo < 0) return [...erros, 'seção "## Resumo" ausente'];
+  if (iResumo < 2) erros.push(`poucas seções de conteúdo antes do Resumo (${iResumo}); o mínimo é 2`);
+  if (ao && h2[0] && ao.n > h2[0].n) erros.push('"**Ao final, você consegue:**" deve vir antes da primeira seção');
+
+  // Depois do Resumo: exatamente a cauda, na ordem (as opcionais podem faltar).
+  const resto = h2.slice(iResumo).map((h) => h.nome);
+  let j = 0;
+  for (const [nome, obrig] of cauda) {
+    if (resto[j] === nome) { j++; continue; }
+    if (obrig) erros.push(`seção "## ${nome}" ausente ou fora de ordem (esperado depois do Resumo: ${cauda.filter(([, o]) => o).map(([n]) => n).join(", ")})`);
+  }
+  if (j < resto.length) erros.push(`seções sobrando depois do Resumo: ${resto.slice(j).join(", ")}`);
+  return erros;
+}
+
+function meTeste(texto: string): string[] {
+  const m = texto.match(/^## Me teste\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m);
+  if (!m) return [];
+  const secao = m[1] ?? "";
+  const lidas = parsePerguntas(secao);
+  const escritas = (secao.match(/^> \[!question\]/gm) ?? []).length;
+  const erros: string[] = [];
+  if (escritas > lidas.length) erros.push(`Me teste: ${escritas - lidas.length} pergunta(s) sem resposta (ou com placeholder)`);
+  if (lidas.length < 3) erros.push(`Me teste: só ${lidas.length} pergunta(s); o mínimo é 3`);
+  const multiplas = lidas.filter((p) => p.alternativas?.length);
+  if (!multiplas.length) erros.push("Me teste: falta pelo menos 1 pergunta de múltipla escolha");
+  for (const p of multiplas) if (p.correta === undefined) erros.push(`Me teste: múltipla escolha sem letra certa na resposta ("${p.pergunta.slice(0, 50)}"); comece a explicação com **x)**`);
+  return erros;
+}

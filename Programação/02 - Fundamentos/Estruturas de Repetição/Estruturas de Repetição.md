@@ -1,217 +1,235 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h10
+revisao: 15 min
+pre-requisitos:
+  - "[[Estruturas Condicionais]]"
+proximo: "[[Funções]]"
+relacionados:
+  - "[[Objetos e Arrays no JavaScript]]"
+  - "[[Entrada e Saída]]"
+  - "[[Big O]]"
+tags:
+  - programacao/fundamentos
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Estruturas de Repetição
 
-**Quanto focar: 🔥 essencial.** Percorrer lista é das coisas que você mais faz. Domine o `for...of`, o `while` e quando usar cada um.
+> [!abstract] Por que isso importa
+> Percorrer uma lista é das coisas que você mais faz no trabalho: somar os pedidos do dia, achar o usuário com mais acessos, filtrar as tarefas atrasadas. Em entrevista técnica, quase todo exercício começa com um laço, e o erro de "um a mais" no índice é o bug que mais aparece na hora. Quem reconhece os quatro padrões de laço escreve esse código no automático.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 20 min de leitura, 10 min no Me teste e 40 min no desafio.
+**Ao final, você consegue:**
+- escolher entre `for...of`, `for` clássico e `while` pela pergunta que o problema faz;
+- escrever os quatro padrões de laço (somar, contar, achar o maior, montar lista nova) sem consultar;
+- evitar o *off-by-one*, o laço infinito e o `for...in` em array.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Para cada item da lista: for...of
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Você tem os valores dos pedidos do dia e quer o total. Com quatro pedidos, dá pra escrever `pedidos[0] + pedidos[1] + ...`. Com uma lista que cresce todo dia, é impossível: você nem sabe quantos itens vão ser. Os **laços** (*loops*) repetem um bloco quantas vezes for preciso.
 
-Você tem uma lista com o XP de cada sessão de estudo e quer saber o total. Com quatro sessões, dá pra escrever `xps[0] + xps[1] + xps[2] + xps[3]`. Com quarenta, já fica ridículo. Com uma lista que cresce todo dia, é impossível: você nem sabe quantos itens ela vai ter.
-
-Os **laços** (*loops*) existem pra isso: repetir um bloco de código quantas vezes for preciso, sem você escrever a mesma coisa várias vezes. Existem três principais, e cada um responde a uma pergunta diferente. O `for...of` é pra quando você quer fazer algo **com cada item** de uma lista. O `for` clássico é pra quando importa **contar** quantas vezes. E o `while` é pra quando a repetição depende de uma **condição que muda** ("enquanto o jogador tiver vida...").
-
-E a melhor notícia da nota: quase todo laço que você vai escrever na vida segue um de **quatro padrões**. Quando você aprende a reconhecer eles, escrever um laço vira algo automático. Se ainda não leu, as [[Estruturas Condicionais]] ajudam aqui.
-
-## Para cada item da lista
-
-Na maior parte do tempo, o que você quer é fazer alguma coisa com cada item de uma lista. É pra isso que existe o `for...of`:
+Na maior parte do tempo, você quer fazer algo **com cada item**. Pra isso existe o `for...of`:
 
 ```ts
-const tarefas = ["estudar", "treinar", "dormir"];
-for (const tarefa of tarefas) {
-  console.log(tarefa);
+const clientes = ["Ana", "Bruno", "Carla"];
+
+for (const cliente of clientes) {
+  console.log(`Enviando e-mail pra ${cliente}`); // uma volta por item, na ordem
+}
+
+// Precisa da posição também? .entries() entrega [índice, item]
+for (const [i, cliente] of clientes.entries()) {
+  console.log(`${i + 1}. ${cliente}`); // 1. Ana, 2. Bruno, 3. Carla
 }
 ```
 
-Dá pra ler em voz alta: "para cada `tarefa` **de** `tarefas`, faça...". Em cada volta, `tarefa` vale um item, na ordem. Você não precisa saber quantos itens tem, nem mexer com índice: o laço cuida disso.
+Lê-se "para cada `cliente` **de** `clientes`". Você não mexe com índice nem precisa saber o tamanho da lista: o laço cuida disso.
 
-Se precisar da posição também, o `.entries()` entrega o par `[índice, item]`:
+> [!warning] Erro comum
+> Usar `for...in` num array. Ele percorre as **chaves**, e num array as chaves são os índices como texto: `"0"`, `"1"`, `"2"`, não os itens. Aí `"0" + 1` vira `"01"` e o bug fica estranho. `for...in` é pra objetos; pra listas, é sempre `for...of`.
+
+## Quando o número importa: for clássico
+
+Às vezes importa **contar**: de 1 a 10, as próximas 5 páginas, de 2 em 2. O `for` clássico tem três partes separadas por `;`:
 
 ```ts
-for (const [i, tarefa] of tarefas.entries()) {
-  console.log(`${i + 1}. ${tarefa}`); // 1. estudar, 2. treinar...
+//   início       condição   passo
+for (let pagina = 1; pagina <= 5; pagina++) {
+  console.log(`Buscando página ${pagina}`);
 }
 ```
 
-Cuidado com um primo de nome parecido, o `for...in`. Ele percorre as **chaves** de um objeto, e num array entrega os índices como texto (`"0"`, `"1"`), não os itens. É uma confusão que gera bugs estranhos. Pra listas, a resposta é sempre `for...of`.
+O **início** roda uma vez, antes de tudo. A **condição** é testada antes de cada volta; ficou falsa, o laço acaba. O **passo** (`pagina++`, que soma 1) roda no fim de cada volta.
 
-## Quando o número importa
+> [!warning] Erro comum
+> O erro de **um a mais** (*off-by-one*). Arrays começam no índice **0**, então o último é `lista.length - 1`. Com `for (let i = 0; i <= lista.length; i++)`, o laço dá uma volta a mais e lê `lista[lista.length]`, que é `undefined`. Use `<`, ou melhor, use `for...of` e esqueça índices.
 
-Às vezes o que importa não são os itens, é **contar**: de 1 a 10, as próximas 5 páginas, de 2 em 2. Pra isso existe o `for` clássico, que tem três partes separadas por `;`:
+## Enquanto valer: while
 
-```ts
-for (let i = 1; i <= 5; i++) {
-  console.log(`Volta ${i}`);
-}
-//   início      condição   passo
-```
-
-O **início** (`let i = 1`) roda uma vez só, antes de tudo. A **condição** (`i <= 5`) é testada antes de cada volta, e quando ela fica falsa, o laço acaba. E o **passo** (`i++`, que soma 1) roda no fim de cada volta.
-
-Esse laço tem uma armadilha tão comum que ganhou nome: o erro de **um a mais ou um a menos** (*off-by-one*). Arrays começam no índice **0**, então o último índice é `lista.length - 1`. Se você escreve `for (let i = 0; i <= lista.length; i++)`, com `<=`, o laço dá uma volta a mais e tenta ler um item que não existe, recebendo `undefined`. Use `<`, ou melhor ainda, use `for...of` e esqueça índices.
-
-## Enquanto valer
-
-O `while` repete **enquanto** uma condição for verdadeira. É o laço pra quando você não sabe de antemão quantas voltas vão ser:
-
-```ts
-let vida = 100;
-while (vida > 0) {
-  vida -= 30;
-  console.log(`Vida: ${vida}`);
-}
-// 70, 40, 10, -20 → para
-```
-
-O uso mais comum no dia a dia é o **menu que se repete** até o usuário pedir pra sair:
+O `while` repete **enquanto** uma condição for verdadeira. É pra quando você não sabe quantas voltas vão ser. O uso mais comum é o menu que se repete até o usuário sair:
 
 ```ts
 while (true) {
-  const op = (await rl.question("[a]dicionar, [l]istar, [s]air: ")).trim();
-  if (op === "s") break;
-  // ... trata as outras opções
+  const opcao = (await rl.question("[a]dicionar, [l]istar, [s]air: ")).trim();
+  if (opcao === "s") break; // sai do laço
+  if (opcao === "a") { /* ... */ }
+  if (opcao === "l") { /* ... */ }
 }
 ```
 
-Um `while (true)` assusta, mas com um `break` claro, logo no topo, é perfeitamente aceitável.
+O `rl.question` é a pergunta no terminal que você viu em [[Entrada e Saída]]. Um `while (true)` assusta, mas com um `break` claro, logo no topo, é perfeitamente aceitável.
 
-Existe ainda o `do...while`, que roda **pelo menos uma vez** antes de testar a condição. É útil quando você precisa mostrar alguma coisa antes de perguntar se continua.
+Existe também o `do { ... } while (cond)`, que roda o bloco **pelo menos uma vez** antes de testar. É raro no dia a dia; saiba que existe.
 
-E aqui mora o erro clássico dos laços: o **laço infinito**. Se nada lá dentro muda a condição, ela nunca fica falsa, e o programa trava. Um `while (i < 10)` sem nenhum `i++` dentro roda pra sempre. Se acontecer, não entre em pânico: `Ctrl + C` no [[Terminal]] para o programa.
+> [!warning] Erro comum
+> O **laço infinito**: nada lá dentro muda a condição, então ela nunca fica falsa. Um `while (i < 10)` sem nenhum `i++` roda pra sempre e o programa trava. Se acontecer, `Ctrl + C` no [[Terminal]] para o programa.
 
 ## Os quatro padrões
 
-Esta é a parte mais importante da nota. Quase todo laço que percorre uma lista está fazendo uma destas quatro coisas, e quando você reconhece o padrão, o laço se escreve sozinho:
+Esta é a parte mais importante da nota. Quase todo laço que percorre uma lista faz uma destas quatro coisas:
 
 ```ts
-const xps = [120, 80, 200, 50];
+const pedidos = [120, 80, 200, 50]; // valores em reais
 
 // 1. SOMAR: começa em 0 e vai somando
-let soma = 0;
-for (const xp of xps) soma += xp;              // 450
+let total = 0;
+for (const valor of pedidos) total += valor;              // 450
 
 // 2. CONTAR: começa em 0 e soma 1 quando a condição bate
-let acima100 = 0;
-for (const xp of xps) if (xp > 100) acima100++; // 2
+let grandes = 0;
+for (const valor of pedidos) if (valor > 100) grandes++;  // 2
 
 // 3. MAIOR (ou menor): guarda o recorde e troca quando acha um melhor
 let maior = -Infinity;
-for (const xp of xps) if (xp > maior) maior = xp; // 200
+for (const valor of pedidos) if (valor > maior) maior = valor; // 200
 
 // 4. LISTA NOVA: começa vazia e vai adicionando
-const dobrados: number[] = [];
-for (const xp of xps) dobrados.push(xp * 2);   // [240, 160, 400, 100]
+const comTaxa: number[] = [];
+for (const valor of pedidos) comTaxa.push(valor * 1.1);   // cada um com 10% a mais
 ```
 
-Repare que os quatro têm a mesma forma: **uma variável criada antes do laço** (o acumulador) e **uma atualização dentro dele**. O problema do começo da nota, somar o XP, é o padrão 1.
+Os quatro têm a mesma forma: **uma variável criada antes do laço** (o acumulador) e **uma atualização dentro dele**. O total dos pedidos do começo da nota é o padrão 1.
 
-No padrão 3, um detalhe: por que `-Infinity` e não `0`? Porque se todos os números da lista forem negativos, nenhum é maior que 0, e o resultado sai 0, um número que nem está na lista. Comece em `-Infinity`, ou no primeiro item.
+Por que o maior começa em `-Infinity` e não em `0`? Se todos os números forem negativos (saldos devedores, por exemplo), nenhum supera o 0 e o resultado sai 0, um número que nem está na lista. Comece em `-Infinity` ou no primeiro item.
 
-Mais pra frente, em [[Objetos e Arrays no JavaScript]], você vai trocar esses laços por métodos prontos: `reduce` pra somar, `filter` pra selecionar, `map` pra criar uma lista nova. Mas entenda o laço primeiro, porque é exatamente isso que esses métodos fazem por dentro.
+Em [[Objetos e Arrays no JavaScript]], você vai trocar esses laços por métodos prontos: `reduce` pra somar, `filter` pra selecionar, `map` pra lista nova. Mas entenda o laço primeiro: é exatamente isso que esses métodos fazem por dentro.
 
 ## Controlando o laço por dentro
 
-Duas palavras deixam você interferir no laço enquanto ele roda:
+Duas palavras interferem no laço enquanto ele roda:
 
 ```ts
-for (const n of [3, 8, -1, 5]) {
-  if (n < 0) break;          // break: para o laço inteiro
-  if (n % 2 === 0) continue; // continue: pula pra próxima volta
-  console.log(n);            // só mostra 3
+for (const valor of [30, 80, -1, 50]) {
+  if (valor < 0) break;          // break: para o laço inteiro
+  if (valor < 50) continue;      // continue: pula pra próxima volta
+  console.log(valor);            // só mostra 80
 }
 ```
 
 O `break` sai do laço na hora. O `continue` abandona só a volta atual e segue pra próxima.
 
-Um conselho que vai te poupar de um bug misterioso: **não mexa na lista enquanto percorre ela.** Remover ou adicionar itens durante o `for...of` bagunça a contagem, e o laço pula elementos ou nunca termina. Se precisa tirar itens, monte uma lista nova só com o que fica (o padrão 4).
+> [!warning] Erro comum
+> Remover itens da lista **enquanto** percorre ela. Com `splice` dentro do laço, os índices andam e o laço pula elementos. Se precisa tirar itens, monte uma lista nova só com o que fica (o padrão 4).
 
-E dá pra colocar um laço dentro do outro, por exemplo pra montar uma tabuada:
+Laço dentro de laço funciona, mas fique de olho no custo: o de dentro roda inteiro a cada volta do de fora. Duas listas de 1.000 itens viram 1 milhão de voltas. A nota de [[Big O]] mede isso.
 
-```ts
-for (let linha = 1; linha <= 3; linha++) {
-  let texto = "";
-  for (let col = 1; col <= 3; col++) texto += `${linha * col}\t`;
-  console.log(texto);
-}
-```
+## Resumo
 
-Só fique de olho no custo: o laço de dentro roda inteiro a cada volta do de fora. Duas listas de 1.000 itens viram 1 milhão de voltas. A nota de [[Big O]] fala disso.
+- `for...of` pra cada item; `for` clássico pra contar; `while` pra "enquanto valer".
+- Quatro padrões: somar, contar, achar o maior, montar lista nova. Acumulador antes, atualização dentro.
+- Índices vão de `0` a `length - 1`: use `<`, não `<=`.
+- `for...in` é pra chaves de objeto, não pra array.
+- Laço infinito é a condição que nunca muda; `Ctrl + C` para o programa.
 
-## O essencial
+## Pratique
 
-1. `for...of` pra cada item; `for` clássico pra contar; `while` pra "enquanto valer".
-2. Quatro padrões: somar, contar, achar o maior, montar lista nova. Acumulador antes, atualização dentro.
-3. Índices vão de `0` a `length - 1`: use `<`, não `<=`.
-4. Laço infinito é a condição que nunca muda. `Ctrl + C` salva.
+**Desafio (35 min).** Crie `~/lab/adivinhe/jogo.ts`: o jogo "adivinhe o número". Sorteie um número de 1 a 100 com `Math.floor(Math.random() * 100) + 1`. Num `while`, peça um palpite com `readline` e responda "maior", "menor" ou "acertou". Conte as tentativas e mostre no fim. Se o usuário digitar algo que não é número, avise e **não** conte como tentativa.
 
-## Agora é com você
+> [!todo] Pronto quando
+> - dá pra jogar até acertar, e o programa termina sozinho;
+> - digitar `abc` mostra um aviso e não muda o contador;
+> - a mensagem final mostra o número certo de tentativas válidas.
 
-Faça o jogo **"adivinhe o número"**. Sorteie um número de 1 a 100 com `Math.floor(Math.random() * 100) + 1`. Num `while`, peça um palpite e responda "maior", "menor" ou "acertou". Conte as tentativas e mostre no fim. E se o usuário digitar algo que não é número, avise e **não** conte como tentativa (use `continue`). Você terminou quando der pra jogar até acertar, uma entrada inválida não quebrar nada, e o total de tentativas estiver certo.
+> [!tip]- Dica
+> Converta o palpite com `Number(...)` e, se for `NaN` ou estiver fora de 1 a 100, use `continue` antes de somar a tentativa. Quando acertar, `break`.
 
-Daqui, siga pras [[Funções]] e depois pra [[Objetos e Arrays no JavaScript]], onde os métodos `map`, `filter` e `reduce` substituem os quatro padrões.
+> [!success]- Solução
+> ```ts
+> import * as readline from "node:readline/promises";
+> import { stdin as input, stdout as output } from "node:process";
+>
+> async function main() {
+>   const rl = readline.createInterface({ input, output });
+>   const secreto = Math.floor(Math.random() * 100) + 1;
+>   let tentativas = 0;
+>
+>   while (true) {
+>     const palpite = Number((await rl.question("Seu palpite (1 a 100): ")).trim());
+>     if (Number.isNaN(palpite) || palpite < 1 || palpite > 100) {
+>       console.error("Digite um número de 1 a 100.");
+>       continue; // volta inválida: não conta
+>     }
+>     tentativas++;
+>     if (palpite === secreto) break;
+>     console.log(palpite < secreto ? "maior" : "menor");
+>   }
+>
+>   rl.close();
+>   console.log(`Acertou em ${tentativas} tentativa(s)!`);
+> }
+>
+> main();
+> ```
+> Funciona porque o `continue` vem **antes** do `tentativas++`, então a entrada inválida nunca é contada. O erro mais comum é somar a tentativa logo no topo do laço; o segundo é esquecer o `rl.close()` e o programa não terminar.
 
----
+## Me teste
 
-## 🧠 Me teste
-
-> [!question]- Quando usar `for`, `for...of` e `while`?
-> `for` quando sabe quantas vezes (contador); `for...of` pra percorrer os itens de uma lista; `while` quando depende de uma condição que muda durante a execução.
+> [!question]- Quando usar `for...of`, `for` clássico e `while`?
+> `for...of` pra fazer algo com cada item de uma lista. `for` clássico quando importa contar (de 1 a 10, de 2 em 2). `while` quando a repetição depende de uma condição que muda e você não sabe quantas voltas vão ser.
 
 > [!question]- Qual a diferença entre `break` e `continue`?
-> `break` sai do laço inteiro; `continue` pula o resto da volta atual e vai pra próxima.
+> `break` sai do laço inteiro na hora. `continue` pula o resto da volta atual e vai pra próxima.
 
-> [!question]- Qual a diferença entre `for...of` e `for...in`?
-> `for...of` dá os valores (use em arrays); `for...in` dá as chaves de um objeto.
-
-> [!question]- O que causa um laço infinito?
-> Uma condição que nunca fica falsa, normalmente porque a variável testada não muda dentro do laço.
-
-> [!question]- Qual o índice do último elemento de um array?
-> `lista.length - 1`, porque os índices começam em 0.
-
-> [!question]- Quando usar `do...while`?
-> Quando o bloco precisa rodar pelo menos uma vez antes do teste (ex: mostrar um menu antes de perguntar se continua).
+> [!question]- O programa travou e não responde depois de um `while`. O que checar?
+> Se algo dentro do laço muda a condição. Se a variável testada nunca muda (faltou o `i++`, por exemplo), a condição nunca fica falsa e o laço é infinito. `Ctrl + C` encerra o programa.
 
 > [!question]- Por que começar o "maior" em `-Infinity` e não em `0`?
-> Porque se todos os números forem negativos, nenhum supera o 0 e o resultado sai errado.
+> Porque, se todos os números forem negativos, nenhum supera o 0 e o resultado sai 0, um valor que nem está na lista.
 
 > [!question]+ `for (const x in ["a", "b"])` percorre o quê?
 > - a) `"a"` e `"b"`
-> - b) `"0"` e `"1"` (os índices, como string)
-> - c) `0` e `1` (números)
+> - b) `0` e `1`, como números
+> - c) `"0"` e `"1"`, os índices como texto
 > - d) Dá erro em array
 >
 > > [!check]- Resposta
-> > **b)** `for...in` percorre as **chaves**. Pra pegar os valores de um array, use `for...of`.
+> > **c)** `for...in` percorre as chaves, e as chaves de um array são os índices como texto. A a) é o que o `for...of` faz, e é ele que você quer pra listas.
 
----
+> [!question]+ Uma lista tem 5 itens. Quantas voltas dá `for (let i = 0; i <= lista.length; i++)`?
+> - a) 6, e a última lê `undefined`
+> - b) 5
+> - c) 4
+> - d) Infinitas
+>
+> > [!check]- Resposta
+> > **a)** Com `<=`, o `i` vai de 0 a 5, ou seja, 6 voltas, e `lista[5]` não existe. A b) é o que acontece com `<`, que é o certo.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | Quando |
 |---|---|
-| `for (let i = 0; i < n; i++)` | n vezes |
 | `for (const x of lista)` | Cada item |
-| `for (const [i, x] of lista.entries())` | Item + índice |
+| `for (const [i, x] of lista.entries())` | Item e índice |
+| `for (let i = 0; i < n; i++)` | Contar n vezes |
 | `for (const chave in objeto)` | Chaves de um objeto |
 | `while (cond)` | Enquanto valer |
 | `do { } while (cond)` | Pelo menos uma vez |
-| `break` / `continue` | Sair / pular a volta |
+| `break` / `continue` | Sair do laço / pular a volta |
 
-**Pra ler:** o capítulo [Loops: while and for](https://javascript.info/while-for) do javascript.info tem exercícios no fim de cada seção, ótimos pra treinar. O guia de [laços e iterações do MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Loops_and_iteration) é a referência em português.
+- [MDN: Laços e iterações](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Loops_and_iteration): o guia oficial em português, com todos os tipos de laço lado a lado.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Estruturas Condicionais]] · **Depois:** [[Funções]] · **Relacionados:** [[Objetos e Arrays no JavaScript]], [[Entrada e Saída]], [[Big O]]

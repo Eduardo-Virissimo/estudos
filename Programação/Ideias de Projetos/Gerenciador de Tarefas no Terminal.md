@@ -1,6 +1,25 @@
+---
+tipo: projeto
+importancia: alta
+tempo: 3 semanas (1h por dia)
+revisao: 30 min
+pre-requisitos:
+  - "[[Funções]]"
+  - "[[Async e Await]]"
+relacionados:
+  - "[[Estruturas de Dados do Zero]]"
+tags:
+  - programacao/projetos
+---
+
 # Gerenciador de Tarefas no Terminal
 
-O projeto do **Estágio 1** do [[Roadmap]]. Um programa de linha de comando (CLI), em TypeScript, pra adicionar, listar, concluir e remover tarefas, salvando tudo num arquivo JSON. É pequeno o bastante pra terminar e grande o bastante pra usar **todos** os tópicos do estágio juntos.
+> [!abstract] Por que isso importa
+> Este é o projeto dos Estágios 1 e 3 do [[Roadmap]]. Ele é pequeno o bastante pra você terminar e grande o bastante pra juntar tudo do Estágio 1: TypeScript, arquivos, erros e Git. Numa entrevista, um CLI que você usa de verdade, com testes, PRs e versões no GitHub, mostra exatamente o que um time espera de alguém júnior: código organizado e o hábito de entregar.
+
+## O que você vai construir
+
+Um programa de linha de comando (CLI), em TypeScript, pra adicionar, listar, concluir e remover tarefas, salvando tudo num arquivo JSON. Você vai usar pra organizar a sua própria semana de estudos.
 
 ```bash
 tarefas add "Estudar Promises" --prioridade alta
@@ -13,88 +32,79 @@ tarefas stats
 #  2 tarefas · 1 concluída (50%)
 ```
 
-## Por que este projeto
-
-- Usa o que você estudou: [[Entrada e Saída]] (argumentos), [[Estruturas Condicionais]] (comandos), [[Funções]] e [[Modularização]], [[Interfaces e Type Aliases]], [[Union Types e Narrowing]], [[Async e Await]] e [[Ler e Escrever Arquivos]].
-- Vive no [[Git Básico|Git]] desde o primeiro arquivo e termina publicado no [[GitHub e Pull Requests|GitHub]].
-- Vira peça de portfólio e a base de projetos maiores: a mesma lógica ganha uma API no Estágio 4.
-
-## Funcionalidades
-
-**O mínimo (versão 1.0.0):**
-- [ ] `add "<título>"`: cria uma tarefa (recusa título vazio ou repetido)
-- [ ] `list`: mostra todas, com `[ ]` ou `[x]`
-- [ ] `done <id>` e `remove <id>`: concluir e remover, com erro claro se o id não existir
-- [ ] Salva em `tarefas.json` e carrega ao abrir; funciona no primeiro uso (arquivo ainda não existe)
-- [ ] `help` (e comando desconhecido) mostra como usar
-- [ ] Código de saída `1` quando algo dá errado
-
-**Depois (versões 1.x):**
-- [ ] `--prioridade baixa|média|alta` no `add` e filtro no `list` (`1.1.0`)
-- [ ] `stats`: total, concluídas e porcentagem (`1.2.0`)
-- [ ] `edit <id> "<novo título>"`
-- [ ] Prazo (`--prazo 2026-12-01`) e aviso de tarefas atrasadas, com datas em ISO ([[Datas e Fusos Horários]])
-- [ ] Escrita atômica do JSON (não corrompe se o programa cair)
-
-## Requisitos técnicos
-
-- **TypeScript com `strict: true`**, sem `any` ([[Configurando um Projeto TypeScript]]).
-- **Separação em módulos** ([[Modularização]] · [[Módulos ES (import e export)]]):
+O código fica separado em módulos, cada um com uma responsabilidade:
 
 ```text
 src/
-  tipos.ts        → type Tarefa, type Comando (união discriminada)
-  regras.ts       → adicionar, concluir, remover, filtrar: funções puras, sem console nem fs
-  armazenamento.ts→ carregar() e salvar(): o único arquivo que usa fs
-  cli.ts          → interpreta process.argv e transforma em Comando
-  formatar.ts     → texto pra mostrar no terminal
-  main.ts         → junta tudo
+  tipos.ts          type Tarefa e type Comando (união discriminada)
+  regras.ts         adicionar, concluir, remover, filtrar: funções puras, sem console nem fs
+  armazenamento.ts  carregar() e salvar(): o único arquivo que usa fs
+  cli.ts            lê process.argv e transforma em Comando
+  formatar.ts       monta o texto que aparece no terminal
+  main.ts           junta tudo
 ```
 
-- **Regras sem efeito colateral**: `regras.ts` recebe e devolve listas novas ([[Objetos e Arrays no JavaScript]]).
-- **Comandos como união discriminada** com `switch` exaustivo ([[Union Types e Narrowing]]).
-- **Validação do JSON lido**: arquivo corrompido gera mensagem clara, não crash.
-- **Scripts**: `dev`, `check`, `build`, `start` no `package.json`.
+## Requisitos
 
-## Git e GitHub
+**Obrigatórios (versão 1.0.0)**
+- [ ] `add "<título>"` cria uma tarefa e recusa título vazio ou repetido
+- [ ] `list` mostra todas, com `[ ]` ou `[x]`
+- [ ] `done <id>` e `remove <id>`, com erro claro se o id não existir
+- [ ] salva em `tarefas.json` e funciona no primeiro uso, quando o arquivo ainda não existe
+- [ ] `help` (e comando desconhecido) mostra como usar
+- [ ] código de saída `1` quando algo dá errado
+- [ ] TypeScript com `strict: true` e nenhum `any`
+- [ ] JSON corrompido gera uma mensagem clara, não um crash
 
-- [ ] Repositório criado antes do primeiro código, com `.gitignore` certo
-- [ ] Commits pequenos no padrão [[Conventional Commits]]
-- [ ] Cada funcionalidade das versões 1.x numa branch própria, entrando por PR ([[GitHub e Pull Requests]])
-- [ ] Tags `v1.0.0`, `v1.1.0`... com [[Tags e Versionamento Semântico|SemVer]] e um `CHANGELOG.md`
-- [ ] README com: o que é, como instalar, todos os comandos com exemplo, e um GIF ou print
-- [ ] (Extra) Husky rodando `check` antes de cada commit ([[Git Hooks]])
+**Extras (versões 1.x)**
+- [ ] `--prioridade baixa|média|alta` no `add` e filtro no `list` (1.1.0)
+- [ ] `stats` com total, concluídas e porcentagem (1.2.0)
+- [ ] `edit <id> "<novo título>"`
+- [ ] prazo (`--prazo 2026-12-01`) e aviso de tarefas atrasadas
+- [ ] escrita atômica: grava num arquivo temporário e renomeia, pra não corromper se o programa cair
+- [ ] comando global com `"bin"` no `package.json` e `npm link`
+
+## Etapas
+
+### Etapa 1: repositório e projeto
+Crie o repositório no GitHub **antes** do primeiro código, com `.gitignore` de Node, e configure o TypeScript com `strict`. Usa: [[Git Básico]], [[Configurando um Projeto TypeScript]].
+**Pronta quando:** `npm run check` passa num `main.ts` vazio e o primeiro commit está no GitHub.
+
+### Etapa 2: as regras puras
+Escreva `tipos.ts` e `regras.ts`: funções que recebem uma lista e devolvem uma lista **nova**, sem ler arquivo nem escrever no terminal. Teste chamando-as no `main.ts`. Usa: [[Funções]], [[Interfaces e Type Aliases]], [[Union Types e Narrowing]], [[Objetos e Arrays no JavaScript]].
+**Pronta quando:** adicionar, concluir e remover funcionam no `main.ts` e nenhuma delas altera a lista original.
+
+### Etapa 3: salvar e carregar
+Implemente `armazenamento.ts`. Trate só o erro de arquivo inexistente (`ENOENT`) e deixe os outros subirem com uma mensagem clara. Usa: [[Async e Await]], [[Ler e Escrever Arquivos]], [[Módulos ES (import e export)]].
+**Pronta quando:** fechar e abrir o programa mantém as tarefas, e um `tarefas.json` corrompido mostra um erro legível.
+
+### Etapa 4: a linha de comando
+Implemente `cli.ts` (argumentos viram um `Comando`) e `formatar.ts`. Use um `switch` exaustivo sobre o tipo do comando. Usa: [[Entrada e Saída]], [[Estruturas Condicionais]], [[Modularização]].
+**Pronta quando:** todos os comandos obrigatórios funcionam pelo terminal e um comando desconhecido mostra o `help` com código de saída `1`.
+
+### Etapa 5: publicar a 1.0.0
+Escreva o README e publique a primeira versão com tag. Usa: [[GitHub e Pull Requests]], [[Tags e Versionamento Semântico]], [[Conventional Commits]].
+**Pronta quando:** a tag `v1.0.0` está no GitHub e o README explica como instalar e usar cada comando.
+
+### Etapa 6: versões 1.x em fluxo de time
+Cada extra entra numa branch própria, por pull request, com um `CHANGELOG.md` atualizado. Usa: [[GitHub e Pull Requests]], [[Git Hooks]], [[Datas e Fusos Horários]].
+**Pronta quando:** pelo menos dois extras entraram por PR e cada um tem a sua tag (`v1.1.0`, `v1.2.0`).
+
+### Etapa 7: profissionalizar (Estágio 3)
+Volte ao projeto depois do Estágio 3: escreva testes das regras, trate erros de forma centralizada e refatore o que ficou confuso. Usa: [[Testes Unitários]], [[Vitest]], [[Refatoração]], [[Tratamento Global de Erros]], [[Code Smells]].
+**Pronta quando:** `regras.ts` tem testes pra todos os comandos e a suíte roda num hook antes de cada commit.
 
 ## Pronto quando
 
-O ✅ do Estágio 1: você criou o projeto do zero, ele usa condições, laços e funções, está no GitHub, e **você usa de verdade** pra organizar a semana por pelo menos 7 dias.
+> [!todo] Pronto quando
+> - todos os requisitos obrigatórios funcionam e a `v1.0.0` está no GitHub;
+> - o histórico tem commits pequenos no padrão Conventional Commits e pelo menos dois PRs;
+> - você usou o programa de verdade pra organizar a semana por 7 dias seguidos.
 
-## Se quiser ir além
+## Como mostrar no portfólio
 
-- Comando global: `"bin"` no `package.json` + `npm link`, pra digitar só `tarefas` em qualquer pasta
-- Cores no terminal (`node:util` → `styleText`)
-- Testes das regras com `node --test` (preview do Estágio 3)
-- Modo interativo com `readline` quando roda sem argumentos
+No README, coloque: o que o programa faz em uma frase, um GIF ou print do terminal, como instalar, todos os comandos com exemplo e uma seção "Decisões" com dois ou três porquês (por que as regras são puras, por que só o `ENOENT` é tratado, por que união discriminada nos comandos). Numa entrevista, essas decisões são o que você conta: elas mostram que você pensou no código, não só que ele funciona.
 
-## Tópicos que entram aqui
+## Conexões
 
-Estes tópicos do [[Roadmap]] têm 🧩 lá: é aqui, no projeto dos Estágios 1 e 3, que eles saem da teoria. Estude a nota, faça o desafio dela e depois traga pra cá.
-
-- **Fundamentos:** [[Lógica de Programação]], [[Entrada e Saída]], [[Estruturas Condicionais]], [[Funções]], [[Modularização]]
-- **TypeScript:** [[Configurando um Projeto TypeScript]], [[Interfaces e Type Aliases]], [[Union Types e Narrowing]], [[Objetos e Arrays no JavaScript]], [[Módulos ES (import e export)]], [[Async e Await]], [[Ler e Escrever Arquivos]], [[Datas e Fusos Horários]]
-- **Git:** [[Git Básico]], [[Conventional Commits]], [[Git Hooks]], [[GitHub e Pull Requests]], [[Tags e Versionamento Semântico]]
-- **Clean Code:** [[Code Smells]], [[Refatoração]], [[Responsabilidade Única]], [[Nomeação]]
-- **Debugging:** [[Debugging]], [[Breakpoints]], [[Debugger]], [[Stack Trace]]
-- **Tratamento de Erros:** [[Exceptions]], [[try/catch]], [[Validação]], [[Tratamento Global de Erros]]
-- **Orientação a Objetos:** [[Classes]], [[Encapsulamento]], [[Composição]]
-- **Testes de Software:** [[Testes Unitários]], [[Testes de Integração]], [[Mocks e Stubs]], [[Test Coverage]], [[TDD (Test Driven Development)]], [[Vitest]]
-- **Design de Software:** [[Repository]], [[Command]], [[Dependency Injection]]
-
-## Próximos Passos
-
-- [ ] Ler o enunciado inteiro e desenhar os comandos em [[Lógica de Programação|pseudocódigo]]
-- [ ] Criar o repositório e o projeto TypeScript
-- [ ] Fazer as regras puras ([[Funções#Agora é com você|o núcleo]]) e testar no `main`
-- [ ] Ligar o armazenamento em JSON
-- [ ] Ligar a CLI
-- [ ] Publicar a `v1.0.0` no GitHub
+**Tópicos usados:** [[Funções]] · [[Union Types e Narrowing]] · [[Async e Await]] · [[Ler e Escrever Arquivos]] · [[Git Básico]] · [[GitHub e Pull Requests]] · [[Testes Unitários]] · **Relacionados:** [[Estruturas de Dados do Zero]]

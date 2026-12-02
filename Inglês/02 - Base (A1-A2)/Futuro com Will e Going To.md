@@ -1,28 +1,47 @@
 ---
+tipo: nota
+importancia: media
+tempo: 1h15
+revisao: 15 min
+pre-requisitos:
+  - "[[Verbo To Be]]"
+  - "[[Present Continuous]]"
+proximo: "[[Perguntas e Negativas]]"
+relacionados:
+  - "[[Passado Simples]]"
+tags:
+  - ingles/base
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Futuro com Will e Going To
 
-**Quanto focar: 📌 importante.** Comum, mas dá pra se comunicar mesmo confundindo os dois. Entenda a diferença e pratique.
+> [!abstract] Por que isso importa
+> Toda daily tem uma parte de futuro: *Today I'm going to finish the login page*. E todo time pede coisas no chat, que você responde com *I'll take a look*. Confundir *will* e *going to* raramente impede alguém de te entender, mas acertar a escolha deixa o seu inglês natural justamente nas frases que você mais repete no trabalho.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 10 min de leitura, 25 min nos exercícios, 5 min no Me teste e 30 min no desafio.
+**Ao final, você consegue:**
+- escolher entre *will* e *going to* pela pergunta "quando eu decidi?";
+- montar afirmativa, negativa e pergunta das duas formas sem esquecer o *be* nem colocar *to* depois do *will*;
+- marcar prazos e compromissos com *by Friday*, *in two days* e o present continuous.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
+## Uma pergunta decide: quando você decidiu?
 
-**Onde praticar:** 🏋️ os exercícios da nota · 🧪 o desafio de "Agora é com você".
+Em português, "vou" serve pra tudo. Em inglês, são duas formas, e a diferença cabe numa pergunta: **quando você decidiu?**
 
-Em português, o futuro é fácil: "vou ligar", "vou viajar", "vai chover". Uma forma só, e serve pra tudo. Aí você começa o inglês e descobre que existem **duas** formas, *will* e *going to*, e que os livros dão uma lista de regras pra cada uma. A reação natural é escolher uma e usar pra tudo.
+- Decidiu **agora**, enquanto fala: ***will***.
+- Já estava decidido **antes** da conversa: ***going to***.
 
-Mas a diferença entre elas é mais simples do que as listas fazem parecer, e cabe numa pergunta só: **quando você decidiu?** O ***will*** é pro que você **decide na hora**, no momento em que está falando, e também pra promessas, ofertas e previsões: *I'll send it now*, *It will rain*. O ***going to*** é pra **planos que já estavam feitos** antes da conversa, e pra previsões baseadas no que você está vendo: *I'm going to learn React*, *Look at those clouds, it's going to rain*.
+Veja as duas no mesmo chat de trabalho:
 
-E um alívio antes de começar: se você trocar um pelo outro, as pessoas entendem do mesmo jeito. Não é uma questão de estar certo ou errado, é de **soar natural**. Ajuda ter passado pelo [[Verbo To Be]], porque o *going to* usa o *am/is/are*, e pelo [[Present Continuous]], que também fala de planos.
+- *Can someone check the failing test?* — ***I'll** check it.* (você decidiu ao ler a mensagem)
+- *What's your plan for this sprint?* — *I'm **going to** refactor the auth module.* (o plano já existia)
 
-## Will: decidido agora
+O exemplo mostrou que a frase em português seria igual nos dois casos ("vou ver", "vou refatorar"). O que muda é o momento da decisão.
 
-A forma do *will* é a mais fácil do inglês:
+E um alívio: se você trocar um pelo outro, todo mundo entende. Não é certo ou errado, é **soar natural**.
+
+## Will: decisões na hora, ofertas e promessas
 
 | | Exemplo |
 |---|---|
@@ -30,17 +49,18 @@ A forma do *will* é a mais fácil do inglês:
 | Negativa | *It **won't** work.* (*won't* = *will not*) |
 | Pergunta | ***Will** you be there?* |
 
-Ele é **igual pra todas as pessoas** (*I will*, *she will*, *they will*), e depois dele vem o verbo na forma básica, **sem *to***. É tudo.
+O *will* é **igual pra todas as pessoas** (*I will*, *she will*, *they will*), e depois dele vem o verbo puro, **sem *to***.
 
-E quando ele aparece? Quando a decisão nasce **no momento em que você fala**. Imagine a cena:
+Ele aparece quando a decisão nasce na hora. Por isso é o futuro das **ofertas** e **promessas**, que você decide no momento em que fala, e das **opiniões** sobre o futuro:
 
-*The phone is ringing.* — *I'll get it!* ("deixa que eu atendo")
+- *I'll review your PR after lunch.* (oferta)
+- *I won't push to main again, I promise.* (promessa)
+- *I think this approach will work.* (opinião)
 
-Você não tinha planejado atender o telefone. Ele tocou, e você decidiu ali, na hora. É exatamente esse o território do *will*. Pelo mesmo motivo, ele é o futuro das **ofertas** e das **promessas**, que também são decisões que você toma no momento em que fala: *I'll help you*, *I won't tell anyone*. E das **previsões** e opiniões sobre o futuro: *I think it'll work*, *You'll love it*.
+> [!warning] Erro comum
+> Dois erros vindos do português. Colocar *to* depois do *will*: *I will to call you* está errado, o certo é ***I'll call you***. E inventar negativa com *don't*: *I don't will go* não existe, o certo é ***I won't go***.
 
-Dois erros aparecem muito. O primeiro é colocar um *to* depois do *will*, como no português "vou **para**...": *I will to go*. Depois do *will* não tem *to*: ***I will go***. O segundo é inventar uma negativa com o *don't*: *I don't will go*. A negativa do *will* é ele mesmo com o *not*, que se contrai num ***won't***: ***I won't go***.
-
-## Going to: já estava planejado
+## Going to: planos e previsões com evidência
 
 | | Exemplo |
 |---|---|
@@ -48,90 +68,71 @@ Dois erros aparecem muito. O primeiro é colocar um *to* depois do *will*, como 
 | Negativa | *She isn't going to come.* |
 | Pergunta | *Are you going to use React?* |
 
-O *going to* **sempre** vem com o *to be* antes dele: *I'm*, *she's*, *they're*. E ele é pro que **já estava decidido** antes da conversa começar:
+O *going to* **sempre** vem com o *be* antes: *I'm*, *she's*, *they're*. Ele é pro que já estava decidido:
 
 *What are your plans for this year?* — *I'm going to learn Docker.*
 
-Você não decidiu aprender Docker agora, ao ouvir a pergunta. Esse plano já existia. Por isso, *going to*.
+E serve também pra previsões, mas só as que têm **evidência na sua frente**:
 
-E ele serve também pra previsões, mas um tipo específico de previsão: a que tem **evidência**, quando você está vendo o que vai acontecer.
+*The build is red. It's going to fail.*
 
-*The build is red. It's going to fail.* (você está olhando pro build quebrado)
+Compare com *I think this approach will work*, lá em cima: aquilo é opinião. Aqui você está olhando pro build quebrado.
 
-Compare com o *I think it'll work*, lá do *will*: aquilo é uma opinião. Aqui, você tem uma prova na sua frente.
+Na fala rápida, *going to* vira ***gonna***: *I'm gonna try*. Você vai ouvir isso o tempo todo. Use à vontade numa mensagem informal, mas não num e-mail formal ou numa documentação. O [[Connected Speech]] explica essas reduções.
 
-Na fala rápida, o *going to* encolhe e vira ***gonna***: *I'm gonna try*. Você vai ouvir isso o tempo todo, em séries, em vídeos, em conversas. Entenda quando ouvir, use à vontade numa mensagem informal, mas não escreva num texto formal ([[Connected Speech]] explica essas reduções).
+> [!warning] Erro comum
+> Esquecer o *be*: *I going to study*. Em português não existe nada no lugar dele, por isso ele some. O certo é ***I'm** going to study*. E nunca *gonna to*: o *to* já está dentro do *gonna*.
 
-O erro mais comum com o *going to* é **esquecer o *to be***, porque em português não tem nada equivalente: *I going to study*. Falta o *am*: ***I'm** going to study*.
+## Agenda, prazos e o que está marcado
 
-## Qual usar
+Pra algo **marcado na agenda**, com dia e hora, o mais natural é uma terceira forma: o [[Present Continuous]].
 
-Juntando tudo numa tabela só:
+- *I'm meeting the client tomorrow at 3.* (já está no calendário)
+
+Juntando tudo:
 
 | Situação | Use | Exemplo |
 |---|---|---|
-| Decisão na hora | **will** | *The phone is ringing. I'll get it.* |
-| Oferta ou promessa | **will** | *I'll help you.* · *I won't tell anyone.* |
-| Previsão, opinião | **will** | *I think it'll work.* · *You'll love it.* |
-| Plano já decidido | **going to** | *I'm going to learn Docker this year.* |
-| Previsão com evidência agora | **going to** | *The build is red. It's going to fail.* |
-| Compromisso com dia e hora | present continuous | *I'm meeting her at 3.* |
+| Decisão na hora | will | *I'll get it.* |
+| Oferta, promessa | will | *I'll help you.* |
+| Opinião sobre o futuro | will | *I think it'll work.* |
+| Plano já decidido | going to | *I'm going to learn Docker.* |
+| Previsão com evidência | going to | *It's going to fail.* |
+| Compromisso marcado | present continuous | *I'm meeting her at 3.* |
 
-A última linha mostra uma terceira opção, que surpreende: pra uma coisa que já está **marcada na agenda**, com dia e hora, o mais natural é o [[Present Continuous]]. *I'm meeting the client tomorrow*, "vou me encontrar com o cliente amanhã".
+Duas palavras de prazo confundem quem fala português:
 
-E sobre o erro de usar *will* pra tudo, que é o mais comum: *I will travel to Chile next month* não está errado, e todo mundo vai entender. Mas, se a viagem já está planejada, com passagem comprada, soa mais natural um *I'm going to travel* ou um *I'm traveling*. O *will* dá a impressão de que você decidiu agora, no meio da conversa.
+- ***in two days*** é "**daqui a** dois dias", não "durante dois dias": *I'll send it in two days*.
+- ***by Friday*** é "**até** sexta", no máximo: *I'll finish it by Friday*.
 
-Por fim, duas expressões de futuro que confundem quem fala português. A primeira é o ***in***: *In two days* quer dizer "**daqui a** dois dias", e não "durante dois dias". *I'll call you in two days*, "te ligo daqui a dois dias". A segunda é o ***by***: *By Friday* é "**até** sexta", um prazo máximo. *I'll finish it by Friday*, "termino até sexta". As outras expressões são tranquilas: *tomorrow*, *tonight*, *next week / month / year*, *soon*, *later*.
+O exemplo mostrou o par que mais aparece em status de tarefa: um prazo com *by* e uma estimativa com *in*.
 
-## O essencial
+## Resumo
 
-1. A pergunta: quando você decidiu? Agora, *will*. Antes, *going to*.
-2. *Will* também é pra promessas, ofertas e opiniões sobre o futuro. Sem *to* depois, e a negativa é *won't*.
-3. *Going to* sempre com o *to be*: *I'm going to*. Também serve pra previsão com evidência.
-4. Compromisso marcado na agenda: present continuous (*I'm meeting her at 3*).
-5. *In two days* = daqui a dois dias; *by Friday* = até sexta.
+- A pergunta: quando você decidiu? Agora, *will*. Antes da conversa, *going to*.
+- *Will* serve pra ofertas, promessas e opiniões; vem sem *to* e a negativa é *won't*.
+- *Going to* sempre com o *be* (*I'm going to*) e serve pra previsão com evidência.
+- Compromisso com dia e hora: present continuous (*I'm meeting her at 3*).
+- *In two days* é "daqui a dois dias"; *by Friday* é "até sexta".
 
-## Exercícios
+## Pratique
 
-> Escreva as respostas (no papel ou em "Minhas anotações") **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a explicação lá em cima e refaça o bloco amanhã.
+### Exercícios
 
-#### 1. Complete com will / won't
+Escreva as respostas **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a seção daquele assunto e refaça o bloco amanhã.
 
-1. Don't worry, I ___ help you.
-2. I promise I ___ forget.
-3. I think the meeting ___ be short.
-4. ___ you send me the file later?
-5. It's too late. The store ___ be open.
-6. "I'm cold." — "I ___ close the window."
-
-> [!success]- Gabarito
-> 1. 'll · 2. won't · 3. will (*'ll*) · 4. Will · 5. won't · 6. 'll
-
-#### 2. Complete com going to (forma certa do be)
-
-1. I ___ learn React this year.
-2. She ___ (not) come to the party.
-3. ___ you ___ buy a new laptop?
-4. Look at the CPU! The server ___ crash.
-5. We ___ move to a new office next month.
+**1. Will ou going to?**
+1. "We don't have coffee." — "OK, I ___ buy some."
+2. I've decided: I ___ apply for that job.
+3. Look at the CPU usage! The server ___ crash.
+4. I ___ study Docker next month. I already bought the course.
+5. Thanks for the help, I ___ pay you back.
+6. I think the meeting ___ be short.
 
 > [!success]- Gabarito
-> 1. 'm going to · 2. isn't going to · 3. Are / going to · 4. is going to · 5. 're going to
+> 1. 'll (decidiu agora) · 2. 'm going to (já decidido) · 3. 's going to (evidência) · 4. 'm going to (plano) · 5. 'll (promessa) · 6. will (opinião)
 
-#### 3. Will ou going to?
-
-1. "We don't have milk." — "OK, I ___ buy some."
-2. I've decided: I ___ quit my job.
-3. "Which shirt?" — "Hmm... I ___ take the blue one."
-4. Look at that sky! It ___ rain.
-5. I ___ study Docker next month. I already bought the course.
-6. Thanks for the help, I ___ pay you back.
-
-> [!success]- Gabarito
-> 1. will (decidiu agora) · 2. 'm going to (já decidido) · 3. 'll (decidiu agora) · 4. 's going to (evidência) · 5. 'm going to (plano) · 6. 'll (promessa)
-
-#### 4. Corrija o erro
-
+**2. Corrija o erro.**
 1. I will to call you tomorrow.
 2. She going to travel next week.
 3. I don't will go.
@@ -141,75 +142,78 @@ Por fim, duas expressões de futuro que confundem quem fala português. A primei
 > [!success]- Gabarito
 > 1. I'll call you tomorrow. · 2. She's going to travel next week. · 3. I won't go. · 4. Are you going to work tonight? · 5. I'm gonna try. (ou *I'm going to try.*)
 
-#### 5. Traduza
-
-1. Eu vou te mandar o link agora. (decidiu agora)
-2. Eu vou aprender TypeScript este ano. (plano)
-3. Isso não vai funcionar.
-4. Você vai na reunião amanhã?
-5. Vou terminar até sexta.
+**3. Traduza.**
+1. Vou te mandar o link agora. (decidiu agora)
+2. Vou aprender TypeScript este ano. (plano)
+3. Isso não vai funcionar. (opinião)
+4. Termino até sexta.
+5. Te respondo daqui a uma hora.
 
 > [!success]- Gabarito
-> 1. I'll send you the link now.
-> 2. I'm going to learn TypeScript this year.
-> 3. That won't work. / That isn't going to work.
-> 4. Are you going to the meeting tomorrow? (ou *Will you be at the meeting tomorrow?*)
-> 5. I'll finish it by Friday. / I'm going to finish it by Friday.
+> 1. I'll send you the link now. · 2. I'm going to learn TypeScript this year. · 3. That won't work. · 4. I'll finish it by Friday. · 5. I'll get back to you in an hour.
 
-## Agora é com você
+### Desafio
 
-Fale dos seus planos. Escreva cinco planos pra este ano com *going to* (algo como *I'm going to finish Stage 1 of my roadmap...*). Escreva três previsões sobre tecnologia com *will* (*I think AI will...*). E escreva três promessas ou ofertas que você faria num time de trabalho (*I'll review your PR after lunch*). Depois, fale tudo em voz alta, sem ler. Você terminou quando conseguir falar dos seus planos por um minuto, escolhendo entre *will* e *going to* pela pergunta "quando eu decidi?", e sem esquecer o *be*.
+**Desafio (25 min).** Prepare a parte de futuro de uma daily em inglês. Escreva cinco planos seus pra esta semana com *going to*, três respostas a pedidos de colegas com *will* (*I'll review your PR after lunch*) e duas frases com prazo usando *by* e *in*. Depois fale tudo em voz alta, sem ler, como se fosse a sua vez na daily.
 
-Daqui, siga pras [[Condicionais]], no B1 (*If it fails, I'll...*), e pro [[Inglês em Reuniões e Daily]], onde o *today I'm going to...* aparece toda manhã.
+> [!todo] Pronto quando
+> - as dez frases estão escritas, cada uma com a forma escolhida pela pergunta "quando eu decidi?";
+> - nenhuma frase com *going to* está sem o *be*, e nenhuma com *will* tem *to* depois;
+> - você fala as dez em voz alta, sem ler, em menos de dois minutos.
 
----
+> [!tip]- Dica
+> Pros planos, pense no que já está no seu quadro de tarefas ou no seu roadmap de estudos: isso já estava decidido. Pras respostas com *will*, imagine mensagens chegando no chat agora.
 
-## 🧠 Me teste
+> [!success]- Solução
+> *This week I'm going to finish the login page. I'm going to write tests for the auth service. I'm going to study Docker on Wednesday. I'm going to update the README. I'm not going to start new tasks until the login is done.*
+> *Sure, I'll review your PR after lunch. I'll check the logs and let you know. Don't worry, I won't merge it without your approval.*
+> *I'll finish the tests by Thursday. The deploy should be ready in two days.*
+>
+> O erro mais comum é usar *will* nos planos (*I will finish the login page this week*): não está errado, mas soa como se você tivesse decidido agora, no meio da daily.
 
-> [!question]- Qual a diferença principal entre *will* e *going to*?
-> *Will*: decisão na hora, promessa, oferta, opinião sobre o futuro. *Going to*: plano já decidido ou previsão com evidência agora.
+## Me teste
 
-> [!question]- Qual a negativa de *will*?
-> *Won't* (*will not*): *It won't work.*
+> [!question]- Qual a pergunta que decide entre *will* e *going to*?
+> Quando você decidiu? Decidiu na hora em que está falando: *will*. Já estava decidido antes da conversa: *going to*.
 
-> [!question]- "The phone is ringing." Como você responde que vai atender?
-> *I'll get it.* (decisão na hora, então *will*)
+> [!question]- Qual a negativa de *will*, e por que *I don't will go* está errado?
+> É *won't* (*will not*): *I won't go*. O *will* faz a própria negativa com *not*, sem *do*.
 
-> [!question]- O que é *gonna*?
-> A forma falada de *going to*. Normal na fala e em mensagem informal; evite em texto formal.
+> [!question]- Como dizer "termino até sexta" e "te ligo daqui a dois dias"?
+> *I'll finish it by Friday* (*by* = até, no máximo) e *I'll call you in two days* (*in* = daqui a).
 
-> [!question]- Como dizer "vou terminar até sexta"?
-> *I'll finish it by Friday.* (*by* = até, no máximo)
+> [!question]- Por que *The build is red. It's going to fail* usa *going to* e não *will*?
+> Porque é uma previsão com evidência na sua frente: você está vendo o build quebrado. *Will* fica pra opinião sobre o futuro, como *I think it'll work*.
 
-> [!question]- O que quer dizer *in two days*?
-> "Daqui a dois dias", e não "durante dois dias".
-
-> [!question]+ O telefone toca e você decide atender **na hora**. O que dizer?
-> - a) *I'm going to get it.*
-> - b) *I'll get it.*
-> - c) *I get it.*
-> - d) *I'm getting to get it.*
+> [!question]+ Um colega pergunta no chat quem pode olhar um bug. Você decide ajudar na hora. O que escreve?
+> - a) *I'm going to look at it.*
+> - b) *I look at it.*
+> - c) *I'm looking to look at it.*
+> - d) *I'll look at it.*
 >
 > > [!check]- Resposta
-> > **b)** Decisão tomada **no momento** usa *will*. *Going to* é pra plano já decidido antes. *I get it* significa "entendi".
+> > **d)** Decisão tomada no momento, como oferta, usa *will*. A a) é a confusão mais comum: *going to* daria a ideia de que você já tinha planejado olhar esse bug antes de ele perguntar.
 
----
+> [!question]+ Qual frase está certa?
+> - a) *I going to deploy today.*
+> - b) *I'm going to deploy today.*
+> - c) *I will to deploy today.*
+> - d) *I'm gonna to deploy today.*
+>
+> > [!check]- Resposta
+> > **b)** *Going to* precisa do *be* antes (*I'm*). A a) esquece o *be*, o erro mais comum de quem fala português; a c) põe *to* depois do *will*; a d) repete o *to* que já está dentro do *gonna*.
 
-## Pra consultar depois
+## Consulta rápida
 
 | | will | going to |
 |---|---|---|
 | + | I'll go | I'm going to go |
 | − | I won't go | I'm not going to go |
 | ? | Will you go? | Are you going to go? |
-| Quando | decidiu agora · promessa · oferta · opinião | plano feito · evidência |
+| Quando | decidiu agora · oferta · promessa · opinião | plano feito · evidência |
 
-**Pra ler:** a gramática A1-A2 do [British Council](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar) tem páginas sobre as formas de futuro, com exercícios interativos. E a [gramática do Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/) explica os casos mais finos, quando a escolha não é óbvia.
+- [Cambridge Dictionary: Grammar](https://dictionary.cambridge.org/grammar/british-grammar/): explica os casos mais finos de futuro, quando a escolha não é óbvia.
 
-## Minhas anotações
+## Conexões
 
-**Minhas respostas dos exercícios / onde errei:**
-- 
-
-**Meus planos em inglês:**
--
+**Antes:** [[Verbo To Be]], [[Present Continuous]] · **Depois:** [[Perguntas e Negativas]] · **Relacionados:** [[Passado Simples]]

@@ -1,207 +1,184 @@
 ---
+tipo: nota
+importancia: media
+tempo: 55 min
+revisao: 15 min
+pre-requisitos:
+  - "[[Verbo To Be]]"
+proximo: "[[Presente Simples]]"
+relacionados:
+  - "[[Plural e Contáveis × Incontáveis]]"
+  - "[[Artigos (a, an, the)]]"
+tags:
+  - ingles/base
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # There Is e There Are
 
-**Quanto focar: 📌 importante.** Muito comum, inclusive em erro e documentação ("there is a bug"). Entenda e pratique; é rápido.
+> [!abstract] Por que isso importa
+> Você abre uma issue ou avisa no chat do time: "tem um bug na linha 10". Em inglês, sai fácil um *Have a bug in line 10*, que todo nativo estranha. O certo é *There's a bug on line 10*, e essa estrutura aparece o tempo todo em mensagens de erro, issues e documentação (*There are 3 failing tests*). Acertar o "tem" é um dos ganhos mais rápidos do inglês básico.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 10 min de leitura, 25 min nos exercícios, 5 min no Me teste e 25 min no desafio.
-
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
-
-**Onde praticar:** 🏋️ os exercícios da nota · 🧪 o desafio de "Agora é com você".
-
-"Tem um bug na linha 10." Em português, é a coisa mais natural do mundo. E aí, em inglês, sai *Have a bug in line 10*, ou *Has a bug in my code*. A frase parece certa, palavra por palavra, mas um nativo vai estranhar. Porque o "tem" do português está fazendo dois trabalhos diferentes, e o inglês separa os dois.
-
-Pra dizer que uma coisa **existe** em algum lugar (o "tem" ou o "há" do português), o inglês usa ***there is***, pra uma coisa, e ***there are***, pra várias. *There's a bug in line 10.* *There are 3 failing tests.*
-
-O erro clássico de quem fala português é traduzir esse "tem" pelo *have*. Mas o *have* é pra **posse**: alguém que **possui** alguma coisa, como em *She has a cat*. E daí sai a regra que resolve tudo, e que é o centro desta nota: **se o "tem" da frase não tem dono, é *there is*.** Ajuda ter passado pelo [[Verbo To Be]].
+**Ao final, você consegue:**
+- decidir entre *there is* e *have* olhando se o "tem" da frase tem dono;
+- escolher *is* ou *are* (e *was* ou *were*) pelo que vem depois;
+- perguntar e negar com *there is*, incluindo *How many... are there?*
 
 ## Existir não é possuir
 
-O português usa a mesma palavra, "tem", pra duas ideias bem diferentes. O inglês separa:
+O português usa "tem" pra duas ideias diferentes. O inglês separa:
 
-| Ideia | Inglês |
-|---|---|
-| Tem (existe) um café na esquina. | ***There's** a café on the corner.* |
-| Eu tenho (possuo) um café. | *I **have** a café.* |
-| Tem um erro no código. | ***There's** an error in the code.* |
+| Português | Ideia | Inglês |
+|---|---|---|
+| Tem um café na esquina. | existe | ***There's** a café on the corner.* |
+| Eu tenho um café. | possui | *I **have** a café.* |
+| Tem um erro no código. | existe | ***There's** an error in the code.* |
 
-Pra decidir qual usar, olhe se a frase em português **tem um dono**. "**Eu** tenho um café": tem dono, sou eu, então é *have*. "Tem um café na esquina": ninguém está possuindo nada, é só uma coisa que existe ali. Aí é *there is*.
+Pra decidir, olhe se o "tem" **tem dono**. "**Eu** tenho um café": tem dono, então é *have*. "Tem um café na esquina": ninguém possui nada, a coisa só existe ali. Então é *there is*.
 
-E por que não dá pra dizer simplesmente *Has a bug in my code*? Porque em inglês **toda frase precisa de um sujeito**. É a mesma regra do *It's raining*, que você viu no [[Verbo To Be]]: o inglês não aceita uma frase sem ninguém fazendo a ação. Nas frases de existência, quem faz esse papel é o *there*. Ele é o sujeito "de mentira", que só está lá pra frase ter um começo.
+E por que não dá pra dizer *Has a bug in my code*? Porque em inglês **toda frase precisa de sujeito**, a mesma regra do *It's raining* do [[Verbo To Be]]. Nas frases de existência, o sujeito "de mentira" é o *there*.
 
-Um detalhe: *The code **has** a bug* também está certo, porque aí você transformou o código no "dono" do bug. Mas pra dizer que uma coisa existe, o mais natural, e o que os nativos usam, é *there is*.
+*The code **has** a bug* também está certo: aí você transformou o código no dono do bug. Mas pra dizer que algo existe, o natural é *there is*.
+
+> [!warning] Erro comum
+> Traduzir o "tem" por *have* sem sujeito: *Have a meeting at 3.* Se a ideia é "existe uma reunião", diga ***There's** a meeting at 3*. Se é "eu tenho uma reunião", ***I have** a meeting at 3*. As duas existem; o que não existe é a frase sem sujeito.
 
 ## Uma coisa ou várias
 
-| | Uma coisa, ou incontável | Várias coisas |
-|---|---|---|
-| Afirmativa | *There's a problem.* | *There are two problems.* |
+O *is* ou *are* depende do que vem **depois**: uma coisa só, *is*; várias, *are*.
 
-A escolha entre *is* e *are* depende do que vem **depois**: uma coisa só, *is*; várias, *are*. E as coisas incontáveis, como *water*, *information* e *time*, usam sempre o singular: *There **is** some information* (a nota [[Plural e Contáveis × Incontáveis]] explica o porquê).
+- *There's a problem.* (Tem um problema.)
+- *There are two problems.* (Tem dois problemas.)
+- *There's some information in the README.* (Tem algumas informações no README.)
 
-Tem também um detalhe de uso que deixa o seu inglês mais natural. O *there is* serve pra **apresentar** uma coisa nova na conversa. Depois que ela foi apresentada, você passa a falar dela com *it*, ou com *the*:
+O terceiro exemplo mostra o caso que engana: coisas **incontáveis** (*information*, *water*, *time*, *coffee*) usam sempre o singular. A nota [[Plural e Contáveis × Incontáveis]] explica o porquê.
 
-*There's a file called `config.json`. **It**'s in the root folder.*
+O *there is* serve pra **apresentar** algo novo na conversa. Depois de apresentado, você fala dele com *it* ou *the*:
 
-Na primeira frase, o arquivo aparece pela primeira vez, e o *there is* apresenta ele. Na segunda, ele já é conhecido, então vira *it*.
+*There's a file called `config.json`. **It**'s in the root folder.* (Tem um arquivo chamado `config.json`. Ele está na pasta raiz.)
 
-Um erro comum aqui é o *There is many errors*. Plural pede *are*: ***There are** many errors*. (Na fala informal, você vai ouvir nativos dizendo *there's* até com plural, mas na escrita, use *are*.)
-
-E uma confusão de escrita que pega até nativos: ***there***, ***their*** e ***they're*** soam exatamente iguais, e significam coisas completamente diferentes. *There* é "lá", ou o "existe" desta nota. *Their* é "deles". E *they're* é *they are*.
+> [!warning] Erro comum
+> *There is many errors.* Plural pede *are*: ***There are** many errors*. Na fala informal você vai ouvir nativos dizendo *there's* até com plural, mas na escrita use *are*. E cuidado com a escrita: *there* ("lá", ou o "existe"), *their* ("deles") e *they're* (*they are*) soam iguais e significam coisas diferentes.
 
 ## Pergunta, negativa e passado
 
-O *there is* funciona igualzinho ao [[Verbo To Be]], porque ele **é** o verbo *to be*. Pra perguntar, inverte; pra negar, coloca o *not*.
+O *there is* funciona igual ao [[Verbo To Be]], porque ele **é** o *to be*. Pra perguntar, inverta; pra negar, use *not* ou *no*; no passado, *was* e *were*.
 
-| | Uma coisa | Várias |
+| | Uma coisa (ou incontável) | Várias |
 |---|---|---|
 | Negativa | *There isn't a problem.* · *There's no time.* | *There aren't any errors.* · *There are no errors.* |
 | Pergunta | *Is there a bathroom here?* | *Are there any questions?* |
 | Passado | *There was a bug.* | *There were many users.* |
 
-E pra perguntar a quantidade, o *there* vai pro fim da pergunta:
+Pra perguntar a quantidade, o *there* vai pro fim: *How many tests **are there**?* (Quantos testes tem?) · *How much memory **is there**?* (Quanta memória tem?)
 
-*How many tests **are there**?* · *How much memory **is there**?*
+O padrão é o mesmo do *to be*: inverteu, virou pergunta; nenhum *do* no caminho.
 
-Um erro sutil que aparece muito é o *Is there any problem?* Com uma coisa contável no singular, o natural é o *a*: ***Is there a problem?*** O *any* vai com plural, ou com coisa incontável: *Are there **any** problems?*, *Is there **any** coffee?*
+> [!warning] Erro comum
+> *Is there any problem?* Com coisa contável no singular, o natural é *a*: ***Is there a problem?*** O *any* vai com plural ou incontável: *Are there **any** problems?*, *Is there **any** coffee?*
 
-## O essencial
+## Resumo
 
-1. "Tem" sem dono = existe = *there is/are*. "Tem" com dono = possui = *have*.
-2. Toda frase precisa de sujeito; nas de existência, é o *there*. Nunca *Has a bug...*
-3. Uma coisa (ou incontável), *there is*; várias, *there are*.
-4. Pergunta invertendo (*Is there...?*), negativa com *not* ou *no*, passado com *was/were*.
-5. *There is* apresenta algo novo; depois, fale dele com *it*.
+- "Tem" sem dono = existe = *there is/are*. "Tem" com dono = possui = *have*.
+- Uma coisa ou incontável, *there is*; várias, *there are*. Nunca frase sem sujeito (*Has a bug...*).
+- Pergunta invertendo (*Is there...?*), negativa com *not* ou *no*, passado com *was/were*.
+- *There is* apresenta algo novo; depois, fale dele com *it*.
 
-## Exercícios
+## Pratique
 
-> Escreva as respostas (no papel ou em "Minhas anotações") **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a explicação lá em cima e refaça o bloco amanhã.
+### Exercícios
 
-#### 1. there is ou there are
+Escreva as respostas **antes** de abrir o gabarito. Errou 3 ou mais num bloco? Releia a seção daquele assunto e refaça o bloco amanhã.
 
+**1. There is ou there are?**
 1. ___ a new message for you.
 2. ___ five files in this folder.
 3. ___ some coffee in the kitchen.
-4. ___ a lot of people at the event.
-5. ___ an error on line 42.
-6. ___ two ways to solve this.
-7. ___ no information about it.
-8. ___ many tutorials online.
+4. ___ an error on line 42.
+5. ___ no information about it.
+6. ___ many tutorials online.
 
 > [!success]- Gabarito
-> 1. There's · 2. There are · 3. There's (*coffee* é incontável) · 4. There are · 5. There's · 6. There are · 7. There's · 8. There are
+> 1. There's · 2. There are · 3. There's (*coffee* é incontável) · 4. There's · 5. There's (*information* é incontável) · 6. There are
 
-#### 2. Passado: there was / there were
-
+**2. There was ou there were?**
 1. ___ a problem with the server yesterday.
 2. ___ 20 people in the meeting.
 3. ___ no tests in the old project.
-4. ___ any questions?
-5. ___ a lot of traffic this morning.
+4. ___ a lot of traffic this morning.
 
 > [!success]- Gabarito
-> 1. There was · 2. There were · 3. There were · 4. Were there · 5. There was (*traffic* é incontável)
+> 1. There was · 2. There were · 3. There were · 4. There was (*traffic* é incontável)
 
-#### 3. Transforme em pergunta e responda
-
-Exemplo: *There is a bathroom here.* → *Is there a bathroom here?* — *Yes, there is.*
-
-1. There are tests for this function.
-2. There is a meeting today.
-3. There were bugs in the release.
-4. There is a free plan.
-
-> [!success]- Gabarito
-> 1. Are there (any) tests for this function? — Yes, there are. / No, there aren't.
-> 2. Is there a meeting today? — Yes, there is. / No, there isn't.
-> 3. Were there (any) bugs in the release? — Yes, there were. / No, there weren't.
-> 4. Is there a free plan? — Yes, there is. / No, there isn't.
-
-#### 4. there is/are ou have/has?
-
+**3. There is/are ou have/has?**
 1. My laptop ___ 16 GB of RAM.
-2. ___ a cat in the garden.
-3. ___ three people in my family.
-4. My family ___ three people.
-5. I ___ a question.
-6. ___ a question in the chat.
+2. ___ three people in my family.
+3. I ___ a question.
+4. ___ a question in the chat.
 
 > [!success]- Gabarito
-> 1. has · 2. There's · 3. There are · 4. has · 5. have · 6. There's
+> 1. has (o laptop é o dono) · 2. There are · 3. have · 4. There's
 
-#### 5. Traduza
-
-1. Tem um bug na linha 10.
-2. Não tem nenhum teste.
-3. Quantos arquivos tem nessa pasta?
-4. Tinha muita gente na fila.
-5. Tem alguma dúvida?
-6. Tem café?
+**4. Traduza:** Tem um bug na linha 10. · Não tem nenhum teste. · Quantos arquivos tem nessa pasta? · Tinha muita gente na fila. · Tem alguma dúvida?
 
 > [!success]- Gabarito
-> 1. There's a bug in line 10. (também se diz *on line 10*)
-> 2. There aren't any tests. / There are no tests.
-> 3. How many files are there in this folder?
-> 4. There were a lot of people in the line. (UK: *in the queue*)
-> 5. Are there any questions? / Any questions?
-> 6. Is there any coffee?
+> *There's a bug on line 10.* · *There aren't any tests.* (ou *There are no tests.*) · *How many files are there in this folder?* · *There were a lot of people in line.* · *Are there any questions?*
 
-## Agora é com você
+### Desafio
 
-Descreva um lugar real usando só *there is* e *there are*. Comece pelo seu quarto, ou pela sua mesa de estudo, em seis frases (*There's a monitor on my desk. There are two...*). Depois descreva um projeto seu: o que tem nele (*There's a `src` folder. There are 5 files...*). Inclua duas negativas e duas frases no passado (*Last year there wasn't...*). E leia tudo em voz alta. Você terminou quando tiver dez ou mais frases, e nenhuma delas usar o *have* no sentido de existir.
+**Desafio (25 min).** Você vai apresentar um projeto seu numa call em inglês. Escreva 10 frases descrevendo esse projeto só com *there is/are*: o que existe nas pastas, quantos arquivos e testes há, o que ainda falta (*There's a `src` folder. There are 5 files...*). Inclua duas negativas, duas frases no passado (*Last week there wasn't...*) e uma pergunta que alguém faria. Leia tudo em voz alta.
 
-Daqui, siga pra [[Plural e Contáveis × Incontáveis]], que explica o *some*, o *any*, o *much* e o *many*, e pros [[Artigos (a, an, the)]].
+> [!todo] Pronto quando
+> - as 10 frases estão escritas, com duas negativas, duas no passado e uma pergunta;
+> - nenhuma frase usa *have* no sentido de "existir";
+> - cada *is*/*are* concorda com o que vem depois (confira os incontáveis).
 
----
+> [!tip]- Dica
+> Abra a pasta do projeto e descreva o que você vê de cima pra baixo: pastas, arquivos, testes, o README. Pras negativas, pense no que ainda não existe (testes, documentação).
 
-## 🧠 Me teste
+> [!success]- Solução
+> Um exemplo: *There's a `src` folder with the code. There are five files in it. There's a README, but there isn't any documentation for the API yet. There are twelve tests. There's no CI pipeline. Last week there weren't any tests. There was a bug in the storage module, but I fixed it. Are there any questions?*
+> O erro mais comum é concordar pelo português: *There is some tests* porque "tem uns testes" soa singular. Olhe o que vem depois: *tests* é plural, então *are*.
 
-> [!question]- Como se diz "tem um erro no código" e por que não "has an error"?
-> *There's an error in the code.* "Tem" no sentido de existir, sem dono, é *there is*. (*The code has an error* também é aceito, porque aí o código é o "dono".)
-
-> [!question]- Como perguntar "quantos testes tem?"
-> *How many tests are there?*
-
-> [!question]- Quando usar *there is* e quando *there are*?
-> *There is* com uma coisa ou com incontável; *there are* com várias coisas contáveis.
-
-> [!question]- Qual o passado de *there is / there are*?
-> *There was / there were.*
+## Me teste
 
 > [!question]- Como decidir entre *there is* e *have*?
-> Pelo dono: se o "tem" da frase tem um dono (alguém possui), é *have*; se é só algo que existe, é *there is*.
+> Pelo dono. Se o "tem" da frase tem alguém que possui, é *have* (*I have a question*). Se é só algo que existe, é *there is* (*There's a question in the chat*).
+
+> [!question]- Como perguntar "quantos testes tem?"
+> *How many tests are there?* A palavra de pergunta vem primeiro e o *there* vai pro fim.
+
+> [!question]- Por que *There is some information* usa *is*, e não *are*?
+> Porque *information* é incontável, e incontável usa sempre o singular. O mesmo vale pra *coffee*, *time*, *water*.
 
 > [!question]+ Como se diz "tem um erro no código"?
 > - a) *Has an error in the code.*
-> - b) *There is an error in the code.*
-> - c) *There are an error in the code.*
-> - d) *It have an error in the code.*
+> - b) *There are an error in the code.*
+> - c) *It have an error in the code.*
+> - d) *There's an error in the code.*
 >
 > > [!check]- Resposta
-> > **b)** "Tem" no sentido de **existir** é *there is/are*. Frase em inglês sempre precisa de sujeito, então *Has an error...* não existe. E com um erro só (singular), é *there is*.
+> > **d)** "Tem" no sentido de existir é *there is/are*, e com um erro só (singular) é *is*. A a) é o erro clássico: frase em inglês sempre precisa de sujeito.
 
----
+> [!question]+ Qual pergunta soa mais natural?
+> - a) *Is there a problem?*
+> - b) *Is there any problem?*
+> - c) *Are there a problem?*
+> - d) *Has a problem?*
+>
+> > [!check]- Resposta
+> > **a)** Contável no singular pede *a*. A b) é a confusão mais comum: o *any* vai com plural ou incontável (*Are there any problems?*, *Is there any coffee?*).
 
-## Pra consultar depois
+## Consulta rápida
 
 | | Singular / incontável | Plural |
 |---|---|---|
-| + | There's a / some | There are two / some |
-| − | There isn't a / There's no | There aren't any / There are no |
-| ? | Is there a...? | Are there any...? How many... are there? |
+| Afirmativa | There's a / some | There are two / some |
+| Negativa | There isn't a / There's no | There aren't any / There are no |
+| Pergunta | Is there a...? | Are there any...? How many... are there? |
 | Passado | There was | There were |
 
-**Pra ler:** a gramática A1-A2 do [British Council](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar) tem a página do *there is / there are*, com exercícios interativos. E a [gramática do Cambridge Dictionary](https://dictionary.cambridge.org/grammar/british-grammar/) cobre os casos mais específicos.
+## Conexões
 
-## Minhas anotações
-
-**Minhas respostas dos exercícios / onde errei:**
-- 
-
-**Frases minhas:**
--
+**Antes:** [[Verbo To Be]] · **Depois:** [[Presente Simples]] · **Relacionados:** [[Plural e Contáveis × Incontáveis]], [[Artigos (a, an, the)]]

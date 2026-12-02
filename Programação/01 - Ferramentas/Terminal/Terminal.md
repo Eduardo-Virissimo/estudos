@@ -1,228 +1,221 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+proximo: "[[Bash]]"
+relacionados:
+  - "[[PowerShell]]"
+  - "[[VS Code]]"
+  - "[[Git Básico]]"
+tags:
+  - programacao/ferramentas
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Terminal
 
-**Quanto focar: 🔥 essencial.** Você vai abrir o terminal todo dia pra rodar projeto, instalar pacote e usar o Git. Pratique até navegar e rodar comandos sem pensar.
+> [!abstract] Por que isso importa
+> No primeiro dia num time, o README do projeto vai dizer: "clone o repositório, rode `npm install` e depois `npm run dev`". Tudo isso acontece no terminal, e o Git, os testes e o deploy também. Quem se sente em casa ali resolve sozinho um "command not found" em dois minutos; quem não se sente trava antes de escrever a primeira linha de código.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 15 min de leitura, 15 min no Me teste e 15 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- andar entre pastas e achar arquivos sem abrir o explorador, usando `pwd`, `cd`, `ls` e o `Tab`;
+- ler qualquer comando de tutorial separando comando, opções e argumentos;
+- diagnosticar "command not found" e "Permission denied" e parar um programa que não termina.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Terminal, shell e por que o tutorial não funcionou
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+O **terminal** é a janela onde você digita: o Windows Terminal, o terminal do VS Code, o iTerm2 no Mac. O **shell** é o programa que lê o que você digitou e executa: o Bash, o Zsh, o PowerShell.
 
-Todo tutorial de programação, cedo ou tarde, diz: "abra o terminal e rode este comando". E aí você abre uma janela preta, com um cursor piscando, sem botão nenhum, sem menu, sem dica do que fazer. É normal sentir que você voltou trinta anos no tempo.
+Pense num telefone. O terminal é o aparelho; o shell é a pessoa que atende do outro lado. O mesmo Windows Terminal pode "ligar" pro PowerShell ou pro Git Bash, e cada um entende os pedidos de um jeito um pouco diferente.
 
-Mas tem um motivo pra todo dev passar boa parte do dia ali. O **terminal** é onde você conversa com o computador **digitando comandos**, em vez de clicar. E digitar, depois que você pega o jeito, é mais rápido, mais preciso e, principalmente, **repetível**: um comando que você digitou pode ser copiado, colado num tutorial, salvo num script, rodado mil vezes. É ali que você roda o projeto, usa o Git, instala pacotes e automatiza tarefas.
+É por isso que um comando de tutorial às vezes falha sem você ter errado nada:
 
-A boa notícia é que o básico cabe numa tarde: saber **onde você está**, **andar entre pastas**, entender **a forma de um comando**, e **juntar comandos**. O resto é prática.
+```text
+PS C:\projetos> ls -la
+Get-ChildItem : A parameter cannot be found that matches parameter name 'la'.
+```
 
-## A janela e quem atende
+O tutorial foi escrito pro **Bash** (Linux, macOS ou o Git Bash no Windows), e você digitou no **PowerShell**. Quase todo tutorial de Node, Git e servidor assume Bash, então no Windows vale ter o Git Bash instalado (ele vem junto com o Git). As diferenças estão nas notas do [[Bash]] e do [[PowerShell]].
 
-Antes de tudo, três palavras que todo mundo confunde, e que fazem diferença quando um tutorial não funciona.
+Os exemplos desta nota são de Bash.
 
-O **terminal** é a **janela** onde você digita: o Windows Terminal, o iTerm2 no Mac. O **shell** é o **programa** que lê o que você digitou e executa: o Bash, o Zsh, o PowerShell. E **console** é um termo antigo, do tempo dos terminais físicos, que hoje se usa quase como sinônimo de terminal.
+## Você está sempre em alguma pasta
 
-Uma comparação ajuda: o terminal é o telefone, e o shell é a pessoa que atende do outro lado. O mesmo telefone (Windows Terminal) pode ligar pra pessoas diferentes (PowerShell ou Git Bash), e cada uma entende os pedidos de um jeito um pouco diferente.
-
-E é por isso que importa. Quando um tutorial diz "rode `ls -la`", ele está falando com o **Bash**. Se você digitar isso no **PowerShell**, pode dar erro, não porque você errou, mas porque falou com a pessoa errada. As notas do [[Bash]] e do [[PowerShell]] mostram as diferenças.
-
-Uma curiosidade: os terminais nasceram nos anos 1960 e 70 como **aparelhos físicos**, teletipos e depois monitores como o DEC VT100, ligados a um computador central do tamanho de uma sala. Os terminais de hoje são programas que **imitam** esses aparelhos, e o jeito de funcionar continua o mesmo: texto entra, texto sai.
-
-## Você está sempre em algum lugar
-
-A coisa mais importante pra entender o terminal é esta: **você está sempre dentro de uma pasta.** É como se estivesse andando pelo explorador de arquivos, só que sem ver. Todo comando age na pasta onde você está, a menos que você diga outra.
+A ideia mais importante do terminal: **você está sempre dentro de uma pasta**, a "pasta atual". Todo comando age nela, a menos que você diga outra.
 
 ```bash
 pwd             # "onde estou?" (print working directory)
 ls              # o que tem aqui?
-cd Documentos   # entra na pasta Documentos
-cd ..           # sobe um nível, pra pasta de cima
-cd ~            # vai pra sua pasta de usuário
+ls -la          # com detalhes e arquivos ocultos (os que começam com ponto, como .gitignore)
+cd projetos     # entra na pasta projetos
+cd ..           # sobe um nível
+cd ~            # vai pra sua pasta de usuário (a "home")
+cd -            # volta pra pasta onde você estava antes
 ```
 
-Muita confusão no começo vem de rodar um comando na pasta errada: o arquivo "não existe" porque ele está em outra pasta. Na dúvida, `pwd`.
+Metade dos "arquivo não encontrado" do começo é isso: você está na pasta errada. Na dúvida, `pwd`.
 
-Pra dizer onde fica um arquivo, existem dois tipos de caminho, e a melhor forma de entender é pensar em dar direções pra alguém. "Rua das Flores, 100" funciona pra qualquer pessoa, de qualquer lugar da cidade: é um caminho **absoluto**, o endereço completo desde a raiz, como `/home/ana/projetos` ou `C:\Users\ana\projetos`. Já "segunda à direita" só funciona dependendo de onde a pessoa está: é um caminho **relativo**, a partir da pasta atual, como `projetos/tarefas` ou `../fotos` (sobe um nível e entra em `fotos`).
+Pra apontar um arquivo existem dois tipos de caminho. O **absoluto** é o endereço completo desde a raiz, e funciona de qualquer lugar: `/home/ana/projetos` ou `C:\Users\ana\projetos`. O **relativo** parte da pasta atual: `src/index.ts`, `./src` (o `.` é "aqui") ou `../fotos` (sobe um nível e entra em `fotos`). É como dar direção: "Rua das Flores, 100" serve pra qualquer um; "segunda à direita" depende de onde a pessoa está.
 
-E dois atalhos que mudam a sua vida no terminal, desde o primeiro dia. O **`Tab`** autocompleta nomes de pastas, arquivos e comandos: digite `cd Doc`, aperte `Tab`, e o resto aparece. Além de economizar digitação, evita erro de nome. E a **seta pra cima** traz de volta o último comando (no Bash, `Ctrl + R` busca no histórico por um trecho).
+Dois atalhos mudam a sua vida desde o primeiro dia. O **`Tab`** completa nomes de pastas e arquivos: digite `cd proj`, aperte `Tab`, e o resto aparece, sem erro de digitação. A **seta pra cima** traz os comandos anteriores, e `Ctrl + R` busca no histórico por um trecho (digite `npm` e ele acha o último comando com `npm`).
+
+> [!warning] Erro comum
+> Nome de pasta com espaço. `cd Obsidian Vault` tenta entrar numa pasta chamada `Obsidian` e ignora o resto. Use aspas: `cd "Obsidian Vault"`. O `Tab` já completa com o escape certo (`Obsidian\ Vault`), mais um motivo pra usar ele sempre.
 
 ## A forma de um comando
 
-Quase todo comando segue o mesmo formato, e quando você passa a enxergar ele, qualquer comando fica legível:
+Quase todo comando segue o mesmo formato. Quando você enxerga as três partes, qualquer comando de tutorial fica legível:
 
 ```bash
-ls -la /home/usuario
-# ls          → o comando (o que fazer)
-# -la         → as opções, ou flags (como fazer)
-# /home/...   → o argumento (em quê fazer)
+ls -la /home/ana
+# ls         → o comando (o que fazer)
+# -la        → as opções, ou flags (como fazer): -l (detalhes) e -a (ocultos) juntas
+# /home/ana  → o argumento (em quê fazer)
+
+git commit -m "corrige login"
+# git commit → o comando, com subcomando
+# -m         → opção que recebe um valor...
+# "corrige login" → ...o valor dela, entre aspas por causa do espaço
 ```
 
-Teste com um que você ainda vai usar muito: `git commit -m "mensagem"`. O comando é `git commit`, a opção é `-m` (de *message*), e `"mensagem"` é o valor dela.
+Opções curtas têm um traço e uma letra (`-m`); as longas têm dois traços e uma palavra (`--message`). Muitas vezes são a mesma coisa escrita de dois jeitos.
 
-Agora a parte mais poderosa do terminal: **juntar comandos**. O `|`, chamado **pipe** (cano), pega a saída de um comando e entrega como entrada pro próximo:
+E quando você não sabe quais opções existem, pergunte ao próprio comando: `git commit --help` ou `npm install --help`. No Linux e no macOS, `man ls` abre o manual completo (sai com `q`).
+
+## Juntar comandos
+
+A parte mais poderosa do terminal é encaixar comandos pequenos pra fazer coisas maiores:
 
 ```bash
-ls | grep ".txt"               # lista os arquivos e filtra só os .txt
-grep -r "TODO" ./src | wc -l   # procura TODO no código e conta as linhas
-echo "olá" > arq.txt           # o > manda a saída pra um arquivo
+grep -rn "TODO" src            # procura "TODO" em src e subpastas, com o número da linha
+grep -rn "TODO" src | wc -l    # | (pipe): a saída do grep vira entrada do wc, que conta linhas
+echo "PORT=3000" > .env        # > grava a saída num arquivo (APAGA o que tinha antes)
+echo "DEBUG=true" >> .env      # >> acrescenta no fim, sem apagar
+npm test && git push           # && roda o segundo só se o primeiro deu certo
 ```
 
-Cada comando faz uma coisa pequena e bem feita, e você monta coisas maiores encaixando eles, como peças de Lego. É uma filosofia que vem do Unix e que você vai reencontrar o tempo todo.
+O `|` é o **pipe** (cano): liga a saída de um comando na entrada do próximo. Cada comando faz uma coisa pequena, e você monta o resto encaixando, como peças de Lego.
 
-Uma advertência que merece ser dita com todas as letras: **no terminal, `rm` não manda pra lixeira. Ele apaga de vez.** Não tem "desfazer". Confira o caminho antes de apertar Enter, principalmente com `rm -rf`, que apaga pastas inteiras, com tudo dentro, sem perguntar nada.
+O `&&` é o que você mais vai ver em `package.json` e READMEs. Em `npm test && git push`, se algum teste falhar, o push nem acontece.
 
-## Quando o terminal não te entende
+> [!warning] Erro comum
+> Confundir `>` com `>>`. O `>` **substitui** o arquivo inteiro: um `echo "X=1" > .env` distraído apaga todas as outras variáveis do `.env`. Pra acrescentar uma linha, é `>>`.
 
-Os dois erros que você mais vai ver no começo têm causas bem previsíveis.
+## Quando algo dá errado
 
-O primeiro é **"command not found"** (ou, no Windows, "não é reconhecido como um comando interno ou externo"). O shell procurou o programa e não achou. Confira se digitou o nome certo, e se o programa está mesmo instalado. Se estiver, o problema costuma ser o **PATH**: a lista de pastas onde o sistema procura programas. E tem uma pegadinha clássica: um programa que você acabou de instalar só aparece em terminais **abertos depois** da instalação. Antes de qualquer outra coisa, feche e abra o terminal de novo.
+Os erros do começo têm causas previsíveis. Aprenda a ler cada um.
 
-O segundo é **"Permission denied"**: o comando existe, mas você não tem permissão pra fazer aquilo com aquele arquivo ou pasta. `ls -l` mostra as permissões. No Linux e no macOS, o `sudo` na frente executa o comando como administrador, mas use sabendo exatamente o que o comando faz, porque como administrador você também tem permissão pra estragar coisas.
+**"command not found"** (no Windows: "não é reconhecido como nome de cmdlet, função, arquivo de script ou programa operável"). O shell procurou o programa e não achou. Confira, nesta ordem: o nome está certo? O programa está instalado? Se está, o problema é o **PATH**, a lista de pastas onde o sistema procura programas. E a pegadinha clássica: programa recém-instalado só aparece em terminais **abertos depois** da instalação. Feche e abra o terminal antes de qualquer outra coisa.
 
-## Um pouco de dia a dia
+**"Permission denied"**. O comando existe, mas você não pode fazer aquilo naquele arquivo ou pasta. `ls -l` mostra as permissões. No Linux e no macOS, `sudo` na frente roda como administrador, mas use só sabendo o que o comando faz: como administrador você também tem permissão pra estragar o sistema.
 
-Pra sentir como isso vira rotina, aqui está a criação de um projeto novo, inteira pelo terminal:
+**O comando não termina.** Um `npm run dev` fica rodando de propósito (é um servidor esperando requisições). Pra parar, `Ctrl + C`. Isso também vale pra qualquer comando travado.
+
+E todo comando, ao terminar, devolve um **código de saída**: `0` se deu certo, outro número se falhou. É assim que o `&&` sabe se continua, e é assim que um pipeline de CI sabe se o build quebrou. Pra ver o do último comando:
 
 ```bash
-mkdir meu-projeto
-cd meu-projeto
-touch index.js README.md
-ls
+npm test
+echo $?        # 0 = passou, qualquer outro número = falhou
 ```
 
-E uma das coisas mais úteis que você vai fazer: descobrir em quais arquivos uma função é usada.
+> [!warning] Erro comum
+> No terminal, `rm` **não manda pra lixeira**: apaga de vez, sem desfazer. E `rm -rf pasta` apaga a pasta inteira, com tudo dentro, sem perguntar. Antes de apertar Enter num `rm`, leia o caminho duas vezes, principalmente se ele tiver `*` ou começar com `/`.
 
-```bash
-grep -rn "minhaFuncao" ./src   # -r procura nas subpastas, -n mostra a linha
-```
+> [!info]- Aprofundamento: por que se chama "terminal"
+> Nos anos 1960 e 70, terminais eram aparelhos físicos (teletipos, depois monitores como o DEC VT100) ligados a um computador central do tamanho de uma sala. Os terminais de hoje são programas que imitam esses aparelhos, e o jeito de funcionar continua o mesmo: texto entra, texto sai.
 
-No Windows, vale configurar o **Windows Terminal**: ele deixa escolher o shell que abre por padrão (PowerShell ou Git Bash), a fonte e as cores, num arquivo `settings.json`:
+## Resumo
 
-```json
-{
-    "defaultProfile": "{guid-do-seu-perfil}",
-    "profiles": {
-        "defaults": {
-            "font": { "face": "Cascadia Code", "size": 12 }
-        }
-    }
-}
-```
+- Você está sempre numa pasta: `pwd` mostra qual, `cd` anda, `ls` lista. Na dúvida, `pwd`.
+- O terminal é a janela; o shell (Bash, PowerShell) é quem entende. Tutorial de Bash pode falhar no PowerShell.
+- Comando, opções e argumento: `git commit -m "msg"`. Na dúvida, `--help`.
+- `|` liga comandos, `>` substitui o arquivo, `>>` acrescenta, `&&` só segue se deu certo.
+- "command not found": nome, instalação, PATH e reabrir o terminal. `Ctrl + C` para o que está rodando. `rm` apaga de vez.
 
-O GUID de cada perfil aparece no próprio arquivo de configurações.
+## Pratique
 
-## O essencial
+**Desafio (20 min).** Faça tudo no Git Bash (ou no terminal do Linux/macOS), sem abrir o explorador de arquivos nenhuma vez. Em `~/lab/laboratorio`: crie os arquivos `a.txt`, `b.txt` e `c.txt`; escreva `teste` dentro do `a.txt` com `echo`; acrescente uma segunda linha `mais um` sem apagar a primeira; copie o `a.txt` pra `d.txt` (`cp origem destino`); apague `b.txt` e `c.txt`. Por fim, entre na pasta de um projeto seu (ou do vault) e conte quantos arquivos têm a palavra `TODO`.
 
-1. O terminal é a janela; o shell (Bash, PowerShell) é quem entende os comandos. Tutorial de Bash pode não funcionar no PowerShell.
-2. Você está sempre numa pasta. `pwd` mostra onde, `cd` anda, `ls` lista.
-3. Comando, opções, argumento: `ls -la /home`. E `|` junta comandos.
-4. `rm` apaga de vez. "Command not found": confira o nome, a instalação, e reabra o terminal.
+> [!todo] Pronto quando
+> - `ls -la` em `~/lab/laboratorio` mostra só `a.txt` e `d.txt`;
+> - `cat d.txt` mostra duas linhas: `teste` e `mais um`;
+> - você contou os arquivos com `TODO` com um único comando, usando `|`.
 
-## Agora é com você
+> [!tip]- Dica
+> `mkdir -p` cria a pasta e as pastas do caminho que ainda não existem. `touch` cria arquivos vazios, vários de uma vez. Pra contar **arquivos** (não linhas), o `grep` tem a opção `-l`, que lista só o nome de cada arquivo que casou.
 
-Faça um exercício inteiro sem abrir o Explorer nenhuma vez: crie uma pasta `laboratorio` e entre nela, crie `a.txt`, `b.txt` e `c.txt`, escreva "teste" dentro do `a.txt` com `echo` e `>`, copie o `a.txt` pra `d.txt`, liste tudo com detalhes e apague `b.txt` e `c.txt`. Você terminou quando `ls -la` mostrar só `a.txt` e `d.txt`, e `cat d.txt` mostrar `teste`.
+> [!success]- Solução
+> ```bash
+> mkdir -p ~/lab/laboratorio && cd ~/lab/laboratorio   # cria e entra (só entra se criou)
+> touch a.txt b.txt c.txt
+> echo "teste" > a.txt          # > cria/substitui
+> echo "mais um" >> a.txt       # >> acrescenta
+> cp a.txt d.txt
+> rm b.txt c.txt
+> ls -la
+> cat d.txt
+>
+> cd "/c/Users/voce/Documents/meu projeto"   # aspas por causa do espaço
+> grep -rl "TODO" . | wc -l                  # -l: um nome por arquivo; wc -l conta as linhas
+> ```
+> O erro mais comum é usar `>` na segunda linha e perder o `teste`. O segundo é usar `grep -rn` na contagem: ele conta **ocorrências**, e um arquivo com três `TODO` conta três vezes. No Git Bash, o disco `C:` aparece como `/c/`.
 
-O projeto desta nota é deixar **o seu terminal de trabalho** do jeito que você vai usar todo dia neste roadmap: abrindo no lugar certo, com os shells certos e com atalhos pros comandos que você repete. Você já fez:
-
-- [x] Windows Terminal com 2 perfis: PowerShell e Git Bash, e o Git Bash como padrão
-- [x] Um perfil "Estudos" que já abre na pasta do vault (`startingDirectory`)
-- [x] 3 aliases no `~/.bashrc` pra coisas que você faz toda hora (ex: `ll`, `gs` = `git status`, `vault` = `cd` pro vault)
-- [x] Saber abrir, dividir (`Alt + Shift + D`) e fechar painéis só pelo teclado
-
-Se quiser ir além, configure um prompt que mostra a branch do Git (o Starship faz isso), crie os mesmos atalhos no `$PROFILE` do [[PowerShell]], e escolha uma fonte com ligaduras, como a Cascadia Code.
-
-Daqui, o caminho natural é o [[Bash]] ou o [[PowerShell]], conforme o shell que você mais usa.
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Qual a diferença entre terminal e shell?
-> O **terminal** é a janela (Windows Terminal, iTerm2). O **shell** é o programa que interpreta os comandos (Bash, Zsh, PowerShell).
+> O terminal é a janela onde você digita (Windows Terminal, iTerm2, o terminal do VS Code). O shell é o programa que interpreta os comandos (Bash, Zsh, PowerShell). Por isso o mesmo comando pode funcionar no Git Bash e falhar no PowerShell, dentro do mesmo terminal.
 
-> [!question]- Caminho absoluto vs relativo: dê um exemplo de cada.
-> Absoluto parte da raiz: `/home/ana/projetos` ou `C:\Users\ana`. Relativo parte de onde você está: `./src`, `../docs`.
+> [!question]- Você acabou de instalar o Node, digita `node -v` e aparece "command not found". O que fazer?
+> Primeiro, fechar e abrir o terminal: ele só enxerga programas que estavam no PATH quando foi aberto. Se continuar, conferir se a instalação terminou e se a pasta do programa está no PATH.
 
-> [!question]- Em `ls -la /home`, o que é comando, opção e argumento?
-> `ls` = comando · `-la` = opções · `/home` = argumento.
+> [!question]- O que acontece em `npm test && git push` se um teste falhar?
+> O `git push` não roda. O `&&` só executa o segundo comando se o primeiro terminar com código de saída `0` (sucesso), e um teste falhando devolve outro código.
 
-> [!question]- O que acontece em `ls | grep ".txt"`?
-> O pipe `|` entrega a saída do `ls` como entrada do `grep`, que filtra só as linhas com `.txt`.
-
-> [!question]- Apareceu "não é reconhecido como comando". O que checar?
-> Digitação, se o programa está instalado e se ele está no `PATH`. Depois de instalar ou mexer no PATH, reabra o terminal.
-
-> [!question]- `pwd`
-> mostra a pasta atual
-
-> [!question]- `cd ..`
-> sobe um nível
-
-> [!question]- `~`
-> pasta do usuário (home)
-
-> [!question]- `Ctrl + R`
-> busca no histórico de comandos (Bash/Zsh)
-
-> [!question]- `Tab`
-> autocompleta nomes de arquivos e comandos
-
-> [!question]- `rm` manda pra lixeira?
-> Não. Apaga direto, sem volta.
+> [!question]- Qual a diferença entre `echo "X=1" > .env` e `echo "X=1" >> .env`?
+> O `>` substitui o arquivo inteiro pela linha nova, apagando o que havia. O `>>` acrescenta a linha no fim e mantém o resto.
 
 > [!question]+ Em `git commit -m "fix" --amend`, o que é `-m`?
 > - a) O comando
-> - b) Uma opção (flag)
-> - c) O argumento principal
+> - b) O argumento principal
+> - c) Uma opção (flag), que recebe o valor `"fix"`
 > - d) Uma variável de ambiente
 >
 > > [!check]- Resposta
-> > **b)** `git commit` é o comando (com subcomando), `-m` e `--amend` são opções que mudam o comportamento, e `"fix"` é o valor da opção `-m`.
+> > **c)** `git commit` é o comando (com subcomando), `-m` e `--amend` são opções que mudam o comportamento, e `"fix"` é o valor da opção `-m`. A confusão comum é a b): `"fix"` não é um argumento solto, ele pertence ao `-m`.
 
 > [!question]+ Você está em `/home/ana/projetos` e roda `cd ../fotos`. Onde vai parar?
 > - a) `/home/ana/projetos/fotos`
-> - b) `/home/ana/fotos`
-> - c) `/fotos`
-> - d) `/home/fotos`
+> - b) `/fotos`
+> - c) `/home/fotos`
+> - d) `/home/ana/fotos`
 >
 > > [!check]- Resposta
-> > **b)** `..` sobe **um** nível (pra `/home/ana`) e de lá entra em `fotos`. É um caminho relativo: depende de onde você está.
+> > **d)** O `..` sobe um nível (pra `/home/ana`) e de lá entra em `fotos`. É um caminho relativo: o resultado depende de onde você está. A a) é o erro de ignorar o `..`.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
 | `pwd` | Mostra a pasta atual |
-| `ls` / `ls -la` | Lista arquivos / com detalhes e ocultos |
-| `cd pasta` / `cd ..` / `cd ~` | Entra / sobe / vai pra home |
-| `mkdir` / `touch` | Cria pasta / arquivo vazio |
-| `cp` / `mv` | Copia / move (ou renomeia) |
-| `rm` / `rm -rf` | Apaga arquivo / pasta inteira (sem volta) |
-| `cat` | Mostra o conteúdo de um arquivo |
-| `grep -rn "texto" .` | Procura um texto nos arquivos |
-| `clear` | Limpa a tela |
-| `man comando` | Abre o manual (Linux/macOS) |
+| `ls` / `ls -la` | Lista / com detalhes e ocultos |
+| `cd pasta` / `cd ..` / `cd ~` / `cd -` | Entra / sobe / vai pra home / volta pra anterior |
+| `mkdir -p a/b` / `touch arq` | Cria pastas / cria arquivo vazio |
+| `cp origem destino` / `mv origem destino` | Copia / move ou renomeia |
+| `rm arq` / `rm -rf pasta` | Apaga arquivo / pasta inteira (sem volta) |
+| `cat arq` | Mostra o conteúdo |
+| `grep -rn "texto" .` | Procura um texto nos arquivos, com a linha |
+| `cmd1 \| cmd2` | A saída de um vira entrada do outro |
+| `>` / `>>` | Grava substituindo / acrescentando |
+| `cmd1 && cmd2` | Roda o segundo só se o primeiro deu certo |
+| `echo $?` | Código de saída do último comando |
+| `Ctrl + C` / `Ctrl + R` / `Tab` | Para o comando / busca no histórico / completa |
 
-No PowerShell, vários desses nomes funcionam como apelidos de cmdlets, mas com opções diferentes.
+- [Windows Terminal (Microsoft Learn)](https://learn.microsoft.com/windows/terminal/): como escolher o shell padrão, criar perfis e dividir painéis.
+- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/): a referência oficial do Bash, pra quando precisar do detalhe de um operador.
 
-**Pra ler:** *The Linux Command Line*, de William Shotts, é o melhor livro pra começar, e o autor disponibiliza [a versão online de graça](https://linuxcommand.org/tlcl.php). Pra configurar o Windows Terminal, a [documentação da Microsoft](https://learn.microsoft.com/windows/terminal/) é bem completa.
+## Conexões
 
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
-
-**Checklist de progresso:**
-- [x] Praticar os comandos básicos por alguns dias
-- [x] Aprender sobre pipes e redirecionamentos
-- [x] Estudar [[Bash]] ou [[PowerShell]], conforme seu sistema
-- [x] Criar seu primeiro script automatizando uma tarefa
+**Antes:** nenhum, é por aqui que se começa · **Depois:** [[Bash]] · **Relacionados:** [[PowerShell]], [[VS Code]], [[Git Básico]]

@@ -1,48 +1,52 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+proximo: "[[Variáveis e Tipos de Dados]]"
+relacionados:
+  - "[[Estruturas Condicionais]]"
+  - "[[Estruturas de Repetição]]"
+  - "[[Planejar Antes de Codar]]"
+  - "[[TDD (Test Driven Development)]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
+tags:
+  - programacao/fundamentos
+nivel: escrito
 revisado:
 ---
 
 # Lógica de Programação
 
-**Quanto focar: 🔥 essencial.** É a base de tudo que vem depois. Se travar aqui, trava em todo o resto, então pratique até quebrar problemas em passos com naturalidade.
+> [!abstract] Por que isso importa
+> Numa entrevista técnica, o problema vem em português ("dado um carrinho, calcule o troco") e quem avalia quer ver como você pensa antes de ver o código. Quem começa digitando costuma travar no meio; quem diz primeiro o que entra, o que sai e quais casos estranhos podem aparecer já ganhou metade dos pontos. No dia a dia é igual: quase nunca a gente trava por causa da sintaxe, e sim por não saber ainda, em português, **como** resolver.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 5 min no Me teste e 40 min no desafio.
-
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3.
-
-Peça pra alguém fazer um sanduíche, e a pessoa faz. Agora tente escrever as instruções pra um robô que só faz **exatamente** o que está escrito. "Passe a manteiga no pão." O robô pega o pote fechado e esfrega no pão. Você não disse pra abrir o pote. Nem pra pegar uma faca. Nem qual lado do pão.
-
-Essa brincadeira, que professores de programação adoram fazer em sala, mostra o centro de tudo: **o computador não entende o que você quer.** Ele segue passos exatos, um de cada vez, sem adivinhar nada e sem preencher lacunas. A **lógica de programação** é a habilidade de pegar um problema e quebrar em passos pequenos e sem ambiguidade, e de escrever esses passos em português estruturado antes de pensar em linguagem.
-
-Isso importa mais do que parece. Quando alguém trava num exercício, quase nunca é por causa da sintaxe. É porque ainda não sabe, em português, **como** resolver. E a boa notícia é que lógica não é dom: é treino. Esta é a primeira nota da trilha, então não precisa de nada antes.
+**Ao final, você consegue:**
+- descrever um problema em entrada, processamento e saída antes de escrever código;
+- escrever a solução em pseudocódigo usando só sequência, decisão e repetição;
+- escolher casos de borda que derrubam uma solução errada e conferir um algoritmo com teste de mesa.
 
 ## Uma receita sem "a gosto"
 
-Um **algoritmo** é uma sequência **finita** de passos **claros** que resolve um problema. A palavra parece técnica, mas você segue algoritmos o tempo todo: uma receita de bolo, o caminho até a casa de um amigo, o manual de montar um móvel.
+Peça pra alguém passar manteiga no pão, e a pessoa passa. Agora escreva isso pra um robô que faz **exatamente** o que está escrito: "passe a manteiga no pão". Ele pega o pote fechado e esfrega no pão. Você não disse pra abrir o pote, nem pra pegar a faca.
 
-A diferença está no grau de precisão. Numa receita, "coloque sal a gosto" funciona, porque você sabe provar e decidir. O computador não sabe o que é "a gosto". Pra ele, precisa ser "coloque 5 g de sal". Cada passo tem que ser algo que dá pra executar sem interpretar.
+É o centro de tudo: **o computador não entende o que você quer**. Ele segue passos exatos, um de cada vez, sem preencher lacunas. Um **algoritmo** é uma sequência **finita** de passos **claros** que resolve um problema. Receita de bolo é um algoritmo, mas "sal a gosto" funciona com gente, não com computador: pra ele, é "5 g de sal".
 
-É por isso que programar é difícil no começo: você passou a vida explicando coisas pra pessoas, que preenchem as lacunas sozinhas. O computador não preenche nada. Um bom teste: "organizar a lista" não é um passo, é um desejo. "Comparar cada par de vizinhos e trocar de lugar se estiverem fora de ordem" é um passo. **Se você não consegue escrever o passo em detalhe, ainda não sabe resolver o problema** — e tudo bem, é aí que o trabalho começa.
+Um bom teste: "organizar a lista" não é um passo, é um desejo. "Comparar cada par de vizinhos e trocar de lugar se estiverem fora de ordem" é um passo. **Se você não consegue escrever o passo em detalhe, ainda não sabe resolver o problema.** Tudo bem: é aí que o trabalho começa.
 
 ## Três perguntas antes de qualquer código
 
-Quase todo programa tem três partes. Antes de escrever uma linha, responda estas três perguntas. Pense num programa que calcula a média de três notas:
+Quase todo programa tem três partes. Antes de escrever uma linha, responda as três. Pense no cálculo da média de três notas:
 
 | Pergunta | Exemplo: média de 3 notas |
 |---|---|
 | **Entrada:** o que eu recebo? | 3 números |
 | **Processamento:** o que eu faço com isso? | somar e dividir por 3 |
-| **Saída:** o que eu devolvo? | a média, e se passou (≥ 7) |
+| **Saída:** o que eu devolvo? | a média, e se passou (7 ou mais) |
 
-Parece óbvio demais pra escrever. Mas responder isso no começo evita o erro mais comum de todos: começar a codar sem saber direito o que o programa precisa receber e devolver.
-
-Com as respostas em mãos, você escreve o **pseudocódigo**: a solução em português estruturado, sem se preocupar com a sintaxe de nenhuma linguagem.
+Com as respostas em mãos, escreva o **pseudocódigo**: a solução em português estruturado, sem a sintaxe de nenhuma linguagem.
 
 ```text
 INÍCIO
@@ -56,122 +60,162 @@ INÍCIO
 FIM
 ```
 
-Só depois disso você traduz pra uma linguagem. E aqui vem o segredo: a tradução é a parte fácil. Se o pseudocódigo está certo, o código sai quase sozinho. Por isso, quando você travar no código, a melhor coisa a fazer é voltar pro pseudocódigo. Se não consegue explicar a solução em português, não vai conseguir em TypeScript.
+Só depois disso você traduz pra TypeScript. E a tradução é a parte fácil: se o pseudocódigo está certo, o código sai quase sozinho.
+
+> [!warning] Erro comum
+> Abrir o editor e começar a digitar sem saber o que o programa recebe e devolve. Você escreve 40 linhas, descobre no meio que a entrada era outra e recomeça. Travou no código? Volte pro pseudocódigo: se não consegue explicar a solução em português, não vai conseguir em TypeScript.
 
 ## Só três peças
 
-Agora uma ideia que, quando cai a ficha, é libertadora. **Todo algoritmo do mundo**, do mais simples ao mais complexo, do cálculo de média ao Google Maps, é feito de **três peças só**:
+Uma ideia libertadora: **todo algoritmo**, do cálculo de média ao GPS, é feito de **três peças**:
 
-A **sequência**: um passo depois do outro. Ler, depois calcular, depois mostrar. A **decisão**: fazer uma coisa ou outra, dependendo de uma condição (`SE ... ENTÃO ... SENÃO`); no código, isso vira as [[Estruturas Condicionais]]. E a **repetição**: fazer a mesma coisa várias vezes (`ENQUANTO ... FAÇA`); no código, as [[Estruturas de Repetição]].
+- **sequência**: um passo depois do outro (ler, calcular, mostrar);
+- **decisão**: fazer uma coisa ou outra conforme uma condição (`SE ... ENTÃO ... SENÃO`), que no código vira as [[Estruturas Condicionais]];
+- **repetição**: fazer a mesma coisa várias vezes (`ENQUANTO ... FAÇA`), que no código vira as [[Estruturas de Repetição]].
 
-Quando um problema parecer grande demais, lembre disso: você só precisa descobrir qual combinação dessas três peças resolve ele.
+Veja as três juntas, somando os pedidos de um dia e contando os acima de 100 reais:
 
-Cuidado pra não confundir com a lista anterior, porque são duas listas de três. Entrada, processamento e saída são as **partes** de um programa: **o que** ele faz. Sequência, decisão e repetição são as **estruturas** que montam o algoritmo: **como** ele faz.
+```text
+total ← 0                          (sequência)
+grandes ← 0
+PARA CADA valor EM pedidos FAÇA    (repetição)
+  total ← total + valor
+  SE valor > 100 ENTÃO             (decisão)
+    grandes ← grandes + 1
+  FIM SE
+FIM PARA
+MOSTRAR total, grandes
+```
 
-## Onde os bugs moram
+Quando um problema parecer grande demais, lembre: você só precisa descobrir qual combinação dessas três peças resolve.
 
-Se você testar seu programa só com o caso normal, ele vai parecer certo. O bug quase nunca está no caso normal. Ele mora nas **bordas**: o zero, o número negativo, a lista vazia, o maior valor possível, o primeiro e o último item, dois valores iguais.
+> [!warning] Erro comum
+> Confundir as duas listas de três. Entrada, processamento e saída são as **partes** de um programa: **o que** ele faz. Sequência, decisão e repetição são as **estruturas** que montam o algoritmo: **como** ele faz.
 
-Olhe o problema do ano bissexto, que é traiçoeiro justamente por isso. A regra do mundo real é: um ano é bissexto se for divisível por 4, **exceto** os divisíveis por 100, **a menos que** também sejam divisíveis por 400.
+## Onde os bugs moram: as bordas
+
+Testado só com o caso normal, todo programa parece certo. O bug mora nas **bordas**: o zero, o negativo, a lista vazia, o primeiro e o último item, dois valores iguais.
+
+O ano bissexto é traiçoeiro justamente por isso. A regra: é bissexto se for divisível por 4, **exceto** os divisíveis por 100, **a menos que** também sejam divisíveis por 400.
 
 ```text
 LER ano
-SE (ano divisível por 400) ENTÃO bissexto
-SENÃO SE (ano divisível por 100) ENTÃO não bissexto
-SENÃO SE (ano divisível por 4) ENTÃO bissexto
+SE ano divisível por 400 ENTÃO bissexto
+SENÃO SE ano divisível por 100 ENTÃO não bissexto
+SENÃO SE ano divisível por 4 ENTÃO bissexto
 SENÃO não bissexto
 ```
 
-Antes de codar, escolha anos que testam **cada regra**: 2024 (sim, divisível por 4), 1900 (não, divisível por 100), 2000 (sim, divisível por 400) e 2023 (não). Se você testasse só com 2024, uma solução errada, que só checa "divisível por 4", passaria sem você perceber.
-
-Só agora, o código:
+Antes de codar, escolha anos que testam **cada regra**: 2024 (sim, por 4), 1900 (não, por 100), 2000 (sim, por 400) e 2023 (não). Testando só com 2024, uma solução errada que só checa "divisível por 4" passaria sem você perceber. Só agora, o código:
 
 ```ts
-const ano = 1900;
-const bissexto = ano % 400 === 0 || (ano % 4 === 0 && ano % 100 !== 0);
-console.log(bissexto); // false
+function ehBissexto(ano: number): boolean {
+  return ano % 400 === 0 || (ano % 4 === 0 && ano % 100 !== 0); // % é o resto da divisão
+}
+console.log(ehBissexto(1900)); // false
 ```
 
-Repare na ordem das coisas: **os casos de teste vieram antes do código.** Essa é a semente de uma prática inteira, o [[TDD (Test Driven Development)|TDD]]. A regra prática pra levar daqui: sempre teste **um caso normal e dois casos de borda**.
+Repare na ordem: **os casos de teste vieram antes do código**. Essa é a semente do [[TDD (Test Driven Development)|TDD]]. A regra pra levar daqui: sempre teste **um caso normal e pelo menos dois de borda**.
 
-## O debugger mais barato do mundo
+## Teste de mesa: o debugger mais barato
 
-Existe uma técnica que parece coisa de escola, mas que você vai usar a vida inteira: o **teste de mesa**. É executar o algoritmo **no papel**, anotando o valor de cada variável a cada passo, como se você fosse o computador.
+O **teste de mesa** é executar o algoritmo no papel, anotando o valor de cada variável a cada passo, como se você fosse o computador. Com os pedidos `[120, 80]` no algoritmo da soma:
 
-| Passo | nota1 | nota2 | nota3 | media | Saída |
-|---|---|---|---|---|---|
-| ler | 8 | 6 | 7 | – | – |
-| calcular | 8 | 6 | 7 | 7 | – |
-| decidir | 8 | 6 | 7 | 7 | "Aprovado com 7" |
+| Passo | valor | total | grandes |
+|---|---|---|---|
+| início | – | 0 | 0 |
+| volta 1 | 120 | 120 | 1 |
+| volta 2 | 80 | 200 | 1 |
+| fim | – | 200 | 1 |
 
-Parece trabalhoso demais pra um exemplo desse tamanho, e é. Mas quando um laço não faz o que você espera, montar essa tabela volta por volta quase sempre mostra exatamente onde o raciocínio desviou. É o debugger mais barato que existe: só precisa de papel.
+Num exemplo desse tamanho parece exagero. Mas quando um laço não faz o que você espera, montar essa tabela volta por volta mostra exatamente onde o raciocínio desviou. E é treino: os primeiros 20 problemas doem; lá pelo 50º você começa a reconhecer padrões ("isso é um acumulador", "isso é um SE dentro de um laço").
 
-E sobre o treino: os primeiros 20 problemas doem. De verdade. Mas do 50º em diante você começa a **reconhecer padrões** ("ah, isso é um acumulador", "isso é um SE dentro de um laço"), e problemas novos passam a parecer variações de problemas velhos. Sites de exercícios como o Beecrowd e o Exercism existem pra esse treino.
+## Resumo
 
-## O essencial
+- O computador não adivinha: se você não consegue escrever o passo em detalhe, ainda não sabe resolver.
+- Antes do código: entrada, processamento e saída. Depois, pseudocódigo.
+- Todo algoritmo é sequência, decisão e repetição.
+- Teste um caso normal e pelo menos dois de borda (zero, vazio, negativo, iguais).
+- Travou? Volte pro pseudocódigo ou faça um teste de mesa.
 
-1. O computador não adivinha: cada passo precisa ser executável sem interpretação.
-2. Antes do código: entrada, processamento, saída. Depois, pseudocódigo.
-3. Todo algoritmo é sequência, decisão e repetição.
-4. Teste um caso normal e dois de borda (zero, vazio, negativo, iguais).
-5. Travou? Volte pro pseudocódigo, ou faça um teste de mesa.
+## Pratique
 
-## Agora é com você
+**Desafio (35 min).** Sem computador, só com papel, como num quadro branco de entrevista. Pra cada problema abaixo, escreva entrada, processamento e saída, o pseudocódigo e um teste de mesa:
 
-Sem computador, só com papel: escreva três algoritmos em pseudocódigo e faça o teste de mesa de cada um. O **troco**: dado o valor da compra e o valor pago, diga o troco e se o dinheiro foi suficiente. O **maior de três**: receba 3 números e mostre o maior, sem usar nenhum "máximo" pronto. E a **tabuada**: receba um número e mostre a tabuada dele de 1 a 10. Você terminou quando cada um tiver entrada, processamento e saída escritos, o pseudocódigo, e um teste de mesa com pelo menos um caso de borda (pagou exatamente o valor; dois números iguais).
+1. **Troco**: dado o valor da compra e o valor pago, diga o troco ou quanto falta.
+2. **Maior de três**: receba 3 números e mostre o maior, sem usar nenhum "máximo" pronto.
+3. **Tabuada**: receba um número e mostre a tabuada dele de 1 a 10.
 
-Daqui, siga pra [[Variáveis e Tipos de Dados]], e depois pras [[Estruturas Condicionais]] e [[Estruturas de Repetição]], onde as três peças viram código.
+> [!todo] Pronto quando
+> - cada problema tem entrada, processamento, saída e pseudocódigo;
+> - cada teste de mesa usa pelo menos um caso de borda (pagou o valor exato; dois números iguais; tabuada do 0);
+> - você consegue explicar cada solução em voz alta, em menos de um minuto.
 
----
+> [!tip]- Dica
+> No maior de três, guarde o primeiro número como "maior até agora" e compare com os outros, trocando quando achar um maior. No troco, trate primeiro o caso em que o dinheiro não dá.
 
-## 🧠 Me teste
+> [!success]- Solução
+> ```text
+> TROCO
+> LER compra, pago
+> SE pago < compra ENTÃO
+>   MOSTRAR "Faltam", compra - pago
+> SENÃO
+>   MOSTRAR "Troco:", pago - compra      (pago = compra dá troco 0)
+> FIM SE
+>
+> MAIOR DE TRÊS
+> LER a, b, c
+> maior ← a
+> SE b > maior ENTÃO maior ← b FIM SE
+> SE c > maior ENTÃO maior ← c FIM SE
+> MOSTRAR maior                          (a = b = 5, c = 2 dá 5)
+>
+> TABUADA
+> LER n
+> PARA i DE 1 ATÉ 10 FAÇA
+>   MOSTRAR n, "x", i, "=", n * i
+> FIM PARA                               (n = 0 mostra dez zeros)
+> ```
+> Funciona porque cada um é só uma combinação das três peças: o troco é uma decisão, o maior é sequência com decisões, a tabuada é uma repetição. O erro mais comum no maior de três é usar `>` em cadeia (`SE a > b E a > c`) e esquecer o caso de números iguais, que não mostra nada.
 
-> [!question]- O que é um algoritmo?
-> Uma sequência finita de passos claros e sem ambiguidade que resolve um problema.
+No [[Gerenciador de Tarefas no Terminal]], comece cada comando assim: escreva em português o que `add` recebe, o que faz com a lista e o que mostra, antes de abrir o editor.
 
-> [!question]- Quais são as três partes de quase todo programa?
-> Entrada (o que recebo), processamento (o que faço) e saída (o que devolvo).
+## Me teste
 
-> [!question]- Quais são as três estruturas básicas que formam qualquer algoritmo?
-> Sequência, decisão (se/senão) e repetição (enquanto/para).
+> [!question]- O que é um algoritmo, e por que "organizar a lista" não é um passo de algoritmo?
+> É uma sequência finita de passos claros que resolve um problema. "Organizar a lista" é um desejo: não diz o que fazer. Um passo precisa ser executável sem interpretação, como "comparar cada par de vizinhos e trocar se estiverem fora de ordem".
 
 > [!question]- Pra que serve o pseudocódigo?
-> Pra pensar na solução sem brigar com a sintaxe da linguagem. Se o pseudocódigo está certo, traduzir pro código é fácil.
+> Pra pensar na solução sem brigar com a sintaxe. Se o pseudocódigo está certo, traduzir pro código é fácil; se você não consegue escrevê-lo, ainda não sabe resolver o problema.
 
-> [!question]- O que é teste de mesa?
-> Executar o algoritmo no papel, anotando o valor de cada variável a cada passo, pra achar erros antes de programar.
+> [!question]- Por que testar o ano bissexto com 2024, 1900, 2000 e 2023, e não só com 2024?
+> Porque cada ano testa uma regra diferente (divisível por 4, por 100, por 400, nenhum). Só com 2024, uma solução errada que checa apenas "divisível por 4" passaria.
 
-> [!question]- Por que testar casos de borda?
-> Porque os bugs aparecem nos extremos (zero, vazio, negativo, valores iguais), não no caso normal.
+> [!question]- O que é teste de mesa e quando ele ajuda?
+> É executar o algoritmo no papel, anotando o valor de cada variável a cada passo. Ajuda principalmente quando um laço não faz o que você espera: a tabela mostra a volta exata em que o raciocínio desviou.
 
 > [!question]+ Quais são as três estruturas que formam qualquer algoritmo?
-> - a) Variável, função e classe
-> - b) Sequência, decisão e repetição
-> - c) Entrada, processamento e saída
-> - d) Pseudocódigo, fluxograma e código
+> - a) Entrada, processamento e saída
+> - b) Variável, função e classe
+> - c) Pseudocódigo, fluxograma e código
+> - d) Sequência, decisão e repetição
 >
 > > [!check]- Resposta
-> > **b)** Sequência (um passo depois do outro), decisão (`if`) e repetição (laços). Entrada/processamento/saída são as **partes de um programa**, não as estruturas: é a confusão mais comum.
+> > **d)** Sequência (um passo depois do outro), decisão (`SE`) e repetição (`ENQUANTO`, `PARA`). A a) é a confusão mais comum: entrada, processamento e saída são as partes de um programa, não as estruturas do algoritmo.
 
----
+## Consulta rápida
 
-## Pra consultar depois
-
-| Pseudocódigo | Vira em código |
+| Pseudocódigo | Vira em TypeScript |
 |---|---|
-| `LER x` | Entrada (`process.argv`, `readline`) |
+| `LER x` | entrada: `process.argv`, `readline` |
 | `MOSTRAR x` | `console.log(x)` |
 | `x ← 5` | `let x = 5` |
 | `SE ... ENTÃO ... SENÃO` | `if (...) { } else { }` |
 | `ENQUANTO cond FAÇA` | `while (cond) { }` |
 | `PARA i DE 1 ATÉ 10` | `for (let i = 1; i <= 10; i++) { }` |
+| `PARA CADA x EM lista` | `for (const x of lista) { }` |
 
-**Pra praticar e ler:** o [Beecrowd](https://judge.beecrowd.com/) tem centenas de problemas de lógica em português, com correção automática, perfeito pro treino dos primeiros 50. O [Exercism, na trilha JavaScript](https://exercism.org/tracks/javascript), tem exercícios curtos e mentoria gratuita. E *Lógica de Programação*, de André Forbellone, é o clássico brasileiro do pseudocódigo.
+## Conexões
 
-## Minhas anotações
-
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** nenhum (é a primeira nota da trilha) · **Depois:** [[Variáveis e Tipos de Dados]] · **Relacionados:** [[Estruturas Condicionais]], [[Estruturas de Repetição]], [[Planejar Antes de Codar]], [[TDD (Test Driven Development)]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

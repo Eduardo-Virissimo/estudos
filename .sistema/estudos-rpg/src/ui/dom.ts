@@ -2,7 +2,6 @@
 // Usam a API do Obsidian (createEl/setIcon), nunca innerHTML com texto de nota.
 
 import { setIcon } from "obsidian";
-import { desenharPixel } from "./pixel.ts";
 
 export type Variante = "primario" | "secundario" | "discreto";
 
@@ -20,10 +19,10 @@ export const TECLAS = {
 } as const;
 export type Atalho = keyof typeof TECLAS;
 
-/** Ícone em pixel art; se não houver desenho para o nome, usa o Lucide do Obsidian. */
+/** Ícone de traço do Lucide (o conjunto que já vem no Obsidian): https://lucide.dev/icons */
 export function icone(parent: HTMLElement, nome: string, cls = "erpg-ico"): HTMLElement {
   const span = parent.createSpan({ cls });
-  if (!desenharPixel(span, nome)) setIcon(span, nome);
+  setIcon(span, nome);
   return span;
 }
 

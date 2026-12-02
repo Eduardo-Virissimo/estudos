@@ -1,135 +1,161 @@
 ---
+tipo: metodo
+importancia: alta
+tempo: 1h
+revisao: 10 min
+pre-requisitos:
+  - "[[Como Aprender Inglês]]"
+  - "[[Diagnóstico de Nível]]"
+proximo: "[[Leitura Extensiva]]"
+relacionados:
+  - "[[Shadowing]]"
+  - "[[Sentence Mining]]"
+tags:
+  - ingles/tecnicas
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Input Compreensível
 
-**Quanto focar: 🔥 essencial.** É o motor de tudo, 70% do seu tempo de inglês. Se for fazer uma coisa só, faça esta todo dia.
+> [!abstract] Por que isso importa
+> Primeira daily com o time de fora: o tech lead fala rápido, com sotaque, e você pega metade. Não existe atalho pra isso, mas existe um caminho: centenas de horas ouvindo e lendo inglês que você **entende**. Esta nota mostra como escolher esse material, pra cada hora render aprendizado em vez de cansaço.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 10 min de leitura, 5 min no Me teste e 40 min no desafio.
+**Ao final, você consegue:**
+- medir em um minuto se um vídeo ou podcast está na sua zona de aprendizado;
+- montar uma lista de fontes de input no seu nível, sobre assuntos que você já gosta;
+- usar a legenda a seu favor, subindo os degraus até ouvir sem ela.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## A zona certa: entender quase tudo
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Pense em duas cenas. Na primeira, você entra no cinema com o filme começado. Perdeu uns minutos, mas logo entende quem é quem, porque o resto da história explica o pedaço que faltou. Na segunda, você entra no meio de um filme em russo. Pode prestar toda a atenção do mundo: não entende nada.
 
-Pense em duas cenas. Na primeira, você entra numa sala de cinema com o filme já começado. Perdeu os primeiros minutos, mas em pouco tempo entende quem é quem, qual é o conflito, e acompanha tudo, porque o resto da história explica o pedaço que você perdeu. Na segunda, você entra no meio de um filme em russo. Pode prestar toda a atenção do mundo: não vai entender nada.
+Essa diferença é a ideia central do aprendizado de idiomas. **Input compreensível** é ouvir e ler conteúdo que você entende **quase todo**, com um pouco de novidade. Como no filme começado, o contexto explica o que é novo, e o cérebro absorve vocabulário e gramática sem você decorar nada.
 
-A diferença entre as duas cenas é a ideia mais importante do aprendizado de idiomas. O **input compreensível** é ouvir e ler conteúdo que você entende **quase todo**, com só um pouquinho de novidade. Quando você entende a maior parte, o contexto explica o que é novo, como no filme começado, e o cérebro absorve vocabulário e gramática sem você precisar decorar nada.
-
-É o motor de todo o aprendizado: uns **70% do seu tempo de inglês** deveriam ser isso, como a nota [[Como Aprender Inglês]] explica. E o segredo não é esforço. É **acertar o nível**: nem tão fácil que não ensina nada, nem tão difícil que vira barulho, como o filme em russo. Ajuda ter feito o [[Diagnóstico de Nível]].
-
-## A zona certa
-
-O linguista Stephen Krashen deu um nome a essa zona: ***i+1***. O *i* é o seu nível atual, e o *+1* é um passinho além dele. É no "+1" que você aprende. E é o resto, o que você já entende, que torna o "+1" compreensível. Sem a parte conhecida, a parte nova não faz sentido nenhum.
-
-Na prática, dá pra medir mais ou menos assim:
+O linguista Stephen Krashen chamou essa zona de ***i+1***: o *i* é o seu nível atual, e o *+1* é um passinho além. É no +1 que você aprende, e é o resto, o que você já entende, que torna o +1 compreensível. Na prática:
 
 | Você entende... | O que acontece |
 |---|---|
-| menos de 70% | você está **decifrando**, não adquirindo. Cansa e desanima. |
-| 80 a 95% | **zona ideal**: o contexto explica o resto |
-| 100% | bom pra relaxar, mas ensina pouco |
+| menos de uns 80% | você está **decifrando**, não adquirindo. Cansa e desanima. Desça o nível. |
+| de 80 a 95% | **zona ideal**: o contexto explica o resto |
+| quase 100% | bom pra relaxar, mas ensina pouco |
 
-Repare na primeira linha. Abaixo de uns 70%, você não está aprendendo inglês: está decifrando um código, palavra por palavra, com o dicionário aberto. Isso é exaustivo, e o cérebro guarda pouco. É por isso que tanta gente desiste: escolheu material difícil demais, sofreu, e achou que o problema era com ela.
+Abaixo da zona, você decifra palavra por palavra, com dicionário aberto, e o cérebro guarda pouco. É por isso que tanta gente desiste: escolheu material difícil demais, sofreu e achou que o problema era com ela.
 
-O erro mais comum aqui é querer **conteúdo nativo desde o começo**. "Vou aprender assistindo séries" parece ótimo, e no B2 é mesmo. Mas no A1, uma série feita pra nativos é só ruído: você não está aprendendo, está ouvindo som. Comece com conteúdo feito pra quem está aprendendo, e vá subindo.
+> [!warning] Erro comum
+> "Vou aprender assistindo séries" desde o primeiro dia. No B2, funciona. No A1, uma série feita pra nativos é só ruído: você ouve som, não língua. Comece com conteúdo feito pra quem aprende e vá subindo.
 
 ## O conteúdo certo pra cada nível
 
 | Nível | Conteúdo |
 |---|---|
-| A1 e A2 | canais pra iniciantes (procure "Comprehensible Input"), *graded readers*, desenhos infantis, vídeos de assuntos que você já domina |
-| B1 | YouTubers que falam claro, podcasts pra aprendizes, séries de comédia (*Friends*, *Brooklyn 99*) |
-| B2 em diante | qualquer coisa nativa: podcasts, filmes, palestras, lives |
+| A1 e A2 | canais pra iniciantes (busque "comprehensible input English"), *graded readers*, vídeos de assuntos que você já domina |
+| B1 | youtubers que falam claro, podcasts pra quem aprende (o *6 Minute English*, da BBC), séries de comédia como *Friends* |
+| B2 em diante | qualquer coisa nativa: podcasts, palestras de conferência, lives |
 
-E existe um atalho de ouro pra quem programa: **conteúdo sobre um assunto que você já conhece.** Um tutorial em inglês de algo que você já sabe fazer é muito mais compreensível do que parece, porque você já tem o contexto. Você sabe o que vai acontecer na tela, e só precisa ligar as palavras ao que está vendo. A tela faz o trabalho que o contexto faz no filme começado. Por isso, conteúdo técnico sobre um assunto que você domina rende tanto.
+Pra quem programa, existe um atalho: **conteúdo sobre um assunto que você já conhece**. Um tutorial de algo que você sabe fazer é muito mais compreensível do que parece, porque a tela faz o papel do contexto. Veja:
 
-E um conselho que parece óbvio, mas que todo mundo ignora: **escolha pelo assunto que te interessa**, não pelo "isso é bom pra inglês". Se você não **quer** assistir, não vai assistir todo dia, e o input só funciona com volume.
+- *Run this command to **scaffold** the project.* (Rode este comando pra **criar a estrutura inicial** do projeto.)
+
+Você não conhecia *scaffold*, mas viu o comando rodar e as pastas aparecerem na tela. Entendeu sem dicionário. É exatamente o +1 funcionando: tudo conhecido, menos uma palavra, que o contexto explicou.
+
+E escolha pelo **assunto que te interessa**, não pelo "isso é bom pra inglês". Input só funciona com volume, e você só assiste todo dia o que quer assistir.
 
 ## A escada da legenda
 
-A legenda pode ajudar ou atrapalhar, dependendo de qual você usa. Pense nela como uma escada de três degraus:
+A legenda pode ajudar ou atrapalhar, dependendo de qual você usa. Pense numa escada de três degraus:
 
-1. **Legenda em inglês.** Ela liga o som à palavra escrita: você ouve e vê ao mesmo tempo, e o ouvido aprende a separar as palavras. É o primeiro degrau.
-2. **Sem legenda, num conteúdo que você já viu com legenda.** Agora o ouvido trabalha sozinho, mas com uma rede de segurança: você já conhece a história.
+1. **Legenda em inglês.** Liga o som à palavra escrita: você ouve e vê ao mesmo tempo, e o ouvido aprende a separar as palavras.
+2. **Sem legenda, num conteúdo que você já viu com legenda.** O ouvido trabalha sozinho, mas com rede de segurança: você já conhece a história.
 3. **Sem legenda, num conteúdo novo.** O degrau final.
 
-E a legenda em português? Ela atrapalha, por um motivo simples: o cérebro sempre pega o caminho mais fácil. Com a tradução na tela, você lê, e o ouvido simplesmente para de trabalhar. Você assiste uma série inteira "em inglês" e não ouve quase nada. Use a legenda em português só quando o objetivo for o filme, e não o inglês.
+A legenda em português fica fora da escada. Com a tradução na tela, o cérebro pega o caminho mais fácil: lê, e o ouvido para. Use só quando o objetivo for o filme, não o inglês.
 
-## Com atenção, e sem atenção
+Pro primeiro degrau, o Language Reactor, uma extensão de navegador, mostra legenda em inglês e tradução da palavra com um clique no YouTube e na Netflix.
+
+## Ativo ensina, passivo acostuma
 
 Existem dois jeitos de consumir input, e eles se completam.
 
-O **ativo** é com atenção total: pausando, voltando nas frases que você **quase** entendeu, prestando atenção em como as palavras soam. É onde mais se aprende, e uns 15 a 20 minutos por dia bastam.
+O **ativo** é com atenção total: pausar, voltar nas frases que você **quase** entendeu, reparar em como as palavras soam. É onde mais se aprende, e uns 15 a 20 minutos por dia bastam.
 
-O **passivo** é um podcast enquanto você lava a louça. Ele treina o ouvido, acostuma com o ritmo da língua, e dá volume. Mas não substitui o ativo.
+O **passivo** é o podcast enquanto você lava a louça. Treina o ouvido, acostuma com o ritmo da língua e dá volume, mas não substitui o ativo. **O ativo ensina, o passivo acostuma.**
 
-Os dois se completam: **o ativo ensina, o passivo acostuma.**
+> [!warning] Erro comum
+> Pausar pra traduzir cada palavra no input ativo. Isso quebra o fluxo e transforma input em decifração. Deixe passar o que não é essencial e volte só nas frases que você **quase** entendeu: é nelas que está o +1.
 
-Só um cuidado com o ativo: **não pause pra traduzir cada palavra.** Isso quebra o fluxo e transforma o input de volta em decifração. Deixe passar o que não é essencial pra entender a ideia, e volte só nas frases que você *quase* entendeu, porque é nelas que está o "+1".
+## Resumo
 
-## O essencial
+- Input compreensível é conteúdo que você entende quase todo, com um pouco de novidade (*i+1*).
+- A zona ideal é entender de 80 a 95%. Abaixo disso, desça o nível.
+- Conteúdo sobre um assunto que você domina é mais compreensível; o que te interessa é o que você vai consumir todo dia.
+- A escada: legenda em inglês, sem legenda no que já viu, sem legenda no novo. Legenda em português fica fora.
+- O ativo ensina, o passivo acostuma.
 
-1. Input compreensível é conteúdo que você entende quase todo, com um pouco de novidade (*i+1*).
-2. A zona ideal é entender de 80 a 95%. Abaixo de 70%, desça o nível.
-3. Conteúdo sobre um assunto que você domina é mais compreensível, e o que te interessa é o que você vai assistir todo dia.
-4. A escada: legenda em inglês → sem legenda no que já viu → sem legenda no novo. Nunca legenda em português.
-5. Ativo ensina, passivo acostuma.
+## Como aplicar esta semana
 
-## Agora é com você
+**Desafio (40 min).** Monte a sua biblioteca de input. Liste três assuntos que você gosta (programação, jogos, futebol, o que for) e, pra cada um, ache um canal ou podcast em inglês. Faça o teste de um minuto em cada: ouça sem legenda, e se entendeu a ideia geral e a maioria das frases, fica; se não, procure uma versão mais fácil do mesmo assunto. Por fim, faça 20 minutos de input **ativo** numa das fontes, com legenda em inglês, e anote as frases que você quase entendeu.
 
-Monte a sua biblioteca de input no nível certo. Liste três assuntos que você gosta (jogos, programação, futebol, o que for). Pra cada um, ache um canal ou podcast em inglês. Faça o teste do [[Diagnóstico de Nível]]: ouça um minuto de cada. Entendeu a ideia geral e a maioria das frases? Fica. Se não, procure uma versão mais fácil. Por fim, faça 20 minutos de escuta **ativa** em um deles, com legenda em inglês. Você terminou quando tiver três fontes no nível certo, anotadas aqui embaixo.
+> [!todo] Pronto quando
+> - você tem três fontes anotadas, cada uma aprovada no teste de um minuto;
+> - você fez 20 minutos de input ativo com legenda em inglês;
+> - você tem pelo menos duas frases que quase entendeu, com a parte nova marcada.
 
-Daqui, siga pra [[Leitura Extensiva]], [[Sentence Mining]] e [[Shadowing]].
+> [!tip]- Dica
+> Se nenhuma fonte passa no teste, comece pelo assunto técnico que você mais domina: um tutorial de uma ferramenta que você já usa no dia a dia. A tela vai segurar o que o ouvido ainda não pega.
 
----
+> [!success]- Solução
+> Um exemplo de biblioteca, de alguém em B1:
+> - Programação: um canal de tutoriais curtos de JavaScript e TypeScript (passou no teste: a tela ajuda muito).
+> - Inglês geral: o *6 Minute English*, da BBC (fala pausada, com transcrição).
+> - Jogos: um canal de análise de jogos que fala devagar (o primeiro escolhido, de gameplay ao vivo, falhou no teste e foi trocado).
+>
+> Frases anotadas: *Let's **refactor** this into a function.* · *This bug **drove me crazy** for a week.*
+>
+> O erro mais comum é manter a fonte que falhou no teste "porque é a que eu gosto". Ache outra do mesmo assunto, mais fácil, e volte nela daqui a uns meses.
 
-## 🧠 Me teste
+## Me teste
 
 > [!question]- O que significa *i+1*?
-> Input um pouco acima do seu nível atual (i): você entende quase tudo e o contexto explica a pequena parte nova.
+> Input um passinho acima do seu nível atual (*i*): você entende quase tudo, e o contexto explica a pequena parte nova.
 
-> [!question]- Qual a faixa de compreensão ideal para adquirir?
-> Cerca de 80–95%. Abaixo de ~70% você decifra; com 100% aprende pouco.
+> [!question]- Qual a faixa de compreensão ideal pra adquirir?
+> Entre 80 e 95%. Abaixo disso você decifra em vez de adquirir; com quase 100% você aprende pouco.
 
-> [!question]- Qual a ordem da "escada da legenda"?
-> Legenda em inglês → sem legenda em conteúdo já visto → sem legenda em conteúdo novo.
-
-> [!question]- Por que conteúdo sobre um assunto que você já domina é mais fácil?
-> Porque você já tem o contexto, então consegue deduzir as palavras novas: o input fica mais compreensível.
+> [!question]- Por que um tutorial de algo que você já sabe fazer é fácil de entender?
+> Porque você já tem o contexto: a tela mostra o que está acontecendo, e você só precisa ligar as palavras ao que vê. Isso deixa o input compreensível mesmo com palavras novas.
 
 > [!question]- Qual a diferença entre input ativo e passivo?
-> Ativo é com atenção total, pausando e voltando (ensina); passivo é de fundo, como um podcast na louça (acostuma o ouvido e dá volume).
+> Ativo é com atenção total, pausando e voltando nas frases que você quase entendeu: ensina. Passivo é de fundo, como um podcast na louça: acostuma o ouvido e dá volume.
 
 > [!question]+ Você entende uns 50% de uma série. O que fazer?
 > - a) Continuar sem legenda, que uma hora acostuma
-> - b) Descer um degrau: legenda em inglês ou conteúdo mais fácil
-> - c) Pôr legenda em português
-> - d) Parar a série e estudar gramática
+> - b) Pôr legenda em português pra não perder a história
+> - c) Descer um degrau: legenda em inglês ou um conteúdo mais fácil
+> - d) Parar a série e estudar gramática até melhorar
 >
 > > [!check]- Resposta
-> > **b)** Input só funciona quando você entende a maior parte (*i+1*). Com 50% vira barulho. Legenda em inglês ou algo mais fácil volta pra faixa útil. Legenda em português faz você ler em vez de ouvir.
+> > **c)** Input só funciona quando você entende a maior parte. Com 50%, vira ruído. A a) é a armadilha mais comum: "acostumar" com algo que você não entende não ensina, só cansa. A b) faz você ler em vez de ouvir.
 
----
+> [!question]+ Qual é a ordem da escada da legenda?
+> - a) Legenda em inglês, depois sem legenda no que já viu, depois sem legenda no novo
+> - b) Legenda em português, depois legenda em inglês, depois sem legenda
+> - c) Sem legenda desde o começo, pra forçar o ouvido
+> - d) Legenda dupla (inglês e português) até o B2
+>
+> > [!check]- Resposta
+> > **a)** Cada degrau tira uma ajuda. A b) parece suave, mas o degrau em português não treina o ouvido: com a tradução na tela, você só lê.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Situação | Faça |
 |---|---|
-| Entendo menos de 70% | Desça o nível |
-| Entendo quase tudo | Zona certa: continue |
-| Entendo 100% | Ótimo pra relaxar; suba um pouco pra aprender |
-| Tempo morto | Escuta passiva |
-| Bloco de estudo | Escuta ativa, legenda em inglês |
+| Entendo menos de 80% | desça o nível ou ponha legenda em inglês |
+| Entendo quase tudo, com algo novo | zona certa: continue |
+| Entendo 100% | ótimo pra relaxar; suba um pouco pra aprender |
+| Tempo morto | input passivo |
+| Bloco de estudo | input ativo, legenda em inglês |
 
-**Pra usar e ouvir:** o [Language Reactor](https://www.languagereactor.com/) coloca legenda dupla e tradução com um clique no YouTube e na Netflix, ótimo pro primeiro degrau da escada. No YouTube, busque **"comprehensible input English"**: há canais com vídeos separados por nível, do iniciante ao avançado. E dois podcasts feitos pra quem está aprendendo: o *6 Minute English*, da BBC, e o *All Ears English*.
+## Conexões
 
-## Minhas anotações
-
-**Minhas 3 fontes de input:**
-- 
-
-**O que me confundiu / onde eu errei:**
--
+**Antes:** [[Como Aprender Inglês]] · [[Diagnóstico de Nível]] · **Depois:** [[Leitura Extensiva]] · **Relacionados:** [[Shadowing]] · [[Sentence Mining]]

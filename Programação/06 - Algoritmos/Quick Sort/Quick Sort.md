@@ -1,49 +1,62 @@
 ---
+tipo: nota
+importancia: media
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Merge Sort]]"
+  - "[[Recursão]]"
+proximo: "[[Heap Sort]]"
+relacionados:
+  - "[[Divide and Conquer]]"
+  - "[[Big O]]"
+  - "[[Ordenações Simples (Bubble, Selection, Insertion)]]"
+projeto:
+  - "[[Estruturas de Dados do Zero]]"
+tags:
+  - programacao/algoritmos
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Quick Sort
 
-**Quanto focar: 📌 importante.** Muito cobrado na teoria e em entrevista. Entenda a partição e implemente uma vez.
+> [!abstract] Por que isso importa
+> "Qual o pior caso do quick sort e quando ele acontece?" é pergunta clássica de entrevista, e a resposta surpreende: com dados **já ordenados**. O quick sort é o algoritmo de ordenação mais rápido na prática na maioria dos casos, e entender a partição dele te dá de brinde um truque pra achar o k-ésimo menor sem ordenar tudo. Você não vai escrevê-lo no trabalho, mas vai saber por que o `sort` da sua linguagem é como é.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 15 min de leitura, 5 min no Me teste e 45 min no desafio.
-
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Uma turma precisa fazer fila por altura. Em vez de comparar todo mundo com todo mundo, a professora escolhe um aluno qualquer, o Caio, e diz: "quem é mais baixo que o Caio vai pra esquerda dele, quem é mais alto vai pra direita". Em um minuto, a turma está dividida em dois grupos, e o Caio já está **exatamente no lugar certo** da fila final, porque todo mundo à esquerda é mais baixo e todo mundo à direita é mais alto. Agora ela repete o truque em cada grupo, escolhendo um novo "Caio" em cada um. Logo, todo mundo está no lugar.
-
-Esse é o **quick sort**. O aluno escolhido se chama **pivô**, e o passo de mandar cada um pro seu lado se chama **particionar**. Como o [[Merge Sort]], ele é dividir e conquistar ([[Divide and Conquer]]), mas ao contrário: o merge sort divide sem pensar e faz o trabalho na hora de juntar; o quick sort faz o trabalho na hora de dividir e não precisa juntar nada.
-
-Ele costuma ser o mais rápido na prática, ordena no próprio array sem memória extra, e por décadas foi o `sort` padrão de muitas linguagens. Mas tem um pior caso que é importante conhecer, porque ele aparece justamente quando você menos espera: com dados **já ordenados**.
+**Ao final, você consegue:**
+- particionar um array em torno de um pivô e dizer onde o pivô termina;
+- explicar por que um array já ordenado vira O(n²) com o pivô fixo, e corrigir isso sorteando o pivô;
+- comparar quick sort e merge sort em tempo, memória e estabilidade.
 
 ## Particionar: o trabalho de verdade
 
-A partição pega um trecho do array, escolhe um pivô e reorganiza o trecho pra que os menores fiquem à esquerda e os maiores à direita, com o pivô no meio, no lugar definitivo. O jeito mais fácil de entender é o de Lomuto, que usa o **último** elemento como pivô:
+Uma turma precisa fazer fila por altura. A professora escolhe um aluno, o Caio, e diz: "quem é mais baixo que o Caio vai pra esquerda, quem é mais alto vai pra direita". Em um minuto a turma está dividida, e o Caio já está **no lugar exato** da fila final. Depois ela repete o truque em cada grupo.
+
+Esse é o **quick sort**. O aluno escolhido é o **pivô**, e mandar cada um pro seu lado é **particionar**. Como o [[Merge Sort]], é dividir e conquistar ([[Divide and Conquer]]), mas ao contrário: o merge sort divide sem pensar e trabalha na hora de juntar; o quick sort trabalha na hora de dividir e não precisa juntar nada.
+
+O jeito mais fácil de particionar é o de Lomuto, que usa o **último** elemento como pivô:
 
 ```ts
 function particionar(a: number[], ini: number, fim: number): number {
   const pivo = a[fim];
-  let fronteira = ini;                 // tudo antes da fronteira é menor que o pivô
+  let fronteira = ini;                  // tudo antes da fronteira é menor que o pivô
   for (let i = ini; i < fim; i++) {
     if (a[i] < pivo) {
-      [a[i], a[fronteira]] = [a[fronteira], a[i]];
+      [a[i], a[fronteira]] = [a[fronteira], a[i]]; // traz o menor pra área dos menores
       fronteira++;
     }
   }
-  [a[fronteira], a[fim]] = [a[fim], a[fronteira]]; // o pivô vai pro lugar dele
-  return fronteira;                    // a posição final do pivô
+  [a[fronteira], a[fim]] = [a[fim], a[fronteira]]; // o pivô vai pro lugar definitivo
+  return fronteira;                     // a posição final do pivô
 }
 ```
 
-A variável `fronteira` divide o trecho em "já sei que é menor" (à esquerda dela) e "o resto". Cada vez que acha um menor que o pivô, troca ele pra dentro da área dos menores e avança a fronteira. No fim, o pivô é trocado pra fronteira, e está no lugar certo pra sempre.
+A `fronteira` separa "já sei que é menor" do resto. No fim, o pivô é trocado pra fronteira e nunca mais sai dali:
 
 ```text
 pivô = 3       [5, 2, 4, 6, 1, 3]
-i=0: 5 ≥ 3     [5, 2, 4, 6, 1, 3]   fronteira=0
+i=0: 5 >= 3    [5, 2, 4, 6, 1, 3]   fronteira=0
 i=1: 2 < 3     [2, 5, 4, 6, 1, 3]   fronteira=1
 i=4: 1 < 3     [2, 1, 4, 6, 5, 3]   fronteira=2
 fim: pivô      [2, 1, 3, 6, 5, 4]   o 3 está no lugar definitivo
@@ -51,29 +64,32 @@ fim: pivô      [2, 1, 3, 6, 5, 4]   o 3 está no lugar definitivo
 
 ## O resto é recursão
 
-Com a partição, o quick sort é: particione, depois ordene a esquerda e a direita do pivô. Sem juntar nada, porque elas já estão nos lugares certos uma em relação à outra.
+Com a partição pronta, o quick sort é: particione, depois ordene a esquerda e a direita do pivô.
 
 ```ts
 function quickSort(a: number[], ini = 0, fim = a.length - 1): number[] {
-  if (ini >= fim) return a;                  // trecho de 0 ou 1 item: pronto
+  if (ini >= fim) return a;             // trecho de 0 ou 1 item: pronto
   const p = particionar(a, ini, fim);
-  quickSort(a, ini, p - 1);                  // os menores
-  quickSort(a, p + 1, fim);                  // os maiores (o pivô já ficou)
+  quickSort(a, ini, p - 1);             // os menores
+  quickSort(a, p + 1, fim);             // os maiores (o pivô já ficou)
   return a;
 }
 ```
 
-Repare que tudo acontece **dentro do mesmo array**, só trocando posições. Nada de `slice`, nada de array novo. Por isso o quick sort usa quase nenhuma memória extra (só a pilha da recursão, O(log n) em média).
+Tudo acontece **dentro do mesmo array**, só trocando posições: nada de `slice`, nada de array novo. Por isso ele usa quase nenhuma memória extra, só a pilha da recursão, O(log n) em média.
+
+> [!warning] Erro comum
+> Chamar `quickSort(a, ini, p)` em vez de `p - 1`. O pivô entra de novo no trecho, a partição pode devolver a mesma posição pra sempre e o programa termina com `RangeError: Maximum call stack size exceeded`. O pivô já está no lugar: deixe-o de fora das duas chamadas.
 
 ## Quando o pivô é ruim
 
-Agora a parte importante. O quick sort é rápido quando o pivô divide o trecho **mais ou menos ao meio**: aí são log n níveis com O(n) de trabalho cada, O(n log n), como o merge sort.
+O quick sort é rápido quando o pivô divide o trecho **mais ou menos ao meio**: são log n níveis com O(n) de trabalho cada, **O(n log n)**.
 
-Mas e se o pivô for sempre o **maior** (ou o menor) do trecho? Aí a partição não divide nada: sobra um lado com n − 1 itens e o outro vazio. O próximo nível, n − 2. E assim vai, com n níveis em vez de log n. O total vira n + (n − 1) + (n − 2) + ... = **O(n²)**, tão ruim quanto o bubble sort.
+E se o pivô for sempre o **maior** do trecho? A partição não divide nada: sobra um lado com n − 1 itens e o outro vazio. Depois n − 2, e assim por diante. São n níveis em vez de log n, e o total vira n + (n − 1) + ... = **O(n²)**, tão ruim quanto o bubble sort.
 
-E quando isso acontece com o pivô no último elemento? Quando o array **já está ordenado**. O último é sempre o maior. Ou seja, o caso que parece o mais fácil de todos é o pior caso do quick sort ingênuo. E dados já ordenados (ou quase) são comuns.
+Quando isso acontece com o pivô no último elemento? Quando o array **já está ordenado**: o último é sempre o maior. O caso que parece o mais fácil é o pior do quick sort ingênuo. E dados ordenados ou quase ordenados são comuns: uma lista que veio do banco com `ORDER BY`, um log em ordem de data.
 
-A cura é escolher o pivô de um jeito que não dependa da ordem dos dados. A solução mais simples é **sortear**:
+A cura é escolher o pivô de um jeito que não dependa da ordem dos dados. O mais simples é **sortear**:
 
 ```ts
 // antes de particionar: troca um elemento aleatório pro fim, e ele vira o pivô
@@ -81,81 +97,139 @@ const r = ini + Math.floor(Math.random() * (fim - ini + 1));
 [a[r], a[fim]] = [a[fim], a[r]];
 ```
 
-Com pivô aleatório, o pior caso continua existindo em teoria, mas a chance de acontecer é desprezível pra qualquer entrada. Outra opção clássica é a "mediana de três": olhar o primeiro, o do meio e o último, e usar o do meio dos três.
+Com pivô aleatório, o pior caso ainda existe em teoria, mas a chance de acontecer é desprezível pra qualquer entrada. Outra opção clássica é a **mediana de três**: olhar o primeiro, o do meio e o último, e usar o do meio dos três.
 
-E um segundo cuidado: **muitos valores repetidos** (um array de um milhão de zeros e uns). Com a partição de Lomuto, os iguais ao pivô vão todos pro mesmo lado, e volta o O(n²). As versões de verdade usam uma partição em três partes (menores, iguais, maiores) pra resolver isso.
+> [!info]- Aprofundamento: muitos valores repetidos
+> Um array de um milhão de zeros e uns também derruba o Lomuto: os iguais ao pivô vão todos pro mesmo lado e volta o O(n²). As implementações de biblioteca usam uma partição em três partes (menores, iguais, maiores) pra resolver isso.
 
 ## Quick sort contra merge sort
 
 | | Quick Sort | Merge Sort |
 |---|---|---|
-| Tempo médio | O(n log n), na prática o mais rápido | O(n log n) |
+| Tempo médio | O(n log n), em geral o mais rápido na prática | O(n log n) |
 | Pior caso | O(n²), raro com pivô aleatório | O(n log n), sempre |
 | Memória extra | O(log n), ordena no lugar | O(n) |
 | Estável | não | sim |
 
-Por que o quick sort costuma ser mais rápido na prática, se os dois são O(n log n)? Porque ele mexe no array no lugar, sem criar arrays novos, e acessa posições vizinhas da memória, o que o processador adora. O [[Big O]] diz como o custo cresce, mas não diz as constantes.
+Se os dois são O(n log n), por que o quick costuma ganhar? Porque mexe no array no lugar, sem criar arrays novos, e acessa posições vizinhas da memória, o que o processador adora. O [[Big O]] diz como o custo cresce, não as constantes.
 
-E o `sort` do JavaScript usa qual? Nenhum dos dois puro. O V8 usa o **TimSort**, um híbrido de merge sort com insertion sort, escolhido justamente por ser estável e muito rápido em dados que já vêm parcialmente ordenados. O quick sort vive em outras bibliotecas, como uma variação dele (o *introsort*) no `std::sort` do C++.
+E o `sort` do JavaScript usa qual? Nenhum dos dois puro. O V8 (Chrome e Node) usa o **TimSort**, um híbrido de merge sort com insertion sort, escolhido por ser estável e muito rápido em dados parcialmente ordenados. O quick sort vive em outros lugares, como o *introsort* (quick sort que troca de estratégia quando a recursão fica funda demais), usado nas implementações mais comuns do `std::sort` do C++.
 
-Uma última ideia que vale guardar: a partição sozinha resolve o problema "qual o k-ésimo menor?" em O(n) na média, sem ordenar tudo. Você particiona e só desce pro lado em que o k está. Chama-se *quickselect*.
+> [!info]- Aprofundamento: quickselect, o k-ésimo menor em O(n)
+> A partição sozinha acha o k-ésimo menor sem ordenar tudo. Você particiona e olha onde o pivô caiu: se é a posição k, achou; se k está à esquerda, desce só pra esquerda; senão, só pra direita. Como cada passo descarta um lado inteiro, a média é O(n). É o *quickselect*.
 
-## O essencial
+## Resumo
 
-1. Quick sort: escolha um pivô, particione (menores à esquerda, maiores à direita), ordene cada lado.
-2. Depois de particionar, o pivô está no lugar definitivo; não há etapa de juntar.
-3. Pivô que divide ao meio: O(n log n). Pivô sempre o maior ou menor: O(n²).
-4. Com o último elemento como pivô, array já ordenado é o pior caso. Sorteie o pivô.
-5. Ordena no lugar (pouca memória) e não é estável.
+- Quick sort: escolha um pivô, particione (menores à esquerda, maiores à direita) e ordene cada lado.
+- Depois de particionar, o pivô está no lugar definitivo; não existe etapa de juntar.
+- Pivô que divide ao meio: O(n log n). Pivô sempre no extremo: O(n²).
+- Com o último elemento como pivô, array já ordenado é o pior caso: sorteie o pivô.
+- Ordena no lugar (pouca memória) e não é estável; o `sort` do JavaScript usa TimSort.
 
-## Agora é com você
+## Pratique
 
-Escreva o `quickSort` com pivô aleatório em 📦 `estruturas-do-zero/src/ordenacoes.ts` ([[Estruturas de Dados do Zero]]), contando comparações como nas outras. Agora faça o experimento que prova a nota: rode a versão com pivô fixo (o último) e a com pivô aleatório num array de 5 mil números **já ordenado**, e compare as comparações. A versão fixa vai passar de 12 milhões; a aleatória vai ficar perto das outras O(n log n). Rode as duas também num array aleatório pra ver que aí empatam. Bônus: escreva o `quickselect` e resolva o [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) sem heap.
+**Desafio (35 min).** Seu time vai ordenar relatórios que chegam do banco quase sempre já ordenados por data, e alguém sugeriu um quick sort "simples". Prove com números por que o pivô importa. Em `~/lab/quicksort/medir.ts`, escreva o quick sort da nota com um contador de comparações e uma opção de pivô fixo (o último) ou aleatório. Rode as duas versões num array de 5 mil números **já ordenado** e num **embaralhado**, e mostre o resultado com `console.table`.
 
-Daqui, siga pra [[Heap Sort]].
+> [!todo] Pronto quando
+> - o pivô fixo no array ordenado passa de 12 milhões de comparações;
+> - o pivô aleatório no mesmo array fica abaixo de 150 mil;
+> - no array embaralhado, as duas versões ficam na mesma faixa;
+> - os arrays saem ordenados (confira comparando com `toSorted((x, y) => x - y)`).
 
----
+> [!tip]- Dica
+> Uma variável `comparacoes` fora das funções, zerada antes de cada medição, e um `comparacoes++` dentro do `for` da partição. Ordene sempre uma cópia (`[...dados]`), senão a segunda medição recebe o array já ordenado pela primeira.
 
-## 🧠 Me teste
+> [!success]- Solução
+> ```ts
+> // medir.ts — rode com: npx tsx medir.ts
+> let comparacoes = 0;
+>
+> function particionar(a: number[], ini: number, fim: number, aleatorio: boolean): number {
+>   if (aleatorio) {
+>     const r = ini + Math.floor(Math.random() * (fim - ini + 1));
+>     [a[r], a[fim]] = [a[fim], a[r]];       // o sorteado vira o pivô
+>   }
+>   const pivo = a[fim];
+>   let fronteira = ini;
+>   for (let i = ini; i < fim; i++) {
+>     comparacoes++;
+>     if (a[i] < pivo) {
+>       [a[i], a[fronteira]] = [a[fronteira], a[i]];
+>       fronteira++;
+>     }
+>   }
+>   [a[fronteira], a[fim]] = [a[fim], a[fronteira]];
+>   return fronteira;
+> }
+>
+> function quickSort(a: number[], aleatorio: boolean, ini = 0, fim = a.length - 1): void {
+>   if (ini >= fim) return;
+>   const p = particionar(a, ini, fim, aleatorio);
+>   quickSort(a, aleatorio, ini, p - 1);
+>   quickSort(a, aleatorio, p + 1, fim);
+> }
+>
+> function medir(dados: number[], aleatorio: boolean): number {
+>   comparacoes = 0;
+>   const copia = [...dados];                 // não estraga a entrada da próxima medição
+>   quickSort(copia, aleatorio);
+>   const esperado = dados.toSorted((x, y) => x - y); // ordena uma vez só, fora do every
+>   if (!copia.every((v, i) => v === esperado[i])) throw new Error("saiu fora de ordem");
+>   return comparacoes;
+> }
+>
+> const ordenado = Array.from({ length: 5000 }, (_, i) => i);
+> const embaralhado = Array.from({ length: 5000 }, () => Math.floor(Math.random() * 1_000_000));
+>
+> console.table([
+>   { entrada: "ordenado", fixo: medir(ordenado, false), aleatorio: medir(ordenado, true) },
+>   { entrada: "embaralhado", fixo: medir(embaralhado, false), aleatorio: medir(embaralhado, true) },
+> ]);
+> ```
+> No ordenado com pivô fixo, cada partição tira um elemento só: 4999 + 4998 + ... = 12.497.500 comparações. Com pivô sorteado, as partições ficam equilibradas e o total cai pra algumas dezenas de milhares. O erro mais comum é medir sem copiar o array: a segunda medição recebe dados já ordenados e o resultado engana.
 
-> [!question]- O que faz a partição do quick sort?
-> Escolhe um pivô e reorganiza o trecho pra que os menores fiquem à esquerda e os maiores à direita, deixando o pivô na sua posição final.
+No [[Estruturas de Dados do Zero]], leve o quick sort com pivô aleatório pra `src/ordenacoes.ts`, ao lado das outras ordenações, com um teste que compara a saída com `toSorted`.
+
+## Me teste
+
+> [!question]- O que a partição do quick sort faz, e onde o pivô termina?
+> Reorganiza o trecho pra que os menores que o pivô fiquem à esquerda e os maiores à direita. O pivô termina na sua posição final, a mesma que ele teria no array ordenado.
 
 > [!question]- Por que o quick sort não precisa de uma etapa de juntar, como o merge sort?
-> Porque, depois da partição, tudo à esquerda já é menor que tudo à direita; ordenando cada lado no lugar, o array inteiro fica ordenado.
-
-> [!question]- O que torna o quick sort O(n²) e como evitar?
-> Pivôs que sempre caem num extremo (o maior ou o menor), gerando partições desequilibradas. Evita-se com pivô aleatório ou mediana de três.
+> Porque, depois da partição, tudo à esquerda já é menor que tudo à direita. Ordenando cada lado no próprio lugar, o array inteiro fica ordenado.
 
 > [!question]- Se quick e merge sort são O(n log n), por que o quick costuma ser mais rápido?
-> Porque ordena no próprio array, sem criar arrays novos, e acessa memória contígua, o que deixa as constantes menores. O Big-O não mostra essas constantes.
+> Porque ordena no próprio array, sem criar arrays novos, e acessa memória vizinha, o que deixa as constantes menores. O Big O não mostra essas constantes.
 
 > [!question]+ Quick sort com o último elemento como pivô, num array de 10 mil números já ordenado. O que acontece?
 > - a) É o melhor caso: O(n), porque já está ordenado
-> - b) É o pior caso: O(n²), porque o pivô é sempre o maior e as partições ficam desequilibradas
-> - c) É o caso médio: O(n log n)
+> - b) É o caso médio: O(n log n)
+> - c) É o pior caso: O(n²), porque o pivô é sempre o maior e as partições ficam desequilibradas
 > - d) Dá erro, porque não há o que trocar
 >
 > > [!check]- Resposta
-> > **b)** Com o array ordenado, o último é sempre o maior do trecho; cada partição tira só um elemento, e são n níveis em vez de log n. O "melhor caso no ordenado" é do insertion sort, não do quick sort.
+> > **c)** Com o array ordenado, o último é sempre o maior do trecho: cada partição tira só um elemento, e são n níveis em vez de log n. A a) confunde com o insertion sort, esse sim O(n) em array ordenado.
 
----
+> [!question]+ Qual destas afirmações sobre o quick sort é verdadeira?
+> - a) Ele não é estável: dois itens iguais podem trocar de ordem
+> - b) Ele precisa de O(n) de memória extra, como o merge sort
+> - c) Com pivô aleatório, o pior caso O(n²) deixa de existir
+> - d) É o algoritmo do `Array.prototype.sort` no V8
+>
+> > [!check]- Resposta
+> > **a)** As trocas da partição saltam itens por cima de outros, então iguais podem mudar de ordem. A c) é a confusão mais comum: o pivô aleatório torna o pior caso **improvável**, não impossível. E o `sort` do V8 é TimSort.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Pivô | Risco |
 |---|---|
 | Último (ou primeiro) | O(n²) em dados ordenados ou invertidos |
 | Aleatório | pior caso praticamente impossível |
-| Mediana de três | bom e determinístico |
+| Mediana de três | bom e sem sorteio |
 | Muitos repetidos | use partição em três partes |
 
-**Pra ver:** o [VisuAlgo, em ordenação](https://visualgo.net/en/sorting) (escolha "Quick Sort" e depois "Random Quick Sort"), anima a partição com o pivô destacado; rode os dois num array ordenado. O capítulo de quick sort do [Hello Algo](https://www.hello-algo.com/en/chapter_sorting/quick_sort/) explica a escolha do pivô e a mediana de três.
+- [MDN: Array.prototype.sort](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/sort): confirma que o `sort` do JavaScript é estável e mostra a função de comparação que você vai usar no dia a dia, em vez de escrever o seu.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Merge Sort]], [[Recursão]] · **Depois:** [[Heap Sort]] · **Relacionados:** [[Divide and Conquer]], [[Big O]], [[Ordenações Simples (Bubble, Selection, Insertion)]] · **Projeto:** [[Estruturas de Dados do Zero]]

@@ -1,124 +1,168 @@
 ---
+tipo: metodo
+importancia: media
+tempo: 1h30
+revisao: 10 min
+pre-requisitos:
+  - "[[Input Compreensível]]"
+  - "[[Sons do Inglês e IPA]]"
+proximo: "[[Output com Correção]]"
+relacionados:
+  - "[[Word Stress]]"
+  - "[[Pares Mínimos]]"
+tags:
+  - ingles/tecnicas
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Shadowing
 
-**Quanto focar: 📌 importante.** Melhora pronúncia e listening, mas não precisa ser todo dia. Entenda a técnica e use alguns minutos por semana.
+> [!abstract] Por que isso importa
+> Na daily em inglês, você fala as palavras certas e mesmo assim ouve *Sorry, can you say that again?*. Quase sempre o problema não é o vocabulário: é o ritmo. O shadowing treina a sua boca a acompanhar a velocidade e a melodia reais do inglês, com uns 10 minutos por dia e um áudio de um minuto.
 
-**⏱️ Quanto tempo: cerca de 15 min no primeiro dia, depois 5 dias de uns 15 min.** No primeiro dia: 10 min de leitura e 5 min no Me teste. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- escolher um áudio que serve pra shadowing e cortar o trecho certo;
+- conduzir uma sessão nas quatro etapas, repetindo meio segundo atrás do áudio;
+- gravar a sua versão, comparar com o original e escolher uma diferença pra corrigir.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Um minuto de áudio, repetido como sombra
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Você conhece a frase *What do you want to do?*. Mas o nativo fala "whaddaya wanna do?", tudo junto. E você fala "what... do... you... want... to... do", cada palavra separada, todas do mesmo tamanho. É a mesma frase, e soa como duas línguas.
 
-Você sabe a frase. Já viu escrita dezenas de vezes: *What do you want to do?* Mas quando um nativo fala, ela sai como "whaddaya wanna do?", uma coisa só, rápida, sem nenhuma pausa entre as palavras. E quando **você** fala, sai o contrário: "what... do... you... want... to... do", cada palavra separada, todas do mesmo tamanho, como se estivesse ditando. As duas versões são a mesma frase, e soam como línguas diferentes.
+O **shadowing** ("fazer sombra") diminui essa distância. Você ouve um nativo e repete **junto com ele**, meio segundo atrás, imitando som, ritmo e entonação. Isso força a sua boca a acompanhar a velocidade de verdade, e não o inglês pausado de quem monta cada frase antes de falar.
 
-O **shadowing** é a técnica que diminui essa distância. O nome quer dizer "sombra": você ouve um áudio de alguém nativo e repete **junto**, quase ao mesmo tempo, imitando o som, o ritmo e a entonação, como uma sombra que acompanha a pessoa. Ele treina três coisas de uma vez: a pronúncia, a compreensão e a fluência, porque obriga a sua boca a acompanhar a velocidade real da língua.
+Tudo começa pelo áudio. Ele precisa de quatro coisas:
 
-E o foco certo surpreende quase todo mundo: o **ritmo** importa mais do que acertar cada som. Mais do que o famoso *th*. Esta nota explica por quê. E a boa notícia é que de cinco a dez minutos por dia já fazem diferença. Ajuda ter passado pelo [[Input Compreensível]] e pelos [[Sons do Inglês e IPA]].
+- **curto**: de 30 segundos a 2 minutos, porque você vai repetir muitas vezes;
+- **com transcrição**: podcast com texto, vídeo com legenda boa, palestra do TED;
+- **no seu nível** ou um pouco acima;
+- **com uma voz que você gostaria de ter**, porque você vai imitar essa pessoa.
 
-## O áudio, e as quatro etapas
+O *6 Minute English*, da BBC, cumpre todos: episódios curtos, transcrição completa, vozes claras. Um vídeo técnico de alguém que você gosta de ouvir também serve, desde que tenha legenda revisada.
 
-Tudo começa pela escolha do áudio, e quatro critérios fazem diferença. Ele tem que ser **curto**, de 30 segundos a dois minutos, porque você vai repetir muitas vezes. Tem que ter **transcrição**: um podcast com o texto, um vídeo com legenda boa, um audiobook com o livro. Tem que estar no **seu nível**, ou um pouco acima. E tem que ter **uma voz que você gostaria de ter**, porque você vai imitar essa pessoa, então escolha alguém que você gosta de ouvir.
+> [!warning] Erro comum
+> Pegar um áudio longo. Um trecho de dez minutos não dá pra repetir dez vezes, e a técnica depende da repetição. Corte um pedaço de um minuto e fique nele a semana toda.
 
-Com o áudio escolhido, a sessão tem quatro etapas:
+## As quatro etapas de uma sessão
 
 | Etapa | O que fazer | Vezes |
 |---|---|---|
 | 1. Ouvir | só ouvir, entendendo o sentido | 2 a 3 |
-| 2. Ler junto | ler a transcrição enquanto ouve; marque as sílabas fortes e as pausas | 2 |
-| 3. Sombrear | repetir **junto** com o áudio, meio segundo atrás. Primeiro olhando o texto, depois sem | 5 a 10 |
+| 2. Ler junto | ler a transcrição enquanto ouve; marcar sílabas fortes e pausas | 2 |
+| 3. Sombrear | repetir **junto**, meio segundo atrás; primeiro olhando o texto, depois sem | 5 a 10 |
 | 4. Gravar | gravar você fazendo sozinho e comparar com o original | 1 a 2 |
 
-A etapa 3 é o coração da técnica, e o detalhe que a torna diferente de "ouvir e repetir" é o tempo. Você **não espera** a frase terminar pra repetir: vai junto, meio segundo atrás, como uma sombra. Isso força a boca a acompanhar a velocidade e o ritmo de verdade, em vez do inglês lento e pausado de quem está pensando em cada palavra antes de falar. Nas primeiras vezes, você vai se embolar. É normal, e é parte do treino.
+A etapa 3 é o coração da técnica. O que a diferencia de "ouvir e repetir" é o tempo: você **não espera** a frase terminar. Vai junto, colado no áudio. Nas primeiras vezes você vai se embolar, e isso é o treino funcionando.
 
-Dois erros atrapalham muito. O primeiro é escolher um **áudio longo demais**: um trecho de dez minutos não dá pra repetir dez vezes, e a técnica depende da repetição. Corte um pedaço de um minuto. O segundo é fazer **com vergonha, baixinho**, quase sussurrando. Fale no volume normal, e até exagere a entonação. Parece bobo, e é exatamente o exagero que treina os músculos da fala a fazer movimentos que o português não pede.
+Na etapa 2, marcar a transcrição é simples: sublinhe a sílaba forte de cada palavra importante e ponha uma barra onde o falante respira.
+
+*I've been **work**ing on the **log**in / and I **think** it's **al**most **done**.*
+
+O exemplo mostrou o que você vai imitar: as sílabas sublinhadas são longas e altas, as outras quase somem.
+
+> [!warning] Erro comum
+> Fazer baixinho, com vergonha. Fale no volume normal e até exagere a entonação. Parece bobo, mas é o exagero que treina os músculos a fazer movimentos que o português não pede.
 
 ## Ritmo antes de som
 
-Agora a parte que contraria a intuição. Enquanto faz o shadowing, preste atenção nas coisas nesta ordem de importância:
+Esta é a parte que contraria a intuição. Durante o shadowing, preste atenção nesta ordem:
 
-1. **Ritmo e sílaba forte** ([[Word Stress]]): o inglês "pula" de sílaba forte em sílaba forte, e engole as fracas no meio.
-2. **Entonação:** onde a voz sobe, e onde desce.
+1. **Ritmo e sílaba forte** ([[Word Stress]]): o inglês pula de sílaba forte em sílaba forte e engole as fracas.
+2. **Entonação**: onde a voz sobe e onde desce.
 3. **Ligação entre palavras** ([[Connected Speech]]): o *what do you* que vira "whaddaya".
-4. **Sons individuais** (o *th*, as vogais curtas e longas): por último, e não primeiro.
+4. **Sons individuais**, como o *th*: por último.
 
-A maioria das pessoas faz exatamente o contrário: foca primeiro em acertar o *th*, como se ele fosse o grande segredo da pronúncia. Mas pense em como um nativo te entende. Ele entende você perfeitamente com um *th* imperfeito, e se perde quando o **ritmo** está errado. É pelo ritmo, e pela sílaba forte de cada palavra, que o ouvido dele reconhece o que você está dizendo.
+Quase todo mundo faz o contrário e gasta semanas no *th*. Só que um nativo te entende perfeitamente com um *th* imperfeito, e se perde quando o ritmo está errado. É pela sílaba forte que o ouvido dele reconhece a palavra.
 
-E aqui está o ponto. O português é uma língua em que as sílabas têm, mais ou menos, o mesmo tamanho. O inglês não: algumas sílabas são longas e fortes, e as outras quase desaparecem. Falar inglês com o ritmo do português, todas as sílabas do mesmo tamanho, como no "what... do... you..." do começo, deixa o seu inglês mais difícil de entender do que qualquer som trocado.
+O motivo está no português. Nele, as sílabas tendem a ter tamanho parecido. No inglês, algumas são longas e fortes, e as outras encolhem. Falar inglês com o ritmo do português, tudo do mesmo tamanho, atrapalha mais o entendimento do que qualquer som trocado.
 
 ## Gravar e comparar
 
-A etapa 4, gravar, é a que todo mundo quer pular, e é a mais reveladora. Enquanto você fala, não consegue se ouvir de verdade: o cérebro está ocupado produzindo a fala, e "ouve" o que você **quis** dizer, não o que saiu. Na gravação, a diferença entre você e o original aparece. Às vezes de um jeito constrangedor, e é exatamente isso que ensina.
+A etapa 4 é a que todo mundo quer pular, e é a que mais ensina. Enquanto fala, você não se ouve de verdade: o cérebro está ocupado produzindo a fala e "ouve" o que você **quis** dizer. Na gravação, a diferença aparece.
 
-Compare o mesmo trecho, os dois lado a lado. Onde o original pula uma sílaba, e você não? Onde a voz dele sobe, e a sua fica reta? Escolha **uma** diferença por vez pra corrigir. Sem gravar, você repete os mesmos erros sem perceber, e eles se fixam.
+Use o gravador do celular. Ponha a sua versão e o original lado a lado e pergunte:
 
-E onde achar áudio bom? Podcasts pra aprendizes que publicam a transcrição, trechos de séries com legenda em inglês, palestras curtas (o TED tem transcrição de tudo), ou até um vídeo técnico de alguém que você gosta de ouvir.
+- onde o original encolhe uma sílaba e você não?
+- onde a voz dele sobe e a sua fica reta?
+- onde ele junta duas palavras e você separa?
 
-## O essencial
+Escolha **uma** diferença por sessão pra corrigir. Tentar consertar tudo de uma vez não fixa nada.
 
-1. Shadowing é repetir junto com o áudio, meio segundo atrás, imitando som, ritmo e entonação.
-2. Áudio curto (até 2 minutos), com transcrição, no seu nível, com uma voz que você gosta.
-3. Ouvir → ler junto → sombrear → gravar.
-4. Ritmo e sílaba forte primeiro; sons individuais por último.
-5. Grave e compare. Você não se ouve de verdade enquanto fala.
+## Resumo
 
-## Agora é com você
+- Shadowing é repetir junto com o áudio, meio segundo atrás, imitando ritmo, entonação e som.
+- Áudio de até 2 minutos, com transcrição, no seu nível, com uma voz que você gosta.
+- Ouvir, ler junto, sombrear, gravar: sempre nessa ordem.
+- Ritmo e sílaba forte primeiro; sons individuais por último.
+- Grave e compare. Você não se ouve de verdade enquanto fala.
 
-Domine um minuto de áudio em cinco dias. Escolha um minuto de um podcast ou vídeo com transcrição (o *6 Minute English*, da BBC, é ótimo pra isso). No primeiro dia, faça as etapas 1 e 2: ouça e leia, marcando as sílabas fortes. Do segundo ao quarto dia, faça a etapa 3, dez minutos por dia. No quinto dia, grave e compare com o original, e anote a maior diferença. Você terminou quando a gravação do quinto dia soar claramente mais próxima do original do que soaria no primeiro.
+## Como aplicar esta semana
 
-Depois, o shadowing com um objetivo divertido: **dublar uma cena.** Escolha de um a dois minutos de uma cena de série, filme ou jogo que tenha legenda ou transcrição em inglês. Faça shadowing dela dez minutos por dia, durante duas semanas. E grave você dublando a cena, com o som dela desligado, no primeiro dia e no último. Você terminou quando a gravação final acompanhar o ritmo da cena sem você se perder no meio. Se quiser ir além, escolha uma cena com dois personagens e faça as duas vozes, e mostre o antes e depois pra alguém.
+**Desafio (5 dias, 15 min por dia).** Escolha um minuto de um episódio do *6 Minute English* (ou outro áudio com transcrição). No dia 1, faça as etapas 1 e 2 e marque as sílabas fortes na transcrição. Antes de qualquer treino, grave você lendo o trecho: é o seu "antes". Do dia 2 ao dia 4, faça a etapa 3 por 10 minutos. No dia 5, grave de novo, sem olhar o texto, e compare as duas gravações com o original.
 
-Daqui, siga pro [[Connected Speech]] e pro [[Output com Correção]].
+> [!todo] Pronto quando
+> - você tem as duas gravações, a do dia 1 e a do dia 5;
+> - consegue sombrear o trecho inteiro sem olhar a transcrição e sem se perder no meio;
+> - anotou a maior diferença que ainda sobrou entre você e o original.
 
----
+> [!tip]- Dica
+> Se você se perde no meio, o trecho está difícil ou longo demais. Corte pra 30 segundos ou diminua a velocidade do player pra 0,75 nos dois primeiros dias, e volte pra velocidade normal depois.
 
-## 🧠 Me teste
+> [!success]- Solução
+> Um registro de exemplo, ao fim do dia 5:
+> - **Trecho:** os primeiros 60 segundos do episódio.
+> - **Antes:** todas as sílabas do mesmo tamanho; parei em toda vírgula.
+> - **Depois:** acompanho o áudio sem parar; *I've been* já sai junto.
+> - **Maior diferença que sobrou:** no fim das perguntas, a voz dela sobe e a minha fica reta. É o foco da próxima semana.
+>
+> O erro mais comum é trocar de áudio todo dia. A técnica funciona porque você repete o **mesmo** trecho até ele sair natural.
 
-> [!question]- O que é shadowing?
-> Repetir um áudio de nativo junto com ele, quase ao mesmo tempo, imitando som, ritmo e entonação.
+Quando o desafio ficar fácil, troque o podcast por uma cena de série com legenda em inglês e faça a mesma semana com ela.
 
-> [!question]- Quais são as 4 etapas de uma sessão de shadowing?
-> Ouvir → ler junto com a transcrição → sombrear (repetir junto) → gravar e comparar.
+## Me teste
 
-> [!question]- O que priorizar: o som do *th* ou o ritmo da frase?
-> O ritmo e a sílaba forte. Ritmo errado atrapalha mais o entendimento do que um som individual errado.
+> [!question]- O que é shadowing e o que o diferencia de "ouvir e repetir"?
+> É repetir um áudio de nativo junto com ele, imitando ritmo, entonação e som. A diferença é o tempo: você não espera a frase acabar, repete meio segundo atrás, colado no áudio.
 
-> [!question]- Por que gravar a si mesmo?
-> Porque enquanto fala você não percebe o próprio erro; comparando a gravação com o original, a diferença aparece.
+> [!question]- Quais são as quatro etapas de uma sessão?
+> Ouvir (entendendo o sentido), ler junto com a transcrição, sombrear (repetir junto) e gravar para comparar com o original.
 
 > [!question]- Por que o ritmo do português atrapalha o inglês?
-> Porque no português as sílabas têm tamanho parecido; no inglês, umas são fortes e as outras quase somem, e é por isso que o ouvido nativo reconhece as palavras.
+> Porque no português as sílabas tendem a ter tamanho parecido, e no inglês umas são longas e fortes e as outras encolhem. O ouvido nativo reconhece as palavras pela sílaba forte, então ritmo errado atrapalha mais que um som trocado.
 
-> [!question]+ No shadowing, o que priorizar primeiro?
+> [!question]- Por que gravar a si mesmo, se você já ouve enquanto fala?
+> Porque enquanto fala o cérebro está ocupado e "ouve" o que você quis dizer, não o que saiu. Na gravação, comparada com o original, a diferença aparece.
+
+> [!question]+ No shadowing, o que você deve priorizar primeiro?
 > - a) O som perfeito do *th*
-> - b) O ritmo e a sílaba forte das frases
-> - c) Falar mais rápido que o áudio
-> - d) Repetir só palavras soltas
+> - b) Falar mais rápido que o áudio
+> - c) Repetir palavras soltas até decorar
+> - d) O ritmo e a sílaba forte das frases
 >
 > > [!check]- Resposta
-> > **b)** Ritmo e word stress errados atrapalham mais o entendimento do que um som individual. Sons específicos vêm depois.
+> > **d)** Ritmo e sílaba forte errados atrapalham mais o entendimento do que um som individual. A a) é o erro mais comum: um nativo te entende com um *th* imperfeito, mas se perde quando o ritmo está errado.
 
----
+> [!question]+ Qual áudio serve melhor pra uma semana de shadowing?
+> - a) Um trecho de 1 minuto de podcast, com transcrição
+> - b) Um episódio inteiro de 40 minutos, sem legenda
+> - c) Um áudio diferente a cada dia, pra variar
+> - d) Uma música rápida, pra treinar velocidade
+>
+> > [!check]- Resposta
+> > **a)** A técnica depende de repetir o mesmo trecho curto muitas vezes, conferindo na transcrição. A c) parece variada, mas impede justamente a repetição que faz o trecho sair natural.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Item | Valor |
 |---|---|
-| Duração do áudio | 30 s – 2 min |
-| Sessão | 5–10 min por dia |
-| Prioridade | Ritmo > entonação > ligação > sons |
-| Ferramenta | O gravador do celular |
+| Duração do áudio | 30 s a 2 min |
+| Sessão | 10 a 15 min por dia |
+| Prioridade | ritmo, entonação, ligação, sons |
+| Ferramenta | gravador do celular |
 
-**Pra ouvir:** o [6 Minute English, da BBC](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english), tem episódios curtos com transcrição, feitos sob medida pro shadowing. O [YouGlish](https://youglish.com/) mostra uma palavra ou frase sendo dita em vídeos reais. E o canal [Rachel's English](https://www.youtube.com/@rachelsenglish) ensina pronúncia americana com foco justamente em ritmo e *connected speech*.
+- [BBC Learning English: 6 Minute English](https://www.bbc.co.uk/learningenglish/english/features/6-minute-english): episódios curtos com transcrição completa, sob medida pro shadowing.
 
-## Minhas anotações
+## Conexões
 
-**Áudio que usei e a maior diferença entre mim e o original:**
-- 
-
-**O que me confundiu / onde eu errei:**
--
+**Antes:** [[Input Compreensível]], [[Sons do Inglês e IPA]] · **Depois:** [[Output com Correção]] · **Relacionados:** [[Word Stress]], [[Pares Mínimos]]

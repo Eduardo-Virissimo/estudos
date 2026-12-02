@@ -1,37 +1,53 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Busca Linear]]"
+  - "[[Big O]]"
+proximo: "[[Ordenações Simples (Bubble, Selection, Insertion)]]"
+relacionados:
+  - "[[Árvore Binária de Busca (BST)]]"
+  - "[[Divide and Conquer]]"
+  - "[[Two Pointers]]"
+projeto:
+tags:
+  - programacao/algoritmos
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Busca Binária
 
-**Quanto focar: 📌 importante.** Cai muito em entrevista e é fácil de errar. Entenda bem e escreva várias vezes até sair certa.
+> [!abstract] Por que isso importa
+> É um dos algoritmos que mais caem em entrevista, e o mais fácil de escrever errado: um `<` no lugar de um `<=` e o laço nunca termina ou pula o alvo. No trabalho, ela aparece quando você procura num log ordenado por horário, acha onde inserir num ranking ou roda `git bisect` pra descobrir qual commit quebrou o build. Aprender a escrevê-la certa, sem decorar, vale pra vida toda.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 15 min de leitura, 5 min no Me teste e 1h no desafio.
+**Ao final, você consegue:**
+- escrever a busca binária de cabeça, justificando cada `<=`, `+1` e `-1` pela regra do intervalo;
+- adaptar o código pra achar a primeira posição maior ou igual a um valor (onde inserir, primeira ocorrência);
+- reconhecer um problema de "busca binária na resposta" e usar `git bisect` pra achar o commit que introduziu um bug.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Abrir no meio e descartar metade
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Procurar "ornitorrinco" num dicionário de papel: você abre mais ou menos no meio, cai no "L", sabe que o "O" vem depois e ignora a metade da esquerda inteira. Abre no meio do que sobrou, cai no "R", volta um pouco. Em poucas aberturas você chega, num livro de mil páginas.
 
-Procurar "ornitorrinco" num dicionário de papel. Ninguém começa na primeira página e vai virando uma por uma. Você abre mais ou menos no meio, cai no "L", sabe que o "O" vem depois, e ignora a metade da esquerda inteira. Abre no meio do que sobrou, cai no "R", volta um pouco. Em poucas aberturas você chega na página, num livro de mil.
-
-Isso só funciona porque **o dicionário está em ordem alfabética**. Num livro com as palavras embaralhadas, abrir no meio não diz nada sobre onde está a palavra. A **busca binária** é esse método: num array ordenado, olhe o meio, descarte a metade em que o alvo não pode estar, repita. Cada passo corta o problema pela metade, e por isso ela é absurdamente rápida: num milhão de itens, a [[Busca Linear]] faz até um milhão de comparações; a binária faz no máximo **20**.
-
-Ela é também famosa por outra coisa: é o algoritmo simples mais fácil de escrever **errado**. Um `<` no lugar de um `<=`, um `+1` esquecido, e o laço nunca termina ou pula o alvo. Esta nota é sobre a ideia e, principalmente, sobre escrevê-la certa sem decorar.
-
-## A ideia, e por que é log n
+Isso só funciona porque **o dicionário está em ordem**. A **busca binária** é esse método: num array ordenado, olhe o meio, descarte a metade em que o alvo não pode estar, repita.
 
 ```text
 procurando o 23 em [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
                     0  1  2  3   4   5   6   7   8   9
 
-ini=0 fim=9  meio=4 → 16 < 23: o alvo está à direita → ini=5
+ini=0 fim=9  meio=4 → 16 < 23: o alvo está à direita  → ini=5
 ini=5 fim=9  meio=7 → 56 > 23: o alvo está à esquerda → fim=6
 ini=5 fim=6  meio=5 → 23: achou!
 ```
 
-Três comparações em vez de seis. E a vantagem cresce com o tamanho: a cada passo, o trecho onde o alvo pode estar cai pela metade. Começando com n, depois de k passos sobram n / 2ᵏ. Quando sobra 1, acabou. Então o número de passos é quantas vezes você divide n por 2 até chegar em 1, que é exatamente o **log₂ n**. Por isso a busca binária é **O(log n)**.
+Três comparações, onde a [[Busca Linear]] (olhar um por um) faria seis. E a vantagem cresce rápido.
+
+## Por que é O(log n)
+
+A cada passo, o trecho onde o alvo pode estar cai pela metade. Começando com n itens, depois de k passos sobram n / 2ᵏ. Quando sobra 1, acabou. Então o número de passos é quantas vezes dá pra dividir n por 2 até chegar em 1, que é o **log₂ n**. Em [[Big O]], a busca binária é **O(log n)**.
 
 | Itens | Busca linear (pior caso) | Busca binária (pior caso) |
 |---|---|---|
@@ -39,132 +55,262 @@ Três comparações em vez de seis. E a vantagem cresce com o tamanho: a cada pa
 | 1.000.000 | 1.000.000 | 20 |
 | 1.000.000.000 | 1.000.000.000 | 30 |
 
-Multiplicar os dados por mil acrescenta só 10 passos. Essa é a cara de um algoritmo O(log n), e vale ter esse número na cabeça.
+Multiplicar os dados por mil acrescenta só 10 passos. Essa é a cara de um algoritmo O(log n), e vale ter esses números na cabeça pra entrevista.
 
-## Escrevendo certo: o intervalo e o invariante
+## Escrevendo certo: a regra do intervalo
 
-O jeito de não errar é decidir **o que `ini` e `fim` significam** e nunca mais violar isso. A convenção mais comum: o alvo, se existir, está **sempre** em algum lugar entre `ini` e `fim`, **incluindo os dois**.
+O jeito de não errar é decidir **o que `ini` e `fim` significam** e nunca violar isso. A regra mais comum: **o alvo, se existir, está entre `ini` e `fim`, incluindo os dois**.
 
 ```ts
 function buscaBinaria(lista: number[], alvo: number): number {
   let ini = 0;
-  let fim = lista.length - 1;        // fim INCLUÍDO: é um índice válido
+  let fim = lista.length - 1;            // fim INCLUÍDO: é um índice válido
 
-  while (ini <= fim) {               // <= porque um trecho de 1 item (ini === fim) ainda precisa ser olhado
+  while (ini <= fim) {                   // ini === fim ainda é um item pra olhar
     const meio = Math.floor((ini + fim) / 2);
-    if (lista[meio] === alvo) return meio;
-    if (lista[meio] < alvo) ini = meio + 1; // o meio já foi olhado: começa DEPOIS dele
-    else fim = meio - 1;                    // termina ANTES dele
+    const valor = lista[meio]!;          // meio está entre ini e fim: o item existe
+    if (valor === alvo) return meio;
+    if (valor < alvo) ini = meio + 1;    // o meio já foi olhado: começa DEPOIS dele
+    else fim = meio - 1;                 // termina ANTES dele
   }
-  return -1;                         // o trecho ficou vazio: não existe
+  return -1;                             // o trecho ficou vazio: não existe
 }
+
+buscaBinaria([2, 5, 8, 12, 16, 23, 38, 56, 72, 91], 23); // 5
 ```
 
-Cada linha decorre da regra "o alvo está entre `ini` e `fim`, inclusive":
+O `!` depois de `lista[meio]` existe porque, com `noUncheckedIndexedAccess` ligado (o padrão da trilha), todo acesso por índice tem tipo `number | undefined`. Aqui você sabe que o índice é válido, então afirma isso.
+
+Cada linha sai da regra:
 
 - `fim = lista.length - 1`, porque `fim` é um índice que pode conter o alvo.
-- `while (ini <= fim)`, porque quando `ini === fim` ainda sobra um item pra olhar. Com `<`, você deixaria de olhar o último candidato e responderia "não achei" pra um alvo que existe.
-- `ini = meio + 1` e `fim = meio - 1`, porque o `meio` já foi comparado e não é o alvo. Se você escrever `ini = meio`, num trecho de dois itens o `meio` pode ser sempre o mesmo, e o laço roda pra sempre.
+- `while (ini <= fim)`, porque quando `ini === fim` ainda sobra um candidato.
+- `ini = meio + 1` e `fim = meio - 1`, porque o `meio` já foi comparado e não é o alvo.
 
-Esses três erros são os três da vida inteira de busca binária, e todos se resolvem lembrando da regra. Teste sempre com o alvo na **primeira** posição, na **última**, num array de **um** item, num **vazio**, e com alvo que **não existe**.
+> [!warning] Erro comum
+> Os três erros da vida inteira de busca binária, e o que cada um causa:
+> - `while (ini < fim)`: o último candidato nunca é olhado, e um alvo que existe vira `-1`.
+> - `ini = meio` em vez de `meio + 1`: num trecho de dois itens, o `meio` se repete pra sempre e o laço não termina (o processo trava, sem erro nenhum).
+> - `fim = lista.length`: o `meio` pode cair fora do array, e `lista[meio]` vira `undefined`.
+>
+> Teste sempre cinco casos: alvo na **primeira** posição, na **última**, array de **um** item, array **vazio** e alvo que **não existe**.
 
-Um detalhe que aparece em outras linguagens: `(ini + fim) / 2` pode estourar o limite de inteiros em Java ou C quando os índices são enormes, e por isso você vai ver muito `ini + Math.floor((fim - ini) / 2)`. No JavaScript os números são grandes o bastante pra isso não importar, mas é bom reconhecer a forma.
+> [!info]- Aprofundamento: por que alguns códigos escrevem `ini + Math.floor((fim - ini) / 2)`
+> Em Java ou C, `ini + fim` pode estourar o limite de inteiros de 32 bits quando os índices são enormes. A forma `ini + (fim - ini) / 2` dá o mesmo meio sem estourar. No JavaScript os números aguentam muito mais que qualquer array, então tanto faz, mas é bom reconhecer a forma quando aparecer.
 
-## A pré-condição que não pode faltar
+## A pré-condição: dados ordenados
 
-A busca binária **exige** dados ordenados. Num array fora de ordem ela não dá erro: ela devolve uma resposta errada, silenciosamente, e isso é pior. Se os dados não estão ordenados, você tem duas opções: ordenar antes (O(n log n), compensa se for buscar muitas vezes) ou usar busca linear, ou um `Set`.
-
-E ordenar números no JavaScript tem uma pegadinha clássica, que a nota de [[Ordenações Simples (Bubble, Selection, Insertion)|ordenações]] explica: `[10, 9, 1].sort()` dá `[1, 10, 9]`, porque o `sort` padrão compara como texto. Pra números, sempre `sort((a, b) => a - b)`.
-
-## Além de "achar o item"
-
-A busca binária vale muito mais do que achar um número numa lista. Duas variações aparecem o tempo todo.
-
-**Achar a fronteira.** "Qual o primeiro índice em que o valor é ≥ x?" (chamado de *lower bound*). Serve pra saber onde **inserir** mantendo a ordem, ou pra achar a primeira ocorrência de um valor repetido. A mudança é pequena: quando acha um candidato, guarda e continua procurando à esquerda.
+A busca binária **exige** dados ordenados. Num array fora de ordem ela não dá erro: devolve uma resposta errada, em silêncio, e isso é pior que um erro.
 
 ```ts
-// primeiro índice com lista[i] >= x (ou lista.length, se nenhum)
+buscaBinaria([16, 2, 91, 8, 23], 23); // -1, mesmo com o 23 lá dentro
+```
+
+Se os dados não estão em ordem, você tem duas saídas: ordenar antes (O(n log n), compensa se for buscar muitas vezes) ou usar busca linear ou um `Set` (O(1) em média pra "existe?").
+
+> [!warning] Erro comum
+> Ordenar números com `sort()` sem argumento. `[10, 9, 1].sort()` dá `[1, 10, 9]`, porque o `sort` padrão compara como **texto**. A busca binária em cima disso erra em silêncio. Pra números, sempre `sort((a, b) => a - b)`. A nota de [[Ordenações Simples (Bubble, Selection, Insertion)|ordenações]] explica o porquê.
+
+## Achar a fronteira: onde começa
+
+Muitas vezes você não quer "achar o 20", e sim "**o primeiro índice em que o valor é maior ou igual a 20**". Isso responde onde inserir mantendo a ordem, qual a primeira ocorrência de um valor repetido e a partir de onde estão os logs das 14h. Esse ponto se chama *lower bound*.
+
+A mudança é pequena: quando o meio serve, você **guarda** como candidato e continua procurando à esquerda, porque pode haver um anterior que também serve.
+
+```ts
+// primeiro índice com lista[i] >= x (ou lista.length, se nenhum serve)
 function primeiroMaiorOuIgual(lista: number[], x: number): number {
-  let ini = 0, fim = lista.length - 1, resposta = lista.length;
+  let ini = 0;
+  let fim = lista.length - 1;
+  let resposta = lista.length;           // ninguém serve: a posição é o fim
   while (ini <= fim) {
     const meio = Math.floor((ini + fim) / 2);
-    if (lista[meio] >= x) { resposta = meio; fim = meio - 1; } // candidato: tenta mais à esquerda
-    else ini = meio + 1;
+    if (lista[meio]! >= x) {
+      resposta = meio;                   // serve: guarda...
+      fim = meio - 1;                    // ...e tenta mais à esquerda
+    } else {
+      ini = meio + 1;
+    }
   }
   return resposta;
 }
+
+primeiroMaiorOuIgual([10, 20, 20, 20, 30], 20); // 1: a PRIMEIRA ocorrência
+primeiroMaiorOuIgual([10, 20, 30], 25);         // 2: o 25 entraria antes do 30
+primeiroMaiorOuIgual([10, 20, 30], 99);         // 3: entraria no fim
 ```
 
-**Busca binária na resposta.** Esta é a ideia mais poderosa, e a mais escondida. Às vezes não há array nenhum, mas há uma pergunta de sim ou não que muda **uma vez só**: "dá pra entregar todos os pacotes em D dias com um caminhão de capacidade C?". Pra C pequeno, não; a partir de algum C, sim. Então você faz busca binária **nos valores de C**, testando "dá?" em cada meio. O [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) e o [Capacity To Ship Packages](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/) são exatamente isso. Quando um problema pede "o menor valor tal que..." e testar um valor é fácil, pense nisto.
+O exemplo mostrou as três respostas úteis: a primeira ocorrência de um repetido, a posição de inserção e o "depois de todos" (`lista.length`).
 
-O `git bisect`, que acha o commit que introduziu um bug, é busca binária no histórico: "neste commit o bug existe?" muda de não pra sim uma vez só.
+## Busca binária na resposta
 
-## O essencial
+Esta é a ideia mais poderosa, e a mais escondida. Às vezes não há array nenhum, mas há uma pergunta de **sim ou não que muda uma vez só**.
 
-1. Busca binária só funciona em dados ordenados: olha o meio, descarta a metade errada.
-2. É O(log n): um milhão de itens, 20 passos.
-3. Com o intervalo fechado: `fim = length - 1`, `while (ini <= fim)`, `ini = meio + 1`, `fim = meio - 1`.
-4. Teste: primeiro, último, um item, vazio, inexistente.
-5. Variações: achar a fronteira (*lower bound*) e busca binária na resposta.
+Exemplo: "qual a menor capacidade de caminhão pra entregar estes pacotes, na ordem, em até 5 dias?". Com capacidade pequena, não dá; a partir de algum valor, sempre dá. Então você faz busca binária **nos valores de capacidade**, testando cada meio:
 
-## Agora é com você
+```ts
+// Com esta capacidade, os pacotes (na ordem) cabem em até `dias` dias?
+function cabe(pesos: number[], dias: number, capacidade: number): boolean {
+  let diasUsados = 1;
+  let carga = 0;
+  for (const p of pesos) {
+    if (carga + p > capacidade) { diasUsados++; carga = 0; } // não cabe hoje: amanhã
+    carga += p;
+  }
+  return diasUsados <= dias;
+}
 
-Em 📦 `estruturas-do-zero/exercicios/` ([[Estruturas de Dados do Zero]]), escreva a `buscaBinaria` **sem olhar a nota**, só lembrando da regra do intervalo, e teste os cinco casos de borda. Depois resolva três: o [Binary Search](https://leetcode.com/problems/binary-search/) (o básico), o [Search Insert Position](https://leetcode.com/problems/search-insert-position/) (a fronteira) e o [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) (busca na resposta). No Koko, antes de codar, escreva em uma frase qual é a pergunta de sim ou não e por que ela muda uma vez só. Bônus: use o `git bisect` num repositório seu pra achar o commit em que um arquivo mudou.
+function menorCapacidade(pesos: number[], dias: number): number {
+  let ini = Math.max(...pesos);                   // menos que o maior pacote nunca dá
+  let fim = pesos.reduce((a, b) => a + b, 0);     // tudo num dia só sempre dá
+  let resposta = fim;
+  while (ini <= fim) {
+    const meio = Math.floor((ini + fim) / 2);
+    if (cabe(pesos, dias, meio)) { resposta = meio; fim = meio - 1; } // dá: tenta menor
+    else ini = meio + 1;                                              // não dá: precisa de mais
+  }
+  return resposta;
+}
 
-Daqui, siga pra [[Ordenações Simples (Bubble, Selection, Insertion)]].
+menorCapacidade([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5); // 15
+```
 
----
+É o mesmo esqueleto da fronteira, só que o "array" são os números de `ini` a `fim` e o teste é a função `cabe`. Quando um problema pede "o **menor** valor tal que..." e testar um valor é fácil, pense nisto.
 
-## 🧠 Me teste
+O `git bisect` usa a mesma ideia no histórico do Git: "neste commit o bug existe?" muda de não pra sim uma vez só. Você marca um commit bom e um ruim, e o Git faz você testar o do meio até achar o culpado:
+
+```bash
+git bisect start
+git bisect bad              # o commit atual tem o bug
+git bisect good v1.2.0      # nesta versão funcionava
+# o Git faz checkout do commit do meio; teste e responda:
+git bisect good             # ou: git bisect bad
+# ...repita até ele mostrar "<hash> is the first bad commit"
+git bisect reset            # volta pra onde você estava
+```
+
+Com 1.000 commits entre o bom e o ruim, são uns 10 testes.
+
+## Resumo
+
+- Busca binária só funciona em dados ordenados: olha o meio, descarta a metade errada, e é O(log n) (um milhão de itens, 20 passos).
+- Regra do intervalo fechado: `fim = length - 1`, `while (ini <= fim)`, `ini = meio + 1`, `fim = meio - 1`.
+- Teste os cinco casos: primeiro, último, um item, vazio, inexistente.
+- Fronteira (*lower bound*): quando o meio serve, guarde e continue à esquerda.
+- "Menor valor tal que..." com teste fácil é busca binária na resposta; `git bisect` é a mesma ideia nos commits.
+
+## Pratique
+
+**Desafio (40 min).** O serviço do seu time grava logs em ordem de horário (`ts`, em milissegundos), e o suporte sempre pede "tudo a partir das 14h". No [[Estruturas de Dados do Zero]], crie `exercicios/busca-binaria.ts` com duas funções: `buscaBinaria(lista, alvo)`, escrita **sem olhar a nota**, só lembrando da regra do intervalo, e `aPartirDe(logs, desde)`, que devolve todos os logs com `ts >= desde`. Escreva os testes em `testes/busca-binaria.test.ts` com `node:test` e rode com `npx tsx --test "testes/**/*.test.ts"`.
+
+> [!todo] Pronto quando
+> - os testes cobrem os cinco casos de borda da `buscaBinaria` e todos passam;
+> - com horários repetidos (`10, 20, 20, 30`), `aPartirDe(logs, 20)` devolve os três últimos, começando pelo **primeiro** 20;
+> - `aPartirDe` com um horário depois de todos devolve `[]`, e com um antes de todos devolve a lista inteira.
+
+> [!tip]- Dica
+> `aPartirDe` é o `primeiroMaiorOuIgual` comparando `logs[meio].ts` em vez do número, seguido de um `slice` a partir da posição achada. Se ninguém servir, a posição é `logs.length`, e o `slice` dá vazio sozinho.
+
+> [!success]- Solução
+> ```ts
+> // exercicios/busca-binaria.ts
+> export function buscaBinaria(lista: number[], alvo: number): number {
+>   let ini = 0;
+>   let fim = lista.length - 1;
+>   while (ini <= fim) {
+>     const meio = Math.floor((ini + fim) / 2);
+>     const valor = lista[meio]!;
+>     if (valor === alvo) return meio;
+>     if (valor < alvo) ini = meio + 1;
+>     else fim = meio - 1;
+>   }
+>   return -1;
+> }
+>
+> export interface Log { ts: number; msg: string }
+>
+> // Todos os logs com ts >= desde. Pré-condição: logs em ordem de ts.
+> export function aPartirDe(logs: Log[], desde: number): Log[] {
+>   let ini = 0;
+>   let fim = logs.length - 1;
+>   let primeiro = logs.length;                // ninguém serve: slice vazio
+>   while (ini <= fim) {
+>     const meio = Math.floor((ini + fim) / 2);
+>     if (logs[meio]!.ts >= desde) { primeiro = meio; fim = meio - 1; }
+>     else ini = meio + 1;
+>   }
+>   return logs.slice(primeiro);
+> }
+> ```
+> ```ts
+> // testes/busca-binaria.test.ts
+> import { test } from "node:test";
+> import assert from "node:assert/strict";
+> import { buscaBinaria, aPartirDe } from "../exercicios/busca-binaria.js";
+>
+> test("buscaBinaria nos casos de borda", () => {
+>   const lista = [2, 5, 8, 12, 16];
+>   assert.equal(buscaBinaria(lista, 2), 0);   // primeiro
+>   assert.equal(buscaBinaria(lista, 16), 4);  // último
+>   assert.equal(buscaBinaria([7], 7), 0);     // um item só
+>   assert.equal(buscaBinaria([], 7), -1);     // vazio
+>   assert.equal(buscaBinaria(lista, 9), -1);  // não existe
+> });
+>
+> test("aPartirDe com horário repetido e fora da faixa", () => {
+>   const logs = [{ ts: 10, msg: "a" }, { ts: 20, msg: "b" }, { ts: 20, msg: "c" }, { ts: 30, msg: "d" }];
+>   assert.deepEqual(aPartirDe(logs, 20).map((l) => l.msg), ["b", "c", "d"]);
+>   assert.equal(aPartirDe(logs, 0).length, 4);
+>   assert.deepEqual(aPartirDe(logs, 99), []);
+> });
+> ```
+> Funciona porque o candidato só é guardado quando serve, e a busca continua à esquerda até o trecho esvaziar. O erro mais comum é usar a `buscaBinaria` comum pra achar o 20: ela devolve **um** 20 qualquer, não necessariamente o primeiro. Com `10, 20, 20, 20, 20, 30`, ela para no índice 2 e o log do índice 1 fica de fora.
+
+Depois, leve pro caderno de exercícios do projeto três problemas do LeetCode: *Binary Search* (o básico), *Search Insert Position* (a fronteira) e *Koko Eating Bananas* (busca na resposta). No Koko, antes de codar, escreva em uma frase qual é a pergunta de sim ou não e por que ela muda uma vez só.
+
+## Me teste
 
 > [!question]- Por que a busca binária é O(log n)?
-> Porque cada comparação descarta metade dos candidatos; o número de passos é quantas vezes dá pra dividir n por 2 até sobrar 1, que é log₂ n.
+> Porque cada comparação descarta metade dos candidatos. O número de passos é quantas vezes dá pra dividir n por 2 até sobrar 1, que é log₂ n.
 
 > [!question]- O que acontece se você rodar busca binária num array desordenado?
-> Ela não dá erro: devolve uma resposta errada (geralmente "não achei" pra algo que existe), porque a decisão de ir pra esquerda ou direita deixa de fazer sentido.
+> Ela não dá erro: devolve uma resposta errada (geralmente `-1` pra algo que existe), porque a decisão de ir pra esquerda ou pra direita deixa de fazer sentido.
 
 > [!question]- Por que `ini = meio + 1`, e não `ini = meio`?
 > Porque o meio já foi comparado e não é o alvo. Com `ini = meio`, num trecho de dois itens o meio pode se repetir pra sempre, e o laço não termina.
 
-> [!question]- O que é "busca binária na resposta"?
-> Fazer busca binária sobre os valores possíveis da resposta, quando existe uma pergunta de sim ou não que muda uma vez só (por exemplo, "dá pra fazer com capacidade C?"), testando cada meio.
+> [!question]- Como achar a primeira ocorrência de um valor repetido?
+> Com a busca da fronteira: quando `lista[meio] >= x`, guarde o `meio` como resposta e continue procurando à esquerda (`fim = meio - 1`). No fim, a resposta guardada é o primeiro índice que serve.
 
 > [!question]+ Com `fim = lista.length - 1`, qual condição do `while` está certa?
 > - a) `while (ini < fim)`
 > - b) `while (ini <= fim)`
-> - c) `while (meio !== alvo)`
+> - c) `while (lista[meio] !== alvo)`
 > - d) `while (fim - ini > 1)`
 >
 > > [!check]- Resposta
-> > **b)** Com o `fim` incluído, um trecho de um item só tem `ini === fim` e ainda precisa ser olhado. Com a a), esse último candidato é ignorado e um alvo que existe pode virar "não achei". A c) compara um índice com um valor e pode não terminar.
+> > **b)** Com o `fim` incluído, um trecho de um item tem `ini === fim` e ainda precisa ser olhado. A a) é o erro mais comum: ignora esse último candidato, e um alvo que existe vira `-1`. A c) nunca termina quando o alvo não existe.
 
----
+> [!question]+ "Qual a menor velocidade pra terminar a tarefa em até H horas?", e testar uma velocidade é fácil. Qual técnica usar?
+> - a) Busca linear em todas as velocidades, sempre
+> - b) Ordenar as velocidades e usar `indexOf`
+> - c) Busca binária nos valores possíveis da velocidade, testando cada meio
+> - d) Não dá pra usar busca binária, porque não há array
+>
+> > [!check]- Resposta
+> > **c)** A pergunta "dá com esta velocidade?" muda de não pra sim uma vez só, então dá pra fazer busca binária nos valores da resposta. A d) é a confusão mais comum: a busca binária não precisa de array, precisa de uma ordem em que o "sim" começa num ponto.
 
-## Pra consultar depois
+## Consulta rápida
 
-```ts
-let ini = 0, fim = lista.length - 1;
-while (ini <= fim) {
-  const meio = Math.floor((ini + fim) / 2);
-  if (lista[meio] === alvo) return meio;
-  if (lista[meio] < alvo) ini = meio + 1;
-  else fim = meio - 1;
-}
-return -1;
-```
-
-| Itens | Passos no pior caso |
+| Quero | Padrão |
 |---|---|
-| 1 mil | 10 |
-| 1 milhão | 20 |
-| 1 bilhão | 30 |
+| Achar o índice de um valor | `while (ini <= fim)`; igual: devolve; menor: `ini = meio + 1`; maior: `fim = meio - 1` |
+| Primeiro índice com valor ≥ x | serve: `resposta = meio; fim = meio - 1`; não serve: `ini = meio + 1` |
+| Menor valor que passa num teste | o mesmo da linha acima, com `ini` e `fim` sendo a faixa de respostas |
+| Achar o commit que quebrou | `git bisect start`, `bad`, `good <ref>`, responder até o fim, `reset` |
 
-**Pra ler:** o capítulo de busca binária do [Hello Algo](https://www.hello-algo.com/en/chapter_searching/binary_search/) discute as duas convenções de intervalo (fechado e semiaberto) lado a lado, que é o que acaba com os erros de um. E a [documentação do `git bisect`](https://git-scm.com/docs/git-bisect) mostra a busca binária achando o commit culpado.
+- [Git: git-bisect](https://git-scm.com/docs/git-bisect): a documentação oficial, incluindo o `git bisect run`, que roda um script de teste em cada passo sozinho.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Busca Linear]], [[Big O]] · **Depois:** [[Ordenações Simples (Bubble, Selection, Insertion)]] · **Relacionados:** [[Árvore Binária de Busca (BST)]], [[Divide and Conquer]], [[Two Pointers]]

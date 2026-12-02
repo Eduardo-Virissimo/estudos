@@ -1,24 +1,37 @@
 ---
+tipo: nota
+importancia: media
+tempo: 45 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Arrays]]"
+  - "[[Big O]]"
+proximo: "[[Busca Binária]]"
+relacionados:
+  - "[[Hash Table]]"
+  - "[[Set]]"
+  - "[[Map e Set no JavaScript]]"
+  - "[[Trade-offs Tempo x Espaço]]"
+projeto:
+tags:
+  - programacao/algoritmos
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Busca Linear
 
-**Quanto focar: 📌 importante.** É a mais simples e você usa sem perceber (`find`, `includes`). Entenda o custo e siga em frente rápido.
+> [!abstract] Por que isso importa
+> Um endpoint que junta pedidos com clientes responde em 20 ms no ambiente de teste e leva 15 segundos em produção. Na revisão do PR, o culpado é um `find` dentro de um `map`: uma busca linear escondida dentro de outro laço. Você usa busca linear todo dia (`includes`, `find`, `some`), e enxergar o custo dela é o que te faz achar esse bug antes do deploy.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 15 min de leitura, 5 min no Me teste e 30 min no desafio.
+**Ao final, você consegue:**
+- dizer o custo de `includes`, `indexOf`, `find`, `some` e `filter`, e qual deles para no primeiro achado;
+- achar um `find` ou `includes` dentro de um laço num PR e trocar por um `Map` ou `Set`;
+- decidir quando a busca linear é a escolha certa, pela quantidade de itens e de buscas.
 
-**🔁 Pra rever: cerca de 10 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Olhar um por um
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Você perdeu a chave e procura nos bolsos da calça: o da frente esquerdo, o da frente direito, os de trás. Não há atalho, porque a chave pode estar em qualquer um, e os bolsos não seguem ordem nenhuma. Você olha um por um até achar ou até acabarem os bolsos.
-
-Isso é a **busca linear**: percorrer os itens do primeiro ao último, comparando cada um com o que se procura. É o algoritmo mais simples que existe, e você já usou centenas de vezes sem saber o nome, porque `includes`, `indexOf`, `find`, `some` e `filter` fazem exatamente isso. A nota não é pra ensinar a escrever um `for` (você já sabe). É pra fazer você **enxergar o custo** escondido atrás desses métodos, e saber quando a busca linear é a resposta certa, o que acontece mais do que parece.
-
-## O algoritmo, e o custo dele
+Você perdeu a chave e procura nos bolsos: o da frente esquerdo, o da frente direito, os de trás. Não há atalho, porque a chave pode estar em qualquer um e os bolsos não seguem ordem nenhuma. A **busca linear** é isso: percorrer os itens do primeiro ao último, comparando cada um com o que se procura.
 
 ```ts
 function buscar<T>(lista: T[], alvo: T): number {
@@ -29,9 +42,9 @@ function buscar<T>(lista: T[], alvo: T): number {
 }
 ```
 
-Duas coisas nesse código importam. O `return` dentro do laço faz a busca **parar no primeiro** que encontra, sem olhar o resto. E o `-1` no fim é a convenção pra "não achei", a mesma do `indexOf`.
+O `return` dentro do laço faz a busca **parar no primeiro** que encontra. O `-1` no fim é a convenção pra "não achei", a mesma do `indexOf`.
 
-Quanto custa? Depende de onde o alvo está. Se estiver na primeira posição, um passo (o **melhor caso**). Se estiver na última, ou não existir, n passos (o **pior caso**). Em média, metade da lista. Em [[Big O]], que olha como o custo cresce, a busca linear é **O(n)**: dobrou a lista, dobrou o trabalho.
+Quanto custa? Se o alvo está na primeira posição, um passo (o **melhor caso**). Se está na última, ou não existe, n passos (o **pior caso**). Em [[Big O]], que olha como o custo cresce com a entrada, a busca linear é **O(n)**: dobrou a lista, dobrou o trabalho.
 
 E o pior caso mais comum não é o alvo estar no fim, é ele **não existir**. Perguntar "este e-mail já está cadastrado?" numa lista de 100 mil usuários, quando a resposta é não (o caso normal num cadastro), olha os 100 mil.
 
@@ -44,108 +57,146 @@ lista.includes(x);              // existe?           → para no primeiro
 lista.indexOf(x);               // em que posição?   → para no primeiro
 lista.find((u) => u.id === 7);  // qual objeto?      → para no primeiro
 lista.some((u) => u.admin);     // algum satisfaz?   → para no primeiro
-lista.every((u) => u.ativo);    // todos satisfazem? → para no primeiro que falha
+lista.every((u) => u.ativo);    // todos satisfazem? → para no primeiro que FALHA
 lista.filter((u) => u.ativo);   // todos que...      → olha SEMPRE a lista inteira
 ```
 
-Um detalhe útil: o `find` e o `some` param cedo, o `filter` não. Se você só quer saber se **existe** algum, `lista.filter(...).length > 0` percorre tudo à toa; `lista.some(...)` para no primeiro.
+O `find` e o `some` param cedo, o `filter` não. Se você só quer saber se **existe** algum, `lista.filter(...).length > 0` percorre tudo e ainda cria um array à toa; `lista.some(...)` para no primeiro.
 
-Uma pegadinha do `includes` e do `indexOf`: eles comparam com `===` (o `includes` também acha `NaN`, o `indexOf` não). Então procurar um objeto por conteúdo não funciona:
+> [!warning] Erro comum
+> Procurar um objeto por conteúdo com `includes` ou `indexOf`. Eles comparam como o `===`, que pra objetos compara a **referência** (se é o mesmo objeto na memória), e não o conteúdo:
+> ```ts
+> const usuarios = [{ id: 1 }, { id: 2 }];
+> usuarios.includes({ id: 1 });      // false: é outro objeto, recém-criado
+> usuarios.some((u) => u.id === 1);  // true: compara o que importa
+> ```
 
-```ts
-const usuarios = [{ id: 1 }, { id: 2 }];
-usuarios.includes({ id: 1 });           // false: é outro objeto na memória
-usuarios.some((u) => u.id === 1);       // true: compara o que importa
-```
+> [!info]- Aprofundamento: `includes`, `indexOf` e o `NaN`
+> Os dois comparam quase como o `===`, com uma diferença: o `includes` acha `NaN` e o `indexOf` não. `[NaN].includes(NaN)` dá `true`, e `[NaN].indexOf(NaN)` dá `-1`. Raramente importa, mas explica uma diferença que pode aparecer num teste.
 
 ## O laço dentro do laço
 
-O lugar onde a busca linear machuca não é sozinha, é **dentro de outro laço**. Cada `includes` é O(n), e se você fizer um pra cada item de outra lista, o total vira O(n × m):
+A busca linear sozinha quase nunca machuca. O problema é ela **dentro de outro laço**. Cada `find` é O(n), e se você fizer um pra cada item de outra lista, o total vira O(n × m):
 
 ```ts
-// pra cada um dos 10 mil pedidos, olha os 10 mil clientes: 100 milhões de comparações
-for (const pedido of pedidos) {
-  const cliente = clientes.find((c) => c.id === pedido.clienteId);
-}
+// Pra cada um dos 10 mil pedidos, olha até 10 mil clientes: até 100 milhões de comparações
+const comCliente = pedidos.map((p) => ({
+  ...p,
+  cliente: clientes.find((c) => c.id === p.clienteId),
+}));
 
-// monta um Map uma vez (10 mil passos) e cada busca é O(1)
+// Monta um Map uma vez (10 mil passos) e cada consulta vira O(1)
 const porId = new Map(clientes.map((c) => [c.id, c]));
-for (const pedido of pedidos) {
-  const cliente = porId.get(pedido.clienteId);
-}
+const comCliente2 = pedidos.map((p) => ({ ...p, cliente: porId.get(p.clienteId) }));
 ```
 
-Esse é talvez o problema de performance mais comum em código de verdade, e é invisível em teste com 20 itens. Quando você vir um `find`, `includes` ou `indexOf` dentro de um `for`, `map` ou `filter`, acenda a luz amarela. A cura quase sempre é uma [[Hash Table]] (`Map`) ou um [[Set]], que a nota de [[Trade-offs Tempo x Espaço]] discute.
+As duas versões devolvem o mesmo resultado. A segunda troca até 100 milhões de comparações por uns 20 mil passos: 10 mil pra montar o `Map` e 10 mil consultas.
 
-## Quando a busca linear é a resposta certa
+Esse é talvez o problema de performance mais comum em código de verdade, e ele é invisível em teste com 20 itens. Quando você vir um `find`, `includes` ou `indexOf` dentro de um `for`, `map` ou `filter`, acenda a luz amarela. A cura quase sempre é uma [[Hash Table]], que no JavaScript é o `Map` ou o [[Set]]: estruturas que respondem "existe?" e "qual?" em O(1) em média.
 
-Depois de tudo isso, parece que a busca linear é vilã. Não é. Ela é a escolha certa em muitos casos:
+> [!warning] Erro comum
+> Montar o `Set` **dentro** do laço: `pedidos.filter((p) => new Set(ids).has(p.id))`. Montar um `Set` é O(n), então isso é tão lento quanto o `includes`, ou pior. Monte uma vez, **antes** do laço, e reuse.
 
-- **Lista pequena.** Com 50 itens, montar um `Map` custa mais do que procurar. O computador faz bilhões de comparações por segundo.
-- **Uma busca só.** Se você vai procurar uma vez, converter pra `Set` (O(n)) custa o mesmo que procurar (O(n)). Só compensa com muitas buscas.
-- **Dados sem ordem e sem chave.** "O primeiro pedido acima de R$ 500 feito num domingo" não tem índice que ajude. Tem que olhar.
-- **Os dados mudam o tempo todo.** Manter um índice atualizado também custa.
+## Quando a busca linear é a certa
 
-A pergunta certa nunca é "busca linear é ruim?". É "**quantas vezes** eu vou procurar, e **em quantos** itens?". Uma vez em mil itens: linear. Mil vezes em mil itens: `Map`. Uma vez em dados ordenados de um milhão: [[Busca Binária]], o assunto da próxima nota.
+Depois disso tudo, parece que a busca linear é vilã. Não é. Ela é a escolha certa em vários casos:
 
-## O essencial
+- **Lista pequena.** Com 50 itens, montar um `Map` custa mais que procurar. O computador faz centenas de milhões de comparações simples por segundo.
+- **Uma busca só.** Converter pra `Set` (O(n)) custa o mesmo que procurar uma vez (O(n)). Só compensa com muitas buscas.
+- **Condição sem chave.** "O primeiro pedido acima de R$ 500 feito num domingo" não tem índice que ajude: tem que olhar.
+- **Dados que mudam o tempo todo.** Manter um índice atualizado também custa.
 
-1. Busca linear olha um por um: O(n), e o pior caso é o alvo não existir.
-2. `includes`, `indexOf`, `find`, `some` e `filter` são busca linear; os quatro primeiros param no primeiro achado.
-3. `includes`/`indexOf` comparam com `===`: pra objetos, use `some`/`find` com uma condição.
-4. Busca linear dentro de laço vira O(n × m): troque por `Map` ou `Set`.
-5. Pra listas pequenas, uma busca só, ou dados sem ordem, a linear é a escolha certa.
+A pergunta certa nunca é "busca linear é ruim?". É: **quantas vezes eu vou procurar, e em quantos itens?** Uma vez em mil itens: linear. Mil vezes em mil itens: `Map` ou `Set`. Muitas vezes em dados já ordenados: [[Busca Binária]], o assunto da próxima nota.
 
-## Agora é com você
+## Resumo
 
-Encontre um O(n × m) no seu próprio código: abra o gerenciador de tarefas do Estágio 1 ([[Gerenciador de Tarefas no Terminal]]) e procure qualquer `find`, `includes`, `some` ou `indexOf` dentro de um laço ou de um `map`/`filter`. Se não achar nenhum, escreva um de propósito: uma função que recebe 50 mil tarefas e uma lista de 50 mil ids concluídos e marca cada tarefa como concluída. Meça o tempo com `performance.now()` na versão com `includes` e na versão com `Set`, e anote os dois números no comentário do arquivo, junto com o Big-O de cada versão. Faça em 📦 `estruturas-do-zero/exercicios/` ([[Estruturas de Dados do Zero]]).
+- Busca linear olha um por um: O(n), e o pior caso mais comum é o alvo não existir.
+- Busca linear dentro de laço vira O(n × m): monte um `Map` ou `Set` uma vez, antes do laço.
+- `includes`, `indexOf`, `find`, `some` e `every` param cedo; `filter` sempre olha tudo.
+- `includes` e `indexOf` comparam objetos pela referência: pra conteúdo, use `some` ou `find` com uma condição.
+- Lista pequena, uma busca só ou condição sem chave: a linear é a escolha certa.
 
-Daqui, siga pra [[Busca Binária]].
+## Pratique
 
----
+**Desafio (30 min).** O gerenciador de tarefas do seu time ganhou um comando que recebe a lista de ids concluídos pelo celular e marca as tarefas. Funciona com 20 tarefas, mas um usuário com 50 mil reclamou de lentidão. No [[Estruturas de Dados do Zero]], crie `exercicios/concluir-tarefas.ts` com 50 mil tarefas e 50 mil ids e escreva duas versões da função que marca as concluídas: uma com `includes` dentro do `map` e outra com um `Set`. Meça cada uma com `performance.now()` e anote os dois tempos e o Big-O de cada versão num comentário no topo do arquivo.
 
-## 🧠 Me teste
+> [!todo] Pronto quando
+> - `npx tsx exercicios/concluir-tarefas.ts` imprime o tempo e a quantidade de concluídas das duas versões;
+> - as duas versões marcam exatamente a mesma quantidade de tarefas;
+> - a versão com `Set` leva poucos milissegundos e a com `includes`, centenas, e o comentário explica a diferença com o Big-O.
+
+> [!tip]- Dica
+> Gere as tarefas com `Array.from({ length: 50_000 }, (_, i) => ...)`. Pra ter casos de "não achei" (o pior caso), use ids que só existem pela metade, como os números pares até 100 mil.
+
+> [!success]- Solução
+> ```ts
+> // exercicios/concluir-tarefas.ts — rode com: npx tsx exercicios/concluir-tarefas.ts
+> // includes dentro do map: O(n × m). Set: O(n + m).
+> interface Tarefa { id: number; titulo: string; concluida: boolean }
+>
+> const N = 50_000;
+> const tarefas: Tarefa[] = Array.from({ length: N }, (_, i) => ({ id: i, titulo: `Tarefa ${i}`, concluida: false }));
+> const idsConcluidos = Array.from({ length: N }, (_, i) => i * 2); // pares até 100 mil: metade existe
+>
+> // Pra cada tarefa, o includes pode olhar os 50 mil ids
+> function comIncludes(tarefas: Tarefa[], ids: number[]): Tarefa[] {
+>   return tarefas.map((t) => ({ ...t, concluida: ids.includes(t.id) }));
+> }
+>
+> // O Set é montado UMA vez; cada has é O(1) em média
+> function comSet(tarefas: Tarefa[], ids: number[]): Tarefa[] {
+>   const concluidos = new Set(ids);
+>   return tarefas.map((t) => ({ ...t, concluida: concluidos.has(t.id) }));
+> }
+>
+> function medir(nome: string, marcar: () => Tarefa[]) {
+>   const inicio = performance.now();
+>   const resultado = marcar();
+>   const ms = Math.round(performance.now() - inicio);
+>   console.log(`${nome}: ${ms} ms, ${resultado.filter((t) => t.concluida).length} concluídas`);
+> }
+>
+> medir("includes", () => comIncludes(tarefas, idsConcluidos));
+> medir("Set", () => comSet(tarefas, idsConcluidos));
+> ```
+> As duas marcam 25 mil tarefas. A versão com `includes` faz da ordem de 50 mil × 50 mil comparações; a com `Set` faz uns 100 mil passos. O erro mais comum é testar com poucos itens (mil, por exemplo): aí as duas parecem iguais e a medição não prova nada.
+
+## Me teste
 
 > [!question]- Qual o custo da busca linear no melhor e no pior caso?
 > Melhor caso O(1), quando o alvo é o primeiro. Pior caso O(n), quando é o último ou não existe.
 
 > [!question]- Qual a diferença entre `some` e `filter(...).length > 0` pra saber se algum item satisfaz uma condição?
-> O resultado é o mesmo, mas o `some` para no primeiro que satisfaz; o `filter` sempre percorre a lista inteira e ainda cria um array novo.
+> O resultado é o mesmo, mas o `some` para no primeiro que satisfaz. O `filter` sempre percorre a lista inteira e ainda cria um array novo.
 
 > [!question]- Por que `lista.includes({ id: 1 })` devolve `false` mesmo havendo `{ id: 1 }` na lista?
-> Porque `includes` compara com `===`, que pra objetos compara a referência. O objeto do argumento é outro objeto na memória. Use `some((u) => u.id === 1)`.
+> Porque o `includes` compara objetos pela referência, como o `===`. O objeto do argumento é outro objeto na memória. Use `lista.some((u) => u.id === 1)`.
 
 > [!question]- Quando a busca linear é a melhor escolha?
-> Em listas pequenas, quando se faz uma busca só, quando os dados não têm ordem nem chave útil, ou quando mudam o tempo todo.
+> Em listas pequenas, quando se faz uma busca só, quando a condição não tem uma chave que dê pra indexar, ou quando os dados mudam o tempo todo.
 
 > [!question]+ Um `pedidos.map((p) => clientes.find((c) => c.id === p.clienteId))`, com 20 mil pedidos e 20 mil clientes, faz cerca de quantas comparações no pior caso?
 > - a) 20 mil
 > - b) 40 mil
-> - c) 400 milhões
-> - d) 20 mil × log(20 mil)
+> - c) 20 mil × log(20 mil)
+> - d) 400 milhões
 >
 > > [!check]- Resposta
-> > **c)** Pra cada um dos 20 mil pedidos, o `find` pode olhar os 20 mil clientes: 20 mil × 20 mil = 400 milhões. A b) seria o custo com um `Map` montado antes (20 mil pra montar + 20 mil buscas O(1)).
+> > **d)** Pra cada um dos 20 mil pedidos, o `find` pode olhar os 20 mil clientes: 20 mil × 20 mil = 400 milhões. A b) é a confusão mais comum: é o custo com um `Map` montado antes (20 mil pra montar e 20 mil consultas O(1)).
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Método | Devolve | Para cedo? |
 |---|---|---|
 | `includes(x)` | `boolean` | sim |
 | `indexOf(x)` | índice ou `-1` | sim |
-| `find(f)` / `findIndex(f)` | item / índice | sim |
-| `findLast(f)` | o último que satisfaz | sim (de trás pra frente) |
+| `find(f)` / `findIndex(f)` | item ou `undefined` / índice ou `-1` | sim |
+| `findLast(f)` / `findLastIndex(f)` | o último que satisfaz | sim (de trás pra frente) |
 | `some(f)` / `every(f)` | `boolean` | sim |
-| `filter(f)` | array | **não** |
+| `filter(f)` | array novo | **não** |
 
-**Pra ler:** a [página do MDN sobre `includes`](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/includes) explica a comparação usada e a diferença com o `indexOf` no caso do `NaN`.
+- [MDN: Array.prototype.includes()](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/includes): explica a comparação usada e a diferença com o `indexOf` no caso do `NaN`.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Arrays]], [[Big O]] · **Depois:** [[Busca Binária]] · **Relacionados:** [[Hash Table]], [[Set]], [[Map e Set no JavaScript]], [[Trade-offs Tempo x Espaço]]

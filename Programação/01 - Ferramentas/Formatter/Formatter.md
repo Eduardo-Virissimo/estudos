@@ -1,35 +1,42 @@
 ---
+tipo: nota
+importancia: media
+tempo: 40 min
+revisao: 10 min
+pre-requisitos:
+  - "[[Gerenciador de Pacotes]]"
+proximo: "[[Git Básico]]"
+relacionados:
+  - "[[Linter]]"
+  - "[[VS Code]]"
+  - "[[Git Hooks]]"
+  - "[[Conventional Commits]]"
+tags:
+  - programacao/ferramentas
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Formatter
 
-**Quanto focar: 📌 importante.** Configura uma vez e esquece. Saiba ligar o Prettier e o formatar ao salvar; é meia hora de estudo, não mais.
+> [!abstract] Por que isso importa
+> Você abre um pull request pra corrigir um bug de uma linha, e o revisor vê **duzentas linhas mudadas**: o seu editor trocou aspas e espaços do arquivo inteiro ao salvar. A linha que importa some no meio do ruído. Um formatter configurado no repositório acaba com isso, e com as discussões de estilo em code review, de uma vez.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 15 min de leitura, 10 min no Me teste e 20 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- configurar o Prettier num projeto pra formatar todo arquivo ao salvar no VS Code;
+- deixar a configuração no repositório pra que o time inteiro formate igual;
+- formatar um projeto antigo num commit separado e travar a CI quando algo chegar fora do padrão.
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Forma, não conteúdo
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+Um **formatter** reescreve espaços, aspas, quebras de linha e ponto e vírgula num padrão fixo e **nunca muda o que o código faz**. Em JavaScript e TypeScript, o padrão de mercado é o **Prettier**.
 
-Você abre um pull request pra corrigir um bug de uma linha. Quando o colega vai revisar, o Git mostra **duzentas linhas mudadas**. O que aconteceu? O seu editor usa 4 espaços, o dele usa 2, você prefere aspas duplas, ele simples, e ao salvar o arquivo, o seu editor "arrumou" tudo do seu jeito. A linha que importa está escondida no meio de cento e noventa e nove que só mudaram de aparência.
-
-Esse problema tem uma solução tão simples que parece trapaça: deixar um programa decidir a aparência do código por todo mundo. Esse programa é o **formatter**. Ele reescreve espaços, aspas, quebras de linha e ponto e vírgula num padrão fixo, e **nunca muda o que o código faz**, só como ele parece. Em JavaScript e TypeScript, o mais usado é o **Prettier**.
-
-A ideia que vale levar desta nota: **você configura uma vez, o editor formata ao salvar, e você nunca mais pensa em formatação.** Nem você, nem ninguém do time.
-
-## O que muda (e o que não muda)
-
-Olhe o mesmo código antes e depois do Prettier:
-
-```javascript
+```js
 // Antes
 const soma = (a,b)=>{return a+b}
 if(x==1){console.log('ok')}
 
-// Depois (Prettier, configuração padrão)
+// Depois do Prettier (configuração padrão)
 const soma = (a, b) => {
   return a + b;
 };
@@ -38,159 +45,165 @@ if (x == 1) {
 }
 ```
 
-Ficou bem mais legível: espaços em volta dos operadores, cada coisa na sua linha, aspas padronizadas. Mas repare num detalhe: o `==` continua lá. Em JavaScript, `==` é uma comparação traiçoeira (o certo quase sempre é `===`), e o formatter nem pisca. **Ele não corrige erros.** Achar o `==` suspeito é trabalho do [[Linter]]. Vale fixar a divisão: o formatter cuida da forma, o linter cuida do conteúdo.
+Ficou legível, mas repare: o `==` continua lá. Em JavaScript, `==` converte tipos antes de comparar e quase sempre o certo é `===`. O formatter nem pisca, porque **ele não corrige erros**. Isso é trabalho do [[Linter]]. A divisão que vale fixar: formatter cuida da forma, linter cuida do conteúdo.
 
-Cada linguagem tem o seu formatter: **Prettier** pra JavaScript, TypeScript, CSS, HTML, JSON e Markdown; **Black** ou **Ruff** pra Python; **gofmt** pra Go; **rustfmt** pra Rust. A ideia é a mesma em todos.
+Outras linguagens têm o seu: Black ou Ruff em Python, `gofmt` em Go, `rustfmt` em Rust. A ideia é a mesma.
 
-## O jeito certo de usar: não pensar nele
+## Formatar ao salvar e esquecer
 
-Se você precisa lembrar de rodar o formatter, um dia vai esquecer. O jeito certo é o editor formatar **toda vez que você salva**. Primeiro, instale o Prettier no projeto:
+Se você precisa lembrar de rodar o formatter, um dia esquece. O certo é o editor formatar **toda vez que você salva**. Instale o Prettier no projeto, com a versão fixa:
 
 ```bash
-npm install --save-dev prettier
+npm install --save-dev --save-exact prettier   # vai pro devDependencies, sem ^ na versão
 ```
 
-Depois, no [[VS Code]], instale a extensão Prettier e coloque isto no `settings.json`:
+No [[VS Code]], instale a extensão Prettier e crie `.vscode/settings.json` no projeto:
 
 ```json
 {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true
 }
 ```
 
-A partir daí, você escreve do jeito que sair, aperta `Ctrl + S`, e o código se arruma sozinho. É uma sensação libertadora na primeira semana: você para de alinhar chaves e contar espaços.
+Agora você escreve do jeito que sair, aperta `Ctrl + S` e o código se arruma. A versão fixa (`--save-exact`) importa: versões diferentes do Prettier às vezes formatam um pouco diferente, e aí o diff de ruído volta pela porta dos fundos.
 
-Se um dia salvar e nada acontecer, as suspeitas são sempre as mesmas: não tem um formatter padrão definido (aquele `editor.defaultFormatter`), a extensão não está instalada ou não suporta esse tipo de arquivo, o arquivo está listado no `.prettierignore`, ou tem um erro de sintaxe que impede o Prettier de entender o código.
-
-Também dá pra rodar pelo terminal, o que é útil pra formatar um projeto inteiro de uma vez:
-
-```bash
-npx prettier --write .    # formata tudo
-npx prettier --check .    # só confere, sem mudar nada
-```
-
-O `--check` parece inútil à primeira vista, mas é ele que vai na **CI** (o robô que testa o código a cada push): ele falha se algum arquivo não estiver formatado, sem alterar nada. Assim, código fora do padrão nem chega na branch principal.
+> [!warning] Erro comum
+> Salvar e nada acontecer. As suspeitas, nesta ordem: falta o `editor.defaultFormatter` (o VS Code não sabe qual usar), a extensão não está instalada, o arquivo está no `.prettierignore`, ou há um erro de sintaxe que impede o Prettier de entender o código. Abra a aba Output do VS Code e escolha "Prettier" na lista: o motivo aparece lá.
 
 ## A configuração mora no repositório
 
-Agora vem a parte que faz isso funcionar num time. Se cada pessoa configurar o Prettier no próprio editor, cada uma vai formatar de um jeito, e voltamos às duzentas linhas do começo. Por isso, a configuração vai num arquivo `.prettierrc` **dentro do projeto, versionado no Git**:
+Se cada pessoa configurar o Prettier no próprio editor, cada uma formata de um jeito e o problema do PR volta. Por isso a configuração vai num `.prettierrc` **versionado no Git**:
 
 ```json
 {
-    "semi": true,
-    "singleQuote": false,
-    "tabWidth": 2,
-    "printWidth": 80
+  "semi": true,
+  "singleQuote": false,
+  "tabWidth": 2,
+  "printWidth": 100
 }
 ```
 
-Repare como ela é pequena. Os formatters modernos são **opinativos** (*opinionated*) de propósito: têm poucas opções, justamente pra ninguém reabrir a discussão de "tab ou espaço". Você escolhe uma vez, e a conversa acabou.
-
-Pelo mesmo motivo, fixe a versão do Prettier no `package.json` como `devDependency` (o `npm install --save-dev` já faz isso). Versões diferentes às vezes formatam um pouco diferente, e aí o problema volta pela porta dos fundos.
-
-E crie um `.prettierignore` pra ele pular o que não é seu, como pastas geradas:
+Ela é pequena de propósito. O Prettier é **opinativo**: tem poucas opções justamente pra ninguém reabrir a discussão de "tab ou espaço". O time escolhe uma vez e a conversa acaba. Junto, um `.prettierignore` pula o que não é código seu:
 
 ```text
-node_modules
 dist
 build
+coverage
 ```
+
+Pelo terminal, dois comandos cobrem o resto. Coloque-os como scripts no `package.json`:
+
+```json
+{
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  }
+}
+```
+
+O `--write` formata o projeto inteiro. O `--check` **só confere**, sem mudar nada, e sai com erro se algum arquivo estiver fora do padrão. É ele que vai na **CI** (o robô que roda verificações a cada push): código mal formatado nem chega na branch principal.
 
 ## Ligando num projeto que já existe
 
-Num projeto novo, o formatter entra desde o primeiro dia e ninguém sofre. Num projeto antigo, a primeira vez que você rodar `prettier --write .`, ele vai mudar **centenas de arquivos**. Tudo bem, desde que isso vá num **commit separado**, só de formatação, com uma mensagem tipo `style: formata o projeto com Prettier`. Se você misturar isso com uma mudança de lógica, ninguém mais acha a mudança real no meio de mil linhas reformatadas (nem você, daqui a seis meses, usando `git blame`).
+Num projeto antigo, o primeiro `npm run format` muda **centenas de arquivos**. Tudo bem, desde que vá num **commit só dele**, sem nenhuma mudança de lógica:
 
-E se o projeto já tem um linter, desligue as regras de estilo dele que fazem o mesmo trabalho do formatter. Senão os dois brigam: um formata de um jeito, o outro reclama daquele jeito. No ESLint, quem faz isso é o pacote `eslint-config-prettier`.
+```bash
+npm run format
+git add -A
+git commit -m "style: formata o projeto com Prettier"   # prefixo style do Conventional Commits
+```
 
-Uma curiosidade pra fechar: antes dos formatters, times perdiam horas de verdade discutindo estilo em code review. Quem mudou isso foi o **gofmt**, da linguagem Go, que trouxe a ideia de um formato oficial e único. No JavaScript, o Prettier (por volta de 2017) virou o padrão, e no Python o Black fez o mesmo, com o lema "o formatador sem concessões".
+Se você misturar isso com uma correção de bug, ninguém acha a correção no meio das mil linhas reformatadas, nem você daqui a seis meses usando `git blame`.
 
-## O essencial
+> [!warning] Erro comum
+> ESLint e Prettier brigando: um formata de um jeito, o outro reclama daquele jeito. A solução é instalar o `eslint-config-prettier`, que desliga as regras de estilo do ESLint que fazem o mesmo trabalho do formatter. O linter fica só com o conteúdo.
 
-1. O formatter muda só a aparência. Nunca o comportamento, e nunca corrige bug (isso é o linter).
-2. Configure pra formatar ao salvar e esqueça que ele existe.
-3. O `.prettierrc` e a versão do Prettier vão pro repositório, pra todo mundo formatar igual.
-4. `--check` na CI, `--write` pra formatar tudo, e formatação de projeto antigo num commit só dela.
+> [!info]- Aprofundamento: formatar só o que vai no commit
+> Em projeto grande, rodar o Prettier em tudo a cada commit é lento. O `lint-staged`, chamado por um [[Git Hooks|hook]] de pre-commit, formata só os arquivos que estão no `git add`. É a configuração mais comum em times que usam Prettier.
 
-## Agora é com você
+## Resumo
 
-Comece sentindo o efeito: com a extensão instalada e o formatar ao salvar ligado, crie um `.js` bem bagunçado (sem espaços, aspas misturadas, tudo numa linha) e salve. Depois crie um `.prettierrc`, mude o `tabWidth` pra 4, salve de novo e veja tudo se reajustar. Termine rodando `npx prettier --check .` pra ver como a CI enxergaria o projeto.
+- O formatter muda só a aparência, nunca o comportamento, e não corrige bug: isso é o linter.
+- Formatar ao salvar no editor, e você nunca mais pensa em formatação.
+- `.prettierrc`, `.prettierignore` e a versão exata do Prettier vão pro repositório.
+- `--write` formata, `--check` só confere e é o que roda na CI.
+- Formatação de projeto antigo vai num commit separado, só dela.
 
-Depois, feche a sequência [[Gerenciador de Pacotes]] → [[Linter]] → Formatter montando o seu **kit inicial de projeto JS**: um repositório `kit-js` que você reaproveita em todo projeto novo. Ele precisa de um `package.json` com os scripts `lint`, `format` e `check` (lint + `prettier --check`), ESLint e Prettier convivendo sem brigar, um `.editorconfig` e um `.vscode/settings.json` com formatar ao salvar, e um README curto explicando como começar a partir dele. Você terminou quando criar um projeto novo a partir do kit e estiver tudo funcionando em menos de 2 minutos. Se quiser ir além, marque o repositório como **Template repository** no GitHub, rode o `check` antes de cada commit com `husky` + `lint-staged`, e adicione TypeScript quando chegar em [[TypeScript]].
+## Pratique
 
-O próximo passo é o [[Git Básico]], onde você vai ver na prática por que diffs limpos importam tanto.
+**Desafio (25 min).** Você entrou num projeto sem padrão de formatação. Crie `~/lab/formatter`, rode `npm init -y` e crie `src/app.js` bem bagunçado (tudo numa linha, aspas misturadas, sem espaços). Faça um commit assim mesmo, como se fosse o código antigo. Depois configure o Prettier do jeito do time: instalação com versão fixa, `.prettierrc`, `.prettierignore`, os scripts `format` e `format:check` e o formatar ao salvar do VS Code. Por fim, formate o projeto num commit separado.
 
----
+> [!todo] Pronto quando
+> - `npm run format:check` passa sem nenhum aviso;
+> - você bagunça uma linha de `src/app.js` sem salvar pelo editor e o `format:check` falha, citando o arquivo;
+> - salvar o arquivo no VS Code arruma a linha sozinho;
+> - `git log --oneline` mostra a formatação num commit `style:` só dela.
 
-## 🧠 Me teste
+> [!tip]- Dica
+> Bagunce o arquivo por fora do VS Code (com `echo` no terminal, por exemplo) pra testar o `--check`; se editar no VS Code, o formatar ao salvar conserta antes de você conferir.
+
+> [!success]- Solução
+> ```bash
+> cd ~/lab/formatter
+> npm install --save-dev --save-exact prettier
+> echo '{ "semi": true, "singleQuote": false, "tabWidth": 2 }' > .prettierrc
+> printf 'node_modules\ndist\n' > .prettierignore
+> npm pkg set scripts.format="prettier --write ." scripts.format:check="prettier --check ."
+> mkdir -p .vscode   # e cole o settings.json da nota dentro de .vscode/settings.json
+>
+> npm run format                       # formata tudo
+> git add -A
+> git commit -m "style: configura e aplica o Prettier"
+>
+> echo "const x={a:1}" >> src/app.js   # bagunça por fora do editor
+> npm run format:check                 # falha e cita src/app.js
+> ```
+> Funciona porque a configuração inteira está em arquivos do projeto: quem clonar o repositório formata igual. O erro mais comum é esquecer o `editor.defaultFormatter`: com mais de um formatter instalado, o VS Code não escolhe sozinho e o salvar não formata.
+
+## Me teste
 
 > [!question]- Qual a diferença entre formatter e linter?
-> O **formatter** cuida da aparência. O **linter** aponta problemas de qualidade e bugs prováveis (variável não usada, `==`).
+> O formatter cuida da aparência (espaços, aspas, quebras de linha) sem mudar o comportamento. O linter aponta problemas de conteúdo e bugs prováveis, como variável não usada ou `==` no lugar de `===`.
 
-> [!question]- Por que a configuração do formatter vai pro repositório?
-> Pra todo mundo formatar igual. Sem isso, cada commit vira uma guerra de diffs de estilo.
+> [!question]- Por que a configuração do Prettier vai pro repositório, e não só pro seu editor?
+> Pra todo mundo do time formatar igual. Com configurações diferentes, cada pessoa que salva um arquivo reformata o trabalho da outra e os diffs viram ruído.
 
-> [!question]- Por que formatar o projeto inteiro num commit separado?
-> Pra não misturar mudança de lógica com mudança de estilo. O review e o `git blame` ficam limpos.
+> [!question]- Por que formatar um projeto antigo num commit separado?
+> Pra não misturar mudança de estilo com mudança de lógica. A revisão e o `git blame` continuam mostrando onde a lógica mudou de verdade.
 
-> [!question]- O arquivo não formata ao salvar. O que checar?
-> `editor.formatOnSave` ligado, o Prettier definido como formatter padrão, extensão instalada, se o arquivo está no `.prettierignore` e se tem erro de sintaxe.
+> [!question]+ O que `npx prettier --check .` faz?
+> - a) Formata todos os arquivos do projeto
+> - b) Formata só os arquivos que estão no `git add`
+> - c) Aponta bugs prováveis, como `==` no lugar de `===`
+> - d) Confere se tudo está formatado, sem alterar nada, e falha se não estiver
+>
+> > [!check]- Resposta
+> > **d)** O `--check` só confere, por isso é o que vai na CI. Quem formata é o `--write`, a confusão mais comum. E a c) é trabalho do linter.
 
-> [!question]- O que faz `npx prettier --check .`?
-> Verifica se está tudo formatado **sem alterar nada**. Ideal pra CI.
-
-> [!question]- `editor.formatOnSave`
-> config do VS Code que formata ao salvar
-
-> [!question]- `.prettierrc`
-> arquivo de configuração do Prettier
-
-> [!question]- `prettier --write .`
-> formata todos os arquivos
-
-> [!question]- Formatter "opinionated"
-> poucas opções de propósito, pra ninguém discutir estilo
-
-> [!question]- `eslint-config-prettier`
-> desliga as regras de estilo do ESLint que brigam com o Prettier
-
-> [!question]- Formatter muda o comportamento do código?
-> Não. Só a aparência.
-
-> [!question]+ Qual destas coisas é trabalho do **formatter**, e não do linter?
+> [!question]+ Qual destas coisas é trabalho do formatter, e não do linter?
 > - a) Avisar que uma variável foi declarada e nunca usada
 > - b) Trocar aspas simples por duplas e quebrar linhas longas
 > - c) Proibir `==` no lugar de `===`
 > - d) Detectar um `await` esquecido
 >
 > > [!check]- Resposta
-> > **b)** O formatter só mexe na **aparência** (espaços, aspas, quebras) e não muda o comportamento. As outras são regras de **qualidade**, trabalho do linter.
+> > **b)** O formatter só mexe na aparência. As outras opções mudam ou analisam o que o código faz: são regras de qualidade, trabalho do linter.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Comando / arquivo | O que faz |
 |---|---|
+| `npm i -D -E prettier` | Instala o Prettier com versão fixa |
 | `npx prettier --write .` | Formata todos os arquivos suportados |
-| `npx prettier --check .` | Só verifica, sem alterar |
-| `black .` / `black --check .` | Formata / verifica um projeto Python |
-| `gofmt -w .` | Formata código Go |
-| `.prettierrc` | Configuração do Prettier |
+| `npx prettier --check .` | Só confere; falha se algo estiver fora do padrão |
+| `.prettierrc` | Configuração do time |
 | `.prettierignore` | O que não deve ser formatado |
+| `"editor.formatOnSave": true` | VS Code formata ao salvar |
 
-**Pra ler:** a [documentação do Prettier](https://prettier.io/docs/en/) é curta; a página "Rationale" explica por que ele tem tão poucas opções e vale a leitura. Pra Python, o [Black](https://black.readthedocs.io) é o clássico e o [Ruff Formatter](https://docs.astral.sh/ruff/formatter/) é a alternativa mais rápida.
+- [Documentação do Prettier](https://prettier.io/docs/): curta e direta; a página "Rationale" explica por que ele tem tão poucas opções.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
-
-**Checklist de progresso:**
-- [x] Instalar o formatter da sua linguagem principal
-- [x] Ativar formatação ao salvar no editor
-- [x] Adicionar `format:check` na integração contínua
-- [x] Combinar com um [[Linter]] no mesmo projeto
+**Antes:** [[Gerenciador de Pacotes]] · **Depois:** [[Git Básico]] · **Relacionados:** [[Linter]], [[VS Code]], [[Git Hooks]], [[Conventional Commits]]

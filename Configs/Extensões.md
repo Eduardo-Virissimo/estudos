@@ -1,6 +1,6 @@
 # Extensões e configurações
 
-> Gerado por `backup.ps1` em 2026-11-23 16:18. Não edite à mão: rode o script de novo.
+> Gerado por `backup.ps1` em 2026-12-01 04:51. Não edite à mão: rode o script de novo.
 
 ## Plugins
 
@@ -19,16 +19,16 @@ Os da loja: instale pelo link (ou em Configurações → Plugins da comunidade).
 
 ## Temas
 
-- AnuPpuccin **(ativo)**
+- AnuPpuccin
 - Minimal
 
 ## Snippets CSS
 
 - `cursor-smooth.css` **(ativo)**
 - `custom-background.css`
-- `custom-rainbow-colors.css` **(ativo)**
+- `custom-rainbow-colors.css`
 - `esconder-pastas-do-repo.css` **(ativo)**
-- `estudos-rpg-notas.css` **(ativo)**
+- `estudos-visual.css` **(ativo)**
 - `folder-depth-colors.css`
 
 ## Plugins nativos ativos

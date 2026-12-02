@@ -1,28 +1,39 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Tipos Básicos do TypeScript]]"
+  - "[[null e undefined]]"
+proximo: "[[Union Types e Narrowing]]"
+relacionados:
+  - "[[Utility Types]]"
+  - "[[Generics]]"
+  - "[[Interfaces]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
+tags:
+  - programacao/typescript
+nivel: escrito
 revisado:
 ---
 
 # Interfaces e Type Aliases
 
-**Quanto focar: 🔥 essencial.** Você vai descrever formato de dado o tempo todo. Domine; é o coração do TypeScript.
+> [!abstract] Por que isso importa
+> Em qualquer projeto TypeScript, a primeira coisa que você lê é a pasta de tipos: o formato de um usuário, de um pedido, da resposta da API. Num PR, é ali que o revisor olha primeiro, porque um tipo bem desenhado impede uma classe inteira de bugs. E "qual a diferença entre `interface` e `type`?" é pergunta clássica de entrevista pra vaga júnior.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 20 min de leitura, 5 min no Me teste e 45 min no desafio.
+**Ao final, você consegue:**
+- descrever o formato dos dados do seu programa com `interface` e `type`, usando `?` e `readonly` onde fazem sentido;
+- explicar a tipagem estrutural e por que um objeto com campo a mais às vezes passa e às vezes não;
+- escolher entre `interface` e `type` e justificar a escolha numa entrevista.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Dando nome ao formato de um objeto
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3.
+O seu gerenciador de tarefas tem uma dúzia de funções: adicionar, concluir, listar, salvar. Em cada uma, o parâmetro é `{ id: number; titulo: string; concluida: boolean }`, escrito de novo. Um dia a tarefa ganha um prazo, e você precisa achar as doze. Esquece uma, e é ali que o bug mora.
 
-O seu gerenciador de tarefas tem uma dúzia de funções que mexem com tarefas: adicionar, concluir, listar, salvar, filtrar. Em cada uma delas, você escreve o tipo do parâmetro: `{ id: number; titulo: string; concluida: boolean }`. Doze vezes. Um dia uma tarefa ganha um prazo, e você precisa achar e atualizar as doze. Esquece uma, e é ali que o bug vai morar.
-
-Pra isso existem a `interface` e o `type`: eles dão **um nome ao formato de um objeto**. Você descreve uma vez quais propriedades uma `Tarefa` tem, e de que tipo é cada uma, e reusa esse nome em todo o programa. A partir daí, o TypeScript avisa quando falta campo, quando sobra campo, ou quando o tipo não bate. É como um molde: tudo o que diz ser uma `Tarefa` precisa caber nele.
-
-Pra descrever objetos, os dois são quase iguais, e a dúvida "qual usar?" tem uma resposta curta no fim da nota. Ajuda já conhecer os [[Tipos Básicos do TypeScript]] e o [[null e undefined]].
-
-## Dando nome ao formato
+A `interface` e o `type` resolvem isso: eles dão **um nome ao formato de um objeto**. Você descreve uma vez e reusa em todo o programa.
 
 ```ts
 interface Tarefa {
@@ -37,36 +48,36 @@ type Usuario = {
 };
 
 const t: Tarefa = { id: 1, titulo: "Estudar", concluida: false };
-const u: Usuario = { nome: "Ana" }; // ❌ Property 'email' is missing
+const u: Usuario = { nome: "Ana" };
+// erro: Property 'email' is missing in type '{ nome: string; }' but required in type 'Usuario'.
 ```
 
-As duas formas fazem a mesma coisa aqui. E a partir delas, qualquer função que recebe uma `Tarefa` sabe exatamente o que tem dentro, e o [[VS Code]] autocompleta os campos enquanto você digita. Esqueceu o `email` de um usuário? O TypeScript avisa na hora, com o nome do campo que falta.
+Pra descrever objetos, as duas formas fazem a mesma coisa. A partir daqui, toda função que recebe uma `Tarefa` sabe o que tem dentro, o editor autocompleta os campos e o TypeScript avisa, pelo nome, o campo que falta.
 
-Os tipos podem usar outros tipos, e é assim que você monta o "modelo" do seu programa, a descrição de todas as coisas que ele manipula:
+Tipos usam outros tipos, e é assim que você monta o **modelo** do programa, a descrição de tudo o que ele manipula:
 
 ```ts
-type Prioridade = "baixa" | "média" | "alta";
+type Prioridade = "baixa" | "media" | "alta"; // só esses três textos
 
 interface Tarefa {
-  readonly id: number;
+  id: number;
   titulo: string;
   concluida: boolean;
   prioridade: Prioridade;
-  criadaEm: string;   // data no formato ISO (veja Datas e Fusos Horários)
-  prazo?: string;
+  criadaEm: string;   // data ISO, como em Datas e Fusos Horários
 }
 
 interface ArquivoDeTarefas {
-  versao: 1;          // tipo literal: ajuda a mudar o formato do arquivo no futuro
+  versao: 1;          // tipo literal: só aceita o número 1
   tarefas: Tarefa[];
 }
 ```
 
-Repare no `versao: 1`. Esse campo só aceita o número 1, e parece inútil hoje. Mas no dia em que o formato do arquivo mudar, a versão 2 vai poder conviver com a 1, e o programa vai saber qual está lendo.
+O `versao: 1` parece inútil hoje. Mas no dia em que o formato do arquivo mudar, o programa vai saber se está lendo a versão 1 ou a 2.
 
-Um detalhe de estilo: você vai encontrar código antigo com nomes como `ITarefa`, com um "I" na frente. É uma convenção que veio do C#. Em TypeScript moderno, o nome é só `Tarefa`.
+Você vai encontrar código antigo com nomes como `ITarefa`, com um "I" na frente. É uma convenção que veio do C#. Em TypeScript moderno, o nome é só `Tarefa`.
 
-## O que pode faltar, e o que não pode mudar
+## O que pode faltar e o que não pode mudar
 
 Dois modificadores mudam o comportamento de um campo:
 
@@ -77,123 +88,180 @@ interface Tarefa {
   prazo?: string;        // pode não existir
 }
 
-t.id = 2; // ❌ Cannot assign to 'id' because it is a read-only property
+const t: Tarefa = { id: 1, titulo: "Estudar" }; // sem prazo: tudo bem
+t.id = 2;               // erro: Cannot assign to 'id' because it is a read-only property.
+t.prazo.slice(0, 10);   // erro: 't.prazo' is possibly 'undefined'.
+t.prazo?.slice(0, 10);  // ok: se não houver prazo, dá undefined
 ```
 
-O `?` diz "esse campo pode faltar". Quando ele falta, o valor é `undefined`, e o TypeScript vai te obrigar a tratar esse caso antes de usar, com algo como `t.prazo?.toUpperCase()`. E o `readonly` protege os campos que não deveriam mudar nunca, como o `id`.
+O **`?`** diz "esse campo pode faltar". Quando falta, o valor é `undefined`, e o TypeScript obriga você a tratar esse caso antes de usar, com `?.`, `??` ou um `if` (as ferramentas de [[null e undefined]]). O **`readonly`** protege campos que não deveriam mudar nunca, como o `id`.
 
-O `?` tem uma armadilha de design. Quando você não tem certeza de quais campos vão existir, dá vontade de colocar `?` em tudo. Mas um tipo em que quase todo campo é opcional não protege nada: qualquer objeto passa nele, até um vazio. Quando os campos dependem da situação (uma tarefa nova, por exemplo, ainda não tem `id`), o caminho é criar **tipos diferentes pra cada situação**, derivando um do outro com os [[Utility Types]]: `Omit<Tarefa, "id">` é "uma tarefa sem o id".
+> [!warning] Erro comum
+> Colocar `?` em quase todo campo "pra não dar erro". Um tipo em que tudo é opcional não protege nada: qualquer objeto passa, até `{}`. Quando os campos dependem da situação (uma tarefa nova ainda não tem `id`), crie **um tipo pra cada situação**, derivando um do outro com os [[Utility Types]]: `Omit<Tarefa, "id">` é "uma tarefa sem o id".
 
-E o `readonly` tem um limite: ele é só uma conferência do compilador. Quando o programa roda, nada impede a mudança. Pra congelar um objeto de verdade, existe o `Object.freeze`.
+O `readonly` tem um limite: é só uma conferência do compilador. Quando o programa roda, nada impede a mudança. Pra congelar um objeto de verdade, existe o `Object.freeze`.
 
 ## O formato é o que vale
 
-Esta é a ideia mais importante da nota, e a que mais surpreende quem vem de outras linguagens. Em Java e C#, um objeto só é de um tipo se foi **declarado** como desse tipo. No TypeScript, o que importa é o **formato**: se o objeto tem as propriedades certas, ele serve.
+Esta é a ideia que mais surpreende quem vem de Java ou C#. Lá, um objeto só é de um tipo se foi **declarado** desse tipo. No TypeScript, o que importa é o **formato**: se o objeto tem as propriedades certas, ele serve.
 
 ```ts
 interface Ponto { x: number; y: number }
 
 const p = { x: 1, y: 2, z: 3 };
-const q: Ponto = p; // ✅ tem x e y, isso basta
+const q: Ponto = p; // ok: tem x e y numéricos, isso basta
 ```
 
-O objeto `p` nunca foi declarado como `Ponto`, e tem até um campo a mais. Mas ele tem um `x` e um `y` numéricos, e pro TypeScript isso basta. Isso se chama **tipagem estrutural**: a comparação é pela estrutura, não pelo nome. É como uma tomada: qualquer plugue com o formato certo encaixa, não importa a marca.
+O `p` nunca foi declarado como `Ponto` e tem até um campo a mais, mas pro TypeScript isso basta. Isso se chama **tipagem estrutural**: a comparação é pela estrutura, não pelo nome. É como uma tomada: qualquer plugue com o formato certo encaixa, não importa a marca.
 
-Tem uma exceção, e ela existe pra pegar erros de digitação:
+Tem uma exceção, que existe pra pegar erro de digitação:
 
 ```ts
-const r: Ponto = { x: 1, y: 2, z: 3 }; // ❌ campo a mais num objeto escrito direto
+const r: Ponto = { x: 1, y: 2, z: 3 };
+// erro: Object literal may only specify known properties, and 'z' does not exist in type 'Ponto'.
 ```
 
-Quando você escreve o objeto **direto** na atribuição, um campo a mais provavelmente é engano (talvez você digitou `z` querendo outra coisa), então o TypeScript reclama.
+Quando você escreve o objeto **direto** na atribuição, um campo a mais provavelmente é engano (talvez você quisesse escrever outro campo), então o TypeScript reclama. Passando por uma variável, como o `p`, ele aceita.
 
-## Dicionários, extensões e combinações
+> [!warning] Erro comum
+> Achar que o tipo confere os dados quando o programa roda. Tipos **somem** depois de compilados. Em `const tarefas = JSON.parse(texto) as Tarefa[]`, o `as` só diz ao TypeScript "confie em mim"; se o arquivo tiver `{ "titulo": 42 }`, nada reclama, e o erro aparece lá na frente. Dado que vem de fora (arquivo, API, formulário) precisa de [[Validação]] de verdade, assunto do Estágio 3.
 
-Quando um objeto funciona como **dicionário** (uma chave leva a um valor), o tipo certo é o `Record`:
+## Dicionários, extensões e métodos
+
+Quando um objeto funciona como **dicionário** (uma chave leva a um valor), o tipo certo é o **`Record<Chave, Valor>`**:
 
 ```ts
 type XpPorDia = Record<string, number>;
 const historico: XpPorDia = { "2026-11-14": 120, "2026-11-15": 80 };
 
-type Nivel = "escrito" | "praticado" | "projeto";
-const emoji: Record<Nivel, string> = { escrito: "📝", praticado: "🔨", projeto: "🚀" };
-// se faltar um nível, o TypeScript reclama ✅
+const rotulo: Record<Prioridade, string> = {
+  baixa: "(baixa)",
+  media: "(média)",
+  alta: "(ALTA)",
+}; // se faltar uma prioridade, o TypeScript reclama
 ```
 
-O segundo exemplo é muito útil, por um motivo que só aparece com o tempo. Quando você adicionar um nível novo à união `Nivel`, o TypeScript vai apontar **todos** os `Record` do programa que esqueceram dele. Ele vira uma lista automática do que precisa ser atualizado.
+O segundo exemplo rende com o tempo. Quando você adicionar uma prioridade nova à união `Prioridade`, o TypeScript aponta **todos** os `Record` que esqueceram dela. Vira uma lista automática do que precisa ser atualizado.
 
-Também dá pra montar um tipo a partir de outro:
+Também dá pra montar um tipo a partir de outro, e descrever métodos, não só dados:
 
 ```ts
 interface Pessoa { nome: string }
 interface Aluno extends Pessoa { matricula: string }   // interface: extends
+type Admin = Usuario & { permissoes: string[] };       // type: & junta os dois
 
-type Admin = Usuario & { permissoes: string[] };       // type: & (junta os dois)
-```
-
-O `Aluno` tem o `nome` e a `matricula`. O `Admin` tem tudo do `Usuario`, mais as `permissoes`.
-
-E um tipo também pode descrever métodos, não só dados:
-
-```ts
 interface Repositorio {
   listar(): Tarefa[];
   buscar(id: number): Tarefa | undefined;
-  salvar: (t: Tarefa) => void;   // outra forma de escrever
+  salvar(tarefa: Tarefa): void;
 }
 ```
 
+O `Aluno` tem `nome` e `matricula`; o `Admin` tem tudo do `Usuario` mais as `permissoes`. O `Repositorio` descreve o que um objeto precisa saber **fazer**, e uma classe pode cumprir esse contrato com `implements` ([[Classes no TypeScript]]).
+
 ## interface ou type?
 
-A pergunta que todo mundo faz. As diferenças, lado a lado:
+A pergunta que todo mundo faz, e que cai em entrevista. Lado a lado:
 
 | | `interface` | `type` |
 |---|---|---|
-| Formato de objeto | ✅ | ✅ |
-| União (`"a" \| "b"`) | ❌ | ✅ |
-| Tupla, função, primitivo | ❌ | ✅ |
+| Formato de objeto | sim | sim |
+| União (`"a" \| "b"`) | não | sim |
+| Tupla, função, primitivo | não | sim |
 | Estender | `extends` | `&` |
-| Pode ser "reaberta" e somada | ✅ | ❌ |
+| Duas declarações com o mesmo nome | se somam em silêncio | dá erro |
 
-A diferença que mais importa é a segunda linha: uniões, como o `Prioridade` lá de cima, **só** dá pra fazer com `type`. E a última linha esconde uma armadilha: se você declarar duas interfaces com o mesmo nome, elas se **somam** em silêncio (isso se chama *declaration merging*), sem nenhum aviso. Com `type`, um nome duplicado dá erro, o que é mais seguro.
+A diferença que mais pesa é a união: `Prioridade` **só** dá pra escrever com `type`. A última linha tem uma armadilha: duas interfaces com o mesmo nome no mesmo escopo se **somam** sem aviso (isso se chama *declaration merging*). Com `type`, o nome repetido dá erro.
 
-Na prática, duas regras são comuns, e as duas funcionam: **`type` pra tudo**, ou **`interface` pra objetos e `type` pro resto**. O que importa de verdade é ser consistente dentro do projeto.
+Na prática, os times seguem uma de duas regras: **`type` pra tudo**, ou **`interface` pra objetos e `type` pro resto**. As duas funcionam. O que importa é ser consistente no projeto, e numa entrevista a resposta boa é exatamente essa: explicar a diferença e dizer que segue o padrão do time.
 
-## O essencial
+## Resumo
 
-1. `interface` e `type` dão nome ao formato de um objeto. Escreva uma vez, reuse em todo lugar.
-2. `?` é campo que pode faltar (vira `undefined`); `readonly` é campo que não muda.
-3. Tudo opcional não protege nada. Crie tipos pra cada situação, com `Omit` e companhia.
-4. O TypeScript compara pelo formato, não pelo nome (tipagem estrutural).
-5. Uniões só com `type`. `Record<K, V>` pra dicionários.
+- `interface` e `type` dão nome ao formato de um objeto: escreva uma vez, reuse em todo o programa.
+- `?` é campo que pode faltar (vira `undefined`); `readonly` é campo que não muda (só na compilação).
+- O TypeScript compara pelo formato, não pelo nome; campo a mais só dá erro em objeto escrito direto.
+- Tipos somem quando o código roda: dado de fora precisa de validação, não de `as`.
+- União só com `type`; `Record<K, V>` pra dicionários.
 
-## Agora é com você
+## Pratique
 
-Modele uma **biblioteca pessoal**. Crie os tipos `Autor`, `Livro` (com `autor: Autor`, um `lidoEm?: string` e uma `nota?: 1 | 2 | 3 | 4 | 5`) e `Estante`, que é um `Record<string, Livro[]>` em que a chave é o nome da estante. Escreva `livrosLidos(estante: Estante): Livro[]` e `mediaDasNotas(livros: Livro[]): number | null`, que devolve `null` se nenhum livro tem nota. Crie dados de exemplo com 2 estantes e 5 livros, e tente dar nota 6 a um deles: o TypeScript precisa reclamar. Você terminou quando as funções funcionarem, a nota 6 der erro de compilação, e você não tiver usado nenhum `any`.
+**Desafio (40 min).** Você está montando o back-end de um app de leitura. Em `~/lab/biblioteca/modelo.ts`, crie os tipos `Autor`, `Livro` (com `autor: Autor`, `lidoEm?: string` e `nota?: 1 | 2 | 3 | 4 | 5`) e `Estante`, um `Record<string, Livro[]>` em que a chave é o nome da estante. Escreva `livrosLidos(estante: Estante): Livro[]` e `mediaDasNotas(livros: Livro[]): number | null`, que devolve `null` se nenhum livro tem nota. Crie dados de exemplo com 2 estantes e 5 livros.
 
-Daqui, siga pros [[Union Types e Narrowing]], pros [[Generics]] e pros [[Utility Types]]. E no Estágio 3, a nota [[Interfaces]] mostra o mesmo conceito do ponto de vista da orientação a objetos.
+> [!todo] Pronto quando
+> - `livrosLidos` devolve só os livros com `lidoEm` e `mediaDasNotas` dá o número certo (e `null` pra uma lista sem notas);
+> - dar `nota: 6` a um livro gera erro de compilação;
+> - `npx -p typescript tsc --noEmit --strict --target es2022 modelo.ts` termina sem erro, e não há nenhum `any`.
 
----
+> [!tip]- Dica
+> `Object.values(estante)` devolve um array de arrays de livros; o `.flat()` junta tudo numa lista só. Na média, filtre primeiro os livros que têm nota.
 
-## 🧠 Me teste
+> [!success]- Solução
+> ```ts
+> type Nota = 1 | 2 | 3 | 4 | 5;
+>
+> interface Autor {
+>   nome: string;
+>   pais?: string;
+> }
+>
+> interface Livro {
+>   readonly isbn: string;
+>   titulo: string;
+>   autor: Autor;
+>   lidoEm?: string; // data ISO
+>   nota?: Nota;
+> }
+>
+> type Estante = Record<string, Livro[]>;
+>
+> function livrosLidos(estante: Estante): Livro[] {
+>   return Object.values(estante)
+>     .flat()
+>     .filter((l) => l.lidoEm !== undefined);
+> }
+>
+> function mediaDasNotas(livros: Livro[]): number | null {
+>   const notas = livros.flatMap((l) => (l.nota === undefined ? [] : [l.nota]));
+>   if (notas.length === 0) return null; // nenhum livro com nota
+>   return notas.reduce((soma, n) => soma + n, 0) / notas.length;
+> }
+>
+> const tolkien: Autor = { nome: "J. R. R. Tolkien", pais: "Reino Unido" };
+> const machado: Autor = { nome: "Machado de Assis", pais: "Brasil" };
+>
+> const estante: Estante = {
+>   ficcao: [
+>     { isbn: "1", titulo: "O Hobbit", autor: tolkien, lidoEm: "2026-10-01", nota: 5 },
+>     { isbn: "2", titulo: "O Senhor dos Anéis", autor: tolkien },
+>   ],
+>   classicos: [
+>     { isbn: "3", titulo: "Dom Casmurro", autor: machado, lidoEm: "2026-08-15", nota: 4 },
+>     { isbn: "4", titulo: "Memórias Póstumas", autor: machado, lidoEm: "2026-09-20" },
+>     { isbn: "5", titulo: "Quincas Borba", autor: machado },
+>   ],
+> };
+>
+> const lidos = livrosLidos(estante);
+> console.log(lidos.map((l) => l.titulo)); // [ 'O Hobbit', 'Dom Casmurro', 'Memórias Póstumas' ]
+> console.log(mediaDasNotas(lidos));       // 4.5
+> ```
+> Funciona porque `Nota` é uma união de literais: qualquer número fora dela não compila. O erro mais comum é tipar a nota como `number`, que aceita 6, -1 e 3.7 sem reclamar.
+
+No [[Gerenciador de Tarefas no Terminal]], a Etapa 2 começa pelo `tipos.ts`: o `type Tarefa` e o `type Comando` são o modelo do programa inteiro.
+
+## Me teste
 
 > [!question]- Qual a principal diferença prática entre `interface` e `type`?
-> `type` também representa uniões, tuplas e outros tipos; `interface` só formatos de objeto (e pode ser reaberta e somada). Pra objetos, os dois servem.
+> O `type` também representa uniões, tuplas, funções e primitivos; a `interface` só formatos de objeto (e duas com o mesmo nome se somam). Pra objetos, os dois servem; o importante é seguir o padrão do projeto.
 
-> [!question]- O que faz `readonly` numa propriedade?
-> Impede, em tempo de compilação, que a propriedade seja reatribuída depois que o objeto é criado.
-
-> [!question]- Pra que serve `Record<K, V>`?
-> Pra tipar objetos usados como dicionário: chaves do tipo K e valores do tipo V. Com K sendo uma união, obriga a ter todas as chaves.
-
-> [!question]- Como estender um tipo com `interface` e com `type`?
-> `interface B extends A { ... }` e `type B = A & { ... }`.
-
-> [!question]- O que significa TypeScript ter tipagem estrutural?
-> Que a compatibilidade é decidida pelo formato (as propriedades), não pelo nome do tipo.
+> [!question]- O que significa o TypeScript ter tipagem estrutural?
+> Que a compatibilidade é decidida pelo formato (as propriedades e os tipos delas), não pelo nome do tipo. Um objeto que nunca foi declarado como `Ponto`, mas tem `x` e `y` numéricos, serve como `Ponto`.
 
 > [!question]- Por que colocar `?` em quase todos os campos é um problema?
-> Porque o tipo deixa de proteger: qualquer objeto, até um vazio, passa.
+> Porque o tipo deixa de proteger: qualquer objeto, até um vazio, passa. O melhor é criar um tipo pra cada situação, derivando com `Omit`, `Pick` e companhia.
+
+> [!question]- `JSON.parse(texto) as Tarefa[]` garante que o arquivo tem tarefas válidas?
+> Não. O `as` só diz ao TypeScript pra confiar, e os tipos somem quando o código roda. Se o arquivo tiver dados errados, nada reclama ali; dado de fora precisa ser validado.
 
 > [!question]+ O que **só** o `type` consegue fazer, e a `interface` não?
 > - a) Descrever o formato de um objeto
@@ -202,29 +270,32 @@ Daqui, siga pros [[Union Types e Narrowing]], pros [[Generics]] e pros [[Utility
 > - d) Ter propriedades opcionais
 >
 > > [!check]- Resposta
-> > **c)** União, tupla e alias de primitivo só com `type`. Objeto, extensão e opcionais os dois fazem.
+> > **c)** União, tupla e alias de primitivo só com `type`. A b) é a confusão comum: os dois podem ser estendidos, a `interface` com `extends` e o `type` com `&`.
 
----
+> [!question]+ `interface Ponto { x: number; y: number }`. Qual linha dá erro?
+> - a) `const p = { x: 1, y: 2, z: 3 }; const q: Ponto = p;`
+> - b) `const r: Ponto = { x: 1, y: 2, z: 3 };`
+> - c) `const s: Ponto = { x: 1, y: 2 };`
+> - d) Nenhuma, campo a mais nunca dá erro
+>
+> > [!check]- Resposta
+> > **b)** Objeto escrito direto na atribuição com campo a mais dá erro, porque provavelmente é engano de digitação. A a) passa: por uma variável, vale a tipagem estrutural, e ter `x` e `y` basta.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | O que faz |
 |---|---|
 | `interface X { a: string }` | Formato de objeto |
-| `type X = { a: string }` | O mesmo, com type |
+| `type X = { a: string }` | O mesmo, com `type` |
 | `a?: T` | Campo opcional |
 | `readonly a: T` | Não pode ser reatribuído |
-| `Record<string, number>` | Dicionário |
-| `interface B extends A` | Estender |
-| `type B = A & { b: T }` | Combinar |
-| `metodo(x: T): R` | Função dentro do tipo |
+| `Record<K, V>` | Dicionário |
+| `interface B extends A` / `type B = A & {...}` | Estender / combinar |
+| `metodo(x: T): R` | Método dentro do tipo |
 
-**Pra ler:** a parte de [Object Types do TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/objects.html) cobre tudo desta nota com mais exemplos. E a seção [Differences Between Type Aliases and Interfaces](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces) é a resposta oficial pra dúvida "qual usar?".
+- [TypeScript Handbook: Object Types](https://www.typescriptlang.org/docs/handbook/2/objects.html): cobre tudo desta nota, com mais exemplos.
+- [Differences Between Type Aliases and Interfaces](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces): a resposta oficial pra "qual usar?".
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Tipos Básicos do TypeScript]], [[null e undefined]] · **Depois:** [[Union Types e Narrowing]] · **Relacionados:** [[Utility Types]], [[Generics]], [[Interfaces]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

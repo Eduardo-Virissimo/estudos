@@ -1,49 +1,65 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h15
+revisao: 20 min
+pre-requisitos:
+  - "[[Terminal]]"
+  - "[[Gerenciador de Pacotes]]"
+proximo: "[[Docker Compose]]"
+relacionados:
+  - "[[Dockerfile]]"
+  - "[[Volumes]]"
+  - "[[Variáveis de Ambiente]]"
+  - "[[CI/CD]]"
 projeto:
   - "[[Plataforma de Matchmaking para Duos em Jogos]]"
+tags:
+  - programacao/devops
+nivel: escrito
 revisado:
 ---
 
 # Docker
 
-**Quanto focar: 🔥 essencial.** Quase toda empresa usa pra rodar banco local e fazer deploy. Domine o básico: rodar, construir imagem e usar compose.
+> [!abstract] Por que isso importa
+> Você termina a API, manda o repositório pro colega e ouve: "não roda aqui". Ele tem o Node 18, você o 22; ele não tem o Postgres; uma variável de ambiente só existia na sua máquina. Quase toda empresa usa Docker pra acabar com esse "na minha máquina funciona": no primeiro dia de trabalho, o README vai pedir um `docker compose up`. Saber o básico (rodar, construir imagem, subir app e banco juntos) é o que te deixa produtivo nesse dia.
 
-**⏱️ Quanto tempo: cerca de 2h15.** Uns 35 min de leitura, 15 min no Me teste e 1h30 no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- escrever um Dockerfile pra uma API Node que aproveita o cache e não leva `node_modules` nem `.env` pra imagem;
+- subir uma API e um Postgres juntos com `docker compose up`, com dados que sobrevivem ao `down`;
+- diagnosticar o "o container roda mas o `localhost` não responde" e o "a API não acha o banco".
 
-**🔁 Pra rever: cerca de 25 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Imagem e container: o molde e o que roda
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Plataforma de Matchmaking para Duos em Jogos]], projeto dos Estágios 4 e 5.
+O nome vem dos **contêineres de navio**: uma caixa de tamanho padrão que qualquer navio, trem ou caminhão sabe carregar, não importa o que vai dentro. O Docker faz isso com programas. Você empacota a aplicação **junto com tudo o que ela precisa** (a versão do Node, as bibliotecas, a configuração), e esse pacote roda igual em qualquer computador com Docker.
 
-Você termina a sua API, manda o repositório pra um colega, e ele responde: "não roda aqui". Você confere: na sua máquina, funciona perfeitamente. Depois de meia hora de investigação, descobrem que ele tem o Node 18 e você o 22, que ele não instalou o banco de dados, e que uma variável de ambiente estava configurada só no seu computador. Esse diálogo tem até nome no mundo da programação: **"na minha máquina funciona"**.
-
-O **Docker** existe pra acabar com ele. A ideia é empacotar a sua aplicação **junto com tudo o que ela precisa** (a versão certa do Node, as bibliotecas, as configurações) num pacote chamado **imagem**. E essa imagem roda igualzinha em qualquer computador que tenha Docker, como um **container**. O seu colega não precisa instalar Node, nem banco, nem nada: só o Docker.
-
-Duas peças fazem isso acontecer. O **Dockerfile** é a receita de uma imagem. E o **docker compose** sobe vários containers juntos, como a sua API e o banco de dados, já conversando entre si. No fim desta nota, você vai conseguir clonar um projeto numa pasta limpa, rodar um comando, e ver tudo funcionando, sem ter nada instalado. Ajuda já conhecer o [[Terminal]] e o [[Gerenciador de Pacotes]].
-
-## A caixa de tamanho padrão
-
-O nome vem dos **contêineres de navio**. Antes deles, carregar um navio era um caos: cada carga tinha um formato, um peso, um jeito de amarrar. O contêiner trouxe uma caixa de tamanho padrão, que qualquer navio, trem ou caminhão sabe carregar, não importa o que vai dentro. O Docker faz a mesma coisa com programas: uma caixa padrão, que qualquer computador com Docker sabe rodar.
-
-Pra usar o Docker, você precisa separar dois conceitos que no começo parecem a mesma coisa:
+Duas palavras parecem a mesma coisa no começo, e não são:
 
 | | Imagem | Container |
 |---|---|---|
-| O que é | o pacote, a receita pronta | o programa rodando, criado a partir da imagem |
-| Muda? | não: é fixa (imutável) | sim: tem estado enquanto roda, e é descartável |
+| O que é | o pacote pronto, o molde | o programa rodando, criado a partir da imagem |
+| Muda? | não: é imutável | sim: tem estado enquanto roda, e é descartável |
 | Comparação | a planta da casa | a casa construída |
 
-A **imagem** é o molde, e nunca muda. O **container** é o programa rodando, criado a partir dela. E uma imagem pode virar vários containers ao mesmo tempo, do mesmo jeito que uma classe vira vários objetos ([[Classes no TypeScript]]).
+Uma imagem pode virar vários containers ao mesmo tempo, como uma classe vira vários objetos ([[Classes no TypeScript]]). Veja na prática, com a imagem oficial do Node:
 
-Talvez você esteja pensando em máquinas virtuais, que também isolam programas. A diferença é de peso. Uma máquina virtual simula um computador **inteiro**, com um sistema operacional completo dentro: é pesada, e leva minutos pra ligar. Um container **compartilha** o núcleo do sistema operacional do seu computador, e isola só a aplicação: é leve, e liga em segundos.
+```bash
+docker run --rm node:22-alpine node -e "console.log(process.version)"
+# v22.x.x  -> baixou a imagem (só na primeira vez), criou um container,
+#             rodou o comando e, com --rm, apagou o container no fim
+```
 
-## A receita da imagem
+Você nem tem Node 22 instalado e o comando funcionou. Esse é o ponto: a imagem trouxe o Node junto.
 
-O **Dockerfile** é um arquivo de texto com a receita da imagem, um passo por linha:
+E a diferença pra uma [[Máquina Virtual]]? A VM simula um computador **inteiro**, com sistema operacional completo dentro: é pesada e leva minutos pra ligar. O container **compartilha** o núcleo do sistema da máquina e isola só a aplicação: é leve e liga em segundos.
+
+## O Dockerfile: a receita da imagem
+
+O [[Dockerfile]] é um arquivo de texto com a receita da imagem, um passo por linha:
 
 ```dockerfile
-# Base: Node 22, na versão alpine (bem pequena)
+# Base: Node 22 na versão alpine (bem pequena)
 FROM node:22-alpine
 
 # Pasta de trabalho dentro do container
@@ -51,72 +67,95 @@ WORKDIR /app
 
 # Copia SÓ os arquivos de dependências primeiro...
 COPY package*.json ./
-# ...e instala
+# ...e instala (npm ci precisa do package-lock.json)
 RUN npm ci
 
 # Agora copia o resto do código
 COPY . .
 
-# Documenta a porta que a aplicação usa
+# Documenta a porta que a aplicação usa (não abre nada sozinho)
 EXPOSE 3000
+
+# Roda como o usuário "node", que a imagem oficial já traz, e não como root
+USER node
 
 # Comando que roda quando o container liga
 CMD ["node", "server.js"]
 ```
 
-Lendo de cima pra baixo: comece de uma imagem que já tem o Node 22; crie uma pasta `/app`; copie os arquivos de dependências e instale; copie o resto do código; e, quando o container ligar, rode o servidor.
+Repare na ordem do meio: por que copiar o `package.json`, instalar e **só depois** copiar o código? Porque cada linha cria uma **camada**, e o Docker guarda as camadas em cache. No próximo build, ele reaproveita tudo até a primeira linha cuja entrada mudou. O código muda toda hora; as dependências, quase nunca. Com essa ordem, o `npm ci` (o passo lento) só roda de novo quando o `package.json` muda.
 
-Agora, repare na ordem esquisita do meio. Por que copiar o `package.json`, instalar, e **só depois** copiar o código? Por que não copiar tudo de uma vez?
-
-A resposta é a parte mais inteligente do Docker. Cada linha do Dockerfile cria uma **camada** na imagem, e o Docker guarda essas camadas em cache. No próximo build, se nada mudou numa camada, ele simplesmente reaproveita a que já tinha. E pense no que muda com frequência no seu projeto: o código muda o tempo todo; as dependências quase nunca. Copiando primeiro só o `package.json`, a camada do `npm ci`, que é a mais lenta, fica guardada, e só roda de novo quando as dependências mudam. Se você copiasse tudo de uma vez, qualquer mudança numa linha de código obrigaria o Docker a reinstalar todas as dependências, a cada build.
-
-Pra criar a imagem e rodar um container dela:
+Pra construir a imagem e rodar um container dela:
 
 ```bash
-docker build -t minha-api .     # cria a imagem a partir do Dockerfile desta pasta
-docker run -p 3000:3000 -d minha-api
+docker build -t minha-api .            # cria a imagem "minha-api" com o Dockerfile desta pasta
+docker run -d -p 3000:3000 minha-api   # -d: roda em segundo plano
 ```
 
-E crie também um `.dockerignore`, na mesma pasta, pra não copiar lixo pra dentro da imagem:
+O `USER node` também importa: por padrão, o processo dentro do container roda como root (administrador). Se alguém invadir a aplicação, invade com poder total. As imagens oficiais do Node já trazem um usuário comum chamado `node`; use-o.
 
-```text
-.git
-node_modules/
-.env
-dist/
-```
+> [!warning] Erro comum
+> Esquecer o `.dockerignore`. Sem ele, o `COPY . .` leva o `node_modules`, o `.git` e o `.env` pra dentro da imagem: o build fica lento, a imagem fica enorme e, pior, suas senhas viajam junto se você publicar a imagem. Crie na mesma pasta do Dockerfile:
+> ```text
+> node_modules
+> .git
+> .env
+> dist
+> ```
 
-Sem ele, o `COPY . .` leva o `node_modules` e o `.git` pra dentro da imagem, o que deixa o build lento e a imagem enorme. E, pior, pode levar o `.env`, com as suas senhas, pra dentro de uma imagem que talvez você publique.
-
-Um detalhe de sintaxe que causa erros estranhos: no Dockerfile, um comentário só vale no **começo** da linha. Um `FROM node:22-alpine  # base` dá erro, porque o Docker tenta ler o `# base` como parte da instrução.
+> [!info]- Aprofundamento: imagem de produção com multi-stage
+> Uma imagem ingênua passa fácil de 1 GB. O **multi-stage** usa uma imagem pra construir (com TypeScript e tudo) e outra, enxuta, pra rodar, que recebe só o resultado:
+> ```dockerfile
+> FROM node:22-alpine AS build
+> WORKDIR /app
+> COPY package*.json ./
+> RUN npm ci
+> COPY . .
+> RUN npm run build              # gera dist/ com o tsc
+>
+> FROM node:22-alpine
+> WORKDIR /app
+> ENV NODE_ENV=production
+> COPY package*.json ./
+> RUN npm ci --omit=dev          # só as dependências de produção
+> COPY --from=build /app/dist ./dist
+> USER node
+> CMD ["node", "dist/server.js"]
+> ```
+> `docker images` mostra o tamanho de cada imagem pra você comparar antes e depois.
 
 ## Portas: do container pro seu computador
 
-Este é o tropeço mais comum de quem começa, então vale com calma. Um container tem a sua própria rede, isolada do seu computador. A sua aplicação pode estar rodando na porta 3000 **dentro** do container, mas o seu navegador não enxerga isso até você ligar uma porta do seu computador a ela:
+Este é o tropeço mais comum. Um container tem a sua própria rede, isolada da sua máquina. A aplicação pode estar ouvindo na porta 3000 **dentro** do container, e o seu navegador não enxerga nada até você ligar uma porta da sua máquina a ela:
 
 ```bash
 docker run -p 8080:3000 minha-api
 #             ^^^^ ^^^^
-#     no seu PC    dentro do container
+#     na sua máquina   dentro do container
 ```
 
-O formato é sempre `-p PORTA_DO_PC:PORTA_DO_CONTAINER`. Neste exemplo, você acessa `localhost:8080` no navegador, e o Docker encaminha pra porta 3000 do container.
+O formato é sempre `-p PORTA_DA_MÁQUINA:PORTA_DO_CONTAINER`. Aqui você abre `localhost:8080` e o Docker encaminha pra porta 3000 do container.
 
-E quando o container está rodando, mas o `localhost` não responde de jeito nenhum? Confira três coisas, nesta ordem. Você passou o `-p`? A porta da direita é a que a aplicação **realmente** usa dentro do container? E, a mais traiçoeira: a aplicação escuta em `0.0.0.0`, e não só em `localhost`? Dentro do container, `localhost` quer dizer **só o próprio container**. Um servidor que escuta apenas em `localhost` recusa qualquer conexão vinda de fora dele, inclusive a do seu navegador.
+Container rodando e `localhost` sem resposta? Confira nesta ordem:
 
-## Vários containers juntos
+1. Você passou o `-p`? (`docker ps` mostra as portas na coluna PORTS.)
+2. A porta da direita é a que a aplicação **realmente** usa? (`docker logs <id>` costuma mostrar "listening on port...".)
+3. A aplicação escuta em todas as interfaces, e não só em `localhost`?
 
-Uma aplicação de verdade raramente é uma peça só. Ela tem a API, o banco de dados, às vezes um cache. Subir cada parte com um `docker run` cheio de opções é trabalhoso, e fácil de errar. O **docker compose** descreve tudo num arquivo só:
+O terceiro é o traiçoeiro. **Dentro do container, `localhost` é só o próprio container.** O `server.listen(3000)` do Node e o `app.listen(3000)` do Express escutam em todas as interfaces por padrão, então funcionam. Mas se o código faz `listen(3000, "localhost")`, ou se é um servidor de desenvolvimento que escuta só em `localhost` por padrão (como o do Vite), ele recusa a conexão que vem de fora. A correção é escutar em `0.0.0.0` (no Vite, `vite --host`).
+
+## Compose: a API e o banco juntos
+
+Uma aplicação real tem a API, o banco e às vezes um cache. Subir cada um com um `docker run` cheio de opções é trabalhoso e fácil de errar. O [[Docker Compose]] descreve tudo num arquivo `compose.yaml`:
 
 ```yaml
-# compose.yaml (ou docker-compose.yml)
 services:
   api:
-    build: .
+    build: .                      # usa o Dockerfile desta pasta
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: postgres://app:senha-de-dev@db:5432/app
+      DATABASE_URL: postgres://app:${POSTGRES_PASSWORD}@db:5432/app
     depends_on:
       - db
 
@@ -124,211 +163,164 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: app
-      POSTGRES_PASSWORD: senha-de-dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}   # vem do arquivo .env
       POSTGRES_DB: app
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data   # os dados do banco ficam fora do container
 
 volumes:
   pgdata:
 ```
 
 ```bash
-docker compose up -d     # sobe tudo em segundo plano
-docker compose logs -f   # acompanha os logs
-docker compose down      # para e remove os containers
+docker compose up -d       # constrói o que precisar e sobe tudo em segundo plano
+docker compose logs -f api # acompanha os logs da API
+docker compose down        # para e remove os containers (o volume fica)
 ```
 
-Dois detalhes desse arquivo merecem atenção. O primeiro está na `DATABASE_URL`: o endereço do banco é **`db`**, o nome do serviço. O compose cria uma rede onde cada serviço encontra o outro **pelo nome**.
+Três detalhes desse arquivo resolvem os problemas mais comuns.
 
-E isso resolve um erro que todo mundo comete. Você tenta conectar a API no banco usando `localhost`, e não funciona. Pelo mesmo motivo da seção anterior: dentro do container da API, `localhost` é **a própria API**, não o seu computador, nem o banco. Use o nome do serviço. E um cuidado extra: o `depends_on` só garante que o banco **liga** antes da API, não que ele já está **pronto** pra receber conexões (o Postgres leva alguns segundos pra se preparar). A API precisa saber tentar de novo se falhar no começo.
+**O host do banco é `db`, o nome do serviço.** O compose cria uma rede onde cada serviço acha o outro pelo nome. Usar `localhost` na `DATABASE_URL` não funciona, pelo motivo da seção anterior: dentro do container da API, `localhost` é a própria API.
 
-O segundo detalhe é o `volumes`. Containers são descartáveis: tudo o que fica dentro deles some quando são removidos. Isso é ótimo pra aplicação, e péssimo pro banco de dados. Um **volume** guarda os dados do banco **fora** do container, então eles sobrevivem a um `down` seguido de um `up`.
+**O volume guarda os dados.** Containers são descartáveis: o que fica dentro deles some quando são removidos. Ótimo pra aplicação, péssimo pro banco. Um **volume** ([[Volumes]]) guarda os dados fora do container, e eles sobrevivem a um `down` seguido de `up`.
 
-Se você encontrar tutoriais antigos, vai ver o comando `docker-compose`, com hífen, e uma linha `version: '3.8'` no topo do arquivo. Hoje o comando é `docker compose`, com espaço, e a linha `version` é ignorada.
+**A senha não está no arquivo.** O `${POSTGRES_PASSWORD}` é lido de um arquivo `.env` na mesma pasta, que fica fora do Git (no `.gitignore`). Assim o `compose.yaml` vai pro repositório sem segredo nenhum. Mais sobre isso em [[Variáveis de Ambiente]].
 
-## O dia a dia
+> [!warning] Erro comum
+> `docker compose down -v` apaga os volumes junto. É útil pra recomeçar o banco do zero, mas se você rodar achando que é só um `down`, perde todos os dados de desenvolvimento.
 
-Alguns comandos que você vai usar o tempo todo:
+> [!info]- Aprofundamento: o `depends_on` não espera o banco ficar pronto
+> O `depends_on` simples só garante que o container do banco **liga** antes da API, não que o Postgres já aceita conexões (ele leva alguns segundos). Pra esperar de verdade, adicione um healthcheck no banco e uma condição na API:
+> ```yaml
+>   db:
+>     healthcheck:
+>       test: ["CMD-SHELL", "pg_isready -U app -d app"]
+>       interval: 5s
+>       retries: 5
+>   api:
+>     depends_on:
+>       db:
+>         condition: service_healthy
+> ```
+> Tutoriais antigos usam `docker-compose` (com hífen) e uma linha `version: '3.8'` no topo. Hoje o comando é `docker compose`, com espaço, e o `version` é obsoleto: o Compose avisa e ignora.
+
+## Investigar quando algo dá errado
+
+Estes comandos resolvem quase toda investigação do dia a dia:
 
 ```bash
-docker ps                      # containers rodando
-docker ps -a                   # todos, inclusive os parados
-docker logs -f <id>            # acompanha os logs de um container
-docker exec -it <id> sh        # abre um terminal dentro do container
+docker ps                          # containers rodando (com as portas)
+docker ps -a                       # todos, inclusive os que pararam com erro
+docker logs -f <id>                # o que o container escreveu no console
+docker exec -it <id> sh            # abre um terminal dentro do container
 docker compose exec db psql -U app -d app   # entra no banco do compose
-docker system prune -a         # limpa imagens e containers sem uso ⚠️
 ```
 
-O `exec -it ... sh` é a ferramenta de investigação: você entra no container e olha os arquivos, as variáveis, o que está rodando, como se estivesse lá dentro.
+O fluxo é quase sempre o mesmo. O container não aparece no `docker ps`? Ele parou: procure no `docker ps -a` e leia o `docker logs` dele, que costuma ter o erro. Ele roda, mas se comporta estranho? Entre com `exec -it ... sh` e olhe os arquivos e as variáveis (`env`) como se estivesse lá dentro.
 
-E quando a imagem começar a ficar grande (é comum uma imagem ingênua passar de 1 GB), três práticas resolvem. Use **imagens base pequenas**: as versões `alpine` ou `slim` têm uma fração do tamanho das completas. Use o **multi-stage**: uma imagem pra **construir**, com todas as ferramentas, e outra, enxuta, pra **rodar**, que recebe só o resultado do build.
+> [!warning] Erro comum
+> `docker system prune -a` limpa imagens, containers parados e cache de build que não estão em uso. Libera muito espaço, mas na próxima vez cada imagem vai ser baixada ou construída de novo. Rode quando o disco apertar, não como rotina.
 
-```dockerfile
-# Estágio 1: build, com todas as ferramentas
-FROM node:22-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
+## Resumo
 
-# Estágio 2: produção, só o necessário
-FROM nginx:alpine
-COPY --from=builder /app/dist /usr/share/nginx/html
+- Imagem é o molde imutável; container é a imagem rodando. Com Docker, quem clona o projeto não precisa instalar Node nem banco.
+- No Dockerfile, copie o `package.json` e instale **antes** de copiar o código: a camada lenta fica em cache.
+- `-p MÁQUINA:CONTAINER` liga as portas; dentro do container, `localhost` é o próprio container.
+- No compose, um serviço acha o outro pelo **nome** (`db`), e o **volume** guarda os dados do banco.
+- `.dockerignore` mantém `node_modules`, `.git` e `.env` fora da imagem; senha fica no `.env`, fora do Git.
+
+## Pratique
+
+**Desafio (40 min).** Seu time quer que qualquer pessoa suba a API de exemplo com um comando só. Em `~/lab/docker-api`, rode `npm init -y`, `npm pkg set type=module` e `npm install` (isso gera o `package-lock.json` que o `npm ci` exige). Crie este `server.js`:
+
+```js
+import { createServer } from "node:http";
+
+const porta = Number(process.env.PORT ?? 3000);
+createServer((req, res) => {
+  res.writeHead(200, { "content-type": "application/json" });
+  res.end(JSON.stringify({ ok: true, banco: process.env.DATABASE_URL ? "configurado" : "faltando" }));
+}).listen(porta, () => console.log(`ouvindo na porta ${porta}`));
 ```
 
-E **não rode como root**. Por padrão, o processo dentro do container roda como administrador, o que é um risco se alguém conseguir invadir a aplicação. Defina um usuário comum:
+Agora escreva o `Dockerfile`, o `.dockerignore`, o `.env` (com `POSTGRES_PASSWORD`) e um `compose.yaml` com a API e um Postgres com volume. Depois prove que os dados do banco sobrevivem a um `docker compose down`.
 
-```dockerfile
-RUN adduser -D appuser
-USER appuser
-```
+> [!todo] Pronto quando
+> - `docker compose up -d` sobe os dois serviços e `curl localhost:3000` responde `{"ok":true,"banco":"configurado"}`;
+> - uma tabela criada com `docker compose exec db psql ...` continua lá depois de `docker compose down` e `up -d`;
+> - a senha não está dentro da imagem: `docker compose exec api ls -a` não mostra o `.env`.
 
-E nada de senha de produção escrita no `compose.yaml`: use variáveis de ambiente e um `.env` fora do Git.
+> [!tip]- Dica
+> Comece pelo Dockerfile sozinho e teste com `docker build` e `docker run -p 3000:3000`. Só depois escreva o compose. Pra testar o volume: `docker compose exec db psql -U app -d app -c "CREATE TABLE notas (texto text); INSERT INTO notas VALUES ('sobrevivi');"`.
 
-Uma curiosidade pra fechar: o Docker nasceu em 2013, dentro da dotCloud, uma empresa de hospedagem fundada por Solomon Hykes. A ideia de isolar processos já existia havia décadas no Unix e no Linux. A novidade do Docker foi tornar isso **fácil**: um Dockerfile legível, imagens em camadas, e um lugar público pra compartilhar imagens, o Docker Hub.
+> [!success]- Solução
+> `Dockerfile` e `.dockerignore`: os da seção do Dockerfile, sem mudança. `.env` (não vai pro Git):
+> ```text
+> POSTGRES_PASSWORD=senha-de-dev
+> ```
+> `compose.yaml`: o da seção do compose, igual. Pra verificar:
+> ```bash
+> docker compose up -d
+> curl localhost:3000            # {"ok":true,"banco":"configurado"}
+> docker compose exec db psql -U app -d app -c "CREATE TABLE notas (texto text); INSERT INTO notas VALUES ('sobrevivi');"
+> docker compose down            # sem -v: o volume pgdata fica
+> docker compose up -d
+> docker compose exec db psql -U app -d app -c "SELECT * FROM notas;"   # mostra 'sobrevivi'
+> ```
+> Funciona porque o Postgres grava em `/var/lib/postgresql/data`, que está no volume `pgdata`, fora do container. Os erros mais comuns: rodar o `psql` logo depois do `up` e receber *the database system is starting up* (espere uns segundos), e usar `down -v`, que apaga o volume e a tabela junto.
 
-## O essencial
+Na [[Plataforma de Matchmaking para Duos em Jogos]], a etapa de DevOps usa este mesmo padrão pra subir a API e o banco: Dockerfile, `.dockerignore`, compose com volume e senha no `.env`.
 
-1. Imagem é a receita fixa; container é a imagem rodando. Uma imagem vira vários containers.
-2. No Dockerfile, copie o `package.json` e instale antes de copiar o código: a camada lenta fica em cache.
-3. `-p PC:CONTAINER` liga as portas. A aplicação precisa escutar em `0.0.0.0`.
-4. Dentro de um container, `localhost` é o próprio container. No compose, use o nome do serviço.
-5. Volume guarda dados fora do container. `.dockerignore` mantém `node_modules`, `.git` e `.env` fora da imagem.
-
-## Agora é com você
-
-Comece com um ambiente de desenvolvimento simples: uma aplicação Node com um banco de dados, subindo junto pelo compose, com o código montado como volume pra recarregar quando você salva. Crie uma pasta, um `package.json` com um script `start`, e este `Dockerfile`:
-
-```dockerfile
-FROM node:22-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install && npm install -g nodemon
-COPY . .
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
-E este `compose.yaml`:
-
-```yaml
-services:
-  app:
-    build: .
-    ports:
-      - "3000:3000"
-    environment:
-      MONGO_URI: mongodb://mongo:27017/minha-app
-    depends_on:
-      - mongo
-    volumes:
-      - .:/app   # monta o código pra recarregar ao salvar
-
-  mongo:
-    image: mongo:6.0
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongo_data:/data/db
-
-volumes:
-  mongo_data:
-```
-
-Suba tudo com `docker compose up -d`, confira com `docker compose ps`, entre no banco com `docker compose exec mongo mongosh` (e rode `show dbs` lá dentro), e acompanhe a aplicação com `docker compose logs app -f`.
-
-Depois, o projeto de verdade: **colocar um projeto seu num container**, com um servidor real, um banco, dados que persistem e configuração por ambiente. O do roadmap é a [[Plataforma de Matchmaking para Duos em Jogos|Matchmaking]]; se ainda não existir, uma API Express de uma rota só serve. Escreva o `Dockerfile` e o `.dockerignore` (sem `node_modules` na imagem). Faça o `docker compose up` subir o app e o banco, com um volume pra os dados sobreviverem a um `docker compose down`. E coloque a configuração num `.env`: nenhuma senha no código, nem no compose. Você terminou quando clonar o repositório numa pasta limpa, rodar `docker compose up`, e tudo funcionar sem ter Node nem banco instalados. Se quiser ir além, faça o build em múltiplas etapas e compare o tamanho da imagem antes e depois (`docker images` mostra), adicione um `healthcheck` no banco pra o app esperar ele ficar pronto, e publique a imagem no Docker Hub ou no GitHub Container Registry.
-
-Daqui, siga pro [[Docker Compose]] e pra [[CI/CD]].
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Qual a diferença entre imagem e container?
-> A **imagem** é o molde imutável (a receita). O **container** é uma instância rodando dessa imagem. Uma imagem pode ter vários containers.
+> A imagem é o molde imutável, construído a partir do Dockerfile. O container é uma instância rodando dessa imagem, com estado e descartável. Uma imagem pode gerar vários containers ao mesmo tempo.
 
-> [!question]- Dockerfile vs `docker-compose.yml`?
-> O Dockerfile descreve como **construir uma imagem**. O compose descreve como **rodar vários serviços juntos** (portas, volumes, rede, variáveis).
+> [!question]- Por que copiar o `package.json` e rodar `npm ci` antes de copiar o resto do código?
+> Por causa do cache de camadas. O Docker reaproveita as camadas até a primeira que mudou; como o código muda muito mais que as dependências, essa ordem evita reinstalar tudo a cada build.
 
-> [!question]- O container está rodando, mas `localhost:3000` não responde. Causas prováveis?
-> Esqueceu de publicar a porta (`-p 3000:3000`) ou o app escuta em `127.0.0.1` dentro do container em vez de `0.0.0.0`.
+> [!question]- O container está rodando, mas `localhost:3000` não responde. O que você confere?
+> Se passou o `-p` (e com qual porta), se a porta da direita é a que a aplicação realmente usa (os logs mostram) e se a aplicação escuta em todas as interfaces (`0.0.0.0`), e não só em `localhost`, que dentro do container é só ele mesmo.
 
-> [!question]- A API no container não conecta no banco usando `localhost`. Por quê?
-> Dentro do container, `localhost` é **o próprio container**. No compose, use o nome do serviço (ex.: `db`) como host.
+> [!question]- Pra que serve o volume no serviço do banco?
+> Pra guardar os dados fora do container. Containers são descartáveis; sem o volume, um `docker compose down` apagaria o banco inteiro.
 
-> [!question]- Por que copiar o `package.json` e rodar `npm install` antes de copiar o resto do código?
-> Cache de camadas: se só o código mudou, o Docker reaproveita a camada das dependências e o build fica muito mais rápido.
-
-> [!question]- Como reduzir uma imagem de mais de 1 GB?
-> Multi-stage build, imagem base `alpine`/`slim` e um `.dockerignore` bem feito.
-
-> [!question]- `docker build -t nome .`
-> cria uma imagem a partir do Dockerfile
-
-> [!question]- `docker run -p 8080:3000 nome`
-> roda um container mapeando porta do host (8080) → container (3000)
-
-> [!question]- `docker ps`
-> lista os containers rodando
-
-> [!question]- `docker compose up -d`
-> sobe os serviços do compose em segundo plano
-
-> [!question]- `docker logs -f <id>`
-> acompanha os logs de um container
-
-> [!question]- `docker exec -it <id> sh`
-> abre um terminal dentro do container
-
-> [!question]- `.dockerignore`
-> exclui arquivos do contexto de build
-
-> [!question]+ A API roda num container e o banco em outro, no mesmo `docker-compose`. Qual host usar na conexão com o banco?
+> [!question]+ A API roda num container e o banco em outro, no mesmo `compose.yaml`. Qual host usar na conexão com o banco?
 > - a) `localhost`
 > - b) `127.0.0.1`
-> - c) O nome do serviço do banco no compose (ex: `db`)
-> - d) O IP do seu PC
+> - c) O IP da sua máquina
+> - d) O nome do serviço do banco no compose (ex.: `db`)
 >
 > > [!check]- Resposta
-> > **c)** Dentro do container, `localhost` é **o próprio container**. No compose, os serviços se acham pelo nome, numa rede criada sozinha.
+> > **d)** O compose cria uma rede onde os serviços se acham pelo nome. A a) é o erro clássico: dentro do container da API, `localhost` é a própria API, não o banco.
 
-> [!question]+ `docker run -p 8080:3000 api`. Em que endereço você acessa no navegador?
+> [!question]+ `docker run -p 8080:3000 api`. Que endereço você abre no navegador?
 > - a) `localhost:3000`
 > - b) `localhost:8080`
 > - c) `api:3000`
 > - d) `localhost:8080:3000`
 >
 > > [!check]- Resposta
-> > **b)** O formato é `-p PORTA_DO_PC:PORTA_DO_CONTAINER`. A app escuta na 3000 dentro do container, e você acessa pela 8080 no seu PC.
+> > **b)** O formato é `-p PORTA_DA_MÁQUINA:PORTA_DO_CONTAINER`. A aplicação escuta na 3000 dentro do container, e você acessa pela 8080 na sua máquina. A a) só funcionaria com `-p 3000:3000`.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
-| `docker --version` | Confere a instalação |
-| `docker pull imagem` | Baixa uma imagem do Docker Hub |
-| `docker build -t nome .` | Cria uma imagem a partir do Dockerfile |
-| `docker run -p 8080:3000 -d nome` | Cria e roda um container |
-| `docker images` | Lista as imagens locais |
+| `docker build -t nome .` | Cria uma imagem a partir do Dockerfile da pasta |
+| `docker run -d -p 8080:3000 nome` | Cria e roda um container em segundo plano |
+| `docker images` | Lista as imagens locais (com o tamanho) |
 | `docker ps` / `docker ps -a` | Containers rodando / todos |
-| `docker stop` / `docker start` / `docker rm` | Para / inicia / remove um container |
-| `docker rmi imagem` | Remove uma imagem |
-| `docker logs -f container` | Acompanha os logs |
-| `docker exec -it container sh` | Entra no terminal do container |
-| `docker compose up -d` / `down` | Sobe / derruba os serviços |
-| `docker system prune -a` | Limpa o que não está em uso ⚠️ |
+| `docker stop` / `docker rm` / `docker rmi` | Para / remove um container / remove uma imagem |
+| `docker logs -f <id>` | Acompanha os logs |
+| `docker exec -it <id> sh` | Abre um terminal dentro do container |
+| `docker compose up -d` / `down` | Sobe / derruba os serviços (o volume fica) |
+| `docker compose down -v` | Derruba e apaga os volumes |
+| `docker system prune -a` | Limpa imagens, containers e cache sem uso |
 
-**Pra ler:** a [documentação oficial](https://docs.docker.com/) tem um guia "Get started" que monta uma aplicação do zero, passo a passo, e é o melhor próximo passo depois desta nota. E o livro *Docker Deep Dive*, de Nigel Poulton, explica o que acontece por dentro (camadas, redes, volumes) de um jeito muito acessível.
+- [Docker Docs: Get started](https://docs.docker.com/get-started/): o guia oficial que monta uma aplicação do zero, passo a passo. O melhor próximo passo depois desta nota.
+- [Docker Docs: Compose file reference](https://docs.docker.com/reference/compose-file/): todas as opções do `compose.yaml`, pra quando precisar de algo além do básico.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Terminal]], [[Gerenciador de Pacotes]] · **Depois:** [[Docker Compose]] · **Relacionados:** [[Dockerfile]], [[Volumes]], [[Variáveis de Ambiente]], [[CI/CD]] · **Projeto:** [[Plataforma de Matchmaking para Duos em Jogos]]

@@ -23,7 +23,7 @@ __export(main_exports, {
   default: () => EstudosRPG
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian9 = require("obsidian");
+var import_obsidian10 = require("obsidian");
 
 // src/domain/dates.ts
 function hojeISO(agora = /* @__PURE__ */ new Date()) {
@@ -207,6 +207,7 @@ function ordenarFila(itens) {
 
 // src/domain/types.ts
 var NIVEIS = ["escrito", "praticado", "projeto"];
+var IMPORTANCIAS = ["alta", "media", "baixa"];
 
 // src/settings.ts
 var DEFAULT_SETTINGS = {
@@ -250,201 +251,195 @@ function listaDe(v, valido, padrao, minimo) {
   return ok.length >= minimo ? ok : [...padrao];
 }
 
-// src/ui/nitidez.ts
-function pixelDoIcone(dpr) {
-  if (!Number.isFinite(dpr) || dpr <= 0) return 1;
-  const pixelsDaTela = Math.max(1, Math.round(dpr));
-  return pixelsDaTela / dpr;
-}
+// src/ui/notas.ts
+var import_obsidian = require("obsidian");
 
-// src/ui/svgPath.ts
-var FORMA = /<(path|polygon|rect)\b([^>]*?)\/?>/g;
-function attr(atributos, nome) {
-  return new RegExp(`\\s${nome}="([^"]*)"`).exec(atributos)?.[1];
+// src/domain/parse.ts
+var FOCO_ANTIGO = { essencial: "alta", importante: "media", "bom saber": "baixa", "\u{1F525}": "alta", "\u{1F4CC}": "media", "\u{1F4A4}": "baixa" };
+function paraImportancia(v) {
+  const s = String(v ?? "").toLowerCase().trim().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return IMPORTANCIAS.includes(s) ? s : null;
 }
-function svgParaCaminhos(svg) {
-  const ds = [];
-  for (const [, tag, a = ""] of svg.matchAll(FORMA)) {
-    if (attr(a, "fill") === "none") continue;
-    if (tag === "path") {
-      const d = attr(a, "d");
-      if (d) ds.push(d);
-    } else if (tag === "polygon") {
-      const n = (attr(a, "points") ?? "").trim().split(/[\s,]+/).filter(Boolean);
-      if (n.length < 6 || n.length % 2) continue;
-      let d = `M${n[0]} ${n[1]}`;
-      for (let i = 2; i < n.length; i += 2) d += `L${n[i]} ${n[i + 1]}`;
-      ds.push(`${d}Z`);
-    } else {
-      const x = Number(attr(a, "x") ?? 0), y = Number(attr(a, "y") ?? 0);
-      const w = Number(attr(a, "width")), h = Number(attr(a, "height"));
-      if (![x, y, w, h].every(Number.isFinite) || w <= 0 || h <= 0) continue;
-      ds.push(`M${x} ${y}h${w}v${h}h${-w}Z`);
+function lerImportancia(fm) {
+  if (fm.importancia !== void 0 && fm.importancia !== null && fm.importancia !== "") return paraImportancia(fm.importancia);
+  return FOCO_ANTIGO[String(fm.foco ?? "").toLowerCase().trim()] ?? null;
+}
+function tempoDaNota(fm, texto) {
+  const prop = (v) => v === void 0 || v === null || String(v).trim() === "" ? null : String(v).trim();
+  return { tempo: prop(fm.tempo) ?? parseTempo(texto), revisao: prop(fm.revisao) ?? parseTempoRever(texto) };
+}
+function importanciaDaDesc(desc) {
+  const nova = desc.match(/^(alta|m[eé]dia|baixa)\s*·\s*(.*)$/i);
+  if (nova) return [paraImportancia(nova[1]), (nova[2] ?? "").trim()];
+  const antiga = desc.match(/^(🔥|📌|💤)/u);
+  const semEmoji = desc.replace(EMOJI, "").replace(/\s+/g, " ").trim();
+  return [antiga ? FOCO_ANTIGO[antiga[1]] ?? null : null, antiga ? semEmoji : desc];
+}
+var EMOJI = /\p{Extended_Pictographic}|️|‍|⃣/gu;
+function limparTitulo(t) {
+  return t.replace(/^(?:[0-9#*]️?⃣\s*)+/u, "").replace(EMOJI, "").replace(/\s+/g, " ").trim();
+}
+var CHECKBOX = /^\s*-\s\[([ xX])\]\s+(.*)$/;
+var WIKILINK = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/;
+function parseTrilha(texto, resolver) {
+  const regioes = [];
+  let atual = null;
+  let emFrontmatter = false;
+  let emCodigo = false;
+  let grupo = "";
+  texto.split(/\r?\n/).forEach((linha, i) => {
+    if (i === 0 && linha === "---") {
+      emFrontmatter = true;
+      return;
     }
+    if (emFrontmatter) {
+      if (linha === "---") emFrontmatter = false;
+      return;
+    }
+    if (/^\s*(```|~~~)/.test(linha)) {
+      emCodigo = !emCodigo;
+      return;
+    }
+    if (emCodigo) return;
+    const h = linha.match(/^(#{1,2})\s+(.*)$/);
+    if (h) {
+      const bruto = h[2] ?? "";
+      const marcado = /\s*·\s*destaque\s*$/i.test(bruto);
+      const nome = limparTitulo(bruto.replace(/\s*·\s*destaque\s*$/i, ""));
+      const nivelTitulo = h[1]?.length ?? 1;
+      if (nivelTitulo === 1) grupo = nome;
+      atual = { nome, nivelTitulo, grupo, destaque: marcado || /⭐/.test(bruto), desc: "", topicos: [] };
+      regioes.push(atual);
+      return;
+    }
+    if (!atual) return;
+    const regiao = atual;
+    const q = linha.match(/^>\s?(.*)$/);
+    if (q) {
+      if (!regiao.desc && !regiao.topicos.length) regiao.desc = (q[1] ?? "").trim();
+      return;
+    }
+    const c = linha.match(CHECKBOX);
+    if (!c) return;
+    const resto = c[2] ?? "";
+    const link = resto.match(WIKILINK);
+    if (!link) return;
+    const alvo = (link[1] ?? "").trim();
+    let label = link[2]?.trim() || alvo.split("/").pop() || alvo;
+    if (label.toLowerCase() === "readme") {
+      const p = alvo.split("/");
+      label = p[p.length - 2] ?? label;
+    }
+    const depois = resto.slice(resto.indexOf(link[0]) + link[0].length);
+    const traco = depois.search(/[—–-]\s/);
+    const [importancia, desc] = importanciaDaDesc((traco >= 0 ? depois.slice(traco + 1) : depois).replace(/[`*_]/g, "").trim());
+    const topico2 = { label, alvo, desc, feito: (c[1] ?? " ").toLowerCase() === "x", linha: i, raw: linha, caminho: resolver(alvo), importancia };
+    regiao.topicos.push(topico2);
+  });
+  return regioes.filter((r) => r.topicos.length > 0);
+}
+var ALTERNATIVA = /^-\s+([a-z])\)\s+(.*)$/;
+var juntar = (linhas) => linhas.join(" ").replace(/\s+/g, " ").trim();
+function parsePerguntas(texto) {
+  const out = [];
+  const re = /^> \[!question\][-+]?[ \t]*(.+)\n((?:>.*(?:\n|$))*)/gm;
+  const t = texto.replace(/\r\n/g, "\n");
+  let m;
+  while (m = re.exec(t)) {
+    const pergunta = (m[1] ?? "").trim();
+    const corpo = (m[2] ?? "").split("\n").map((l) => l.replace(/^>\s?/, ""));
+    const alternativas2 = corpo.map((l) => l.match(ALTERNATIVA)?.[2]?.trim()).filter((x) => !!x);
+    let resposta;
+    let correta;
+    if (alternativas2.length) {
+      const explicacao = corpo.filter((l) => /^>/.test(l) && !/^>\s?\[!/.test(l)).map((l) => l.replace(/^>\s?/, ""));
+      resposta = juntar(explicacao);
+      const letra = resposta.match(/^\**([a-z])\)/)?.[1];
+      const idx = letra ? letra.charCodeAt(0) - 97 : -1;
+      if (idx >= 0 && idx < alternativas2.length) correta = idx;
+    } else {
+      resposta = juntar(corpo);
+    }
+    if (!pergunta || /^\[.*\]$/.test(pergunta) || !resposta || /^\[.*\]$/.test(resposta)) continue;
+    out.push(alternativas2.length ? { pergunta, resposta, alternativas: alternativas2, ...correta !== void 0 && { correta } } : { pergunta, resposta });
   }
-  return ds;
+  return out;
+}
+function parseTempo(texto) {
+  return valorEmNegrito(texto, /^\*\*(?:⏱️?\s*)?Quanto tempo:\s*([^*\n]+?)\s*\*\*/mu);
+}
+function parseTempoRever(texto) {
+  return valorEmNegrito(texto, /^\*\*(?:🔁\s*)?Pra rever:\s*([^*\n]+?)\s*\*\*/mu);
+}
+function valorEmNegrito(texto, re) {
+  const t = (texto.match(re)?.[1] ?? "").replace(/^cerca de\s+/i, "").replace(/\.$/, "").trim();
+  return t || null;
+}
+function alternarCheckbox(linha) {
+  return /\[[xX]\]/.test(linha) ? linha.replace(/\[[xX]\]/, "[ ]") : linha.replace(/\[ \]/, "[x]");
+}
+var FECHAMENTO = /* @__PURE__ */ new Set(["resumo", "pronto quando", "conex\xF5es"]);
+function numeroSecao(titulos, linha) {
+  const todos = titulos.filter((t) => t.nivel === 2).sort((a, b) => a.linha - b.linha);
+  const fim = todos.findIndex((t) => FECHAMENTO.has(t.texto.trim().toLowerCase()));
+  const h2 = (fim >= 0 ? todos.slice(0, fim) : todos).map((t) => t.linha);
+  const i = h2.indexOf(linha);
+  return h2.length < 2 || i < 0 ? null : String(i + 1).padStart(2, "0");
 }
 
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/arrow-right-solid.svg
-var arrow_right_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Arrow_Right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="23 11 23 13 22 13 22 14 21 14 21 15 20 15 20 16 19 16 19 17 18 17 18 18 17 18 17 19 16 19 16 20 15 20 15 21 14 21 14 22 13 22 13 23 12 23 12 22 11 22 11 21 10 21 10 20 11 20 11 19 12 19 12 18 13 18 13 17 14 17 14 16 15 16 15 15 16 15 16 14 1 14 1 10 16 10 16 9 15 9 15 8 14 8 14 7 13 7 13 6 12 6 12 5 11 5 11 4 10 4 10 3 11 3 11 2 12 2 12 1 13 1 13 2 14 2 14 3 15 3 15 4 16 4 16 5 17 5 17 6 18 6 18 7 19 7 19 8 20 8 20 9 21 9 21 10 22 10 22 11 23 11"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/bolt-solid.svg
-var bolt_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Bolt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="21 10 21 11 20 11 20 12 19 12 19 13 18 13 18 14 17 14 17 15 16 15 16 16 15 16 15 17 14 17 14 18 13 18 13 19 12 19 12 20 11 20 11 21 10 21 10 22 9 22 9 23 8 23 8 21 9 21 9 18 10 18 10 14 3 14 3 13 4 13 4 12 5 12 5 11 6 11 6 10 7 10 7 9 8 9 8 8 9 8 9 7 10 7 10 6 11 6 11 5 12 5 12 4 13 4 13 3 14 3 14 2 15 2 15 1 16 1 16 3 15 3 15 6 14 6 14 10 21 10"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/book-solid.svg
-var book_solid_default = '<svg id="Book_Solid" data-name="Book Solid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21,2V1H4V2H3V3H2V21H3v1H4v1H21V22h1V21H21V20H20V17h1V16h1V2ZM18,21H5V20H4V18H5V17H18Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/bullet-list-solid.svg
-var bullet_list_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Bullet_List" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="5" width="3" height="3"/><rect x="2" y="17" width="3" height="3"/><rect x="2" y="11" width="3" height="3"/><polygon points="23 6 23 7 22 7 22 8 10 8 10 7 9 7 9 6 10 6 10 5 22 5 22 6 23 6"/><polygon points="22 12 23 12 23 13 22 13 22 14 10 14 10 13 9 13 9 12 10 12 10 11 22 11 22 12"/><polygon points="22 18 23 18 23 19 22 19 22 20 10 20 10 19 9 19 9 18 10 18 10 17 22 17 22 18"/><g id="BG_copy_133"><rect width="24" height="24" fill="none"/></g></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/calender-solid.svg
-var calender_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Calender" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="6" y="1" width="2" height="1"/><rect x="16" y="1" width="2" height="1"/><path d="m22,5v-1h-3v-2h-1v5h-2V2h-1v2h-6v-2h-1v5h-2V2h-1v2h-3v1h-1v17h1v1h20v-1h1V5h-1Zm-1,3v3h-3v-3h3Zm0,8h-3v-3h3v3Zm0,5h-3v-3h3v3Zm-18-3h3v3h-3v-3Zm0-5h3v3h-3v-3Zm13,3h-3v-3h3v3Zm-5,0h-3v-3h3v3Zm-3,2h3v3h-3v-3Zm5,0h3v3h-3v-3Zm3-7h-3v-3h3v3Zm-5-3v3h-3v-3h3Zm-5,3h-3v-3h3v3Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/check-solid.svg
-var check_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="23 5 23 6 22 6 22 7 21 7 21 8 20 8 20 9 19 9 19 10 18 10 18 11 17 11 17 12 16 12 16 13 15 13 15 14 14 14 14 15 13 15 13 16 12 16 12 17 11 17 11 18 10 18 10 19 8 19 8 18 7 18 7 17 6 17 6 16 5 16 5 15 4 15 4 14 3 14 3 13 2 13 2 12 1 12 1 11 2 11 2 10 3 10 3 9 4 9 4 10 5 10 5 11 6 11 6 12 7 12 7 13 8 13 8 14 10 14 10 13 11 13 11 12 12 12 12 11 13 11 13 10 14 10 14 9 15 9 15 8 16 8 16 7 17 7 17 6 18 6 18 5 19 5 19 4 20 4 20 3 21 3 21 4 22 4 22 5 23 5"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/clock-solid.svg
-var clock_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Clock" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m22,9v-2h-1v-2h-1v-1h-1v-1h-2v-1h-2v-1h-6v1h-2v1h-2v1h-1v1h-1v2h-1v2h-1v6h1v2h1v2h1v1h1v1h2v1h2v1h6v-1h2v-1h2v-1h1v-1h1v-2h1v-2h1v-6h-1Zm-9,7v-1h-1v-1h-1V5h2v8h1v1h1v1h1v1h-1v1h-1v-1h-1Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/crown-solid.svg
-var crown_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Crown" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="23 7 23 9 22 9 22 10 21 10 21 14 20 14 20 17 19 17 19 19 18 19 18 21 6 21 6 19 5 19 5 17 4 17 4 14 3 14 3 10 2 10 2 9 1 9 1 7 2 7 2 6 4 6 4 7 5 7 5 9 4 9 4 10 5 10 5 11 6 11 6 12 8 12 8 11 9 11 9 9 10 9 10 7 11 7 11 6 10 6 10 4 11 4 11 3 13 3 13 4 14 4 14 6 13 6 13 7 14 7 14 9 15 9 15 11 16 11 16 12 18 12 18 11 19 11 19 10 20 10 20 9 19 9 19 7 20 7 20 6 22 6 22 7 23 7"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/external-link-solid.svg
-var external_link_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="External_Link" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="23 1 23 9 21 9 21 8 20 8 20 7 19 7 19 8 18 8 18 9 17 9 17 10 16 10 16 11 15 11 15 12 14 12 14 13 13 13 13 14 12 14 12 15 11 15 11 16 10 16 10 17 9 17 9 18 8 18 8 17 7 17 7 16 6 16 6 15 7 15 7 14 8 14 8 13 9 13 9 12 10 12 10 11 11 11 11 10 12 10 12 9 13 9 13 8 14 8 14 7 15 7 15 6 16 6 16 5 17 5 17 4 16 4 16 3 15 3 15 1 23 1"/><polygon points="20 15 20 22 19 22 19 23 2 23 2 22 1 22 1 5 2 5 2 4 11 4 11 7 4 7 4 20 17 20 17 15 20 15"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/eye-solid.svg
-var eye_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="16 11 16 13 15 13 15 14 14 14 14 15 13 15 13 16 11 16 11 15 10 15 10 14 9 14 9 13 8 13 8 11 10 11 10 10 11 10 11 8 13 8 13 9 14 9 14 10 15 10 15 11 16 11"/><path d="m22,11v-2h-1v-1h-1v-1h-1v-1h-2v-1H7v1h-2v1h-1v1h-1v1h-1v2h-1v2h1v2h1v1h1v1h1v1h2v1h10v-1h2v-1h1v-1h1v-1h1v-2h1v-2h-1Zm-4,2h-1v2h-1v1h-1v1h-2v1h-2v-1h-2v-1h-1v-1h-1v-2h-1v-2h1v-2h1v-1h1v-1h2v-1h2v1h2v1h1v1h1v2h1v2Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/fire-solid.svg
-var fire_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Fire" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19,13v-3h-1v-1h-1v-3h-1v-2h-1v-1h-1v-1h-1v-1h-2v1h1v2h-1v2h-1v1h-1v1h-1v1h-1v1h-1v3h1v2h-1v-1h-1v-2h-1v2h-1v3h1v2h1v1h1v1h1v1h1v1h8v-1h1v-1h1v-1h1v-2h1v-5h-1Zm-2,7h-1v1h-2v1h-4v-1h-1v-4h1v-1h1v-1h1v-1h1v-3h-1v-1h-1v-1h1v1h2v2h1v5h-1v2h1v-1h1v-1h1v3Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/flag-checkered-solid.svg
-var flag_checkered_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Flag_Checkered" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="22 4 22 16 21 16 21 17 19 17 19 18 13 18 13 17 6 17 6 16 12 16 12 12 6 12 6 13 5 13 5 17 6 17 6 18 5 18 5 22 3 22 3 5 2 5 2 3 3 3 3 2 5 2 5 3 6 3 6 5 5 5 5 6 6 6 6 5 13 5 13 6 19 6 19 7 14 7 14 11 19 11 19 10 21 10 21 6 19 6 19 5 21 5 21 4 22 4"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/laptop-code-solid.svg
-var laptop_code_solid_default = '<svg id="Laptop_Code_Solid" data-name="Laptop Code Solid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="3 14 3 5 4 5 4 4 20 4 20 5 21 5 21 14 19 14 19 6 5 6 5 14 3 14"/><polygon points="10 11 11 11 11 13 9 13 9 12 8 12 8 11 7 11 7 9 8 9 8 8 9 8 9 7 11 7 11 9 10 9 10 11"/><polygon points="14 9 13 9 13 7 15 7 15 8 16 8 16 9 17 9 17 11 16 11 16 12 15 12 15 13 13 13 13 11 14 11 14 9"/><polygon points="23 15 23 18 22 18 22 19 21 19 21 20 3 20 3 19 2 19 2 18 1 18 1 15 23 15"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/lightbulb-solid.svg
-var lightbulb_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Lightbulb_On" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="1" y="16" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="21" y="1" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="19" y="3" width="1" height="1"/><rect x="1" y="8" width="2" height="1"/><polygon points="15 18 15 21 14 21 14 22 13 22 13 23 11 23 11 22 10 22 10 21 9 21 9 18 15 18"/><path d="m19,5h-1v-1h-1v-1h-1v-1h-2v-1h-4v1h-2v1h-1v1h-1v1h-1v2h-1v4h1v2h1v1h1v1h1v1h1v1h6v-1h1v-1h1v-1h1v-1h1v-2h1v-4h-1v-2Zm-12,2h1v-1h1v-1h1v-1h3v1h-3v1h-1v1h-1v2h-1v-2Z"/><rect x="21" y="8" width="2" height="1"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/location-pin-solid.svg
-var location_pin_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Location_Pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m19,6v-2h-1v-1h-1v-1h-2v-1h-6v1h-2v1h-1v1h-1v2h-1v6h1v2h1v1h1v2h1v1h1v2h1v1h1v2h2v-2h1v-1h1v-2h1v-1h1v-2h1v-1h1v-2h1v-6h-1Zm-5,5h-1v1h-2v-1h-1v-1h-1v-2h1v-1h1v-1h2v1h1v1h1v2h-1v1Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/lock-solid.svg
-var lock_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Lock" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m21,12v-1h-3v-6h-1v-2h-1v-1h-2v-1h-4v1h-2v1h-1v2h-1v6h-3v1h-1v10h1v1h18v-1h1v-10h-1Zm-6-1h-6v-6h1v-1h4v1h1v6Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/pen-nib-solid.svg
-var pen_nib_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Pen_Nib" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="23 4 23 7 22 7 22 8 21 8 21 9 20 9 20 10 19 10 19 9 18 9 18 8 17 8 17 7 16 7 16 6 15 6 15 5 14 5 14 4 15 4 15 3 16 3 16 2 17 2 17 1 20 1 20 2 21 2 21 3 22 3 22 4 23 4"/><polygon points="18 11 19 11 19 12 18 12 18 15 17 15 17 18 16 18 16 19 14 19 14 20 11 20 11 21 8 21 8 22 5 22 5 23 3 23 3 22 4 22 4 21 5 21 5 20 6 20 6 19 7 19 7 18 8 18 8 17 9 17 9 16 12 16 12 13 11 13 11 12 8 12 8 15 7 15 7 16 6 16 6 17 5 17 5 18 4 18 4 19 3 19 3 20 2 20 2 21 1 21 1 19 2 19 2 16 3 16 3 13 4 13 4 10 5 10 5 8 6 8 6 7 9 7 9 6 12 6 12 5 13 5 13 6 14 6 14 7 15 7 15 8 16 8 16 9 17 9 17 10 18 10 18 11"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/pencil-ruler-solid.svg
-var pencil_ruler_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="_24px_Grid_copy_56" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="2 7 1 7 1 5 2 5 2 4 3 4 3 3 4 3 4 2 5 2 5 1 7 1 7 2 8 2 8 4 7 4 7 5 6 5 6 6 7 6 7 7 8 7 8 6 9 6 9 5 11 5 11 6 10 6 10 7 9 7 9 8 8 8 8 9 7 9 7 10 6 10 6 11 5 11 5 10 4 10 4 9 3 9 3 8 2 8 2 7"/><polygon points="13 17 12 17 12 18 11 18 11 19 10 19 10 20 9 20 9 21 8 21 8 22 7 22 7 23 1 23 1 17 2 17 2 16 3 16 3 15 4 15 4 14 5 14 5 13 6 13 6 12 7 12 7 11 8 11 8 10 9 10 9 9 10 9 10 8 11 8 11 7 12 7 12 6 14 6 14 7 15 7 15 8 16 8 16 9 17 9 17 10 18 10 18 12 17 12 17 13 16 13 16 14 15 14 15 15 14 15 14 16 13 16 13 17"/><polygon points="23 4 23 7 22 7 22 8 21 8 21 9 19 9 19 8 18 8 18 7 17 7 17 6 16 6 16 5 15 5 15 3 16 3 16 2 17 2 17 1 20 1 20 2 21 2 21 3 22 3 22 4 23 4"/><polygon points="22 17 23 17 23 19 22 19 22 20 21 20 21 21 20 21 20 22 19 22 19 23 17 23 17 22 16 22 16 21 15 21 15 20 14 20 14 19 13 19 13 18 14 18 14 17 15 17 15 16 16 16 16 15 17 15 17 14 18 14 18 13 19 13 19 15 18 15 18 16 17 16 17 17 18 17 18 18 19 18 19 17 20 17 20 16 22 16 22 17"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/play-solid.svg
-var play_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="PLay" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="22 11 22 13 21 13 21 14 20 14 20 15 18 15 18 16 16 16 16 17 15 17 15 18 13 18 13 19 11 19 11 20 10 20 10 21 8 21 8 22 6 22 6 23 3 23 3 22 2 22 2 2 3 2 3 1 6 1 6 2 8 2 8 3 10 3 10 4 11 4 11 5 13 5 13 6 15 6 15 7 16 7 16 8 18 8 18 9 20 9 20 10 21 10 21 11 22 11"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/question-circle-solid.svg
-var question_circle_solid_default = '<svg id="Question-Circle_Solid" data-name="Question-Circle Solid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22,9V7H21V5H20V4H19V3H17V2H15V1H9V2H7V3H5V4H4V5H3V7H2V9H1v6H2v2H3v2H4v1H5v1H7v1H9v1h6V22h2V21h2V20h1V19h1V17h1V15h1V9ZM13,19H11V17h2Zm3-8H15v1H14v1H13v2H11V12h1V11h1V10h1V8H13V7H11V8H10V9H8V7H9V6h1V5h4V6h1V7h1Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/refresh-solid.svg
-var refresh_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Refresh" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="23 14 23 15 22 15 22 17 21 17 21 19 20 19 20 20 19 20 19 21 17 21 17 22 15 22 15 23 9 23 9 22 7 22 7 21 5 21 5 20 3 20 3 21 2 21 2 22 1 22 1 14 9 14 9 15 8 15 8 16 7 16 7 18 8 18 8 19 10 19 10 20 14 20 14 19 16 19 16 18 17 18 17 17 18 17 18 15 19 15 19 14 23 14"/><polygon points="23 2 23 10 15 10 15 9 16 9 16 8 17 8 17 6 16 6 16 5 14 5 14 4 10 4 10 5 8 5 8 6 7 6 7 7 6 7 6 9 5 9 5 10 1 10 1 9 2 9 2 7 3 7 3 5 4 5 4 4 5 4 5 3 7 3 7 2 9 2 9 1 15 1 15 2 17 2 17 3 19 3 19 4 21 4 21 3 22 3 22 2 23 2"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/save-solid.svg
-var save_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Save" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m22,7v-1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-1H2v1h-1v20h1v1h20v-1h1V7h-1Zm-13,12v-4h1v-1h4v1h1v4h-1v1h-4v-1h-1Zm7-9H4v-6h12v6Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/search-solid.svg
-var search_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Search" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="16 17 15 17 15 18 13 18 13 19 7 19 7 18 5 18 5 17 4 17 4 16 3 16 3 15 2 15 2 13 1 13 1 7 2 7 2 5 3 5 3 4 4 4 4 3 5 3 5 2 7 2 7 1 13 1 13 2 15 2 15 3 16 3 16 4 17 4 17 5 18 5 18 7 19 7 19 13 18 13 18 15 17 15 17 16 16 16 16 17"/><polygon points="23 20 23 22 22 22 22 23 20 23 20 22 19 22 19 21 18 21 18 20 17 20 17 19 16 19 16 18 17 18 17 17 18 17 18 16 19 16 19 17 20 17 20 18 21 18 21 19 22 19 22 20 23 20"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/seedlings-solid.svg
-var seedlings_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Seedlings" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12 11 13 11 13 22 11 22 11 15 7 15 7 14 5 14 5 13 4 13 4 12 3 12 3 10 2 10 2 8 1 8 1 5 6 5 6 6 8 6 8 7 10 7 10 8 11 8 11 9 12 9 12 11"/><polygon points="23 2 23 6 22 6 22 8 21 8 21 9 20 9 20 10 18 10 18 11 16 11 16 12 14 12 14 10 13 10 13 8 12 8 12 6 13 6 13 5 14 5 14 4 16 4 16 3 18 3 18 2 23 2"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/sitemap-solid.svg
-var sitemap_solid_default = '<svg id="Sitemap_Solid" data-name="Sitemap Solid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="23 17 23 21 22 21 22 22 18 22 18 21 17 21 17 17 18 17 18 16 19 16 19 13 13 13 13 16 14 16 14 17 15 17 15 21 14 21 14 22 10 22 10 21 9 21 9 17 10 17 10 16 11 16 11 13 5 13 5 16 6 16 6 17 7 17 7 21 6 21 6 22 2 22 2 21 1 21 1 17 2 17 2 16 3 16 3 12 4 12 4 11 11 11 11 8 9 8 9 2 15 2 15 8 13 8 13 11 20 11 20 12 21 12 21 16 22 16 22 17 23 17"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/sun-solid.svg
-var sun_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="17 10 17 14 16 14 16 15 15 15 15 16 14 16 14 17 10 17 10 16 9 16 9 15 8 15 8 14 7 14 7 10 8 10 8 9 9 9 9 8 10 8 10 7 14 7 14 8 15 8 15 9 16 9 16 10 17 10"/><path d="m21,11v-1h1v-1h1v-2h-3v-1h-2v-2h-1V1h-2v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-2v3h-1v2h-2v1H1v2h1v1h1v1h1v2h-1v1h-1v1h-1v2h3v1h2v2h1v3h2v-1h1v-1h1v-1h2v1h1v1h1v1h2v-3h1v-2h2v-1h3v-2h-1v-1h-1v-1h-1v-2h1Zm-3,4h-1v1h-1v1h-1v1h-6v-1h-1v-1h-1v-1h-1v-6h1v-1h1v-1h1v-1h6v1h1v1h1v1h1v6Z"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/times-solid.svg
-var times_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Times" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="15 13 16 13 16 14 17 14 17 15 18 15 18 16 19 16 19 17 20 17 20 18 21 18 21 19 22 19 22 20 21 20 21 21 20 21 20 22 19 22 19 21 18 21 18 20 17 20 17 19 16 19 16 18 15 18 15 17 14 17 14 16 13 16 13 15 11 15 11 16 10 16 10 17 9 17 9 18 8 18 8 19 7 19 7 20 6 20 6 21 5 21 5 22 4 22 4 21 3 21 3 20 2 20 2 19 3 19 3 18 4 18 4 17 5 17 5 16 6 16 6 15 7 15 7 14 8 14 8 13 9 13 9 11 8 11 8 10 7 10 7 9 6 9 6 8 5 8 5 7 4 7 4 6 3 6 3 5 2 5 2 4 3 4 3 3 4 3 4 2 5 2 5 3 6 3 6 4 7 4 7 5 8 5 8 6 9 6 9 7 10 7 10 8 11 8 11 9 13 9 13 8 14 8 14 7 15 7 15 6 16 6 16 5 17 5 17 4 18 4 18 3 19 3 19 2 20 2 20 3 21 3 21 4 22 4 22 5 21 5 21 6 20 6 20 7 19 7 19 8 18 8 18 9 17 9 17 10 16 10 16 11 15 11 15 13"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/translate-solid.svg
-var translate_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Translate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="19 16 19 17 14 17 14 16 15 16 15 14 18 14 18 16 19 16"/><polygon points="22 5 22 6 21 6 21 7 20 7 20 8 18 8 18 7 17 7 17 6 16 6 16 5 18 5 18 4 17 4 17 3 16 3 16 2 19 2 19 3 20 3 20 5 22 5"/><path d="m22,10v-1h-11v1h-1v12h1v1h11v-1h1v-12h-1Zm-1,11h-2v-3h-5v3h-2v-5h1v-2h1v-1h1v-1h1v-1h1v1h1v1h1v1h1v2h1v5Z"/><polygon points="7 7 7 8 6 8 6 9 4 9 4 7 7 7"/><polygon points="14 2 14 8 12 8 12 6 11 6 11 5 9 5 9 6 8 6 8 4 12 4 12 3 3 3 3 4 7 4 7 6 6 6 6 5 4 5 4 6 3 6 3 10 4 10 4 11 6 11 6 10 7 10 7 13 8 13 8 8 9 8 9 7 11 7 11 8 10 8 10 9 9 9 9 15 2 15 2 14 1 14 1 2 2 2 2 1 13 1 13 2 14 2"/><polygon points="6 19 6 20 7 20 7 21 8 21 8 22 5 22 5 21 4 21 4 19 2 19 2 18 3 18 3 17 4 17 4 16 6 16 6 17 7 17 7 18 8 18 8 19 6 19"/></svg>';
-
-// node_modules/@hackernoon/pixel-icon-library/icons/SVG/solid/trophy-solid.svg
-var trophy_solid_default = '<?xml version="1.0" encoding="UTF-8"?><svg id="Trophy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m18,4v-2H6v2H1v5h1v2h1v1h1v1h1v1h1v1h3v1h2v3h-4v3h10v-3h-4v-3h2v-1h3v-1h1v-1h1v-1h1v-1h1v-2h1v-5h-5ZM5,12v-1h-1v-2h-1v-3h2v1h1v2h1v3h1v1h-2v-1h-1Zm16-3h-1v2h-1v1h-1v1h-2v-1h1v-2h1v-3h1v-1h2v3Z"/></svg>';
-
-// src/ui/pixel.ts
-var GRADE = 24;
-var ICONES = {
-  // conquistas
-  sprout: seedlings_solid_default,
-  flame: fire_solid_default,
-  "flame-kindling": bolt_solid_default,
-  hammer: pencil_ruler_solid_default,
-  "book-open": book_solid_default,
-  compass: location_pin_solid_default,
-  clock: clock_solid_default,
-  languages: translate_solid_default,
-  castle: laptop_code_solid_default,
-  flag: flag_checkered_solid_default,
-  brain: lightbulb_solid_default,
-  sun: sun_solid_default,
-  crown: crown_solid_default,
-  lock: lock_solid_default,
-  // atributos e painéis
-  "scroll-text": pen_nib_solid_default,
-  repeat: question_circle_solid_default,
-  "calendar-days": calender_solid_default,
-  map: sitemap_solid_default,
-  trophy: trophy_solid_default,
-  // barra lateral e aba da ficha
-  // botões
-  play: play_solid_default,
-  save: save_solid_default,
-  x: times_solid_default,
-  check: check_solid_default,
-  eye: eye_solid_default,
-  "arrow-right": arrow_right_solid_default,
-  "external-link": external_link_solid_default,
-  "rotate-ccw": refresh_solid_default,
-  list: bullet_list_solid_default,
-  search: search_solid_default
-};
-var cache = /* @__PURE__ */ new Map();
-function caminhos(nome) {
-  const svg = ICONES[nome];
-  if (svg === void 0) return void 0;
-  let ds = cache.get(nome);
-  if (!ds) cache.set(nome, ds = svgParaCaminhos(svg));
-  return ds;
-}
-function svgParaObsidian(nome) {
-  const ds = caminhos(nome);
-  if (!ds) return void 0;
-  const escala = 100 / GRADE;
-  return `<g transform="scale(${escala})" fill="currentColor" stroke="none" shape-rendering="crispEdges">${ds.map((d) => `<path d="${d}"/>`).join("")}</g>`;
-}
-var SVG = "http://www.w3.org/2000/svg";
-function desenharPixel(el, nome) {
-  const ds = caminhos(nome);
-  if (!ds) return false;
-  const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("viewBox", `0 0 ${GRADE} ${GRADE}`);
-  svg.setAttribute("shape-rendering", "crispEdges");
-  svg.setAttribute("aria-hidden", "true");
-  svg.classList.add("erpg-px");
-  for (const d of ds) {
-    const path = document.createElementNS(SVG, "path");
-    path.setAttribute("d", d);
-    path.setAttribute("fill", "currentColor");
-    svg.appendChild(path);
-  }
-  el.appendChild(svg);
-  return true;
+// src/ui/notas.ts
+var NOME_IMPORTANCIA = { alta: "alta", media: "m\xE9dia", baixa: "baixa" };
+function ligarVisualDasNotas(plugin) {
+  const { app } = plugin;
+  const marcar = () => {
+    app.workspace.iterateAllLeaves((leaf) => {
+      if (!(leaf.view instanceof import_obsidian.MarkdownView)) return;
+      const caminho = leaf.view.file?.path ?? "";
+      const el = leaf.view.containerEl;
+      if (el.dataset.erpgCaminho !== caminho) el.dataset.erpgCaminho = caminho;
+    });
+  };
+  plugin.registerEvent(app.workspace.on("file-open", marcar));
+  plugin.registerEvent(app.workspace.on("layout-change", marcar));
+  plugin.registerEvent(app.vault.on("rename", marcar));
+  app.workspace.onLayoutReady(marcar);
+  plugin.register(() => {
+    app.workspace.iterateAllLeaves((leaf) => {
+      delete leaf.view.containerEl.dataset.erpgCaminho;
+    });
+  });
+  const titulosDe = (ctx) => {
+    const arquivo = app.vault.getAbstractFileByPath(ctx.sourcePath);
+    if (!(arquivo instanceof import_obsidian.TFile)) return null;
+    return (app.metadataCache.getFileCache(arquivo)?.headings ?? []).map((t) => ({ linha: t.position.start.line, nivel: t.level, texto: t.heading }));
+  };
+  plugin.registerMarkdownPostProcessor((el, ctx) => {
+    const h1 = el.querySelector(":scope > h1");
+    const h2 = el.querySelector(":scope > h2");
+    const info = (h1 || h2) && ctx.getSectionInfo(el);
+    const titulos = info && titulosDe(ctx);
+    if (!info || !titulos) return;
+    if (h2) {
+      const n = numeroSecao(titulos, info.lineStart);
+      if (n) h2.dataset.erpgN = n;
+    }
+    if (h1 && !el.querySelector(".erpg-meta-nota") && titulos.find((t) => t.nivel === 1)?.linha === info.lineStart) {
+      const fm = ctx.frontmatter ?? {};
+      const imp = lerImportancia(fm);
+      const { tempo, revisao: revisao2 } = tempoDaNota(fm, "");
+      if (!imp && !tempo && !revisao2) return;
+      const faixa = createDiv({ cls: "erpg-meta-nota" });
+      if (imp) faixa.createSpan({ cls: `erpg-imp is-${imp}`, text: `import\xE2ncia ${NOME_IMPORTANCIA[imp]}` });
+      if (tempo) faixa.createSpan({ cls: "erpg-meta-item", text: `estudar: ${tempo}` });
+      if (revisao2) faixa.createSpan({ cls: "erpg-meta-item", text: `rever: ${revisao2}` });
+      h1.insertAdjacentElement("afterend", faixa);
+    }
+  });
 }
 
 // src/ui/settingsTab.ts
-var import_obsidian = require("obsidian");
-var AbaConfig = class extends import_obsidian.PluginSettingTab {
+var import_obsidian2 = require("obsidian");
+var AbaConfig = class extends import_obsidian2.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -455,25 +450,25 @@ var AbaConfig = class extends import_obsidian.PluginSettingTab {
     const s = this.plugin.config;
     const salvar = () => this.plugin.salvarConfig();
     el.empty();
-    new import_obsidian.Setting(el).setName("Geral").setHeading();
-    new import_obsidian.Setting(el).setName("Abrir a ficha ao iniciar").setDesc("Abre a Ficha do her\xF3i quando o Obsidian come\xE7a.").addToggle((t) => t.setValue(s.abrirAoIniciar).onChange(async (v) => {
+    new import_obsidian2.Setting(el).setName("Geral").setHeading();
+    new import_obsidian2.Setting(el).setName("Abrir o painel ao iniciar").setDesc("Abre o Painel de estudo quando o Obsidian come\xE7a.").addToggle((t) => t.setValue(s.abrirAoIniciar).onChange(async (v) => {
       s.abrirAoIniciar = v;
       await salvar();
     }));
-    new import_obsidian.Setting(el).setName("Pasta do di\xE1rio").setDesc("Onde ficam as notas YYYY-MM-DD.md.").addText((t) => t.setPlaceholder(DEFAULT_SETTINGS.pastaDiario).setValue(s.pastaDiario).onChange(async (v) => {
+    new import_obsidian2.Setting(el).setName("Pasta do di\xE1rio").setDesc("Onde ficam as notas YYYY-MM-DD.md.").addText((t) => t.setPlaceholder(DEFAULT_SETTINGS.pastaDiario).setValue(s.pastaDiario).onChange(async (v) => {
       s.pastaDiario = v.trim() || DEFAULT_SETTINGS.pastaDiario;
       await salvar();
     }));
-    new import_obsidian.Setting(el).setName("Modelo do di\xE1rio").setDesc("Nota usada para criar o di\xE1rio do dia. {{date}} vira a data.").addText((t) => t.setPlaceholder(DEFAULT_SETTINGS.templateDiario).setValue(s.templateDiario).onChange(async (v) => {
+    new import_obsidian2.Setting(el).setName("Modelo do di\xE1rio").setDesc("Nota usada para criar o di\xE1rio do dia. {{date}} vira a data.").addText((t) => t.setPlaceholder(DEFAULT_SETTINGS.templateDiario).setValue(s.templateDiario).onChange(async (v) => {
       s.templateDiario = v.trim();
       await salvar();
     }));
-    new import_obsidian.Setting(el).setName("Pastas ignoradas").setDesc("Uma por linha. Templates e rascunhos n\xE3o contam XP nem entram na revis\xE3o.").addTextArea((t) => t.setValue(s.pastasIgnoradas.join("\n")).onChange(async (v) => {
+    new import_obsidian2.Setting(el).setName("Pastas ignoradas").setDesc("Uma por linha. Templates e rascunhos n\xE3o contam XP nem entram na revis\xE3o.").addTextArea((t) => t.setValue(s.pastasIgnoradas.join("\n")).onChange(async (v) => {
       s.pastasIgnoradas = v.split("\n").map((x) => x.trim()).filter(Boolean);
       await salvar();
     }));
-    new import_obsidian.Setting(el).setName("Revis\xE3o e calend\xE1rio").setHeading();
-    new import_obsidian.Setting(el).setName("Intervalos de revis\xE3o (dias)").setDesc("Um n\xFAmero por caixa, separados por v\xEDrgula. O primeiro \xE9 a caixa 0 (ignorado).").addText((t) => t.setValue(s.intervalos.join(", ")).onChange(async (v) => {
+    new import_obsidian2.Setting(el).setName("Revis\xE3o e calend\xE1rio").setHeading();
+    new import_obsidian2.Setting(el).setName("Intervalos de revis\xE3o (dias)").setDesc("Um n\xFAmero por caixa, separados por v\xEDrgula. O primeiro \xE9 a caixa 0 (ignorado).").addText((t) => t.setValue(s.intervalos.join(", ")).onChange(async (v) => {
       const nums = v.split(",").map((x) => Number(x.trim())).filter((n) => Number.isFinite(n) && n >= 0);
       if (nums.length >= 2) {
         s.intervalos = nums;
@@ -488,14 +483,14 @@ var AbaConfig = class extends import_obsidian.PluginSettingTab {
       s.semanasNoCalendario = n;
       await salvar();
     });
-    new import_obsidian.Setting(el).setName("Faixas de cor do calend\xE1rio (minutos)").setDesc("Separadas por v\xEDrgula. Ex.: 25, 50 \u2192 menos de 25, menos de 50, 50 ou mais.").addText((t) => t.setValue(s.faixasCalendario.join(", ")).onChange(async (v) => {
+    new import_obsidian2.Setting(el).setName("Faixas de cor do calend\xE1rio (minutos)").setDesc("Separadas por v\xEDrgula. Ex.: 25, 50 \u2192 menos de 25, menos de 50, 50 ou mais.").addText((t) => t.setValue(s.faixasCalendario.join(", ")).onChange(async (v) => {
       const nums = v.split(",").map((x) => Number(x.trim())).filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
       if (nums.length) {
         s.faixasCalendario = nums;
         await salvar();
       }
     }));
-    new import_obsidian.Setting(el).setName("Sess\xE3o de estudo").setHeading();
+    new import_obsidian2.Setting(el).setName("Sess\xE3o de estudo").setHeading();
     this.numero(el, "Meta semanal (minutos, 0 = sem meta)", s.metaSemanalMin, 0, 1e4, async (n) => {
       s.metaSemanalMin = n;
       await salvar();
@@ -504,7 +499,7 @@ var AbaConfig = class extends import_obsidian.PluginSettingTab {
       s.sessaoMaxMin = n;
       await salvar();
     });
-    new import_obsidian.Setting(el).setName("Experi\xEAncia (XP)").setHeading();
+    new import_obsidian2.Setting(el).setName("Experi\xEAncia (XP)").setHeading();
     const rotulos = {
       escrito: "Nota no n\xEDvel escrito",
       praticado: "Nota no n\xEDvel praticado",
@@ -520,21 +515,21 @@ var AbaConfig = class extends import_obsidian.PluginSettingTab {
         await salvar();
       });
     }
-    new import_obsidian.Setting(el).setName("T\xEDtulos por n\xEDvel").setDesc("Um por linha, do n\xEDvel 1 em diante.").addTextArea((t) => t.setValue(s.titulos.join("\n")).onChange(async (v) => {
+    new import_obsidian2.Setting(el).setName("T\xEDtulos por n\xEDvel").setDesc("Um por linha, do n\xEDvel 1 em diante.").addTextArea((t) => t.setValue(s.titulos.join("\n")).onChange(async (v) => {
       const lista = v.split("\n").map((x) => x.trim()).filter(Boolean);
       if (lista.length) {
         s.titulos = lista;
         await salvar();
       }
     }));
-    new import_obsidian.Setting(el).addButton((b) => b.setButtonText("Restaurar padr\xF5es").setWarning().onClick(async () => {
+    new import_obsidian2.Setting(el).addButton((b) => b.setButtonText("Restaurar padr\xF5es").setWarning().onClick(async () => {
       Object.assign(s, structuredClone(DEFAULT_SETTINGS));
       await salvar();
       this.display();
     }));
   }
   numero(el, nome, valor, min, max, onChange) {
-    new import_obsidian.Setting(el).setName(nome).addText((t) => {
+    new import_obsidian2.Setting(el).setName(nome).addText((t) => {
       t.inputEl.type = "number";
       t.inputEl.min = String(min);
       t.inputEl.max = String(max);
@@ -547,13 +542,13 @@ var AbaConfig = class extends import_obsidian.PluginSettingTab {
 };
 
 // src/ui/view.ts
-var import_obsidian6 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 
 // src/ui/sections.ts
-var import_obsidian3 = require("obsidian");
+var import_obsidian4 = require("obsidian");
 
 // src/ui/dom.ts
-var import_obsidian2 = require("obsidian");
+var import_obsidian3 = require("obsidian");
 var TECLAS = {
   espaco: { rotulo: "Espa\xE7o", aria: "Space" },
   seta: { rotulo: "\u2192", aria: "ArrowRight" },
@@ -567,13 +562,13 @@ var TECLAS = {
 };
 function icone(parent, nome, cls = "erpg-ico") {
   const span = parent.createSpan({ cls });
-  if (!desenharPixel(span, nome)) (0, import_obsidian2.setIcon)(span, nome);
+  (0, import_obsidian3.setIcon)(span, nome);
   return span;
 }
 function botao(parent, texto, onClick, opts = {}) {
-  const attr2 = opts.titulo ? { "aria-label": opts.titulo, title: opts.titulo } : {};
-  if (opts.atalho) Object.assign(attr2, { "data-atalho": opts.atalho, "aria-keyshortcuts": TECLAS[opts.atalho].aria });
-  const b = parent.createEl("button", { cls: `erpg-btn is-${opts.variante ?? "primario"}${opts.pequeno ? " is-sm" : ""}`, attr: attr2 });
+  const attr = opts.titulo ? { "aria-label": opts.titulo, title: opts.titulo } : {};
+  if (opts.atalho) Object.assign(attr, { "data-atalho": opts.atalho, "aria-keyshortcuts": TECLAS[opts.atalho].aria });
+  const b = parent.createEl("button", { cls: `erpg-btn is-${opts.variante ?? "primario"}${opts.pequeno ? " is-sm" : ""}`, attr });
   if (opts.icone) icone(b, opts.icone);
   if (texto) b.createSpan({ text: texto });
   else b.addClass("is-icone");
@@ -615,9 +610,10 @@ function ornamento(parent) {
 
 // src/ui/sections.ts
 var NOME_NIVEL = { escrito: "escrito", praticado: "praticado", projeto: "em projeto" };
+var NOME_IMPORTANCIA2 = { alta: "alta", media: "m\xE9dia", baixa: "baixa" };
 var RARIDADE = { comum: "Comum", raro: "Raro", epico: "\xC9pico", lendario: "Lend\xE1rio" };
 function md(ctx, el, texto, origem) {
-  void import_obsidian3.MarkdownRenderer.render(ctx.app, texto, el, origem, ctx.comp);
+  void import_obsidian4.MarkdownRenderer.render(ctx.app, texto, el, origem, ctx.comp);
 }
 function relogio(ms) {
   const t = Math.max(0, Math.floor(ms / 1e3));
@@ -667,9 +663,9 @@ function ficha(root, ctx) {
     const a = atributo("clock", `${prog.minutosSemana}/${settings.metaSemanalMin}`, "min na semana", ok ? "ok" : "meta", !prog.minutosSemana, `Meta semanal: ${prog.minutosSemana} de ${settings.metaSemanalMin} min \xB7 hoje ${prog.minutosHoje} min`);
     barra(a, prog.minutosSemana / settings.metaSemanalMin, "erpg-barra is-meta", "Meta semanal de minutos");
   }
-  atributo("scroll-text", prog.contagemNivel.escrito, "escritas", "escrito", !prog.contagemNivel.escrito);
+  atributo("pen-line", prog.contagemNivel.escrito, "escritas", "escrito", !prog.contagemNivel.escrito);
   atributo("hammer", prog.contagemNivel.praticado, "praticadas", "praticado", !prog.contagemNivel.praticado);
-  atributo("castle", prog.contagemNivel.projeto, "em projeto", "projeto", !prog.contagemNivel.projeto);
+  atributo("folder-kanban", prog.contagemNivel.projeto, "em projeto", "projeto", !prog.contagemNivel.projeto);
   medalhas(sec, ctx);
   sessao(sec.createDiv({ cls: "erpg-ficha-acao" }), ctx);
 }
@@ -705,13 +701,13 @@ function medalhas(parent, ctx) {
   m.style.setProperty("--p", `${prox ? Math.round(prox.atual / prox.meta * 100) : 100}%`);
   icone(m, prox?.icone ?? "crown");
   const info = box.createDiv({ cls: "erpg-medalhas-info" });
-  info.createDiv({ cls: "erpg-rotulo", text: `Conquistas ${ok}/${total}` });
   if (prox) {
     const linha = info.createDiv({ cls: "erpg-linha" });
     linha.createSpan({ cls: "erpg-medalhas-nome", text: prox.nome });
     barra(linha, prox.atual / prox.meta, "erpg-barra", `Progresso de ${prox.nome}`);
     linha.createSpan({ cls: "erpg-num", text: `${prox.atual}/${prox.meta}` });
   } else info.createDiv({ cls: "erpg-medalhas-nome", text: "Todas conquistadas!" });
+  info.createDiv({ cls: "erpg-meta", text: `${ok} de ${total} conquistas` });
 }
 function proximaConquista(cs) {
   const ordem = ["comum", "raro", "epico", "lendario"];
@@ -783,9 +779,9 @@ function alternativas(parent, ctx, alts, correta, origem) {
     if (respondida && k === correta) cls += " is-certa";
     else if (respondida && k === estado.escolha) cls += " is-errada";
     const atalho = LETRAS_ATALHO[k];
-    const attr2 = { "aria-label": `Alternativa ${letra}` };
-    if (atalho && !respondida) Object.assign(attr2, { "data-atalho": atalho, "aria-keyshortcuts": atalho.toUpperCase() });
-    const b = lista.createEl("button", { cls, attr: attr2 });
+    const attr = { "aria-label": `Alternativa ${letra}` };
+    if (atalho && !respondida) Object.assign(attr, { "data-atalho": atalho, "aria-keyshortcuts": atalho.toUpperCase() });
+    const b = lista.createEl("button", { cls, attr });
     b.disabled = respondida;
     b.createSpan({ cls: "erpg-alt-letra", text: letra.toUpperCase() });
     md(ctx, b.createSpan({ cls: "erpg-alt-texto" }), alt, origem);
@@ -825,12 +821,12 @@ function revisao(root, ctx) {
     const perguntas = snap.perguntas.filter((p) => p.caminho === n.caminho);
     const origem = corpo.createEl("button", { cls: "erpg-origem", text: n.label, attr: { "aria-label": `Abrir a nota ${n.label}` } });
     origem.addEventListener("click", (ev) => ctx.acoes.abrirNota(n.caminho, ev.ctrlKey || ev.metaKey));
-    corpo.createDiv(atual.revisado ? { cls: "erpg-meta", text: `caixa ${atual.caixa} \xB7 revisada ${relativo(atual.revisado, snap.hoje)}`, attr: { title: dicaCaixa(atual.caixa, settings.intervalos) } } : { cls: "erpg-meta", text: "primeira revis\xE3o" });
+    const i = Math.min(estado.perguntaIdx, Math.max(0, perguntas.length - 1));
+    const qual = perguntas.length ? ` \xB7 pergunta ${i + 1} de ${perguntas.length}` : "";
+    corpo.createDiv(atual.revisado ? { cls: "erpg-meta", text: `caixa ${atual.caixa} \xB7 revisada ${relativo(atual.revisado, snap.hoje)}${qual}`, attr: { title: dicaCaixa(atual.caixa, settings.intervalos) } } : { cls: "erpg-meta", text: `primeira revis\xE3o${qual}` });
     if (perguntas.length) {
-      const i = Math.min(estado.perguntaIdx, perguntas.length - 1);
       const p = perguntas[i];
       const area = corpo.createDiv({ cls: "erpg-rola erpg-cartao" });
-      area.createDiv({ cls: "erpg-subtitulo", text: `Pergunta ${i + 1} de ${perguntas.length}` });
       md(ctx, area.createDiv({ cls: "erpg-pergunta" }), p.pergunta, n.caminho);
       if (p.alternativas?.length) alternativas(area, ctx, p.alternativas, p.correta, n.caminho);
       if (estado.mostrarResposta) {
@@ -878,9 +874,9 @@ function revisao(root, ctx) {
     const q = qtdPerguntas(x.n.caminho);
     const quando = x.revisado ? `caixa ${x.caixa} \xB7 ${relativo(x.revisado, snap.hoje)}` : "nova";
     const meta = q ? `${quando} \xB7 ${q} ${q === 1 ? "pergunta" : "perguntas"}` : quando;
-    const attr2 = { "aria-label": `Revisar ${x.n.label} (${meta})` };
-    if (x.revisado) attr2.title = dicaCaixa(x.caixa, settings.intervalos);
-    const row = lista.createEl("button", { cls: "erpg-revisao", attr: attr2 });
+    const attr = { "aria-label": `Revisar ${x.n.label} (${meta})` };
+    if (x.revisado) attr.title = dicaCaixa(x.caixa, settings.intervalos);
+    const row = lista.createEl("button", { cls: "erpg-revisao", attr });
     row.addEventListener("click", () => ctx.acoes.revisarNota(x.n.caminho));
     row.createSpan({ cls: "erpg-revisao-nome", text: x.n.label });
     row.createSpan({ cls: "erpg-meta", text: meta });
@@ -965,16 +961,25 @@ function topico(parent, ctx, trilha, tp, contexto) {
   icone(chk, "check");
   chk.addEventListener("click", () => ctx.acoes.alternarTopico(trilha, tp));
   const corpo = card.createEl("button", { cls: "erpg-topico-corpo", attr: { "aria-label": tp.caminho ? `Abrir ${tp.label}` : `Criar a nota ${tp.label}` } });
-  if (contexto) corpo.createDiv({ cls: "erpg-meta is-ouro", text: contexto });
   const nome = corpo.createDiv({ cls: "erpg-topico-nome", text: tp.label });
   if (!tp.caminho) nome.createSpan({ cls: "erpg-selo-novo", text: "sem nota" });
+  if (contexto) corpo.createDiv({ cls: "erpg-meta is-ouro", text: contexto });
   if (tp.desc) corpo.createDiv({ cls: "erpg-topico-desc", text: tp.desc });
   const nota = tp.caminho ? ctx.snap.notas.find((n) => n.caminho === tp.caminho) : void 0;
   if (nota) {
     const pe = corpo.createDiv({ cls: "erpg-topico-pe" });
+    const imp = nota.importancia ?? tp.importancia;
+    if (imp) pe.createSpan({ cls: `erpg-imp is-${imp}`, text: NOME_IMPORTANCIA2[imp], attr: { title: `Import\xE2ncia ${NOME_IMPORTANCIA2[imp]} pra primeira vaga` } });
     pe.createSpan({ cls: `erpg-nivel is-${nota.nivel}`, text: NOME_NIVEL[nota.nivel] });
-    if (nota.tempo) pe.createSpan({ cls: "erpg-tempo", text: `\u23F1\uFE0F ${nota.tempo}`, attr: { title: `Estudar ${nota.label} do zero: ${nota.tempo}` } });
-    if (nota.tempoRever) pe.createSpan({ cls: "erpg-tempo is-rever", text: `\u{1F501} rever ${nota.tempoRever}`, attr: { title: `J\xE1 estudou ${nota.label}? Pra rever: ${nota.tempoRever}` } });
+    const tempo = (cls, ic, texto, dica) => {
+      const t = pe.createSpan({ cls, attr: { title: dica } });
+      icone(t, ic);
+      t.createSpan({ text: texto });
+    };
+    if (nota.tempo) tempo("erpg-tempo", "timer", nota.tempo, `Estudar ${nota.label} do zero: ${nota.tempo}`);
+    if (nota.tempoRever) tempo("erpg-tempo is-rever", "repeat", `rever ${nota.tempoRever}`, `J\xE1 estudou ${nota.label}? Pra rever: ${nota.tempoRever}`);
+  } else if (tp.importancia) {
+    corpo.createDiv({ cls: "erpg-topico-pe" }).createSpan({ cls: `erpg-imp is-${tp.importancia}`, text: NOME_IMPORTANCIA2[tp.importancia] });
   }
   corpo.addEventListener("click", (ev) => ctx.acoes.abrirNota(tp.caminho ?? tp.alvo, ev.ctrlKey || ev.metaKey));
 }
@@ -999,8 +1004,8 @@ function normalizar(s) {
 }
 
 // src/ui/conquistasModal.ts
-var import_obsidian4 = require("obsidian");
-var ConquistasModal = class extends import_obsidian4.Modal {
+var import_obsidian5 = require("obsidian");
+var ConquistasModal = class extends import_obsidian5.Modal {
   constructor(plugin, criarCtx) {
     super(plugin.app);
     this.plugin = plugin;
@@ -1008,7 +1013,7 @@ var ConquistasModal = class extends import_obsidian4.Modal {
   }
   plugin;
   criarCtx;
-  comp = new import_obsidian4.Component();
+  comp = new import_obsidian5.Component();
   desinscrever = null;
   onOpen() {
     this.modalEl.addClass("erpg-modal");
@@ -1023,7 +1028,7 @@ var ConquistasModal = class extends import_obsidian4.Modal {
   }
   desenhar() {
     this.comp.unload();
-    this.comp = new import_obsidian4.Component();
+    this.comp = new import_obsidian5.Component();
     this.comp.load();
     this.contentEl.empty();
     const ctx = this.criarCtx(this.comp);
@@ -1035,8 +1040,8 @@ var ConquistasModal = class extends import_obsidian4.Modal {
 };
 
 // src/ui/topicosModal.ts
-var import_obsidian5 = require("obsidian");
-var TopicosModal = class extends import_obsidian5.Modal {
+var import_obsidian6 = require("obsidian");
+var TopicosModal = class extends import_obsidian6.Modal {
   constructor(plugin, criarCtx, alvo) {
     super(plugin.app);
     this.plugin = plugin;
@@ -1046,7 +1051,7 @@ var TopicosModal = class extends import_obsidian5.Modal {
   plugin;
   criarCtx;
   alvo;
-  comp = new import_obsidian5.Component();
+  comp = new import_obsidian6.Component();
   lista;
   input;
   desinscrever = null;
@@ -1071,7 +1076,7 @@ var TopicosModal = class extends import_obsidian5.Modal {
   }
   desenharLista() {
     this.comp.unload();
-    this.comp = new import_obsidian5.Component();
+    this.comp = new import_obsidian6.Component();
     this.comp.load();
     this.lista.empty();
     const ctx = this.criarCtx(this.comp);
@@ -1085,8 +1090,8 @@ var TopicosModal = class extends import_obsidian5.Modal {
 
 // src/ui/view.ts
 var VIEW_FICHA = "estudos-rpg-ficha";
-var ICONE_FICHA = "estudos-rpg-icone";
-var FichaView = class _FichaView extends import_obsidian6.ItemView {
+var ICONE_FICHA = "graduation-cap";
+var FichaView = class _FichaView extends import_obsidian7.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
@@ -1100,7 +1105,7 @@ var FichaView = class _FichaView extends import_obsidian6.ItemView {
     return VIEW_FICHA;
   }
   getDisplayText() {
-    return "Ficha do her\xF3i";
+    return "Painel de estudo";
   }
   getIcon() {
     return ICONE_FICHA;
@@ -1182,7 +1187,7 @@ var FichaView = class _FichaView extends import_obsidian6.ItemView {
   filho = null;
   novoFilho() {
     if (this.filho) this.removeChild(this.filho);
-    this.filho = this.addChild(new import_obsidian6.Component());
+    this.filho = this.addChild(new import_obsidian7.Component());
     return this.filho;
   }
   // ------------------------------------------------------------ ações
@@ -1202,7 +1207,7 @@ var FichaView = class _FichaView extends import_obsidian6.ItemView {
       const hoje = this.plugin.hoje();
       await this.plugin.writer.propriedades(n.caminho, { caixa, revisado: hoje });
       await this.plugin.contarRevisao(!n.revisado);
-      new import_obsidian6.Notice(lembrou ? `${n.label}: caixa ${caixa}, volta em ${intervalos[caixa] ?? "?"} dia(s).` : `${n.label} volta amanh\xE3.`);
+      new import_obsidian7.Notice(lembrou ? `${n.label}: caixa ${caixa}, volta em ${intervalos[caixa] ?? "?"} dia(s).` : `${n.label} volta amanh\xE3.`);
       Object.assign(this.estado, { revisando: proxima, perguntaIdx: 0, mostrarResposta: false, escolha: null });
       await this.plugin.atualizarAgora();
     },
@@ -1224,112 +1229,7 @@ var FichaView = class _FichaView extends import_obsidian6.ItemView {
 };
 
 // src/vault/indexer.ts
-var import_obsidian7 = require("obsidian");
-
-// src/domain/parse.ts
-var EMOJI = /\p{Extended_Pictographic}|️|‍|⃣/gu;
-function limparTitulo(t) {
-  return t.replace(/^(?:[0-9#*]️?⃣\s*)+/u, "").replace(EMOJI, "").replace(/\s+/g, " ").trim();
-}
-var CHECKBOX = /^\s*-\s\[([ xX])\]\s+(.*)$/;
-var WIKILINK = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/;
-function parseTrilha(texto, resolver) {
-  const regioes = [];
-  let atual = null;
-  let emFrontmatter = false;
-  let emCodigo = false;
-  let grupo = "";
-  texto.split(/\r?\n/).forEach((linha, i) => {
-    if (i === 0 && linha === "---") {
-      emFrontmatter = true;
-      return;
-    }
-    if (emFrontmatter) {
-      if (linha === "---") emFrontmatter = false;
-      return;
-    }
-    if (/^\s*(```|~~~)/.test(linha)) {
-      emCodigo = !emCodigo;
-      return;
-    }
-    if (emCodigo) return;
-    const h = linha.match(/^(#{1,2})\s+(.*)$/);
-    if (h) {
-      const nome = limparTitulo(h[2] ?? "");
-      const nivelTitulo = h[1]?.length ?? 1;
-      if (nivelTitulo === 1) grupo = nome;
-      atual = { nome, nivelTitulo, grupo, destaque: /⭐/.test(h[2] ?? ""), desc: "", topicos: [] };
-      regioes.push(atual);
-      return;
-    }
-    if (!atual) return;
-    const regiao = atual;
-    const q = linha.match(/^>\s?(.*)$/);
-    if (q) {
-      if (!regiao.desc && !regiao.topicos.length) regiao.desc = (q[1] ?? "").trim();
-      return;
-    }
-    const c = linha.match(CHECKBOX);
-    if (!c) return;
-    const resto = c[2] ?? "";
-    const link = resto.match(WIKILINK);
-    if (!link) return;
-    const alvo = (link[1] ?? "").trim();
-    let label = link[2]?.trim() || alvo.split("/").pop() || alvo;
-    if (label.toLowerCase() === "readme") {
-      const p = alvo.split("/");
-      label = p[p.length - 2] ?? label;
-    }
-    const depois = resto.slice(resto.indexOf(link[0]) + link[0].length);
-    const traco = depois.search(/[—–-]\s/);
-    const desc = (traco >= 0 ? depois.slice(traco + 1) : depois).replace(/[`*_]/g, "").trim();
-    const topico2 = { label, alvo, desc, feito: (c[1] ?? " ").toLowerCase() === "x", linha: i, raw: linha, caminho: resolver(alvo) };
-    regiao.topicos.push(topico2);
-  });
-  return regioes.filter((r) => r.topicos.length > 0);
-}
-var ALTERNATIVA = /^-\s+([a-z])\)\s+(.*)$/;
-var juntar = (linhas) => linhas.join(" ").replace(/\s+/g, " ").trim();
-function parsePerguntas(texto) {
-  const out = [];
-  const re = /^> \[!question\][-+]?[ \t]*(.+)\n((?:>.*(?:\n|$))*)/gm;
-  const t = texto.replace(/\r\n/g, "\n");
-  let m;
-  while (m = re.exec(t)) {
-    const pergunta = (m[1] ?? "").trim();
-    const corpo = (m[2] ?? "").split("\n").map((l) => l.replace(/^>\s?/, ""));
-    const alternativas2 = corpo.map((l) => l.match(ALTERNATIVA)?.[2]?.trim()).filter((x) => !!x);
-    let resposta;
-    let correta;
-    if (alternativas2.length) {
-      const explicacao = corpo.filter((l) => /^>/.test(l) && !/^>\s?\[!/.test(l)).map((l) => l.replace(/^>\s?/, ""));
-      resposta = juntar(explicacao);
-      const letra = resposta.match(/^\**([a-z])\)/)?.[1];
-      const idx = letra ? letra.charCodeAt(0) - 97 : -1;
-      if (idx >= 0 && idx < alternativas2.length) correta = idx;
-    } else {
-      resposta = juntar(corpo);
-    }
-    if (!pergunta || /^\[.*\]$/.test(pergunta) || !resposta || /^\[.*\]$/.test(resposta)) continue;
-    out.push(alternativas2.length ? { pergunta, resposta, alternativas: alternativas2, ...correta !== void 0 && { correta } } : { pergunta, resposta });
-  }
-  return out;
-}
-function parseTempo(texto) {
-  return valorEmNegrito(texto, /^\*\*(?:⏱️?\s*)?Quanto tempo:\s*([^*\n]+?)\s*\*\*/mu);
-}
-function parseTempoRever(texto) {
-  return valorEmNegrito(texto, /^\*\*(?:🔁\s*)?Pra rever:\s*([^*\n]+?)\s*\*\*/mu);
-}
-function valorEmNegrito(texto, re) {
-  const t = (texto.match(re)?.[1] ?? "").replace(/^cerca de\s+/i, "").replace(/\.$/, "").trim();
-  return t || null;
-}
-function alternarCheckbox(linha) {
-  return /\[[xX]\]/.test(linha) ? linha.replace(/\[[xX]\]/, "[ ]") : linha.replace(/\[ \]/, "[x]");
-}
-
-// src/vault/indexer.ts
+var import_obsidian8 = require("obsidian");
 var Indexer = class {
   constructor(app, getSettings) {
     this.app = app;
@@ -1341,13 +1241,13 @@ var Indexer = class {
   cacheCorpo = /* @__PURE__ */ new Map();
   async construir(hoje) {
     const s = this.getSettings();
-    const ignoradas = s.pastasIgnoradas.map((p) => (0, import_obsidian7.normalizePath)(p).toLowerCase()).filter(Boolean);
+    const ignoradas = s.pastasIgnoradas.map((p) => (0, import_obsidian8.normalizePath)(p).toLowerCase()).filter(Boolean);
     const ignorar = (f) => ignoradas.some((p) => f.path.toLowerCase() === p || f.path.toLowerCase().startsWith(p + "/"));
     const arquivos = this.app.vault.getMarkdownFiles().filter((f) => !ignorar(f));
     const trilhas = [];
     const candidatasEstudo = [];
     const diario = /* @__PURE__ */ new Map();
-    const pastaDiario = (0, import_obsidian7.normalizePath)(s.pastaDiario);
+    const pastaDiario = (0, import_obsidian8.normalizePath)(s.pastaDiario);
     for (const f of arquivos) {
       const fm = this.fm(f);
       const tipo = String(fm.tipo ?? "").toLowerCase().trim();
@@ -1379,7 +1279,8 @@ var Indexer = class {
         revisado: parseISO(fm.revisado),
         area: areaPorCaminho.get(f.path) ?? null,
         tempo: lido.tempo,
-        tempoRever: lido.tempoRever
+        tempoRever: lido.tempoRever,
+        importancia: lerImportancia(fm)
       });
     }
     trilhas.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
@@ -1395,11 +1296,12 @@ var Indexer = class {
     const c = this.cacheCorpo.get(f.path);
     if (c && c.mtime === f.stat.mtime) return c;
     const texto = await this.app.vault.cachedRead(f);
+    const { tempo, revisao: revisao2 } = tempoDaNota(this.fm(f), texto);
     const lido = {
       mtime: f.stat.mtime,
       perguntas: parsePerguntas(texto).map((p) => ({ ...p, caminho: f.path, nota: rotulo(f) })),
-      tempo: parseTempo(texto),
-      tempoRever: parseTempoRever(texto)
+      tempo,
+      tempoRever: revisao2
     };
     this.cacheCorpo.set(f.path, lido);
     return lido;
@@ -1428,7 +1330,7 @@ function normalizar2(s) {
 }
 
 // src/vault/writer.ts
-var import_obsidian8 = require("obsidian");
+var import_obsidian9 = require("obsidian");
 var Writer = class {
   constructor(app, getSettings) {
     this.app = app;
@@ -1454,7 +1356,7 @@ var Writer = class {
       ok = true;
       return linhas.join(quebra);
     });
-    if (!ok) new import_obsidian8.Notice("A nota mudou desde a \xFAltima leitura. Tente de novo.");
+    if (!ok) new import_obsidian9.Notice("A nota mudou desde a \xFAltima leitura. Tente de novo.");
     return ok;
   }
   async propriedades(caminho, patch) {
@@ -1476,13 +1378,13 @@ var Writer = class {
   /** Cria (se preciso) e devolve a nota do diário de `data`. */
   async diario(data) {
     const s = this.getSettings();
-    const pasta = (0, import_obsidian8.normalizePath)(s.pastaDiario);
-    const caminho = (0, import_obsidian8.normalizePath)(`${pasta}/${data}.md`);
+    const pasta = (0, import_obsidian9.normalizePath)(s.pastaDiario);
+    const caminho = (0, import_obsidian9.normalizePath)(`${pasta}/${data}.md`);
     const existente = this.app.vault.getAbstractFileByPath(caminho);
-    if (existente instanceof import_obsidian8.TFile) return existente;
+    if (existente instanceof import_obsidian9.TFile) return existente;
     if (!this.app.vault.getAbstractFileByPath(pasta)) await this.app.vault.createFolder(pasta);
-    const tpl = this.app.vault.getAbstractFileByPath((0, import_obsidian8.normalizePath)(s.templateDiario));
-    const corpo = tpl instanceof import_obsidian8.TFile ? (await this.app.vault.read(tpl)).replace(/\{\{date(?::[^}]*)?\}\}/g, data) : `---
+    const tpl = this.app.vault.getAbstractFileByPath((0, import_obsidian9.normalizePath)(s.templateDiario));
+    const corpo = tpl instanceof import_obsidian9.TFile ? (await this.app.vault.read(tpl)).replace(/\{\{date(?::[^}]*)?\}\}/g, data) : `---
 minutos: 0
 ---
 
@@ -1495,14 +1397,14 @@ minutos: 0
   }
   arquivo(caminho) {
     const f = this.app.vault.getAbstractFileByPath(caminho);
-    if (f instanceof import_obsidian8.TFile) return f;
-    new import_obsidian8.Notice(`N\xE3o achei a nota ${caminho}.`);
+    if (f instanceof import_obsidian9.TFile) return f;
+    new import_obsidian9.Notice(`N\xE3o achei a nota ${caminho}.`);
     return null;
   }
 };
 
 // src/main.ts
-var EstudosRPG = class extends import_obsidian9.Plugin {
+var EstudosRPG = class extends import_obsidian10.Plugin {
   config;
   writer;
   dados = null;
@@ -1525,14 +1427,13 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
     this.indexer = new Indexer(this.app, () => this.config);
     this.writer = new Writer(this.app, () => this.config);
     this.registerView(VIEW_FICHA, (leaf) => new FichaView(leaf, this));
-    (0, import_obsidian9.addIcon)(ICONE_FICHA, svgParaObsidian("trophy") ?? "");
-    this.addRibbonIcon(ICONE_FICHA, "Abrir a ficha do her\xF3i", () => this.abrirFicha());
+    this.addRibbonIcon(ICONE_FICHA, "Abrir o painel de estudo", () => this.abrirFicha());
     this.addSettingTab(new AbaConfig(this.app, this));
     this.registrarComandos();
     this.statusEl = this.addStatusBarItem();
     this.statusEl.addClass("erpg-status");
     this.statusEl.addEventListener("click", () => this.abrirFicha());
-    const agendar = (0, import_obsidian9.debounce)(() => void this.atualizarAgora(), 400, true);
+    const agendar = (0, import_obsidian10.debounce)(() => void this.atualizarAgora(), 400, true);
     this.registerEvent(this.app.metadataCache.on("changed", agendar));
     this.registerEvent(this.app.vault.on("create", agendar));
     this.registerEvent(this.app.vault.on("delete", (f) => {
@@ -1549,16 +1450,13 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
     this.registerInterval(window.setInterval(() => {
       if (this.sessaoInicio) this.atualizarStatus();
     }, 15e3));
-    const ajustarPixel = () => document.body.style.setProperty("--erpg-px", `${pixelDoIcone(window.devicePixelRatio)}px`);
-    ajustarPixel();
-    this.registerDomEvent(window, "resize", ajustarPixel);
+    ligarVisualDasNotas(this);
     this.app.workspace.onLayoutReady(async () => {
       await this.atualizarAgora();
       if (this.config.abrirAoIniciar) await this.abrirFicha();
     });
   }
   onunload() {
-    document.body.style.removeProperty("--erpg-px");
     this.ouvintes.clear();
   }
   hoje() {
@@ -1591,7 +1489,7 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
           this.ouvintes.forEach((fn) => fn());
         } catch (e) {
           console.error("[estudos-rpg] falha ao ler o vault", e);
-          new import_obsidian9.Notice("Estudos RPG: erro ao ler o vault. Veja o console (Ctrl+Shift+I).");
+          new import_obsidian10.Notice("Estudos RPG: erro ao ler o vault. Veja o console (Ctrl+Shift+I).");
         }
       } while (this.pendente);
     })().finally(() => {
@@ -1606,18 +1504,18 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
     if (delta > 0) {
       const nomes = { notas: "nota", topicos: "t\xF3pico", diario: "dia de estudo", estudo: "tempo de estudo", revisao: "revis\xE3o" };
       const fontes = Object.keys(nomes).filter((k) => depois.prog.partes[k] > antes.prog.partes[k]).map((k) => nomes[k]);
-      new import_obsidian9.Notice(`\u2726 +${delta} XP${fontes.length ? ` \xB7 ${fontes.join(", ")}` : ""}`, 3e3);
+      new import_obsidian10.Notice(`\u2726 +${delta} XP${fontes.length ? ` \xB7 ${fontes.join(", ")}` : ""}`, 3e3);
     }
-    if (depois.prog.nivel > antes.prog.nivel) new import_obsidian9.Notice(`\u269C Subiu de n\xEDvel! N\xEDvel ${depois.prog.nivel} \xB7 ${depois.prog.titulo}`, 6e3);
+    if (depois.prog.nivel > antes.prog.nivel) new import_obsidian10.Notice(`\u269C Subiu de n\xEDvel! N\xEDvel ${depois.prog.nivel} \xB7 ${depois.prog.titulo}`, 6e3);
     const tinha = new Set(antes.conquistas.filter((c) => c.ok).map((c) => c.id));
-    for (const c of depois.conquistas) if (c.ok && !tinha.has(c.id)) new import_obsidian9.Notice(`\u{1F3C6} Trof\xE9u conquistado: ${c.nome}`, 6e3);
+    for (const c of depois.conquistas) if (c.ok && !tinha.has(c.id)) new import_obsidian10.Notice(`\u{1F3C6} Trof\xE9u conquistado: ${c.nome}`, 6e3);
   }
   atualizarStatus() {
     if (!this.statusEl || !this.dados) return;
     const p = this.dados.prog;
     const sessao2 = this.sessaoInicio ? ` \xB7 \u23F1 ${this.minutosSessao()} min` : "";
     this.statusEl.setText(`\u269C Nv ${p.nivel} \xB7 ${p.xp}/${p.xpProximo} XP${p.sequencia ? ` \xB7 \u{1F525}${p.sequencia}` : ""}${sessao2}`);
-    this.statusEl.setAttr("aria-label", "Abrir a ficha do her\xF3i");
+    this.statusEl.setAttr("aria-label", "Abrir o painel de estudo");
   }
   /**
    * Abre a ficha SEMPRE na área principal (nunca nas barras laterais).
@@ -1690,14 +1588,14 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
     this.sessaoInicio = null;
     await this.persistir();
     if (min < 1) {
-      new import_obsidian9.Notice("Sess\xE3o com menos de 1 minuto: n\xE3o contou.");
+      new import_obsidian10.Notice("Sess\xE3o com menos de 1 minuto: n\xE3o contou.");
     } else {
       if (min > this.config.sessaoMaxMin) {
-        new import_obsidian9.Notice(`Sess\xE3o de ${min} min passou do limite: contei ${this.config.sessaoMaxMin} min. Ajuste no di\xE1rio se precisar.`, 8e3);
+        new import_obsidian10.Notice(`Sess\xE3o de ${min} min passou do limite: contei ${this.config.sessaoMaxMin} min. Ajuste no di\xE1rio se precisar.`, 8e3);
         min = this.config.sessaoMaxMin;
       }
       const total = await this.writer.somarMinutos(toISO(new Date(inicio)), min);
-      new import_obsidian9.Notice(`\u23F1 +${min} min de estudo (${total} min no dia)`, 4e3);
+      new import_obsidian10.Notice(`\u23F1 +${min} min de estudo (${total} min no dia)`, 4e3);
     }
     await this.atualizarAgora();
   }
@@ -1706,13 +1604,13 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
     if (!this.sessaoInicio) return;
     this.sessaoInicio = null;
     await this.persistir();
-    new import_obsidian9.Notice("Sess\xE3o descartada.");
+    new import_obsidian10.Notice("Sess\xE3o descartada.");
     this.atualizarStatus();
     this.ouvintes.forEach((fn) => fn());
   }
   // ------------------------------------------------------------ comandos (Ctrl+P)
   registrarComandos() {
-    this.addCommand({ id: "abrir-ficha", name: "Abrir a ficha do her\xF3i", callback: () => this.abrirFicha() });
+    this.addCommand({ id: "abrir-ficha", name: "Abrir o painel de estudo", callback: () => this.abrirFicha() });
     this.addCommand({
       id: "sessao",
       name: "Iniciar/encerrar a sess\xE3o de estudo",
@@ -1729,7 +1627,7 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
       callback: () => {
         const prox = this.filaHoje().hoje[0];
         if (!prox) {
-          new import_obsidian9.Notice("Nenhuma revis\xE3o vencida hoje.");
+          new import_obsidian10.Notice("Nenhuma revis\xE3o vencida hoje.");
           return;
         }
         void this.app.workspace.openLinkText(prox.n.caminho, "", "tab");
@@ -1739,7 +1637,7 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
       id,
       name,
       checkCallback: (checando) => {
-        const f = this.app.workspace.getActiveViewOfType(import_obsidian9.MarkdownView)?.file;
+        const f = this.app.workspace.getActiveViewOfType(import_obsidian10.MarkdownView)?.file;
         const fm = f ? this.app.metadataCache.getFileCache(f)?.frontmatter ?? {} : null;
         if (!f || !fm || !NIVEIS.includes(String(fm.nivel ?? ""))) return false;
         if (!checando) void acao(f, fm);
@@ -1750,18 +1648,18 @@ var EstudosRPG = class extends import_obsidian9.Plugin {
       const atual = NIVEIS.indexOf(String(fm.nivel));
       const novo = NIVEIS[Math.min(NIVEIS.length - 1, atual + 1)] ?? "projeto";
       if (novo === fm.nivel) {
-        new import_obsidian9.Notice("Essa nota j\xE1 est\xE1 no n\xEDvel m\xE1ximo.");
+        new import_obsidian10.Notice("Essa nota j\xE1 est\xE1 no n\xEDvel m\xE1ximo.");
         return;
       }
       await this.writer.propriedades(f.path, { nivel: novo });
-      new import_obsidian9.Notice(`N\xEDvel da nota: ${novo}`);
+      new import_obsidian10.Notice(`N\xEDvel da nota: ${novo}`);
     });
     const revisarAtual = (lembrou) => async (f, fm) => {
       const estado = { caixa: normalizarCaixa(fm.caixa, this.config.intervalos), revisado: typeof fm.revisado === "string" ? fm.revisado : null };
       const caixa = lembrou ? aposLembrar(estado, this.config.intervalos) : aposEsquecer();
       await this.writer.propriedades(f.path, { caixa, revisado: this.hoje() });
       await this.contarRevisao(!estado.revisado);
-      new import_obsidian9.Notice(lembrou ? `Caixa ${caixa}: volta em ${this.config.intervalos[caixa] ?? "?"} dia(s).` : "Volta amanh\xE3.");
+      new import_obsidian10.Notice(lembrou ? `Caixa ${caixa}: volta em ${this.config.intervalos[caixa] ?? "?"} dia(s).` : "Volta amanh\xE3.");
     };
     naNota("lembrei", "Revis\xE3o: lembrei desta nota", revisarAtual(true));
     naNota("esqueci", "Revis\xE3o: esqueci desta nota", revisarAtual(false));

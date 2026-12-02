@@ -1,225 +1,196 @@
 ---
+tipo: nota
+importancia: media
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Como Aprender Inglês]]"
+proximo: "[[Pares Mínimos]]"
+relacionados:
+  - "[[Word Stress]]"
+  - "[[Shadowing]]"
+tags:
+  - ingles/base
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Sons do Inglês e IPA
 
-**Quanto focar: 📌 importante.** Ajuda a ser entendido e a usar o dicionário de pronúncia. Entenda os sons principais; perfeição não é o objetivo.
+> [!abstract] Por que isso importa
+> Numa call, você fala que o problema está no "cachê" e ninguém entende: *cache* soa igual a *cash*. Os termos técnicos que você fala toda semana (*queue*, *cache*, *width*, *height*) enganam quem lê pela escrita, e um som trocado pode virar outra palavra (*three* e *free*, *red* e *head*). Saber ler a pronúncia no dicionário resolve isso sozinho, pra qualquer palavra nova.
 
-**⏱️ Quanto tempo: cerca de 1h30.** Uns 15 min de leitura, 25 min nos exercícios, 5 min no Me teste e 45 min no desafio.
+**Ao final, você consegue:**
+- ler o IPA de uma palavra no dicionário e pronunciá-la sem ter ouvido antes;
+- produzir os sons que o português não tem: *th*, vogais curtas e longas, *h* soprado;
+- tirar o "i" extra do fim das palavras (*book*, não "búki").
 
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial", refaça uns exercícios e volte no texto só onde errar.
+Ouça cada exemplo no [Cambridge Dictionary](https://dictionary.cambridge.org/) (botão US) enquanto lê. Som não se aprende só lendo.
 
-**Onde praticar:** 🏋️ os exercícios da nota · 🧪 o desafio de "Agora é com você".
+## A escrita não diz a pronúncia, o IPA diz
 
-Leia em voz alta estas três palavras: *though*, *through*, *tough*. Elas se escrevem quase igual, só uma ou duas letras de diferença, e soam completamente diferentes: "dôu", "thrú", "tâf". Agora tente adivinhar como se fala *queue*. Ou *cache*. Ou *suite*. Em português, você lê uma palavra que nunca viu e já sabe pronunciar. Em inglês, não tem como.
+Leia em voz alta: *though*, *through*, *tough*. Quase a mesma escrita, sons completamente diferentes: "dôu", "thrú", "tâf". A escrita do inglês congelou há séculos, enquanto a pronúncia continuou mudando. Resultado: a mesma letra tem vários sons.
 
-A escrita do inglês foi "congelando" há séculos, enquanto a pronúncia continuou mudando. O resultado é que a mesma letra pode ter vários sons, e o mesmo som pode ter várias escritas. Por isso, pra pronunciar inglês, você precisa de um outro mapa: o **IPA**, o Alfabeto Fonético Internacional. São aqueles símbolos estranhos entre barras que aparecem no dicionário: *think* é /θɪŋk/.
-
-A boa notícia é que você não precisa decorar todos os símbolos. Foque em duas coisas. Os **sons que não existem em português**: o *th*, o *schwa*, as vogais curtas e longas, o *h* soprado, o *r* americano. E um vício muito forte do brasileiro: **não colocar um "i" no fim das palavras**, como em "feicebúqui". Ajuda ter lido [[Como Aprender Inglês]].
-
-> Ouça cada exemplo no [Cambridge Dictionary](https://dictionary.cambridge.org/) (botão **US** ▶) enquanto lê. Som não se aprende só lendo.
-
-## Um mapa que não engana
-
-Veja como as palavras técnicas, que você vai falar o tempo todo, enganam quem tenta ler pela escrita:
+Veja os termos técnicos que você vai falar o tempo todo:
 
 - *queue* = /kjuː/ ("kiú")
 - *cache* = /kæʃ/ (igual a *cash*)
 - *suite* = /swiːt/ ("suít")
 
-O IPA resolve isso com uma regra só: **cada símbolo é sempre o mesmo som**, em qualquer palavra. Aprendendo os símbolos que importam, você consegue ler a pronúncia de qualquer palavra nova no dicionário, sozinho, sem precisar ouvir ninguém dizer. É como ter um GPS pra pronúncia.
+O **IPA** (Alfabeto Fonético Internacional) são os símbolos entre barras do dicionário. Ele tem uma regra só: **cada símbolo é sempre o mesmo som**, em qualquer palavra. Aprendendo os que importam, você lê a pronúncia de qualquer palavra nova sozinho.
 
-E daí sai um hábito que vale ouro: **toda palavra nova, confira no dicionário antes de sair falando.** Principalmente as técnicas, que você vai repetir muitas vezes. Uma palavra falada errado cem vezes vira um erro muito difícil de desfazer.
+Daí sai o hábito que vale ouro: **palavra nova, confira no dicionário antes de sair falando**. Uma palavra falada errado cem vezes vira um erro difícil de desfazer.
 
-## Os sons que o português não tem
+## As vogais: curtas, longas e o schwa
 
-Comece pelas **vogais curtas e longas**. No IPA, o sinal de dois pontos (":") quer dizer "som longo", e em inglês a **duração** de uma vogal muda a palavra:
+No IPA, o sinal **ː** quer dizer "som longo", e em inglês a duração da vogal muda a palavra:
 
 | IPA | Exemplo | Dica pra brasileiro |
 |---|---|---|
 | /iː/ | s**ee**, sh**ee**p | "i" longo, sorrindo |
-| /ɪ/ | s**i**t, sh**i**p, b**i**g | "i" curto e relaxado, quase "ê" |
-| /e/ | b**e**d, g**e**t | "é" curto |
-| /æ/ | c**a**t, b**a**d, **a**pp | entre "é" e "á", com a boca bem aberta |
-| /ʌ/ | c**u**p, b**u**g, r**u**n | "a" curto e fechado, como o de "cama" |
-| /ɑː/ | f**a**ther, h**o**t (US) | "á" aberto e longo |
+| /ɪ/ | s**i**t, sh**i**p | "i" curto e relaxado, quase "ê" |
+| /æ/ | c**a**t, **a**pp | entre "é" e "á", boca bem aberta |
+| /ʌ/ | c**u**p, b**u**g | "a" curto e fechado, como o de "cama" |
 | /ʊ/ | b**oo**k, p**u**ll | "u" curto e relaxado |
-| /uː/ | f**oo**d, p**oo**l, **u**se | "u" longo |
-| /ɝ/ (UK /ɜː/) | b**ir**d, w**or**k, l**ear**n | vogal "enrolada", com *r* |
+| /uː/ | f**oo**d, p**oo**l | "u" longo |
+| /ə/ | **a**bout, comput**er** | "â" fraquinho, quase um suspiro |
 
-O exemplo clássico: *ship*, com o /ɪ/ curto, é navio; *sheep*, com o /iː/ longo, é ovelha. Em português, a duração do "i" não muda nada, então o seu ouvido nunca aprendeu a prestar atenção nela. Treinar essas diferenças é o assunto da nota [[Pares Mínimos]].
+O par clássico: *ship* (/ɪ/ curto) é navio; *sheep* (/iː/ longo) é ovelha. Em português a duração do "i" não muda nada, então o seu ouvido nunca prestou atenção nela. Treinar essas diferenças é o assunto de [[Pares Mínimos]].
 
-E os ditongos, que são duas vogais juntas numa sílaba: /eɪ/ d**ay**, n**a**me · /aɪ/ m**y**, t**i**me · /ɔɪ/ b**oy** · /aʊ/ n**ow**, h**ou**se · /oʊ/ g**o**, c**o**de.
+O último símbolo da tabela é o **schwa** (/ə/), o som mais comum do inglês. Ele aparece em quase toda sílaba **fraca**:
 
-Agora as **consoantes** que mais pegam quem fala português:
+- *banana* = /bəˈnænə/ → bâ-**NÉ**-nâ
+- *computer* = /kəmˈpjuːtər/ → kâm-**PIU**-târ
+
+Em português você pronuncia todas as vogais cheias: "ba-na-na". Em inglês, a sílaba forte fica clara e as outras **encolhem** pro schwa. Falar tudo cheio é o que mais faz um inglês soar estrangeiro, mais até do que errar o *th*. A nota [[Word Stress]] mostra como achar a sílaba forte.
+
+> [!info]- Aprofundamento: ditongos e sotaques
+> Ditongos são duas vogais numa sílaba: /eɪ/ d**ay** · /aɪ/ t**i**me · /ɔɪ/ b**oy** · /aʊ/ n**ow** · /oʊ/ c**o**de. Dicionários americanos e britânicos escrevem alguns sons de jeitos diferentes (/oʊ/ e /əʊ/, /ɝ/ e /ɜː/). Os dois estão certos: escolha um sotaque (US ou UK) e siga sempre o mesmo.
+
+## As consoantes que pegam brasileiro
 
 | IPA | Exemplo | Como fazer |
 |---|---|---|
-| /θ/ | **th**ink, **th**ree, ba**th** | ponta da língua entre os dentes, sopra **sem** voz (não é "f", nem "s", nem "t") |
-| /ð/ | **th**is, **th**e, **th**ey | mesma posição, **com** voz (não é "d") |
-| /h/ | **h**ouse, **h**ello | um sopro leve, como o "r" de "rato" bem suave. Não é mudo! |
-| /r/ | **r**ed, **r**un, ca**r** | língua enrolada pra trás, sem tocar o céu da boca. Não é o "r" de "rato" |
-| /ŋ/ | si**ng**, worki**ng** | um "nhg" no fundo da boca, sem pronunciar o "g" no fim |
-| /l/ final | ca**ll**, hote**l** | língua no céu da boca. Não vira "u" ("hotéu") |
-| /w/ | **w**ork, **w**eb | um "u" rápido, nunca "v" |
+| /θ/ | **th**ink, **th**ree | ponta da língua entre os dentes, sopra **sem** voz |
+| /ð/ | **th**is, **th**e | mesma posição, **com** voz |
+| /h/ | **h**ouse, **h**ello | sopro leve. Não é mudo! |
+| /r/ | **r**ed, ca**r** | língua enrolada pra trás, sem tocar o céu da boca |
+| /ŋ/ | si**ng**, worki**ng** | "nhg" no fundo da boca, sem pronunciar o "g" |
+| /l/ final | ca**ll**, hote**l** | língua no céu da boca; não vira "u" |
 
-O *th* é o mais famoso, e o que todo mundo treina primeiro. Mas repare no **r** e no **h**, porque eles escondem uma troca que muda o sentido: o "r" forte do português, o de "rato", soa exatamente como o **h** do inglês. Então, quando você diz *red* com o "r" de rato, um nativo ouve *head*.
+O ***th*** é o mais famoso. Trocá-lo por um som do português muda palavras: "free" no lugar de *three* é outra palavra, e "tank you" soa estrangeiro. A solução é física: língua entre os dentes **de verdade**, e sopre.
 
-Com o *th*, o erro é trocar ele por um som do português: "tank you" no lugar de *thank you*, "free" querendo dizer *three*, "dis" no lugar de *this*. Alguns mudam o sentido (*free* e *three* são palavras diferentes), e todos soam estrangeiros. A solução é física: coloque a língua entre os dentes **de verdade**, e sopre.
+O ***r*** e o ***h*** escondem uma troca que muda o sentido. O "r" forte do português, o de "rato", soa exatamente como o *h* do inglês. Então *red* falado com o "r" de rato chega no ouvido do nativo como *head*.
 
-E com o *h*, o erro é achar que ele é mudo, como em português. *House* não é "ause". Em inglês, o *h* é soprado, quase sempre. Ele só é mudo em pouquíssimas palavras: *hour*, *honest*, *honor*.
+E o *h* do inglês é soprado quase sempre: *house* não é "ause". Ele só é mudo em poucas palavras, como *hour*, *honest* e *honor*.
 
-## O "i" no fim das palavras
+> [!warning] Erro comum
+> Ler *height* como se terminasse em *th*, igual a *width*. *Width* é /wɪdθ/ (termina em *th*), mas *height* é /haɪt/ ("ráit", com o *h* soprado), terminando em *t*. Os dois aparecem juntos em todo CSS, então vale fixar.
 
-Este é, provavelmente, o vício mais forte de quem fala português, e um dos mais fáceis de corrigir quando você percebe. Em português, quase nenhuma palavra termina em *k*, *g*, *t*, *d*, *p* ou *b*. Então, quando uma palavra estrangeira termina assim, a gente acrescenta um "i" no fim, sem nem perceber: *Face-book-i*, *Mac-i*, *hot-i dog-i*, *Google-i*.
+## Sem "i" no fim das palavras
 
-Em inglês, a palavra **termina na consoante**. *Book* é /bʊk/, uma sílaba só. *Mac* é /mæk/. Parece pouca coisa, um somzinho a mais. Mas esse "i" extra muda o ritmo da frase inteira, e é uma das marcas mais claras de sotaque brasileiro.
+Este é o vício mais forte de quem fala português, e um dos mais fáceis de corrigir quando você percebe. Quase nenhuma palavra em português termina em *k*, *g*, *t*, *d*, *p* ou *b*. Então a gente acrescenta um "i" sem perceber: "feici-búki", "méki", "hóti dógui".
 
-E existe um vício irmão desse: o **"t" e o "d" virando "tch" e "dj"** antes do som de "i". O português do Brasil faz isso naturalmente: "tia" vira "tchia", "dia" vira "djia". Em inglês, não. *Team* é /tiːm/ ("tíim"), e não "tchim". *City* é "síri" ou "síti", nunca "sítchi".
+Em inglês, a palavra **termina na consoante**. *Book* é /bʊk/, uma sílaba só. *Mac* é /mæk/. Esse "i" extra parece pouco, mas muda o ritmo da frase inteira.
 
-## O schwa, o som mais comum do inglês
+Tem um vício irmão: o **"t" e o "d" virando "tch" e "dj"** antes do som de "i", como em "tia" e "dia". *Team* é /tiːm/ ("tíim"), não "tchim".
 
-Se você tivesse que escolher um som só pra aprender, deveria ser este. O **schwa** (/ə/) é um "â" fraquinho, relaxado, quase um suspiro. E ele é o som mais comum de todo o inglês, porque aparece em quase toda sílaba **fraca**:
+> [!warning] Erro comum
+> *Stop* e *start* ganham um "i" no **começo** também: "istópi". Em inglês a palavra começa direto no *s*: /stɑːp/. Treine segurando o "s" antes do "t", sem vogal nenhuma.
 
-- *banana* = /bəˈnænə/ → bâ-**NÉ**-nâ
-- *about* = /əˈbaʊt/ → â-**BAUT**
-- *computer* = /kəmˈpjuːtər/ → kâm-**PIU**-târ
+## Resumo
 
-Repare: nenhuma das vogais fracas é pronunciada "cheia". Em português, a gente pronuncia todas as vogais com clareza: "ba-na-na", cada "a" igual. Em inglês, a sílaba forte fica clara, e as outras **encolhem** pro schwa.
+- A escrita do inglês não diz a pronúncia; o IPA diz, e cada símbolo é sempre o mesmo som.
+- Palavra nova: confira no dicionário antes de falar.
+- Vogal longa e curta mudam a palavra (*ship/sheep*); as sílabas fracas encolhem pro schwa (/ə/).
+- *th* com a língua entre os dentes, *h* soprado, e o "r" de "rato" soa como *h* (*red* vira *head*).
+- Termine na consoante: *book*, não "búki".
 
-E aqui está uma surpresa: pronunciar todas as vogais cheias, do jeito do português, é o que **mais** faz um inglês soar estrangeiro. Mais até do que errar o *th*. O schwa anda sempre junto com a sílaba forte, e a nota [[Word Stress]] explica como os dois trabalham juntos.
+## Pratique
 
-Um último detalhe, sobre sotaques: dicionários americanos e britânicos escrevem alguns sons de jeitos diferentes (/oʊ/ e /əʊ/, /ɝ/ e /ɜː/). Os dois estão certos. Escolha um sotaque, americano (US) ou britânico (UK), e siga sempre o mesmo.
+### Exercícios
 
-## O essencial
+Faça **em voz alta**, com o dicionário aberto. Escreva as respostas antes de abrir o gabarito. Errou 3 ou mais num bloco? Releia a seção e refaça amanhã.
 
-1. A escrita do inglês não diz a pronúncia. O IPA diz: cada símbolo é sempre o mesmo som.
-2. Toda palavra nova, confira no dicionário antes de falar.
-3. Os sons novos: vogais curtas e longas (*ship/sheep*), o *th*, o *h* soprado, o *r* enrolado.
-4. O "r" de "rato" soa como *h*: *red* vira *head*. E sem "i" no fim: *book*, não "búki".
-5. O schwa (/ə/) é o som mais comum: as sílabas fracas encolhem.
-
-## Exercícios
-
-> Faça **em voz alta**, com o dicionário aberto para conferir o áudio. Escreva as respostas antes de abrir o gabarito. Errou 3 ou mais num bloco? Releia a explicação lá em cima e refaça amanhã.
-
-#### 1. Leia o IPA e escreva a palavra
-
-1. /θɪŋk/ · 2. /ðɪs/ · 3. /ʃiːp/ · 4. /ʃɪp/ · 5. /kʌp/ · 6. /kæt/ · 7. /bʊk/ · 8. /fuːd/ · 9. /ɡoʊ/ · 10. /maɪ/ · 11. /hæt/ · 12. /sɪŋ/
+**1. Leia o IPA e escreva a palavra:** /θɪŋk/ · /ðɪs/ · /ʃiːp/ · /ʃɪp/ · /kʌp/ · /kæt/ · /bʊk/ · /fuːd/ · /hæt/ · /sɪŋ/
 
 > [!success]- Gabarito
-> 1. think · 2. this · 3. sheep · 4. ship · 5. cup · 6. cat · 7. book · 8. food · 9. go · 10. my · 11. hat · 12. sing
+> think · this · sheep · ship · cup · cat · book · food · hat · sing
 
-#### 2. Qual palavra NÃO tem o som?
-
+**2. Qual palavra NÃO tem o som?**
 1. /θ/: think · three · this · math
-2. /ð/: they · the · thanks · mother
-3. /æ/: cat · bad · car · app
-4. /ʌ/: cup · bug · put · run
-5. /h/: house · hour · hello · happy
-6. /iː/: see · team · sit · key
+2. /æ/: cat · bad · car · app
+3. /ʌ/: cup · bug · put · run
+4. /h/: house · hour · hello · happy
+5. /iː/: see · team · sit · key
 
 > [!success]- Gabarito
-> 1. this (é /ð/) · 2. thanks (é /θ/) · 3. car (é /ɑː/) · 4. put (é /ʊ/) · 5. hour (h mudo) · 6. sit (é /ɪ/)
+> 1. this (é /ð/) · 2. car (é /ɑː/) · 3. put (é /ʊ/) · 4. hour (h mudo) · 5. sit (é /ɪ/)
 
-#### 3. Onde está o schwa /ə/?
-
-Diga em voz alta e sublinhe a vogal fraca.
-
-1. about · 2. banana · 3. computer · 4. problem · 5. support · 6. method · 7. today · 8. second
+**3. Procure o IPA (US) e fale cada termo 3 vezes:** cache · queue · null · width · height · array · method · thread
 
 > [!success]- Gabarito
-> 1. **a**bout /əˈbaʊt/ · 2. b**a**nan**a** /bəˈnænə/ (o 1º e o último *a*) · 3. c**o**mput**er** /kəmˈpjuːtər/ · 4. probl**e**m /ˈprɑːbləm/ · 5. s**u**pport /səˈpɔːrt/ · 6. meth**o**d /ˈmeθəd/ · 7. t**o**day /təˈdeɪ/ · 8. sec**o**nd /ˈsekənd/
+> /kæʃ/ · /kjuː/ · /nʌl/ · /wɪdθ/ · /haɪt/ · /əˈreɪ/ · /ˈmeθəd/ · /θred/
 
-#### 4. Tire o "i" extra
+### Desafio
 
-Escreva como **brasileiro** costuma falar e como fala o inglês (sem vogal no fim).
+**Desafio (30 min).** Ache os seus sons difíceis, porque cada pessoa tem os seus. Grave você lendo este trecho, cheio de armadilhas (*th*, *h*, finais em consoante): *"I think this is the third thing they told me. The house is near the hotel, three blocks from the bank."* Compare com o áudio de um leitor de texto (ou com um nativo) e anote os sons que saíram diferentes. Pra cada som errado, ache três palavras com ele no dicionário e repita junto com o áudio.
 
-1. Facebook · 2. hot dog · 3. Mac · 4. Google · 5. big · 6. stop
+> [!todo] Pronto quando
+> - você tem uma lista de 2 a 4 sons que saíram diferentes, cada um com três palavras de treino;
+> - você gravou o trecho de novo depois de treinar;
+> - na segunda gravação, os *th* têm a língua entre os dentes e nenhuma palavra termina com "i" extra.
 
-> [!success]- Gabarito
-> 1. "feici-búki" → /ˈfeɪsbʊk/, termina no *k*
-> 2. "hóti dógui" → /ˈhɑːt dɑːɡ/, *t* e *g* sem vogal depois
-> 3. "méki" → /mæk/
-> 4. "gúgou" → /ˈɡuːɡəl/, termina num *l* de verdade (não "u")
-> 5. "bígui" → /bɪɡ/
-> 6. "istópi" → /stɑːp/, também sem o "i" no **começo**
+> [!tip]- Dica
+> Ouça a sua gravação palavra por palavra, olhando o texto. Os suspeitos de sempre: *think* virando "tink", *house* e *hotel* sem o *h* soprado, *bank* virando "bánki".
 
-#### 5. Dicionário: pronúncia de termos técnicos
+> [!success]- Solução
+> O resultado típico de brasileiro: *think*, *third*, *thing* e *three* saem com "t" ou "f"; *this*, *the* e *they* saem com "d"; *bank* e *think* ganham "i" no fim; *hotel* sai "rôtéu". Uma lista boa fica assim: /θ/ (*thanks*, *method*, *thread*), /ð/ (*there*, *that*, *other*), final em consoante (*book*, *stack*, *bug*).
+> O erro mais comum é treinar lendo em silêncio. Pronúncia é movimento da boca: só melhora falando em voz alta, e o [[Shadowing]] (repetir junto com o áudio) é o próximo passo.
 
-Procure o IPA (US) e fale cada um 3 vezes.
-
-1. cache · 2. queue · 3. null · 4. width · 5. height · 6. data · 7. array · 8. method · 9. thread · 10. Linux
-
-> [!success]- Gabarito (US)
-> 1. /kæʃ/ "késh" · 2. /kjuː/ "kiú" · 3. /nʌl/ "nâl" · 4. /wɪdθ/ (termina em *th*) · 5. /haɪt/ "rráit" (sem *th* no fim!) · 6. /ˈdeɪtə/ ou /ˈdætə/ · 7. /əˈreɪ/ "â-RÊI" · 8. /ˈmeθəd/ · 9. /θred/ · 10. /ˈlɪnəks/
-
-## Agora é com você
-
-Monte a sua lista pessoal de sons difíceis, porque cada pessoa tem os seus. Grave você lendo este trecho: *"I think this is the third thing they told me. The house is near the hotel, three blocks from the bank."* (Repare que ele foi escrito cheio de armadilhas: *th*, *h*, finais em consoante.) Compare a sua gravação com o áudio de um leitor de texto, ou peça a um nativo, e anote os sons que saíram diferentes. Pra cada som errado, ache cinco palavras com ele no dicionário, e treine com o [[Shadowing]], cinco minutos por dia, por uma semana. Depois grave de novo, e compare as duas gravações. Você terminou quando a segunda gravação tiver os *th*, o *h* e os finais sem "i" claramente melhores do que a primeira.
-
-Daqui, siga pros [[Pares Mínimos]], pro [[Word Stress]], pro [[Shadowing]] e pro [[Connected Speech]] (no B2).
-
----
-
-## 🧠 Me teste
+## Me teste
 
 > [!question]- Qual a diferença entre /θ/ e /ð/?
-> Mesma posição (língua entre os dentes). /θ/ é sem voz (*think*); /ð/ é com voz (*this*).
+> A posição é a mesma, com a língua entre os dentes. /θ/ é sem voz (*think*); /ð/ é com voz (*this*).
 
-> [!question]- O que é o schwa e por que ele importa?
-> É o /ə/, a vogal fraca que aparece nas sílabas sem acento (*about*, *banana*). Reduzir as sílabas fracas é o que faz o inglês soar natural.
+> [!question]- O que o sinal ː significa no IPA, como em /iː/?
+> Que a vogal é longa. /iː/ (*sheep*) é longo; /ɪ/ (*ship*) é curto e relaxado. Em inglês, essa duração muda a palavra.
 
-> [!question]- Qual o vício de brasileiro no final de palavras como *Facebook* e *Mac*?
-> Acrescentar um "i" depois da consoante final. Em inglês a palavra termina na consoante.
-
-> [!question]- O que o ":" significa no IPA (/iː/)?
-> Que a vogal é longa. /iː/ (*sheep*) é longo; /ɪ/ (*ship*) é curto e relaxado.
-
-> [!question]- Como se pronuncia *queue* e *cache*?
-> *Queue* = /kjuː/ ("kiú"). *Cache* = /kæʃ/ ("késh").
+> [!question]- Por que *red* falado com o "r" de "rato" pode virar outra palavra?
+> Porque o "r" forte do português soa como o *h* do inglês. O nativo ouve *head* no lugar de *red*.
 
 > [!question]+ Como se pronuncia *cache*?
 > - a) "cachê", como em português
-> - b) "kash", igual a *cash*
-> - c) "kei-chi"
-> - d) "ká-che"
+> - b) "kei-chi"
+> - c) "ká-che"
+> - d) "késh", igual a *cash*
 >
 > > [!check]- Resposta
-> > **b)** *Cache* soa igual a *cash*: /kæʃ/. "Cachê" é a palavra em português, que veio do francês.
+> > **d)** *Cache* é /kæʃ/, igual a *cash*. A a) é o erro mais comum: "cachê" é a palavra em português, que veio do francês.
 
 > [!question]+ O que o símbolo /ə/ (schwa) representa?
-> - a) Um som forte de "a"
+> - a) Um "a" forte e aberto
 > - b) A vogal fraca e relaxada das sílabas sem força
 > - c) Um "e" mudo que não se pronuncia
 > - d) O som do *th*
 >
 > > [!check]- Resposta
-> > **b)** O schwa é o som mais comum do inglês: a vogal "apagada" das sílabas fracas, como o *a* de *about* ou o *o* de *computer*.
+> > **b)** O schwa é o som mais comum do inglês: a vogal "apagada" das sílabas fracas, como o *a* de *about*. A c) confunde porque ele é fraco, mas ele se pronuncia, só que encolhido.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Som | Exemplo | Não é |
 |---|---|---|
-| /θ/ · /ð/ | think · this | f, t, s · d |
-| /ɪ/ × /iː/ | ship × sheep | — |
-| /æ/ | cat, app | é nem á |
-| /ʌ/ | cup, bug | ó |
+| /θ/ · /ð/ | think · this | "f", "t", "s" · "d" |
+| /ɪ/ × /iː/ | ship × sheep | a mesma vogal |
+| /æ/ | cat, app | "é" nem "á" |
+| /ʌ/ | cup, bug | "ó" |
 | /ə/ | about | vogal cheia |
 | /h/ | house | mudo |
 | final | book, Mac | "búki", "méki" |
 
-**Pra ouvir:** o [Cambridge Dictionary](https://dictionary.cambridge.org/) tem o IPA e o áudio, americano e britânico, de cada palavra. O [YouGlish](https://youglish.com/) mostra a palavra sendo falada em milhares de vídeos reais. O canal [Rachel's English](https://www.youtube.com/@rachelsenglish) mostra a boca de perto, em câmera lenta, no sotaque americano. E o [IPA chart interativo](https://www.ipachart.com/) deixa você clicar em cada símbolo e ouvir o som.
+- [Cambridge Dictionary](https://dictionary.cambridge.org/): IPA e áudio americano e britânico de cada palavra, o lugar pra conferir toda palavra nova.
 
-## Minhas anotações
+## Conexões
 
-**Meus sons difíceis (e palavras para treinar):**
-- 
-
-**Palavras que eu falava errado:**
--
+**Antes:** [[Como Aprender Inglês]] · **Depois:** [[Pares Mínimos]] · **Relacionados:** [[Word Stress]], [[Shadowing]]

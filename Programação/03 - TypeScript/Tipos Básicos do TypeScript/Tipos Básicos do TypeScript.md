@@ -1,135 +1,135 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h15
+revisao: 15 min
+pre-requisitos:
+  - "[[Configurando um Projeto TypeScript]]"
+  - "[[Variáveis e Tipos de Dados]]"
+proximo: "[[Objetos e Arrays no JavaScript]]"
+relacionados:
+  - "[[Union Types e Narrowing]]"
+  - "[[Interfaces e Type Aliases]]"
+  - "[[Linter]]"
+tags:
+  - programacao/typescript
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Tipos Básicos do TypeScript
 
-**Quanto focar: 🔥 essencial.** Você usa em toda linha de TypeScript. Domine, principalmente `unknown` versus `any`.
+> [!abstract] Por que isso importa
+> Num code review de TypeScript, o comentário mais comum pra quem está começando é "tira esse `any`". O segundo é "isso devia ser uma união de literais". Os tipos básicos são o vocabulário de toda linha que você vai escrever, e saber a diferença entre `any` e `unknown` é pergunta quase certa em entrevista pra vaga de TypeScript.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 20 min de leitura, 10 min no Me teste e 40 min no desafio.
+**Ao final, você consegue:**
+- anotar parâmetros, retornos e listas, e deixar a inferência cuidar do resto;
+- trocar strings soltas por tipos literais com `as const`, pegando erro de digitação na compilação;
+- tratar dado de fora como `unknown` e conferir antes de usar, em vez de `any` e `as`.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Primitivos, listas e quando anotar
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
+O seu gerenciador de tarefas aceita uma prioridade: "baixa", "média" ou "alta". Um dia alguém escreve `"Alta"`, com maiúscula; em outro canto, `"media"`, sem acento. Nada dá erro, o programa roda, e o filtro de prioridade alta para de achar essas tarefas. Esse é o tipo de bug que esta nota vai resolver.
 
-O seu programa de tarefas aceita uma prioridade, que pode ser "baixa", "média" ou "alta". Um dia, em algum canto do código, alguém escreve `prioridade = "Alta"`, com maiúscula. Em outro, `"media"`, sem acento. Nada dá erro. O programa roda. Só que o filtro de prioridade alta para de achar essas tarefas, e ninguém entende por quê.
-
-Esse é o tipo de bug que os tipos do TypeScript existem pra pegar. Os **tipos básicos** são o vocabulário da linguagem, as palavras com que você descreve os seus dados: os primitivos (`string`, `number`, `boolean`), as listas (`string[]`), as tuplas (`[string, number]`), e os **tipos literais** (`"baixa" | "média" | "alta"`), que resolvem exatamente o bug da prioridade.
-
-E existem quatro tipos especiais que você precisa entender, porque eles aparecem o tempo todo: o `any`, que desliga a checagem (e que você deve evitar); o `unknown`, que aceita qualquer coisa mas obriga a conferir antes de usar; o `void`, pra função que não devolve nada; e o `never`, pra algo que nunca acontece. A regra geral pra levar daqui: **anote os parâmetros e os retornos, e deixe a inferência cuidar do resto.** Ajuda ter passado pelo [[Configurando um Projeto TypeScript]] e pelas [[Variáveis e Tipos de Dados]].
-
-## As palavras mais simples
-
-Os tipos dos valores simples são os mesmos do JavaScript, escritos em minúsculo:
+Começando pelo básico: os tipos dos valores simples são os do JavaScript, em minúsculo.
 
 ```ts
 let titulo: string = "Estudar";
-let xp: number = 120;
+let xp: number = 120;          // inteiro ou decimal: tudo é number
 let concluida: boolean = false;
-```
 
-Na prática, quando a variável já nasce com um valor, você **não precisa** anotar: `let xp = 120` já é um `number`, pela inferência. Anote quando declarar sem valor (`let xp: number;`) e nos parâmetros das funções.
-
-Um detalhe que confunde: `String`, `Number` e `Boolean`, com letra maiúscula, também existem, mas são outra coisa (objetos "embrulho", que quase ninguém usa). Escreva sempre em minúsculo.
-
-Pra listas, coloque `[]` depois do tipo dos itens:
-
-```ts
 const tags: string[] = ["ts", "node"];
 const notas: Array<number> = [7, 8.5]; // mesma coisa, outra forma de escrever
-const vazio: string[] = [];             // lista vazia PRECISA de anotação
 ```
 
-Repare na última linha. Uma lista que nasce vazia não dá nenhuma pista do que vai ter dentro, e o TypeScript fica sem saber: acaba tratando como `any[]` (que aceita tudo) ou `never[]` (que não aceita nada). Sempre anote as listas vazias.
+Na prática, quando a variável já nasce com valor, você **não precisa** anotar: `let xp = 120` já é `number`, por **inferência**. A regra do dia a dia é **anotar parâmetros e retornos de função, e deixar a inferência cuidar do resto**:
+
+```ts
+function calcularXp(minutos: number, bonus: boolean): number {
+  const base = minutos * 2;       // inferido: number
+  return bonus ? base * 1.5 : base;
+}
+```
+
+> [!warning] Erro comum
+> Lista que nasce vazia sem anotação. Num objeto como `const estado = { tarefas: [] }`, o TypeScript não tem pista do que vai dentro e infere `never[]`, um array onde nada cabe: `estado.tarefas.push("x")` dá `Argument of type 'string' is not assignable to parameter of type 'never'`. Anote o tipo: `const estado: { tarefas: string[] } = { tarefas: [] }`. Variável solta também: `const tags: string[] = []`.
+
+Um detalhe que confunde: `String`, `Number` e `Boolean`, com maiúscula, também existem, mas são objetos "embrulho" que quase ninguém usa. Escreva sempre em minúsculo.
 
 ## Só estes valores, e nenhum outro
 
-Agora a solução pro bug da prioridade. Às vezes uma variável não pode ser **qualquer** texto: só alguns valores específicos. O TypeScript deixa você dizer exatamente isso:
+Agora a solução pro bug da prioridade. Às vezes um texto não pode ser **qualquer** texto: só alguns valores. O TypeScript deixa você dizer isso:
 
 ```ts
-let dificuldade: "fácil" | "média" | "difícil";
-dificuldade = "média";   // ✅
-dificuldade = "extrema"; // ❌ Type '"extrema"' is not assignable...
+type Prioridade = "baixa" | "média" | "alta";
+
+let p: Prioridade = "média";  // ok
+p = "Alta";  // erro: Type '"Alta"' is not assignable to type 'Prioridade'.
 ```
 
-O `|` se lê "ou". Isso é um **tipo literal**, e ele ajuda de dois jeitos. Os erros de digitação, como `"facil"` sem acento ou `"Alta"` com maiúscula, viram erros de compilação, sublinhados em vermelho na hora. E o editor passa a **sugerir** os valores possíveis enquanto você digita.
+O `|` se lê "ou", e cada valor ali é um **tipo literal**. Isso ajuda de dois jeitos: erro de digitação vira erro de compilação, sublinhado em vermelho na hora; e o editor passa a **sugerir** os valores enquanto você digita. Combinações com `|` têm uma nota própria, [[Union Types e Narrowing]].
 
-Muitas vezes você precisa da lista de valores pra duas coisas ao mesmo tempo: como tipo, e pra mostrar ao usuário ("use: baixa, média, alta"). Pra não escrever duas vezes, existe o `as const`:
+Muitas vezes você precisa da lista de valores pra duas coisas: como tipo e pra mostrar ao usuário ("use: baixa, média, alta"). Pra não escrever duas vezes, use **`as const`**:
 
 ```ts
-const NIVEIS = ["escrito", "praticado", "projeto"] as const;
-type Nivel = (typeof NIVEIS)[number]; // "escrito" | "praticado" | "projeto"
+const PRIORIDADES = ["baixa", "média", "alta"] as const;
+type Prioridade = (typeof PRIORIDADES)[number]; // "baixa" | "média" | "alta"
+
+console.log(`Use: ${PRIORIDADES.join(", ")}`);  // a mesma lista serve pra mensagem
 ```
 
-Sem o `as const`, o TypeScript acharia que `NIVEIS` é só um `string[]` qualquer, que aceita qualquer texto. Com ele, a lista fica "congelada", e cada valor vira um tipo literal. A segunda linha parece esquisita, mas se lê assim: "o tipo de qualquer item dessa lista".
+Sem o `as const`, `PRIORIDADES` seria só um `string[]`, que aceita qualquer texto. Com ele, a lista fica congelada e cada valor vira um literal. A segunda linha se lê: "o tipo de qualquer item dessa lista".
 
-Você talvez encontre o `enum`, que o TypeScript tem e que parece feito justamente pra isso. Ele funciona, mas gera código extra e não roda no modo do Node que só apaga os tipos. Prefira a união de literais com `as const`.
+> [!info]- Aprofundamento: e o `enum`?
+> O TypeScript tem `enum`, que parece feito pra isso. Funciona, mas gera código JavaScript extra e não roda no modo do Node que só apaga os tipos (`node arquivo.ts`). Em código novo, prefira a união de literais com `as const`. Você vai ver `enum` em projetos mais antigos, então reconheça.
 
-## Qualquer coisa, com e sem cuidado
+## any desliga, unknown obriga a conferir
 
-Aqui está a distinção mais importante da nota. O `any` e o `unknown` aceitam **qualquer valor**, mas são opostos em segurança.
+A distinção mais importante da nota. `any` e `unknown` aceitam **qualquer valor**, mas são opostos em segurança.
 
-O `any` **desliga** o TypeScript. Você pode fazer qualquer coisa com o valor, e ninguém confere nada:
+O **`any`** desliga o TypeScript. Você faz o que quiser com o valor, e ninguém confere nada:
 
 ```ts
-const a: any = JSON.parse(texto);
-a.qualquerCoisa.inventada(); // compila... e quebra rodando
+const a: any = JSON.parse('{"nome": "Ana"}');
+a.endereco.rua.toUpperCase(); // compila... e quebra rodando: Cannot read properties of undefined
 ```
 
-O `unknown` diz "eu não sei o que é isso", e por isso **obriga você a conferir** antes de usar:
+O **`unknown`** diz "eu não sei o que é isso", e por isso **obriga você a conferir** antes de usar:
 
 ```ts
-const u: unknown = JSON.parse(texto);
-u.nome; // ❌ 'u' is of type 'unknown'
+const u: unknown = JSON.parse('{"nome": "Ana"}');
+u.nome; // erro: 'u' is of type 'unknown'.
 
 if (typeof u === "object" && u !== null && "nome" in u) {
-  console.log(u.nome); // ✅ só depois de conferir
+  console.log(u.nome); // ok: só depois de conferir
 }
 ```
 
-Pense no `unknown` como uma caixa fechada que chegou pelo correio: antes de usar o que tem dentro, você abre e confere. O `any` é usar o conteúdo sem abrir, torcendo pra ser o que você imagina.
+Pense no `unknown` como uma caixa que chegou pelo correio: antes de usar o conteúdo, você abre e confere. O `any` é usar sem abrir, torcendo pra ser o que você imagina.
 
-A regra que sai disso: **um dado de origem desconhecida é `unknown`.** O resultado de um `JSON.parse`, a resposta de uma API, o erro capturado num `catch`. O `any` fica como último recurso, e temporário.
+A regra: **dado de origem desconhecida é `unknown`**. O resultado de um `JSON.parse`, o corpo de uma resposta de API, o erro capturado num `catch`. O `any` fica como último recurso, e temporário.
 
-E o `any` tem um agravante: ele **se espalha**. Tudo o que vem de uma variável `any` também vira `any`, e um único `any` vai contaminando o código em volta, desligando a checagem onde você nem percebe. A regra `no-explicit-any` do [[Linter]] avisa quando ele aparece.
+> [!warning] Erro comum
+> Achar que um `any` "só aqui" não faz mal. O `any` **se espalha**: tudo o que sai de uma variável `any` também é `any`, e a checagem vai sumindo pelo código em volta sem você perceber. Ligue a regra `no-explicit-any` no seu [[Linter]] pra ele avisar toda vez que um aparecer.
 
-## Listas de tamanho fixo, e funções sem retorno
+## as não confere nada
 
-Uma **tupla** é um array em que cada posição tem o seu tipo definido:
+Você vai ver o **`as`**, que **afirma** um tipo:
 
 ```ts
-function minMax(nums: number[]): [number, number] {
-  return [Math.min(...nums), Math.max(...nums)];
-}
-const [menor, maior] = minMax([3, 9, 1]);
+type Tarefa = { titulo: string; feita: boolean };
+const t = JSON.parse(texto) as Tarefa; // "confia em mim, é uma Tarefa"
 ```
 
-É útil pra devolver dois valores rapidinho. Mas com mais de dois ou três itens, prefira um objeto: `{ menor, maior }` diz o que é cada coisa, e `[1, 9]` não.
+O `as` não converte nem confere nada. É você dizendo ao compilador "pode confiar". Se o JSON vier sem `titulo`, o TypeScript acredita, e o erro aparece só rodando, longe dali. Usar `as` pra calar um erro num dado que você não validou é mentir pro compilador. Sempre que der, confira com um `if`.
 
-E dois tipos pra funções:
-
-```ts
-function log(msg: string): void {     // não devolve nada útil
-  console.log(msg);
-}
-
-function falhar(msg: string): never { // nunca termina normalmente: sempre lança erro
-  throw new Error(msg);
-}
-```
-
-O `void` é o mais comum: funções que fazem alguma coisa, mas não devolvem resultado. O `never` é pra quando a função **nunca chega ao fim**, porque sempre lança um erro. Ele também aparece quando o TypeScript consegue provar que um caso é impossível, e você vai ver isso em [[Union Types e Narrowing]].
-
-## Juntando tudo
-
-Um exemplo que usa literais, `as const` e conferência, e que fecha o problema da prioridade de vez. O texto que vem do terminal é uma `string` qualquer, e só vira uma `Prioridade` depois de conferido:
+Fechando o problema da prioridade: o texto que vem do terminal é uma `string` qualquer, e só vira `Prioridade` depois de conferido.
 
 ```ts
 const PRIORIDADES = ["baixa", "média", "alta"] as const;
 type Prioridade = (typeof PRIORIDADES)[number];
 
+// "valor is Prioridade": se devolver true, o TypeScript passa a tratar valor como Prioridade
 function ehPrioridade(valor: string): valor is Prioridade {
   return (PRIORIDADES as readonly string[]).includes(valor);
 }
@@ -139,88 +139,144 @@ if (!ehPrioridade(entrada)) {
   console.error(`Prioridade inválida. Use: ${PRIORIDADES.join(", ")}`);
   process.exit(1);
 }
-// daqui pra baixo, o TypeScript sabe que entrada é Prioridade
+// daqui pra baixo, entrada é Prioridade
 ```
 
-A lista é escrita uma vez só, e serve pro tipo, pra validação e pra mensagem de erro.
+A lista é escrita uma vez e serve pro tipo, pra validação e pra mensagem de erro. Esse `valor is Prioridade` se chama type guard, e é aprofundado em [[Union Types e Narrowing]].
 
-Por fim, você vai ver o `as`, que **afirma** um tipo:
+## Tuplas, void e never
+
+Uma **tupla** é um array em que cada posição tem tipo e lugar fixos:
 
 ```ts
-const input = document.querySelector("#nome") as HTMLInputElement;
+function minMax(nums: number[]): [number, number] {
+  return [Math.min(...nums), Math.max(...nums)];
+}
+const [menor, maior] = minMax([3, 9, 1]); // 1 e 9
 ```
 
-Cuidado: o `as` não converte nada nem confere nada. É você dizendo ao compilador "confia em mim, isso é deste tipo". Se você estiver errado, quebra rodando. Usar o `as` pra calar um erro num dado que você não validou é mentir pro compilador. Sempre que der, prefira conferir com um `if`.
+Útil pra devolver dois valores rápido. Com mais de dois ou três, prefira um objeto: `{ menor, maior }` diz o que é cada coisa, `[1, 9]` não.
 
-## O essencial
+E dois tipos de retorno de função:
 
-1. Primitivos em minúsculo: `string`, `number`, `boolean`. Lista vazia sempre anotada.
-2. Tipos literais (`"baixa" | "alta"`) transformam erros de digitação em erros de compilação.
-3. `as const` numa lista + `(typeof LISTA)[number]` = escreva os valores uma vez só.
-4. Dado de fora é `unknown`: confira antes de usar. `any` desliga a checagem e se espalha.
-5. `void` não devolve nada; `never` nunca termina. `as` não confere nada: prefira `if`.
+```ts
+function log(msg: string): void {     // faz algo, não devolve nada útil
+  console.log(msg);
+}
 
-## Agora é com você
+function falhar(msg: string): never { // nunca termina normalmente: sempre lança erro
+  throw new Error(msg);
+}
+```
 
-Tipe sem `any`. Crie um `type Status = "a fazer" | "fazendo" | "feito"` e uma função `avancar(status: Status): Status`, que leva de "a fazer" pra "fazendo", de "fazendo" pra "feito", e mantém "feito" como está. Escreva `lerNumeros(texto: string): number[]`, que recebe algo como `"3,7,x,10"` e devolve só os números válidos. E escreva `estatisticas(nums: number[]): [number, number, number]`, com o mínimo, o máximo e a média. Rode `npm run check` sem nenhum `any` e sem nenhum `as`. Você terminou quando `avancar("feito")` der `"feito"`, `lerNumeros("3,7,x,10")` der `[3, 7, 10]`, e o `tsc` não reclamar de nada.
+O **`void`** é o comum. O **`never`** é o tipo de algo que não pode acontecer: uma função que nunca chega ao fim, ou um caso que o TypeScript prova ser impossível (você vai usar isso pra garantir que um `switch` tratou todos os casos, em [[Union Types e Narrowing]]).
 
-Daqui, siga pra [[Objetos e Arrays no JavaScript]], [[Interfaces e Type Aliases]] e [[Union Types e Narrowing]].
+## Resumo
 
----
+- Dado de fora é `unknown`: confira antes de usar. `any` desliga a checagem e se espalha; `as` não confere nada.
+- Anote parâmetros e retornos; deixe a inferência no resto. Lista que nasce vazia precisa de anotação.
+- Tipos literais (`"baixa" | "alta"`) transformam erro de digitação em erro de compilação.
+- `as const` + `(typeof LISTA)[number]`: escreva os valores uma vez só.
+- `void` não devolve nada útil; `never` nunca acontece.
 
-## 🧠 Me teste
+## Pratique
 
-> [!question]- Qual a diferença entre `any` e `unknown`?
-> `any` desliga a checagem (dá pra fazer qualquer coisa); `unknown` aceita qualquer valor, mas obriga a conferir o tipo antes de usar.
+**Desafio (35 min).** O quadro de tarefas do time tem três colunas e uma tela de estatísticas. Em `~/lab/tipos/quadro.ts` (num projeto com `strict: true`), escreva, **sem nenhum `any` e sem nenhum `as`** (o `as const` é permitido):
 
-> [!question]- O que é um tipo literal?
-> Um tipo que aceita só valores específicos, como `"fácil" | "difícil"`. Restringe o que pode ser atribuído.
+1. `type Status` com `"a fazer"`, `"fazendo"` e `"feito"`, derivado de uma lista com `as const`;
+2. `avancar(status: Status): Status`, que leva de "a fazer" pra "fazendo", de "fazendo" pra "feito", e mantém "feito";
+3. `lerNumeros(texto: string): number[]`, que recebe algo como `"3,7,x,10"` e devolve só os números válidos;
+4. `estatisticas(nums: number[]): [number, number, number]`, com mínimo, máximo e média.
 
-> [!question]- O que é uma tupla?
-> Um array com quantidade e tipo de cada posição fixos, como `[string, number]`.
+> [!todo] Pronto quando
+> - `avancar("feito")` devolve `"feito"` e `avancar("feitto")` dá erro de compilação;
+> - `lerNumeros("3,7,x,10")` devolve `[3, 7, 10]`;
+> - `estatisticas([3, 7, 10])` devolve `[3, 10, 6.666...]`;
+> - `npx tsc --noEmit` passa sem erro, e uma busca por `any` e por ` as ` no arquivo só acha o `as const`.
 
-> [!question]- Quando uma função tem retorno `void` e quando `never`?
-> `void` quando não retorna nada útil; `never` quando nunca termina normalmente (sempre lança erro ou entra em laço infinito).
+> [!tip]- Dica
+> Em `lerNumeros`, transforme com `Number` e filtre com `Number.isFinite`, que descarta o `NaN` do `"x"`. Em `avancar`, um `switch` com os três casos resolve.
 
-> [!question]- O que `as` faz?
-> Afirma um tipo pro compilador sem converter nem checar nada em execução. Se a afirmação estiver errada, o erro aparece rodando.
+> [!success]- Solução
+> ```ts
+> // quadro.ts — rode com: npx tsx quadro.ts
+> const STATUS = ["a fazer", "fazendo", "feito"] as const;
+> type Status = (typeof STATUS)[number];
+>
+> function avancar(status: Status): Status {
+>   switch (status) {
+>     case "a fazer": return "fazendo";
+>     case "fazendo": return "feito";
+>     case "feito":   return "feito";
+>   }
+> }
+>
+> function lerNumeros(texto: string): number[] {
+>   return texto
+>     .split(",")
+>     .map((parte) => Number(parte.trim())) // "x" vira NaN
+>     .filter((n) => Number.isFinite(n));   // tira NaN e Infinity
+> }
+>
+> function estatisticas(nums: number[]): [number, number, number] {
+>   const soma = nums.reduce((acc, n) => acc + n, 0);
+>   return [Math.min(...nums), Math.max(...nums), soma / nums.length];
+> }
+>
+> console.log(avancar("feito"));                  // "feito"
+> console.log(lerNumeros("3,7,x,10"));            // [3, 7, 10]
+> console.log(estatisticas(lerNumeros("3,7,10"))); // [3, 10, 6.666666666666667]
+> ```
+> O `switch` não precisa de `default`: o TypeScript sabe que os três casos cobrem todo o `Status`. O erro mais comum é filtrar com `!isNaN(n)` ou `n !== NaN`; o segundo nunca funciona, porque `NaN` não é igual a nada, nem a si mesmo. (Uma lista vazia em `estatisticas` daria `Infinity` e `NaN`; tratar isso é um bom extra.)
+
+## Me teste
+
+> [!question]- Quando anotar o tipo e quando deixar a inferência?
+> Anote parâmetros e retornos de função, e variáveis declaradas sem valor ou listas que nascem vazias. No resto, como `const xp = 120`, a inferência já acerta o tipo.
+
+> [!question]- O que é um tipo literal, e que bug ele evita?
+> Um tipo que aceita só valores específicos, como `"baixa" | "alta"`. Ele transforma erro de digitação (`"Alta"`, `"media"`) em erro de compilação, em vez de um bug silencioso rodando.
 
 > [!question]- Pra que serve `as const` numa lista?
-> Mantém os valores como literais e somente leitura, permitindo derivar um tipo união a partir da lista.
+> Pra manter cada valor como literal e a lista somente leitura. Assim você deriva o tipo com `(typeof LISTA)[number]` e usa a mesma lista no tipo e nas mensagens.
 
-> [!question]- Por que uma lista vazia precisa de anotação?
-> Porque sem valores o TypeScript não tem como deduzir o tipo dos itens e cai em `any[]` ou `never[]`.
+> [!question]- Qual a diferença entre `void` e `never` no retorno de uma função?
+> `void`: a função termina, mas não devolve nada útil. `never`: ela nunca termina normalmente, porque sempre lança um erro.
 
-> [!question]+ Qual a diferença entre `any` e `unknown`?
-> - a) Nenhuma, são sinônimos
-> - b) `any` desliga a checagem; `unknown` obriga a checar o tipo antes de usar
-> - c) `unknown` desliga a checagem; `any` obriga a checar
-> - d) `unknown` só serve pra erros
+> [!question]+ Você recebeu o corpo de uma requisição e ainda não validou. Qual tipo usar?
+> - a) `unknown`, e conferir antes de usar
+> - b) `any`, porque aceita qualquer coisa
+> - c) `as Usuario`, porque a API sempre manda certo
+> - d) `object`, porque é sempre um objeto
 >
 > > [!check]- Resposta
-> > **b)** Com `unknown` você precisa provar o tipo (`typeof x === "string"`) antes de usar. É o tipo certo pra dado de fora. `any` aceita tudo e esconde os bugs.
+> > **a)** Dado de fora é `unknown`: o TypeScript obriga a conferir antes de usar. A b) é a tentação comum: `any` desliga a checagem e se espalha. A c) só afirma, não confere: se vier diferente, quebra rodando.
 
----
+> [!question]+ O que `JSON.parse(texto) as Tarefa` faz quando o JSON não tem o campo `titulo`?
+> - a) Lança um erro na hora do `as`
+> - b) Preenche `titulo` com `undefined` e avisa no console
+> - c) Não reclama: o `as` não confere nada, e o erro aparece depois, ao usar `titulo`
+> - d) Converte o objeto pro formato de `Tarefa`
+>
+> > [!check]- Resposta
+> > **c)** O `as` só afirma o tipo pro compilador; não roda nenhuma checagem. A d) é a confusão mais comum: `as` não converte nada.
 
-## Pra consultar depois
+## Consulta rápida
 
 | Tipo | Exemplo |
 |---|---|
 | Primitivos | `string`, `number`, `boolean` |
 | Array | `string[]` ou `Array<string>` |
-| Tupla | `[string, number]` |
-| Literal | `"a" \| "b"` |
+| Tupla | `[number, number]` |
+| Literal | `"baixa" \| "alta"` |
+| Derivar de uma lista | `(typeof LISTA)[number]` com `as const` |
 | Desconhecido | `unknown` (confira antes) |
 | Sem retorno | `void` |
 | Impossível | `never` |
-| Derivar de uma lista | `(typeof LISTA)[number]` com `as const` |
 
-**Pra ler e praticar:** a parte [Everyday Types do TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html) cobre tudo desta nota, com mais exemplos. E o [tutorial de iniciantes do Total TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript) é gratuito e interativo: você resolve exercícios direto no navegador, e é a melhor forma de fixar.
+- [TypeScript Handbook: Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html): a referência oficial de tudo desta nota, com mais exemplos.
+- [TypeScript: Playground](https://www.typescriptlang.org/play): teste um tipo no navegador e passe o mouse pra ver o que o TypeScript inferiu.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Configurando um Projeto TypeScript]], [[Variáveis e Tipos de Dados]] · **Depois:** [[Objetos e Arrays no JavaScript]] · **Relacionados:** [[Union Types e Narrowing]], [[Interfaces e Type Aliases]], [[Linter]]

@@ -1,194 +1,220 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[JavaScript e TypeScript]]"
+  - "[[Terminal]]"
+proximo: "[[Configurando um Projeto TypeScript]]"
+relacionados:
+  - "[[Gerenciador de Pacotes]]"
+  - "[[Event Loop]]"
+  - "[[Ler e Escrever Arquivos]]"
+  - "[[Variáveis de Ambiente]]"
+tags:
+  - programacao/typescript
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Node.js
 
-**Quanto focar: 🔥 essencial.** É o que roda o seu back-end e as suas ferramentas. Entenda bem o que ele é e como rodar um projeto.
+> [!abstract] Por que isso importa
+> A API do back-end, o script que roda no deploy, o linter, o `npm install`: tudo isso roda em Node. No primeiro dia de trabalho, alguém vai te pedir pra "subir o projeto local", e a primeira pergunta vai ser "qual a sua versão do Node?". Entender o que o Node tem, o que ele não tem e como rodar código nele é o chão de todo o resto da trilha.
 
-**⏱️ Quanto tempo: cerca de 45 min.** Uns 15 min de leitura, 5 min no Me teste e 20 min no desafio.
-
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Durante quase quinze anos, o JavaScript viveu preso dentro do navegador. Ele servia pra uma coisa só: deixar páginas interativas, fazer um menu abrir, validar um formulário. Se você quisesse escrever um servidor, um script de automação ou uma ferramenta de terminal, precisava aprender outra linguagem.
-
-Em 2009, um programador chamado Ryan Dahl teve uma ideia simples e poderosa: pegar o motor que executa JavaScript dentro do Chrome, o **V8**, e colocar ele pra rodar direto no sistema operacional, fora do navegador. Nasceu o **Node.js**: um programa que roda JavaScript no seu terminal, num servidor, num script. E ele acrescentou o que o navegador nunca teve: ler e escrever arquivos, criar servidores, acessar o sistema.
-
-O Node vem junto com o **npm**, o [[Gerenciador de Pacotes]] que instala bibliotecas. E é nele que todo o seu TypeScript vai rodar neste roadmap. Por isso vale entender o que ele **tem**, e principalmente o que ele **não tem**. Ajuda ter passado por [[JavaScript e TypeScript]] e pelo [[Terminal]].
+**Ao final, você consegue:**
+- explicar a diferença entre o JavaScript do navegador e o do Node, e reconhecer o erro `document is not defined`;
+- instalar a versão LTS, conferir a versão e rodar código com `node`, `npx tsx`, `--watch` e o REPL;
+- escrever um script que usa `process.argv`, `process.env`, `node:fs` e `node:path`.
 
 ## O mesmo idioma, outro país
 
-Pense no JavaScript como um idioma, e no ambiente onde ele roda como o país onde você fala. O idioma é o mesmo, a gramática é a mesma, mas o que existe ao redor muda completamente:
+Por muito tempo, o JavaScript só rodava dentro do navegador. Em 2009, o **Node.js** pegou o motor que executa JavaScript no Chrome, o **V8**, e colocou pra rodar direto no sistema operacional. Com isso vieram coisas que o navegador nunca teve: ler arquivos, criar servidores, acessar o processo.
+
+Pense no JavaScript como um idioma e no ambiente como o país. A gramática é a mesma, mas o que existe em volta muda:
 
 | | Navegador | Node.js |
 |---|---|---|
-| A página (`document`, `window`) | ✅ | ❌ |
-| Arquivos (`fs`) | ❌ | ✅ |
-| Criar servidor HTTP | ❌ | ✅ |
-| `fetch`, `console`, `setTimeout` | ✅ | ✅ |
-| Processo e argumentos (`process`) | ❌ | ✅ |
+| A página (`document`, `window`) | sim | não |
+| Arquivos (`node:fs`) | não | sim |
+| Criar servidor HTTP | não | sim |
+| Processo e argumentos (`process`) | não | sim |
+| `fetch`, `console`, `setTimeout` | sim | sim |
 
-As diferenças fazem todo o sentido quando você pensa nelas. No navegador, não dá pra ler arquivos do seu computador: imagine qualquer site que você visita podendo ler os seus documentos! E no Node não existe página, então não existe `document`.
+As diferenças fazem sentido. No navegador, ler arquivos do seu computador seria um desastre: qualquer site leria os seus documentos. E no Node não existe página, então não existe `document`.
 
-Essa segunda diferença gera um erro que você vai ver: `document is not defined` (ou `window is not defined`). Ele quer dizer que você está rodando no Node um código que foi feito pro navegador. Não tem nada de errado com o código; ele só está no país errado.
+> [!warning] Erro comum
+> `ReferenceError: document is not defined` (ou `window is not defined`). O código foi feito pro navegador e está rodando no Node. Não tem nada errado com ele: só está no país errado. Acontece muito ao copiar um exemplo de front-end pra um script.
 
-O Node trouxe também um jeito de trabalhar que fez muito sucesso: **assíncrono**. Em vez de ficar parado esperando o disco ou a rede responderem, ele segue fazendo outras coisas e é avisado quando o resultado chega ([[Event Loop]] e [[Promises]] explicam como). Isso o tornou ótimo pra servidores que atendem muita gente ao mesmo tempo.
+O Node também popularizou um jeito de trabalhar **assíncrono**: em vez de ficar parado esperando o disco ou a rede, ele segue atendendo outras coisas e é avisado quando o resultado chega. Por isso um único processo Node atende muita gente ao mesmo tempo. Como isso funciona por dentro está em [[Promises]] e no [[Event Loop]].
 
 ## Instalar e rodar
 
-Baixe a versão **LTS** em [nodejs.org](https://nodejs.org/). LTS quer dizer *Long Term Support*: é a versão estável, que recebe correções por anos. A outra opção, a "Current", tem as novidades, mas muda mais. Pra estudar e pra trabalhar, LTS.
+Baixe a versão **LTS** em nodejs.org. LTS quer dizer *Long Term Support*: a versão estável, que recebe correções por anos. As versões pares (22, 24...) viram LTS; a "Current" tem as novidades e muda mais. Pra estudar e trabalhar, LTS.
 
-No Windows, o instalador oficial já coloca o Node no PATH. Confira se deu certo:
+O instalador já coloca no PATH o `node` e o `npm`, o [[Gerenciador de Pacotes]] que instala bibliotecas. Confira no [[Terminal]]:
 
 ```bash
 node --version   # v22.x ou mais nova
 npm --version
 ```
 
-E os jeitos de rodar código:
+Os jeitos de rodar código:
 
 ```bash
 node ola.js          # executa um arquivo JavaScript
-node                 # abre o REPL: digite JS e veja o resultado na hora (.exit pra sair)
 npx tsx ola.ts       # executa TypeScript sem compilar antes
-node --watch app.js  # roda de novo a cada vez que você salva
+node --watch ola.js  # roda de novo toda vez que você salva
+node                 # abre o REPL (.exit pra sair)
 ```
 
-O **REPL** (sigla de *Read-Eval-Print Loop*) merece um destaque. É um prompt onde você digita uma linha de JavaScript e vê o resultado na hora. Perfeito pra tirar uma dúvida rápida, do tipo "quanto dá `"5" + 3` mesmo?", sem criar arquivo nenhum.
+O **REPL** (*Read-Eval-Print Loop*) é um prompt onde você digita uma linha de JavaScript e vê o resultado na hora. Perfeito pra tirar uma dúvida rápida, como "quanto dá `"5" + 3`?", sem criar arquivo.
 
-Uma armadilha comum: você segue um tutorial recente, e um recurso "não existe" no seu Node. Quase sempre é versão velha. Confira com `node --version` e atualize pra LTS. E se um dia você precisar de várias versões no mesmo computador (projetos diferentes às vezes pedem versões diferentes), existem gerenciadores pra isso, como o **fnm** e o **nvm-windows**.
+> [!warning] Erro comum
+> Você segue um tutorial recente e um recurso "não existe": `--env-file` dá `bad option`, ou um método dá `is not a function`. Quase sempre é Node velho. Rode `node --version` e atualize pra LTS. Se projetos diferentes pedirem versões diferentes, use um gerenciador de versões, como o **fnm** ou o **nvm-windows**.
+
+> [!info]- Aprofundamento: `node ola.ts` direto
+> As versões recentes do Node rodam arquivos `.ts` direto, apagando os tipos na hora, sem conferir nada. Funciona pra scripts simples, mas não aceita recursos de TypeScript que geram código (como `enum`). Pra projeto de verdade, o caminho está em [[Configurando um Projeto TypeScript]].
 
 ## O que já vem na caixa
 
-O Node vem com vários módulos prontos, que você usa sem instalar nada. Importe com o prefixo `node:`:
-
-```ts
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import process from "node:process";
-
-console.log(process.cwd());                      // pasta atual
-console.log(path.join("dados", "tarefas.json")); // monta o caminho certo no Windows e no Linux
-console.log(process.platform);                   // "win32", "linux", "darwin"
-```
-
-Os que você mais vai usar ao longo do roadmap:
+O Node traz módulos prontos, que você usa sem instalar nada. Importe com o prefixo `node:`, que deixa claro que é nativo e evita confusão com pacotes do npm de mesmo nome:
 
 | Módulo | Pra quê |
 |---|---|
 | `node:fs` | ler e escrever arquivos ([[Ler e Escrever Arquivos]]) |
-| `node:path` | montar caminhos |
+| `node:path` | montar caminhos que funcionam em qualquer sistema |
 | `node:process` | argumentos, variáveis de ambiente, código de saída |
 | `node:readline` | perguntar no terminal ([[Entrada e Saída]]) |
-| `node:http` | servidor HTTP |
+| `node:http` | servidor HTTP ([[Servidor HTTP com Node.js]]) |
 | `node:test` | testes, sem instalar nada |
 
-O prefixo `node:` não é obrigatório, mas vale usar: ele deixa claro que é um módulo nativo, e evita confusão com algum pacote do npm que tenha o mesmo nome.
-
-Um exemplo juntando tudo, que lista as notas `.md` de uma pasta e conta as linhas de cada uma:
+Um script que junta os principais: ele lista as notas `.md` de uma pasta e conta as linhas de cada uma.
 
 ```ts
+// contar-linhas.ts — rode com: npx tsx contar-linhas.ts ./notas
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-const pasta = process.argv[2] ?? ".";
+const pasta = process.argv[2] ?? "."; // argv[0] é o node, argv[1] é o script
 const notas = readdirSync(pasta).filter((f) => f.endsWith(".md"));
 
 for (const nota of notas) {
-  const linhas = readFileSync(path.join(pasta, nota), "utf-8").split("\n").length;
-  console.log(`${nota}: ${linhas} linhas`);
+  const texto = readFileSync(path.join(pasta, nota), "utf-8");
+  console.log(`${nota}: ${texto.split("\n").length} linhas`);
 }
 console.log(`Total: ${notas.length} notas`);
 ```
 
-Repare no `path.join` ali. Juntar caminhos com `+`, como `"dados/" + arquivo`, quebra entre sistemas, porque o Windows usa `\` e o Linux usa `/`. O `path.join` escolhe a barra certa sozinho. E repare também numa armadilha que a nota [[Ler e Escrever Arquivos]] explica com calma: um caminho relativo como `"dados.json"` é procurado na pasta **de onde você rodou o comando**, e não na pasta onde está o seu arquivo `.ts`.
+O exemplo mostrou três coisas do dia a dia. O `process.argv` traz o que foi digitado no terminal, e os seus argumentos começam no índice 2. O `path.join` monta o caminho com a barra certa (`\` no Windows, `/` no Linux), coisa que `pasta + "/" + nota` não faz. E as funções `...Sync` esperam terminar antes de seguir: ótimas em scripts curtos, ruins num servidor, que deve usar as versões com Promise.
 
-## Configurações que mudam de máquina pra máquina
+> [!warning] Erro comum
+> Um caminho relativo como `"dados.json"` é procurado na pasta **de onde você rodou o comando**, não na pasta do arquivo `.ts`. Rodou de outra pasta e deu `ENOENT: no such file or directory`? É isso. A nota [[Ler e Escrever Arquivos]] mostra como montar o caminho a partir do próprio arquivo.
 
-Algumas configurações mudam de um computador pro outro: a porta do servidor, a senha do banco de dados. Essas coisas não ficam escritas no código. Ficam em **variáveis de ambiente**, que o programa lê quando roda:
+## Configuração que muda de máquina pra máquina
+
+A porta do servidor, a URL e a senha do banco mudam entre o seu computador, o do colega e a produção. Essas coisas não ficam no código: ficam em **variáveis de ambiente**, que o programa lê quando roda.
 
 ```ts
-const porta = process.env.PORT ?? "3000";
+// servidor.ts
+const porta = Number(process.env.PORT ?? 3000); // tudo em process.env é string (ou undefined)
+console.log(`Subindo na porta ${porta}`);
 ```
 
 ```bash
-PORT=8080 node servidor.js        # Bash
-$env:PORT=8080; node servidor.js  # PowerShell
+PORT=8080 npx tsx servidor.ts            # Bash
+$env:PORT=8080; npx tsx servidor.ts      # PowerShell
+node --env-file=.env servidor.js         # lê as variáveis de um arquivo .env
 ```
 
-A partir do Node 20.6, dá pra carregar essas variáveis de um arquivo `.env` com `node --env-file=.env app.js`. A nota [[Variáveis de Ambiente]] aprofunda.
+O `--env-file` existe a partir do Node 20.6. O arquivo `.env` guarda segredos, então ele vai no `.gitignore` e nunca no repositório. A nota [[Variáveis de Ambiente]] aprofunda.
 
-E uma novidade: as versões recentes do Node conseguem rodar arquivos `.ts` direto (`node ola.ts`), apagando os tipos na hora. Funciona bem pra scripts simples. Pra um projeto de verdade, o caminho está em [[Configurando um Projeto TypeScript]].
+Pra terminar um script avisando que algo deu errado, defina o **código de saída**: `process.exitCode = 1`. Zero é sucesso; qualquer outro número é falha. É assim que o CI e o terminal sabem que o script falhou.
 
-## O essencial
+## Resumo
 
-1. O Node roda JavaScript fora do navegador. Tem arquivos, processo e servidor; não tem `document` nem `window`.
-2. Instale a versão LTS. Algo "não existe"? Confira o `node --version`.
-3. `node` sozinho abre o REPL, pra testar ideias rápidas.
-4. Módulos nativos com `node:` (`fs`, `path`, `process`), sem instalar nada.
-5. Caminhos com `path.join`; configurações que mudam vão em variáveis de ambiente.
+- O Node roda JavaScript fora do navegador: tem arquivos, processo e servidor; não tem `document` nem `window`.
+- Instale a LTS. Algo "não existe"? Confira o `node --version`.
+- `node arquivo.js`, `npx tsx arquivo.ts`, `--watch` pra reiniciar ao salvar, `node` sozinho pro REPL.
+- Módulos nativos com `node:` (`fs`, `path`, `process`); caminhos com `path.join`.
+- Configuração que muda por máquina vai em variáveis de ambiente (`process.env`), e falha se sinaliza com `process.exitCode = 1`.
 
-## Agora é com você
+## Pratique
 
-Instale o Node LTS e confira as versões. Abra o REPL, calcule `2 ** 32`, e saia com `.exit`. Depois crie um `info.ts` que mostra quatro coisas: a versão do Node (`process.version`), o sistema (`process.platform`), a pasta atual e os argumentos recebidos. Rode com `npx tsx info.ts a b c`, e depois rode com `--watch` e altere o arquivo pra ver ele reiniciar sozinho. Você terminou quando o script mostrar as quatro informações e reiniciar ao salvar.
+**Desafio (25 min).** Antes de abrir uma issue num projeto open source, pedem que você cole as informações do seu ambiente. Crie `~/lab/node-info/info.ts`, que mostra: a versão do Node (`process.version`), o sistema (`process.platform`), a pasta atual (`process.cwd()`), os argumentos recebidos e o valor da variável `AMBIENTE` (ou `"desenvolvimento"` se ela não existir). Se receber o argumento `--falhar`, o script termina com código de saída 1.
 
-Daqui, siga pro [[Configurando um Projeto TypeScript]], pra [[Ler e Escrever Arquivos]] e pro [[Servidor HTTP com Node.js]].
+> [!todo] Pronto quando
+> - `npx tsx info.ts a b c` mostra as cinco informações, com `[ 'a', 'b', 'c' ]` nos argumentos;
+> - rodar com a variável `AMBIENTE=producao` muda o valor mostrado;
+> - depois de `npx tsx info.ts --falhar`, `echo $?` (Bash) ou `$LASTEXITCODE` (PowerShell) mostra `1`;
+> - rodando com `npx tsx watch info.ts`, salvar o arquivo reinicia o script sozinho.
 
----
+> [!tip]- Dica
+> Os argumentos são `process.argv.slice(2)`. Pra checar a flag, `args.includes("--falhar")`. Pra variável com valor padrão, `??`.
 
-## 🧠 Me teste
+> [!success]- Solução
+> ```ts
+> // info.ts — rode com: npx tsx info.ts a b c
+> const args = process.argv.slice(2);          // só o que você digitou depois do script
+> const ambiente = process.env.AMBIENTE ?? "desenvolvimento";
+>
+> console.log(`Node:       ${process.version}`);
+> console.log(`Sistema:    ${process.platform}`);
+> console.log(`Pasta:      ${process.cwd()}`);
+> console.log("Argumentos:", args);
+> console.log(`Ambiente:   ${ambiente}`);
+>
+> if (args.includes("--falhar")) {
+>   console.error("Falha pedida pelo argumento --falhar");
+>   process.exitCode = 1; // o processo termina normalmente, mas sinaliza falha
+> }
+> ```
+> O erro mais comum é usar `process.argv` direto e se confundir com os dois primeiros itens (o caminho do Node e o do script). O segundo é usar `process.exit(1)` no meio do código: funciona, mas corta o programa na hora, inclusive saídas que ainda não foram escritas. `process.exitCode` deixa terminar em paz.
 
-> [!question]- O que é o Node.js?
-> Um ambiente que executa JavaScript fora do navegador (terminal, servidor), usando o motor V8, com acesso a arquivos, rede e sistema.
+## Me teste
+
+> [!question]- O que é o Node.js, numa frase?
+> Um ambiente que executa JavaScript fora do navegador, usando o motor V8, com acesso a arquivos, rede e processo.
 
 > [!question]- O que significa LTS e por que escolher essa versão?
-> Long Term Support: a versão estável, com correções por mais tempo. É a recomendada pra projetos.
+> *Long Term Support*: a versão estável, que recebe correções por anos. É a recomendada pra estudar e pra projetos; a "Current" muda mais.
 
-> [!question]- Cite algo que existe no navegador e não no Node, e algo que existe no Node e não no navegador.
-> No navegador: `document`/`window`. No Node: `fs` (arquivos), `process`, criar servidor HTTP.
+> [!question]- Apareceu `document is not defined`. O que aconteceu?
+> Um código feito pro navegador está rodando no Node, onde não existe página. O código não está errado; está no ambiente errado.
 
-> [!question]- O que quer dizer `document is not defined`?
-> Que um código feito pro navegador está rodando no Node, onde não existe página.
+> [!question]- Por que usar `path.join` em vez de concatenar caminhos com `+`?
+> Porque ele usa o separador certo de cada sistema (`\` no Windows, `/` no Linux) e evita barras duplicadas ou faltando.
 
-> [!question]- Pra que serve o prefixo `node:` no import?
-> Indica que é um módulo nativo do Node (ex: `node:fs`), não um pacote instalado.
-
-> [!question]- Por que usar `path.join` em vez de concatenar caminhos?
-> Porque ele usa o separador certo de cada sistema (`\` no Windows, `/` no Linux) e evita barras duplicadas.
+> [!question]- Onde ficam configurações como a porta e a senha do banco, e como o código lê?
+> Em variáveis de ambiente, fora do código. O código lê com `process.env.NOME`, que sempre devolve string ou `undefined`.
 
 > [!question]+ Qual destes **não** existe no Node.js puro?
 > - a) `process`
 > - b) `fs`
-> - c) `document`
-> - d) `fetch`
+> - c) `fetch`
+> - d) `document`
 >
 > > [!check]- Resposta
-> > **c)** `document` é do navegador (a página HTML). `process` e `fs` são do Node, e `fetch` existe nos dois desde o Node 18.
+> > **d)** `document` é a página HTML, que só existe no navegador. `process` e `fs` são do Node. A c) engana muita gente: `fetch` existe nos dois desde o Node 18.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
 | `node --version` | Versão instalada |
-| `node arquivo.js` | Executa |
-| `node` | Abre o REPL |
+| `node arquivo.js` | Executa JavaScript |
 | `npx tsx arquivo.ts` | Executa TypeScript |
 | `node --watch arquivo.js` | Reinicia ao salvar |
-| `node --env-file=.env app.js` | Carrega o `.env` |
-| `process.argv` / `process.env` | Argumentos / variáveis de ambiente |
+| `node` | Abre o REPL (`.exit` sai) |
+| `node --env-file=.env app.js` | Carrega variáveis do `.env` |
+| `process.argv.slice(2)` | Argumentos do terminal |
+| `process.env.NOME` | Variável de ambiente |
+| `process.exitCode = 1` | Sinaliza falha ao terminar |
 
-**Pra ler:** a [introdução oficial ao Node.js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs) é curta e boa pra fixar o que é o Node e como ele pensa. A [documentação da API](https://nodejs.org/api/) é a referência de cada módulo nativo. E o [fnm](https://github.com/Schniz/fnm) é o gerenciador de versões mais simples pra Windows, se um dia você precisar de mais de uma.
+- [Node.js: Introduction to Node.js](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs): a introdução oficial, curta, pra fixar como o Node pensa.
+- [Node.js: documentação da API](https://nodejs.org/api/): a referência de cada módulo nativo (`fs`, `path`, `process`), com a versão em que cada recurso surgiu.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[JavaScript e TypeScript]], [[Terminal]] · **Depois:** [[Configurando um Projeto TypeScript]] · **Relacionados:** [[Gerenciador de Pacotes]], [[Event Loop]], [[Ler e Escrever Arquivos]], [[Variáveis de Ambiente]]

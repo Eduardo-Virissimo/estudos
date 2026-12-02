@@ -1,209 +1,250 @@
 ---
-nivel: escrito
-foco: essencial
+tipo: nota
+importancia: alta
+tempo: 1h
+revisao: 15 min
+pre-requisitos:
+  - "[[Terminal]]"
+proximo: "[[GitHub e Pull Requests]]"
+relacionados:
+  - "[[VS Code]]"
+  - "[[Conventional Commits]]"
+  - "[[Desfazendo Mudanças (Reset e Revert)]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
   - "[[Estruturas de Dados do Zero]]"
+tags:
+  - programacao/git
+nivel: escrito
 revisado:
 ---
 
 # Git Básico
 
-**Quanto focar: 🔥 essencial.** Todo time usa Git, sem exceção. Pratique o ciclo `add`/`commit`/`push` até ser automático.
+> [!abstract] Por que isso importa
+> No primeiro dia num time, alguém vai te passar o link de um repositório e dizer "clona aí e abre uma branch". Todo time usa Git, em qualquer linguagem, e o seu histórico de commits é a primeira coisa que um revisor ou recrutador lê. Dominar o ciclo `add`/`commit` e o `.gitignore` te poupa do erro mais caro de iniciante: subir uma senha ou um commit gigante chamado "ajustes".
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 20 min de leitura, 10 min no Me teste e 30 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
+**Ao final, você consegue:**
+- criar um repositório e fazer commits pequenos, de um assunto só, com mensagem clara;
+- usar o staging pra separar mudanças de assuntos diferentes em commits diferentes;
+- montar um `.gitignore` antes do primeiro commit e tirar do Git um arquivo que entrou sem querer.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Commits são fotos numa linha do tempo
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você" · 🧩 [[Gerenciador de Tarefas no Terminal]], projeto dos Estágios 1 e 3 · 🧩 [[Estruturas de Dados do Zero]], projeto do Estágio 2.
+Todo mundo já viu esta pasta: `trabalho.docx`, `trabalho_final.docx`, `trabalho_final_AGORA_VAI.docx`. Ninguém sabe o que mudou entre uma e outra. Com código é pior, porque dezenas de arquivos mudam juntos.
 
-Todo mundo já passou por isso, mesmo antes de programar. Você está fazendo um trabalho, e a pasta vai se enchendo: `trabalho.docx`, `trabalho_final.docx`, `trabalho_final_revisado.docx`, `trabalho_final_AGORA_VAI.docx`. Você não sabe direito o que mudou entre um e outro. E se apagou um parágrafo importante lá na versão 3, boa sorte descobrindo em qual delas ele ainda estava.
+O **Git** troca as cópias por uma pasta só e uma linha do tempo de **commits**. Cada commit é uma foto de todos os arquivos num momento, com uma mensagem dizendo o que mudou. Com essas fotos você volta no tempo ("funcionava ontem, o que eu mudei?"), descobre quem mudou uma linha e por quê, e experimenta sem medo.
 
-Com código, isso é muito pior, porque um programa tem dezenas de arquivos que mudam juntos. O **Git** resolve isso guardando o **histórico** do seu projeto. Cada **commit** é uma foto de todos os arquivos num momento, com uma mensagem dizendo o que mudou. Com essas fotos, você volta no tempo quando algo quebra, vê quem mudou o quê e por quê, e experimenta sem medo nenhum.
+```bash
+git log --oneline
+# 3f2a9c1 Adiciona comando de listar tarefas
+# 9a8f7d3 Cria projeto com README e gitignore
+```
 
-O ciclo do dia a dia tem três passos: **editar**, `git add` (escolher o que entra na foto) e `git commit` (tirar a foto). Esse passo do meio, o `add`, é o que mais confunde no começo, e entender ele é o centro desta nota. O Git é uma das ferramentas mais usadas por qualquer dev, em qualquer linguagem, então vale a pena aprender bem. Ajuda já conhecer o [[Terminal]] e o [[VS Code]].
+Cada commit ganha um **hash** (`3f2a9c1...`), o número de série da foto. Os primeiros sete caracteres bastam pra se referir a ele.
 
-## Fotos numa linha do tempo
+O Git é **distribuído**: cada cópia do repositório tem o histórico inteiro, então você trabalha offline e o servidor é só mais uma cópia.
 
-Com o Git, em vez de vinte cópias do projeto com nomes cada vez mais desesperados, você tem uma pasta só, e uma linha do tempo de fotos dela. Isso te dá poderes que parecem pequenos e mudam tudo. Você pode **voltar no tempo**: "funcionava ontem, o que eu mudei?". Pode **ler a história**: quem mudou esta linha, quando, e por quê. Pode **experimentar sem medo**: se der errado, volta pra última foto boa. E pode **trabalhar em equipe**: várias pessoas mexendo no mesmo projeto, sem uma sobrescrever o trabalho da outra.
+> [!warning] Erro comum
+> Achar que Git e GitHub são a mesma coisa. O Git é o programa que roda no seu computador. O GitHub é um site que guarda cópias de repositórios Git na internet ([[GitHub e Pull Requests]]). Dá pra usar Git sem nunca abrir o GitHub.
 
-Um pouco de história: o Git foi criado em 2005 por Linus Torvalds, o criador do Linux, pra versionar o próprio Linux. E ele tem uma característica importante: é **distribuído**. Cada cópia do repositório tem o histórico inteiro, então você trabalha offline, e o servidor é só mais uma cópia entre várias.
+## As três áreas: estúdio, palco e foto
 
-E uma confusão que vale desfazer logo: **Git não é GitHub.** O Git é o programa que roda no seu computador. O GitHub é um site que guarda cópias de repositórios Git na internet ([[GitHub e Pull Requests]]). Dá pra usar o Git a vida inteira sem nunca abrir o GitHub.
-
-## As três áreas
-
-Agora o conceito que mais confunde, e o mais importante. Uma mudança passa por três lugares antes de virar história:
+Este é o conceito que mais confunde, e o mais importante. Uma mudança passa por três lugares antes de virar história:
 
 ```text
  pasta de trabalho  ──git add──►  staging (índice)  ──git commit──►  repositório (.git)
  (o que você edita)              (o que vai na foto)                (o histórico)
 ```
 
-Pense numa sessão de fotos. A **pasta de trabalho** é o estúdio, onde você mexe em tudo, arruma, bagunça. O **staging** é o palco: você escolhe quem sobe pra sair na próxima foto. E o **commit** é o clique da câmera, que registra exatamente quem estava no palco naquele momento.
+Pense numa sessão de fotos. A **pasta de trabalho** é o estúdio, onde você mexe em tudo. O **staging** é o palco: você escolhe quem sobe pra próxima foto. E o **commit** é o clique, que registra exatamente quem estava no palco.
 
-Por que existe esse passo do meio? Por que o Git não fotografa tudo de uma vez? Pra você **escolher**. Imagine que você mexeu em cinco arquivos: dois são de uma correção de bug, três são de uma funcionalidade nova. Com o palco, você sobe os dois primeiros, tira a foto ("Corrige validação de título"), e depois sobe os outros três e tira outra ("Adiciona comando de listar"). Dois commits, cada um contando uma história só. Daqui a três meses, se a funcionalidade nova tiver um problema, dá pra desfazer só ela, sem perder a correção.
+Por que existe o palco? Pra você **escolher**. Você mexeu em cinco arquivos: dois corrigem um bug, três criam uma funcionalidade. Sobe os dois, commita "Corrige validação de título"; sobe os três, commita "Adiciona comando de listar". Se a funcionalidade der problema daqui a três meses, dá pra desfazer só ela.
 
-O `git status` mostra em que área cada arquivo está, e usa três palavras. **Untracked** é um arquivo novo, que o Git ainda não conhece. **Modified** é um arquivo que mudou desde o último commit, mas ainda não subiu pro palco. E **staged** é um arquivo que está no palco, e vai entrar na próxima foto.
+O `git status` mostra em que área cada arquivo está, com três palavras:
+
+```bash
+git status
+# Changes to be committed:        ← staged: está no palco
+#   modified:   src/regras.ts
+# Changes not staged for commit:  ← modified: mudou, mas não subiu
+#   modified:   src/cli.ts
+# Untracked files:                ← untracked: arquivo novo, o Git não conhece
+#   src/formatar.ts
+```
+
+O exemplo mostrou os três estados: `regras.ts` vai na próxima foto, `cli.ts` mudou mas fica de fora, e `formatar.ts` o Git nem rastreia ainda.
 
 ## O ciclo do dia a dia
 
-```bash
-git status                  # o que mudou? (use toda hora)
-git add src/main.ts         # coloca um arquivo no palco
-git add .                   # coloca tudo da pasta atual pra baixo
-git commit -m "Adiciona comando de listar tarefas"
-```
-
-E pra enxergar o que mudou:
+Configure o Git uma vez por computador, antes do primeiro commit:
 
 ```bash
-git diff                    # mudanças que ainda não estão no palco
-git diff --staged           # o que vai entrar no próximo commit
-git log --oneline           # histórico resumido
-git log --oneline --graph --all   # com as branches desenhadas
-git show a1b2c3d            # o que um commit específico mudou
+git config --global user.name "Seu Nome"
+git config --global user.email "seu@email.com"
+git config --global init.defaultBranch main     # a branch inicial se chama main
+git config --global core.editor "code --wait"   # VS Code pra mensagens longas
 ```
 
-Cada commit ganha um **hash**, como `a1b2c3d...`: o identificador único dele, como o número de série de uma foto. Os primeiros sete caracteres já bastam pra se referir a ele.
-
-Um exemplo do começo ao fim, que vale você digitar agora:
+Agora digite este exemplo do começo ao fim. Ele é o começo do seu gerenciador de tarefas:
 
 ```bash
 mkdir tarefas && cd tarefas
-git init                       # transforma a pasta num repositório
+git init                         # transforma a pasta num repositório
 echo "node_modules/" > .gitignore
 echo "# Tarefas" > README.md
-git status                     # 2 arquivos untracked
-git add .
+git status                       # 2 arquivos untracked
+git add .                        # sobe tudo da pasta atual pra baixo no palco
 git commit -m "Cria projeto com README e gitignore"
-
-git log --oneline
-# 9a8f7d3 Cria projeto com README e gitignore
 ```
 
-E o que faz um **commit bom**? Três coisas. Ele é **pequeno e de um assunto só**: "Adiciona validação de título" vale muito mais que "várias coisas". Tem uma **mensagem no imperativo**, dizendo o que ele faz: "Corrige cálculo de XP", e não "corrigi" ou "mudanças" (o padrão completo está em [[Conventional Commits]]). E deixa o projeto **funcionando**: se cada commit roda, fica fácil descobrir em qual deles algo quebrou.
+E pra enxergar o que mudou antes de commitar:
 
-Duas armadilhas andam junto com esse ciclo. A primeira é o `git add .` sem olhar. Ele coloca no palco **tudo** o que estiver na pasta: as senhas do `.env`, arquivos gigantes, lixo temporário. Rode um `git status` antes, sempre. A segunda é o **commit gigante no fim do dia**: cinco assuntos misturados numa foto só, com a mensagem "ajustes". Daqui a três meses, ninguém sabe o que aquilo é, e não dá pra desfazer só uma das mudanças.
+```bash
+git diff                  # o que mudou e AINDA NÃO está no palco
+git diff --staged         # o que VAI entrar no próximo commit
+git add src/regras.ts     # sobe só um arquivo
+git log --oneline --graph --all   # histórico, com as branches desenhadas
+git show 3f2a9c1          # o que um commit específico mudou
+```
+
+O ritmo é sempre o mesmo: `status`, `diff`, `add` do que interessa, `diff --staged` pra conferir, `commit`.
+
+Um **commit bom** tem três coisas. É **pequeno e de um assunto só**. Tem **mensagem no imperativo**, dizendo o que ele faz: "Corrige cálculo de XP", não "corrigi" nem "mudanças" (o padrão de mercado está em [[Conventional Commits]]). E deixa o projeto **funcionando**, pra ficar fácil achar em qual commit algo quebrou.
+
+> [!warning] Erro comum
+> `git add .` sem olhar. Ele põe no palco **tudo**: o `.env` com senhas, arquivos gigantes, lixo temporário. Rode `git status` antes, sempre. O irmão desse erro é o commit gigante no fim do dia, cinco assuntos numa foto só chamada "ajustes": ninguém entende depois, e não dá pra desfazer só uma parte.
+
+> [!info]- Aprofundamento: abriu o vim e você não sai
+> Se você rodar `git commit` sem `-m` e não tiver configurado o editor, abre o **vim** no terminal. Pra sair salvando: `Esc`, depois `:wq` e Enter. A linha `core.editor "code --wait"` acima evita isso de vez.
 
 ## O que fica fora do Git
 
-Algumas coisas **nunca** devem entrar no histórico. O arquivo `.gitignore`, na raiz do projeto, lista o que o Git deve fingir que não existe:
+Algumas coisas **nunca** devem entrar no histórico. O `.gitignore`, na raiz do projeto, lista o que o Git deve fingir que não existe:
 
 ```gitignore
+# recriados por comandos (npm install, build)
 node_modules/
 dist/
+# senhas e chaves: NUNCA no repositório
 .env
 *.log
 .DS_Store
 ```
 
-O `node_modules/` e o `dist/` são gerados por comandos e podem ser recriados a qualquer momento. E o `.env` guarda senhas e chaves, e **nunca** pode ir pra um repositório.
+No `.gitignore`, comentário só vale em linha própria, começando com `#`. Um `#` no fim da linha vira parte do padrão e quebra a regra.
 
-Crie o `.gitignore` **antes do primeiro commit**, por causa de um detalhe que pega todo mundo: ele só vale pra arquivos que o Git **ainda não rastreia**. Se o `.env` já foi commitado, adicionar ele no `.gitignore` depois não adianta nada: o Git continua rastreando, e o arquivo continua no histórico. Pra parar de rastrear, é preciso um `git rm --cached .env` (o arquivo continua no seu disco, só sai do Git). E se tinha uma senha dentro, **troque a senha**: ela continua guardada no histórico, pra quem quiser olhar.
-
-## Configurando, uma vez por computador
-
-Antes do primeiro commit numa máquina nova, o Git precisa saber quem você é:
+Crie o `.gitignore` **antes do primeiro commit**, por causa de um detalhe que pega todo mundo: ele só vale pra arquivos que o Git **ainda não rastreia**.
 
 ```bash
-git config --global user.name "Seu Nome"
-git config --global user.email "seu@email.com"
-git config --global init.defaultBranch main
-git config --global core.editor "code --wait"   # VS Code pra editar mensagens
+# O .env já foi commitado. Pôr no .gitignore agora não adianta. Faça:
+git rm --cached .env          # para de rastrear; o arquivo continua no disco
+echo ".env" >> .gitignore
+git commit -m "Remove .env do repositório"
 ```
 
-O nome e o e-mail aparecem em cada commit seu. E o editor é o programa que abre quando o Git precisa de um texto maior.
-
-Essa última linha te salva de uma cena clássica. Se você rodar `git commit` sem o `-m` e não tiver configurado o editor, abre o **vim**, um editor de terminal que muita gente não sabe como fechar. Se acontecer: aperte `Esc`, digite `:wq` e dê Enter. Melhor ainda: configure o VS Code como editor, e isso nunca mais acontece.
+O `--cached` tira o arquivo só do Git, não do seu disco. Mas o `.env` antigo continua no **histórico**: se tinha senha dentro, **troque a senha**.
 
 ## Desfazendo o básico
 
-Pros erros mais comuns do dia a dia:
+Pros erros mais comuns antes de commitar ou logo depois:
 
 ```bash
-git restore arquivo.ts           # descarta as mudanças que não estão no palco
-git restore --staged arquivo.ts  # tira do palco (a mudança continua no arquivo)
-git commit --amend -m "Nova msg" # corrige o último commit
+git restore src/cli.ts            # descarta a mudança no arquivo (volta pro último commit)
+git restore --staged src/cli.ts   # tira do palco; a mudança continua no arquivo
+git commit --amend -m "Nova msg"  # refaz o último commit
 ```
 
-Cuidado com o primeiro: o `git restore` descarta **de verdade**. Uma mudança que nunca foi commitada e foi descartada assim não volta. E o `--amend` só pode ser usado enquanto o commit ainda não foi enviado pro GitHub. O resto da história de desfazer está em [[Desfazendo Mudanças (Reset e Revert)]].
+O `git restore` descarta **de verdade**: uma mudança que nunca foi commitada não volta. E o `--amend` só pode ser usado enquanto o commit **não foi enviado** pro GitHub, porque ele troca o commit por outro. O resto da história está em [[Desfazendo Mudanças (Reset e Revert)]].
 
-E se você preferir botões: no [[VS Code]], a aba **Source Control** (`Ctrl + Shift + G`) faz tudo isso com cliques, e mostra as diferenças lado a lado. A sugestão é aprender pelo terminal primeiro, pra entender o que cada botão faz, e depois usar o que você preferir.
+Se preferir botões, a aba **Source Control** do [[VS Code]] (`Ctrl + Shift + G`) faz tudo isso com cliques. Aprenda pelo terminal primeiro, pra saber o que cada botão faz.
 
-## O essencial
+## Resumo
 
-1. Cada commit é uma foto do projeto inteiro, com uma mensagem.
-2. Três áreas: pasta de trabalho → `git add` → staging → `git commit` → histórico. O palco serve pra escolher.
-3. `git status` toda hora. Nada de `git add .` sem olhar.
-4. Commit bom: pequeno, um assunto, funcionando, mensagem no imperativo.
-5. `.gitignore` antes do primeiro commit. Ele não vale pra arquivo que já foi rastreado.
+- Fluxo: pasta de trabalho, `git add` (palco), `git commit` (foto). O palco existe pra você escolher o que vai em cada commit.
+- `git status` toda hora; nada de `git add .` sem olhar.
+- Commit bom: pequeno, um assunto, funcionando, mensagem no imperativo.
+- `.gitignore` antes do primeiro commit; arquivo já rastreado só sai com `git rm --cached`.
+- `restore` descarta de verdade; `--amend` só antes do push.
 
-## Agora é com você
+## Pratique
 
-Domine o ciclo e o palco. Crie um repositório com um `.gitignore` e um `README.md`, e faça o primeiro commit. Depois edite três arquivos diferentes e faça **dois commits separados**: um com dois deles, outro com o terceiro. Antes de cada commit, olhe o `git diff` e o `git diff --staged`. Faça um commit com a mensagem errada de propósito, e corrija com `--amend`. E mostre o histórico com `git log --oneline --graph`. Você terminou quando o log mostrar três ou mais commits com mensagens claras, e você souber explicar em que área cada mudança estava em cada momento.
+**Desafio (30 min).** Em `~/lab/git-basico`, crie um repositório com `.gitignore` (incluindo `.env`) e `README.md`, e faça o primeiro commit. Crie três arquivos (`regras.ts`, `cli.ts`, `formatar.ts`) com uma linha cada e faça **dois commits separados**: um com `regras.ts` e `cli.ts`, outro com `formatar.ts`. Antes de cada commit, confira `git diff --staged`. Depois faça um commit com a mensagem errada de propósito e corrija com `--amend`. Por fim, crie um `.env`, commite ele "sem querer" com `git add -f .env` e tire do Git sem apagar do disco.
 
-Depois, leve isso pra um **projeto seu de verdade**: os scripts dos desafios do Estágio 1, ou o próprio [[Gerenciador de Tarefas no Terminal]] desde o primeiro arquivo. Crie o repositório antes de escrever qualquer código, com o `.gitignore` certo desde o início, e vá fazendo commits pequenos, um por assunto, sem nenhuma mensagem do tipo "ajustes", "wip" ou "update". Você terminou quando alguém conseguir entender a história do projeto lendo só o `git log --oneline`. Pra ir além, experimente o `git add -p`, que deixa você commitar só **parte** das mudanças de um arquivo, e crie um atalho: `git config --global alias.lg "log --oneline --graph --all"`.
+> [!todo] Pronto quando
+> - `git log --oneline` mostra pelo menos quatro commits, todos com mensagem no imperativo;
+> - `git show --stat` do segundo commit lista só `regras.ts` e `cli.ts`;
+> - `git status` não mostra o `.env`, e `ls` mostra que ele continua na pasta.
 
-Daqui, siga pro [[GitHub e Pull Requests]], pras [[Branches, Merge e Conflitos]] e pros [[Conventional Commits]].
+> [!tip]- Dica
+> Pra commitar só alguns arquivos, use `git add` com o nome de cada um em vez de `git add .`. O `-f` força adicionar um arquivo ignorado, por isso serve pra simular o acidente.
 
----
+> [!success]- Solução
+> ```bash
+> mkdir -p ~/lab/git-basico && cd ~/lab/git-basico
+> git init
+> printf "node_modules/\n.env\n" > .gitignore
+> echo "# Lab" > README.md
+> git add . && git commit -m "Cria projeto com README e gitignore"
+>
+> echo "// regras" > regras.ts; echo "// cli" > cli.ts; echo "// formatar" > formatar.ts
+> git add regras.ts cli.ts               # só os dois
+> git diff --staged                      # confere
+> git commit -m "Adiciona regras e cli"
+> git add formatar.ts
+> git commit -m "Adicona formatar"       # erro de digitação de propósito
+> git commit --amend -m "Adiciona formatar"
+>
+> echo "SENHA=123" > .env
+> git add -f .env && git commit -m "Adiciona configuração"   # o acidente
+> git rm --cached .env                   # sai do Git, fica no disco
+> git commit -m "Remove .env do repositório"
+> ```
+> Funciona porque o palco deixa você escolher arquivo por arquivo. O erro mais comum é rodar `git rm .env` sem o `--cached`: aí o arquivo some do disco também.
 
-## 🧠 Me teste
+No [[Gerenciador de Tarefas no Terminal]], a etapa 1 é exatamente isto: repositório e `.gitignore` antes do primeiro código, e um commit por assunto desde o começo.
 
-> [!question]- Quais são as três áreas do Git?
-> Pasta de trabalho (onde você edita), staging/índice (o que vai no próximo commit) e repositório (o histórico de commits).
+## Me teste
 
-> [!question]- Pra que serve o staging, em vez de commitar tudo direto?
-> Pra escolher o que entra em cada commit: dá pra separar mudanças de assuntos diferentes em commits diferentes.
+> [!question]- Quais são as três áreas do Git e o que vive em cada uma?
+> Pasta de trabalho (o que você edita), staging ou índice (o que vai no próximo commit) e repositório `.git` (o histórico de commits).
 
 > [!question]- Qual a diferença entre `git diff` e `git diff --staged`?
-> `diff` mostra mudanças ainda não adicionadas; `--staged` mostra o que já está no staging e vai no próximo commit.
+> `git diff` mostra o que mudou e ainda não está no palco. `git diff --staged` mostra o que já está no palco e vai entrar no próximo commit.
 
-> [!question]- Qual a diferença entre Git e GitHub?
-> Git é o programa de controle de versão no seu computador; GitHub é um serviço online que hospeda repositórios Git.
+> [!question]- Por que existe o staging, em vez de commitar tudo direto?
+> Pra escolher o que entra em cada commit. Assim mudanças de assuntos diferentes viram commits diferentes, que dá pra entender e desfazer separadamente.
 
-> [!question]- O `.gitignore` funciona pra arquivos que já foram commitados?
-> Não. Eles continuam rastreados; é preciso `git rm --cached arquivo` pra parar de rastrear.
+> [!question]- Quando não usar `git commit --amend`?
+> Depois de enviar o commit pro GitHub. O `--amend` troca o commit por outro, e quem já baixou o antigo fica com uma história diferente da sua.
 
-> [!question]- O que é um commit bom?
-> Pequeno, de um assunto só, funcionando, com mensagem no imperativo dizendo o que faz.
-
-> [!question]- O que `git commit --amend` faz e quando não usar?
-> Refaz o último commit (mensagem ou conteúdo). Não use depois de enviar (push) o commit pra outras pessoas.
-
-> [!question]+ Você adicionou `.env` no `.gitignore`, mas ele continua aparecendo nas mudanças. Por quê?
+> [!question]+ Você pôs `.env` no `.gitignore`, mas ele continua aparecendo como modificado. Por quê?
 > - a) O `.gitignore` está com a sintaxe errada
-> - b) O `.env` já tinha sido commitado: o Git continua rastreando
-> - c) Precisa reiniciar o terminal
-> - d) O `.gitignore` só vale depois do push
+> - b) Precisa reiniciar o terminal
+> - c) O `.gitignore` só vale depois do push
+> - d) O `.env` já tinha sido commitado, e o Git continua rastreando
 >
 > > [!check]- Resposta
-> > **b)** `.gitignore` só ignora arquivos **ainda não rastreados**. Rode `git rm --cached .env`, commite e, se tinha segredo, troque o segredo.
+> > **d)** O `.gitignore` só ignora arquivos ainda não rastreados. Rode `git rm --cached .env` e commite; se tinha senha, troque a senha. A a) é a suspeita mais comum, mas `.env` numa linha sozinha é a sintaxe certa.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Comando | O que faz |
 |---|---|
-| `git init` / `git clone url` | Criar / baixar um repositório |
-| `git status` | O que mudou |
-| `git add arquivo` / `git add .` | Colocar no staging |
-| `git commit -m "msg"` | Tirar a foto |
-| `git diff` / `git diff --staged` | Ver as mudanças |
-| `git log --oneline --graph` | Histórico |
-| `git show hash` | Detalhes de um commit |
-| `git restore arquivo` | Descartar uma mudança |
-| `git restore --staged arquivo` | Tirar do staging |
-| `git commit --amend` | Corrigir o último commit |
+| `git init` / `git clone url` | Cria / baixa um repositório |
+| `git status` | Mostra o estado de cada arquivo |
+| `git add arquivo` / `git add .` | Põe no palco |
+| `git commit -m "msg"` | Tira a foto |
+| `git diff` / `git diff --staged` | Mudanças fora / dentro do palco |
+| `git log --oneline --graph --all` | Histórico desenhado |
+| `git show hash` | O que um commit mudou |
+| `git restore arquivo` | Descarta a mudança |
+| `git restore --staged arquivo` | Tira do palco |
+| `git rm --cached arquivo` | Para de rastrear, mantém no disco |
+| `git commit --amend` | Refaz o último commit (antes do push) |
 
-**Pra ler e treinar:** o [Pro Git](https://git-scm.com/book/pt-br/v2) é o livro oficial, gratuito e em português; os capítulos 1 e 2 cobrem esta nota inteira, com desenhos das três áreas. O [Learn Git Branching](https://learngitbranching.js.org/?locale=pt_BR) é um jogo visual que mostra o histórico se desenhando enquanto você digita. E o [Oh Shit, Git!?!](https://ohshitgit.com/pt_BR) ensina a sair das enrascadas mais comuns, com humor.
+- [Pro Git, capítulos 1 e 2](https://git-scm.com/book/pt-br/v2): o livro oficial, gratuito e em português, com desenhos das três áreas.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Terminal]] · **Depois:** [[GitHub e Pull Requests]] · **Relacionados:** [[VS Code]], [[Conventional Commits]], [[Desfazendo Mudanças (Reset e Revert)]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]], [[Estruturas de Dados do Zero]]

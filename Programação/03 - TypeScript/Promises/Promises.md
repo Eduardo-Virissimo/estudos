@@ -1,52 +1,58 @@
 ---
+tipo: nota
+importancia: alta
+tempo: 1h15
+revisao: 15 min
+pre-requisitos:
+  - "[[Funções]]"
+proximo: "[[Async e Await]]"
+relacionados:
+  - "[[Event Loop]]"
+  - "[[Fetch API]]"
+  - "[[Ler e Escrever Arquivos]]"
+tags:
+  - programacao/typescript
 nivel: escrito
-foco: essencial
 revisado:
 ---
 
 # Promises
 
-**Quanto focar: 🔥 essencial.** Tudo que fala com rede, banco ou arquivo é assíncrono. Domine, junto com Async e Await.
+> [!abstract] Por que isso importa
+> Toda chamada a banco, API ou arquivo no Node devolve uma Promise. Quando um log mostra `Promise { <pending> }` onde devia ter um usuário, ou um servidor cai com uma rejeição não tratada, quem entende Promises acha o problema em minutos. E "qual a diferença entre `Promise.all` e `allSettled`?" é pergunta frequente em entrevista.
 
-**⏱️ Quanto tempo: cerca de 1h.** Uns 20 min de leitura, 5 min no Me teste e 40 min no desafio.
+**Ao final, você consegue:**
+- explicar por que aparece `Promise { <pending> }` e consertar com `.then` ou `await`;
+- encadear `.then`, `.catch` e `.finally` sem perder valores nem erros;
+- escolher entre `Promise.all`, `allSettled`, `race` e `any` pra rodar várias operações juntas.
 
-**🔁 Pra rever: cerca de 15 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
+## Uma senha, não o lanche
 
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Olhe este código, que parece perfeitamente certo:
+Olhe este código, que parece certo:
 
 ```ts
 import { readFile } from "node:fs/promises";
 
 const conteudo = readFile("tarefas.json", "utf-8");
-console.log(conteudo); // Promise { <pending> } 😱 não é o texto!
+console.log(conteudo); // Promise { <pending> }: não é o texto!
 ```
 
-Você pediu o conteúdo do arquivo, e recebeu uma coisa chamada `Promise { <pending> }`. Não é erro: o programa rodou. Mas também não é o texto que você queria. O que aconteceu?
+Não deu erro, mas também não veio o texto. Ler do disco **demora** (em tempo de computador, uma eternidade), e o JavaScript **não fica parado esperando**. Em vez do texto, o `readFile` devolveu na hora uma **Promise**: um objeto que representa um valor que **vai chegar depois**.
 
-Aconteceu que ler do disco **demora** (em tempo de computador, uma eternidade), e o JavaScript **não fica parado esperando**. Ele segue rodando o resto do programa. Então, em vez do texto, o `readFile` devolveu **na hora** uma **Promise**: um objeto que representa um valor que **vai chegar depois**. Ela começa **pendente**, e termina **resolvida** (com o valor) ou **rejeitada** (com um erro).
+Pense numa lanchonete. Você pede e recebe uma **senha**. A senha não é o lanche, mas garante que ele vem. Enquanto isso, você não fica plantado no balcão: senta, mexe no celular. Quando fica pronto, chamam a sua senha. A Promise é a senha, e é por isso que um servidor Node atende muita gente ao mesmo tempo: ninguém trava o balcão.
 
-Entender Promises é entender como o JavaScript lida com tudo o que demora: arquivos, internet, timers. E tem um bônus que vale muito: o `Promise.all` roda várias operações ao mesmo tempo, o que pode deixar um programa várias vezes mais rápido. Ajuda ter passado pelos callbacks em [[Funções]].
-
-## A senha da lanchonete
-
-Pense numa lanchonete. Você faz o pedido, e o atendente te entrega uma **senha**. A senha não é o lanche, mas é a promessa de que ele vai chegar. E enquanto o lanche não fica pronto, você não fica parado na frente do balcão: senta, conversa, mexe no celular. Quando o lanche fica pronto, chamam a sua senha.
-
-A Promise é a senha. E por que o JavaScript funciona assim, em vez de simplesmente esperar? Porque se ele parasse esperando cada leitura de disco ou cada chamada de internet, um servidor conseguiria atender uma pessoa por vez. Com a senha, ele atende todo mundo, e cada um recebe o seu lanche quando fica pronto.
-
-Pra pegar o valor quando ele chegar, você diz o que fazer com ele, usando o `.then` (ou o `await`, na próxima nota):
+Pra usar o valor quando ele chegar, você diz o que fazer com ele:
 
 ```ts
 readFile("tarefas.json", "utf-8")
   .then((texto) => console.log(texto)); // roda quando o texto chegar
 ```
 
-Então, quando aparecer `Promise { <pending> }` onde você esperava um valor, a explicação é sempre a mesma: você guardou a senha, não o lanche. Faltou um `.then` ou um `await`.
+Então, quando aparecer `Promise { <pending> }` onde você esperava um valor, a explicação é sempre a mesma: você guardou a senha, não o lanche. Faltou um `.then` ou um `await` (o jeito do dia a dia, que você vê na próxima nota, [[Async e Await]]).
 
-## Os três estados
+## Os três estados e o encadeamento
 
-Toda Promise passa por estes estados:
+Toda Promise nasce **pendente** e termina de um de dois jeitos. Depois disso, não muda mais.
 
 ```text
             ┌──► resolvida (fulfilled) → tem o valor
@@ -54,69 +60,104 @@ pendente ───┤
             └──► rejeitada (rejected)  → tem o erro
 ```
 
-Ela nasce pendente e termina de um dos dois jeitos. E depois que resolve ou rejeita, não muda mais. Você reage a cada caso:
+Você reage a cada caso, e pode encadear passos:
 
 ```ts
 readFile("tarefas.json", "utf-8")
-  .then((texto) => JSON.parse(texto))     // recebe o valor e devolve outro
-  .then((dados) => console.log(dados))    // recebe o que o anterior devolveu
-  .catch((erro) => console.error("Falhou:", erro.message)) // erro de qualquer etapa
-  .finally(() => console.log("Fim"));     // roda sempre, deu certo ou não
+  .then((texto) => JSON.parse(texto))        // recebe o valor e devolve outro
+  .then((dados) => console.log(dados.length)) // recebe o que o anterior devolveu
+  .catch((erro) => console.error("Falhou:", erro)) // erro de QUALQUER etapa acima
+  .finally(() => console.log("Fim"));         // roda sempre, deu certo ou não
 ```
 
-Repare que dá pra encadear vários `.then`. Isso funciona porque cada `.then` devolve **uma nova Promise**: o valor que um devolve vira a entrada do próximo. E um único `.catch` no fim pega o erro de **qualquer** etapa da cadeia.
+Dá pra encadear porque **cada `.then` devolve uma nova Promise**, que resolve com o que a função dele devolveu. Se o arquivo não existir ou o JSON estiver quebrado, a cadeia pula direto pro `.catch`, e um só no fim pega tudo.
 
-Duas armadilhas moram aqui. A primeira é esquecer o `return` dentro do `.then`: um `.then(t => { JSON.parse(t) })`, com chaves e sem `return`, passa `undefined` pra próxima etapa (é a mesma armadilha das arrow functions em [[Funções]]).
+> [!warning] Erro comum
+> Esquecer o `return` num `.then` com chaves: `.then((t) => { JSON.parse(t) })` passa `undefined` pra próxima etapa, sem erro nenhum. É a mesma armadilha das arrow functions em [[Funções]]: com chaves, precisa de `return`.
 
-A segunda é mais grave: **uma Promise rejeitada que ninguém trata.** Ela vira um `UnhandledPromiseRejection` e, no Node, **derruba o programa inteiro**. Por isso toda cadeia de Promises precisa terminar tratando o erro, com um `.catch`.
+> [!warning] Erro comum
+> Uma Promise rejeitada que **ninguém trata** derruba o programa inteiro no Node: ele mostra o erro e sai com código 1. Num servidor, é a API fora do ar. Toda cadeia precisa terminar tratando o erro, com `.catch` (ou `try/catch` com `await`).
+
+## Criando uma Promise
+
+Na maioria das vezes você só **usa** Promises que o Node e as bibliotecas devolvem. Mas criar uma ajuda a entender como funcionam:
+
+```ts
+function esperar(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms)); // resolve depois de ms
+}
+
+function sortear(): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const n = Math.random();
+    if (n < 0.2) reject(new Error("Azar!")); // falhou: chama reject com o erro
+    else resolve(n);                          // deu certo: chama resolve com o valor
+  });
+}
+
+sortear().then((n) => console.log(n)).catch((e) => console.error(e.message));
+```
+
+Quem cria a Promise recebe duas funções: `resolve`, pra chamar com o valor, e `reject`, pra chamar com o erro. O tipo `Promise<number>` diz o que vem quando ela resolve.
+
+> [!info]- Aprofundamento: o que veio antes das Promises
+> Antes, código assíncrono era feito com callbacks aninhados, a "pirâmide do mal":
+> ```ts
+> lerArquivo("a.txt", (erro, a) => {
+>   if (erro) return tratar(erro);
+>   lerArquivo("b.txt", (erro, b) => {
+>     if (erro) return tratar(erro);
+>     salvar(a + b, (erro) => { /* ... */ });
+>   });
+> });
+> ```
+> As Promises achataram isso numa cadeia de `.then`, e o `async`/`await` deixou com cara de código normal. Você ainda encontra esse estilo em código antigo.
 
 ## Várias ao mesmo tempo
 
-Esta é a parte que mais compensa entender. Se você precisa de três coisas que não dependem uma da outra, não faz sentido esperar uma terminar pra só então começar a próxima. Compare:
+Esta é a parte que mais compensa. Se você precisa de três coisas que não dependem uma da outra, não faz sentido esperar uma terminar pra começar a próxima:
 
 ```ts
-const esperar = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-
 async function buscarUsuario(id: number) {
-  await esperar(500); // finge ser uma chamada de rede
+  await esperar(500); // finge ser uma chamada de rede de 500 ms
   return { id, nome: `usuario${id}` };
 }
 
-// uma depois da outra: ~1500 ms
+// Uma depois da outra: ~1500 ms
 const a = await buscarUsuario(1);
 const b = await buscarUsuario(2);
-const c = await buscarUsuario(3);
 
-// todas juntas: ~500 ms
+// Todas juntas: ~500 ms
 const todos = await Promise.all([1, 2, 3].map(buscarUsuario));
 ```
 
-O `Promise.all` dispara todas de uma vez e espera **todas** terminarem. Três vezes mais rápido, só mudando a forma de chamar. Voltando à lanchonete: é a diferença entre pedir um lanche, esperar, pedir o segundo, esperar, pedir o terceiro; ou pedir os três de uma vez. (O `await` que aparece aí é o assunto da próxima nota, [[Async e Await]], e é como se usa no dia a dia.)
-
-Existem algumas variações, pra situações diferentes:
+O `await` ali quer dizer "espere esta Promise e me dê o valor", no lugar do `.then` (é o assunto de [[Async e Await]]). O **`Promise.all`** dispara todas de uma vez e espera **todas** terminarem: o tempo total vira o da mais lenta, não a soma. É a diferença entre pedir um lanche, esperar, pedir o segundo, esperar; ou pedir os três de uma vez.
 
 | Função | Resolve quando | Rejeita quando |
 |---|---|---|
 | `Promise.all` | **todas** resolverem | **qualquer uma** falhar |
-| `Promise.allSettled` | todas terminarem (sucesso ou erro) | nunca |
-| `Promise.race` | a primeira terminar | a primeira terminar com erro |
+| `Promise.allSettled` | todas terminarem | nunca |
+| `Promise.race` | a primeira terminar (se resolver) | a primeira terminar (se rejeitar) |
 | `Promise.any` | a primeira **resolver** | todas falharem |
 
-A diferença que mais importa é entre as duas primeiras. Com o `Promise.all`, se uma de dez falhar, você perde o resultado das outras nove, mesmo as que deram certo. Quando isso não pode acontecer, use o `allSettled`, que espera todas e conta o que aconteceu com cada uma:
+A diferença que mais importa é entre as duas primeiras. Com `all`, se uma de dez falhar, você perde o resultado das outras nove. Quando não pode perder, use **`allSettled`**, que conta o que aconteceu com cada uma:
 
 ```ts
+const urls = ["https://github.com", "https://naoexiste.tld"];
 const resultados = await Promise.allSettled(urls.map((u) => fetch(u)));
+
 for (const r of resultados) {
   if (r.status === "fulfilled") console.log("ok", r.value.status);
   else console.error("falhou", r.reason);
 }
 ```
 
-E um cuidado: paralelizar sem limite também é um problema. Um `Promise.all` com dez mil requisições de uma vez sobrecarrega o servidor do outro lado, e você leva um bloqueio por [[Rate Limiting]]. Pra muitas operações, processe em lotes.
+> [!warning] Erro comum
+> Paralelizar sem limite. Um `Promise.all` com dez mil requisições de uma vez sobrecarrega o servidor do outro lado, e você leva um bloqueio por [[Rate Limiting]]. Pra muitas operações, processe em lotes (de 10 em 10, por exemplo).
 
 ## Em que ordem as coisas acontecem
 
-Olhe este código e tente prever a ordem:
+Tente prever:
 
 ```ts
 console.log("1");
@@ -126,118 +167,116 @@ console.log("1b");
 // 1, 1b, 2 (promise), 3 (timer)
 ```
 
-Mesmo com tempo **zero**, o timer roda por último. A regra é: todo o código normal roda primeiro; depois, as Promises que já estão prontas; e só depois, os timers. O porquê disso, com o mecanismo inteiro, está na nota [[Event Loop]].
+Mesmo com tempo **zero**, o timer roda por último. A regra: primeiro todo o código normal; depois, as continuações de Promises que já estão prontas; e só depois, os timers. O mecanismo inteiro está na nota [[Event Loop]].
 
-## Criando uma Promise
+## Resumo
 
-Na maioria das vezes você só **usa** Promises que as bibliotecas devolvem. Mas criar uma, ao menos uma vez, ajuda muito a entender como elas funcionam:
+- Uma Promise é a senha da lanchonete: o valor chega depois. `Promise { <pending> }` quer dizer que faltou `.then` ou `await`.
+- Ela nasce pendente e termina resolvida (com valor) ou rejeitada (com erro), e não muda mais.
+- Cada `.then` devolve uma Promise nova, por isso encadeia; um `.catch` no fim pega o erro de qualquer etapa.
+- Rejeição sem tratamento derruba o programa no Node.
+- Operações independentes: `Promise.all`. Não pode perder as que deram certo: `allSettled`.
 
-```ts
-function esperar(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+## Pratique
 
-function sortear(): Promise<number> {
-  return new Promise((resolve, reject) => {
-    const n = Math.random();
-    if (n < 0.2) reject(new Error("Azar!"));
-    else resolve(n);
-  });
-}
-```
+**Desafio (30 min).** Um serviço instável de pagamentos falha às vezes, e você quer ver como cada estratégia se comporta. Em `~/lab/promises/`:
 
-Quando você cria uma Promise, recebe duas funções: o `resolve`, que você chama com o valor quando der certo, e o `reject`, que você chama com o erro quando falhar. E o tipo `Promise<number>` diz o que vem quando ela resolve.
+1. Antes de rodar, escreva num papel a ordem em que as letras aparecem:
+   ```ts
+   console.log("A");
+   setTimeout(() => console.log("B"), 0);
+   Promise.resolve().then(() => console.log("C"));
+   new Promise<void>((r) => { console.log("D"); r(); }).then(() => console.log("E"));
+   console.log("F");
+   ```
+2. Crie `pagamento.ts` com uma função `tentar(id: number): Promise<string>` que, depois de 300 ms, resolve com `"pagamento <id> ok"` ou rejeita com um `Error`, com 30% de chance de falha. Rode dez com `Promise.allSettled` e mostre quantas deram certo e quantas falharam. Depois troque por `Promise.all` e veja o que muda.
 
-Uma curiosidade histórica: antes das Promises, código assíncrono era feito com callbacks aninhados, uns dentro dos outros, a famosa "pirâmide do mal":
+> [!todo] Pronto quando
+> - você acertou a ordem das letras e sabe explicar por que o `D` sai antes do `F`;
+> - com `allSettled`, o script mostra algo como `7 ok, 3 falharam` e o tempo total fica perto de 300 ms, não 3 s;
+> - com `Promise.all`, você viu que uma única falha faz o resultado inteiro cair no `catch`.
 
-```ts
-lerArquivo("a.txt", (erro, a) => {
-  if (erro) return tratar(erro);
-  lerArquivo("b.txt", (erro, b) => {
-    if (erro) return tratar(erro);
-    salvar(a + b, (erro) => { /* ... */ });
-  });
-});
-```
+> [!tip]- Dica
+> A função que você passa pro `new Promise` roda **na hora**, não depois. Pra contar, `resultados.filter((r) => r.status === "fulfilled").length`.
 
-As Promises achataram essa pirâmide numa cadeia de `.then`, e o `async`/`await` depois deixou tudo com cara de código normal. Você ainda vai encontrar esse estilo antigo em código mais velho.
+> [!success]- Solução
+> A ordem é **A, D, F, C, E, B**. O `D` sai antes do `F` porque a função passada pro `new Promise` roda imediatamente, junto com o código normal. `C` e `E` são continuações de Promises (vêm depois do código normal), e `B` é timer (vem por último).
+> ```ts
+> // pagamento.ts — rode com: npx tsx pagamento.ts
+> function tentar(id: number): Promise<string> {
+>   return new Promise((resolve, reject) => {
+>     setTimeout(() => {
+>       if (Math.random() < 0.3) reject(new Error(`pagamento ${id} falhou`));
+>       else resolve(`pagamento ${id} ok`);
+>     }, 300);
+>   });
+> }
+>
+> const ids = Array.from({ length: 10 }, (_, i) => i + 1);
+>
+> const inicio = performance.now();
+> const resultados = await Promise.allSettled(ids.map(tentar)); // todas juntas
+> const ok = resultados.filter((r) => r.status === "fulfilled").length;
+> console.log(`${ok} ok, ${ids.length - ok} falharam em ${Math.round(performance.now() - inicio)} ms`);
+>
+> // Com all: a primeira rejeição derruba tudo
+> try {
+>   await Promise.all(ids.map(tentar));
+>   console.log("todas ok (sorte!)");
+> } catch (erro) {
+>   console.error("Promise.all caiu:", erro instanceof Error ? erro.message : erro);
+> }
+> ```
+> O erro mais comum é chamar `tentar` dentro de um `for` com `await` e achar que está em paralelo: aí leva 3 s. O segundo é usar `Promise.all` quando precisa saber o resultado de cada um.
 
-## O essencial
-
-1. Uma Promise é a senha da lanchonete: o valor chega depois. `Promise { <pending> }` quer dizer que faltou `.then` ou `await`.
-2. Pendente, depois resolvida (com valor) ou rejeitada (com erro).
-3. Cada `.then` devolve uma Promise nova, por isso encadeia. Um `.catch` no fim pega tudo.
-4. Promise rejeitada sem tratamento derruba o programa no Node.
-5. Operações independentes: `Promise.all`. Se não pode perder as que deram certo: `allSettled`.
-
-## Agora é com você
-
-Primeiro, um teste de previsão. Antes de rodar, escreva a ordem em que você acha que as letras aparecem:
-
-```ts
-console.log("A");
-setTimeout(() => console.log("B"), 0);
-Promise.resolve().then(() => console.log("C"));
-new Promise<void>((r) => { console.log("D"); r(); }).then(() => console.log("E"));
-console.log("F");
-```
-
-Depois, crie uma função `tentar(): Promise<string>` que, depois de 300 ms, resolve com `"ok"` ou rejeita, com 30% de chance. Rode dez delas com `Promise.allSettled` e conte quantas deram certo e quantas falharam. Depois rode com `Promise.all`, e veja o que acontece quando uma falha. Você terminou quando acertar a ordem (A, D, F, C, E, B) e souber explicar por que o `D` sai antes do `F`. (Uma dica: a função que você passa pro `new Promise` roda na hora.)
-
-Daqui, siga pro [[Async e Await]], e depois pra [[Ler e Escrever Arquivos]], [[Fetch API]] e [[Event Loop]].
-
----
-
-## 🧠 Me teste
-
-> [!question]- Quais são os três estados de uma Promise?
-> Pendente, resolvida (fulfilled, com valor) e rejeitada (rejected, com erro).
+## Me teste
 
 > [!question]- Por que `console.log(readFile(...))` mostra `Promise { <pending> }`?
-> Porque `readFile` devolve na hora uma Promise; o conteúdo só chega depois. É preciso `await` ou `.then`.
+> Porque `readFile` devolve na hora uma Promise, e o conteúdo só chega depois. Pra pegar o texto, use `.then` ou `await`.
 
-> [!question]- Qual a diferença entre `Promise.all` e `Promise.allSettled`?
-> `all` rejeita se qualquer uma falhar; `allSettled` espera todas e devolve o resultado de cada uma (sucesso ou erro).
-
-> [!question]- O que acontece com uma Promise rejeitada sem `.catch`?
-> Gera uma rejeição não tratada; no Node, isso encerra o programa com erro.
+> [!question]- Quais são os três estados de uma Promise?
+> Pendente; resolvida (fulfilled), com o valor; e rejeitada (rejected), com o erro. Depois de resolver ou rejeitar, não muda mais.
 
 > [!question]- Por que dá pra encadear `.then().then()`?
-> Porque cada `.then` devolve uma nova Promise, que resolve com o valor retornado pela função dele.
+> Porque cada `.then` devolve uma nova Promise, que resolve com o valor que a função dele devolveu. Esse valor vira a entrada do próximo `.then`.
 
-> [!question]- Quando rodar operações em paralelo em vez de uma depois da outra?
-> Quando uma não depende do resultado da outra: o tempo total vira o da mais lenta, não a soma.
+> [!question]- O que acontece no Node com uma Promise rejeitada que ninguém trata?
+> O processo mostra o erro e termina com código 1. Num servidor, isso derruba a API, por isso toda cadeia precisa de um `.catch` ou `try/catch`.
 
 > [!question]+ Você precisa de 3 requisições e quer o resultado de todas, mesmo que alguma falhe. Qual usar?
 > - a) `Promise.all`
-> - b) `Promise.allSettled`
-> - c) `Promise.race`
-> - d) Três `await` seguidos
+> - b) `Promise.race`
+> - c) Três `await` seguidos
+> - d) `Promise.allSettled`
 >
 > > [!check]- Resposta
-> > **b)** `Promise.all` rejeita na primeira falha e você perde as outras. `allSettled` espera todas e diz qual deu certo e qual falhou.
+> > **d)** `allSettled` espera todas e diz qual deu certo e qual falhou. A a) é a confusão comum: `Promise.all` rejeita na primeira falha, e você perde o resultado das outras.
 
----
+> [!question]+ Em que ordem sai: `setTimeout(() => log("T"), 0); Promise.resolve().then(() => log("P")); log("S");`?
+> - a) S, P, T
+> - b) T, P, S
+> - c) S, T, P
+> - d) P, S, T
+>
+> > [!check]- Resposta
+> > **a)** Primeiro o código normal (S), depois as continuações de Promises (P), e só então os timers (T), mesmo com tempo zero. A c) é o erro comum de achar que `0` ms quer dizer "agora".
 
-## Pra consultar depois
+## Consulta rápida
 
 | Sintaxe | O que faz |
 |---|---|
 | `Promise<T>` | Tipo: um valor futuro do tipo T |
-| `p.then(v => ...)` | Reage ao valor |
-| `p.catch(e => ...)` | Trata o erro |
-| `p.finally(() => ...)` | Sempre roda |
-| `new Promise((resolve, reject) => ...)` | Criar uma |
+| `p.then((v) => ...)` | Reage ao valor |
+| `p.catch((e) => ...)` | Trata o erro |
+| `p.finally(() => ...)` | Roda sempre |
+| `new Promise((resolve, reject) => ...)` | Cria uma |
 | `Promise.all([...])` | Todas; falha se uma falhar |
 | `Promise.allSettled([...])` | Todas, com o status de cada |
-| `Promise.race([...])` | A primeira que terminar |
+| `Promise.race([...])` / `Promise.any([...])` | A primeira que terminar / que resolver |
 
-**Pra ler e ver:** o capítulo [Promises, async/await](https://javascript.info/async) do javascript.info é, de longe, o melhor material sobre o assunto, e vale ler inteiro. O guia [Usando promises do MDN](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Using_promises) está em português. E o [Loupe](http://latentflip.com/loupe/) mostra, animado, a pilha, a fila e o event loop rodando: cole o exercício de ordem lá e veja acontecer.
+- [MDN: Usando promises](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Using_promises): o guia oficial em português, com encadeamento e tratamento de erros em detalhe.
+- [MDN: Promise](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Promise): a referência de todos os métodos, incluindo `all`, `allSettled`, `race` e `any`.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[Funções]] · **Depois:** [[Async e Await]] · **Relacionados:** [[Event Loop]], [[Fetch API]], [[Ler e Escrever Arquivos]]

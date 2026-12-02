@@ -1,28 +1,35 @@
 ---
+tipo: nota
+importancia: media
+tempo: 45 min
+revisao: 15 min
+pre-requisitos:
+  - "[[DevTools]]"
+proximo: "[[HTTP]]"
+relacionados:
+  - "[[Insomnia]]"
+  - "[[Status Codes]]"
+  - "[[Servidor HTTP com Node.js]]"
+  - "[[Gestão de Secrets]]"
+tags:
+  - programacao/ferramentas
 nivel: escrito
-foco: importante
 revisado:
 ---
 
 # Postman
 
-**Quanto focar: 📌 importante.** Você vai testar API o tempo todo no back-end. Saiba montar requisição, headers e body; o resto da ferramenta é bônus.
+> [!abstract] Por que isso importa
+> Você acabou de escrever a rota da API que cadastra usuários, mas a tela de cadastro ainda não existe. Como provar que funciona antes de abrir o PR? Com o Postman, você conversa direto com o servidor: monta o pedido, clica em Send e vê exatamente o que voltou. É também o primeiro lugar onde o time te pede pra "reproduzir o bug" de uma API.
 
-**⏱️ Quanto tempo: cerca de 1h15.** Uns 15 min de leitura, 15 min no Me teste e 40 min no desafio. O projeto maior do fim do desafio fica fora dessa conta.
-
-**🔁 Pra rever: cerca de 20 min.** Se você já estudou, faça o Me teste primeiro, releia "O essencial" e volte no texto só onde errar.
-
-**Onde praticar:** 🧪 o desafio de "Agora é com você".
-
-Você está construindo o back-end de um app e acabou de escrever a rota que cadastra usuários. Como saber se ela funciona? A tela de cadastro ainda não existe. Dá pra escrever um código só pra chamar a rota, ou instalar o front-end inteiro e clicar nos botões... ou dá pra **conversar direto com o servidor**, sem tela nenhuma.
-
-É isso que o **Postman** faz. Você monta o pedido (o que quer, pra onde, com quais dados), clica em **Send**, e vê exatamente o que o servidor respondeu. Ele serve pra testar a API que você está construindo, e também pra explorar APIs dos outros antes de usar no seu código.
-
-Pra usar bem, você precisa de duas coisas que não são do Postman, são da web: entender as **partes de uma requisição HTTP** e ler os **códigos de status**. Isso vale pra qualquer ferramenta, inclusive o [[Insomnia]], e é o que mais importa nesta nota. Depois vêm as duas ideias do próprio Postman que organizam o trabalho: **coleções** e **ambientes**. Se quiser a base teórica antes, veja [[HTTP]].
+**Ao final, você consegue:**
+- montar uma requisição com método, URL, headers e body JSON e ler o status e a resposta;
+- dizer, pelo status, se o erro é seu (4xx) ou do servidor (5xx), e o que conferir num 401;
+- organizar requisições numa coleção com ambiente e testes, sem nenhuma URL ou token escrito à mão.
 
 ## Uma requisição é uma carta
 
-Toda conversa com uma API é um **pedido** (a requisição) e uma **resposta**. Por baixo dos panos, o pedido é só um texto assim:
+Toda conversa com uma API é um **pedido** (a requisição) e uma **resposta**. Por baixo dos panos, o pedido é só um texto:
 
 ```http
 POST /usuarios HTTP/1.1
@@ -32,162 +39,154 @@ Content-Type: application/json
 {"nome": "Ana", "email": "ana@exemplo.com"}
 ```
 
-Ele tem quatro partes, e uma analogia ajuda a não esquecer: pense numa carta pra uma empresa.
+Pense numa carta pra uma empresa. O **método** é o tipo do pedido: `GET` busca, `POST` cria, `PUT` e `PATCH` atualizam, `DELETE` apaga. A **URL** é o departamento: `/usuarios` pra lista, `/usuarios/42` pra um específico. Os **headers** são o envelope: quem manda (`Authorization`) e em que formato vem o conteúdo (`Content-Type`). O **body** é o texto da carta, os dados. Um `GET` normalmente não tem body: você só está pedindo pra ver.
 
-O **método** é o tipo do pedido, como "quero comprar" ou "quero cancelar". `GET` busca algo, `POST` cria, `PUT` e `PATCH` atualizam, `DELETE` apaga. A **URL** é o endereço do departamento: `/usuarios` pra lista, `/usuarios/42` pra um usuário específico. Os **headers** (cabeçalhos) são o envelope: dizem quem está mandando (`Authorization`) e em que formato está o conteúdo (`Content-Type`). E o **body** (corpo) é o texto da carta, os dados em si. Num `POST` que cria um usuário, vão o nome e o e-mail. Um `GET` normalmente não tem corpo, porque você só está pedindo pra ver.
+No Postman, cada parte tem o seu lugar: o método no seletor ao lado da URL, e headers e body em abas logo abaixo. Faça a primeira numa API pública de treino: `GET https://jsonplaceholder.typicode.com/posts/1`, **Send**. Aparece **200** e um JSON com um post.
 
-Faça a primeira agora, numa API pública de treino: crie uma requisição, escolha `GET`, cole `https://jsonplaceholder.typicode.com/posts/1` e clique em **Send**. Aparece o número **200** e um JSON com um post. Você acabou de conversar com um servidor.
+> [!warning] Erro comum
+> Mandar um `POST` com JSON e o servidor responder como se o body estivesse vazio. Na aba Body, escolha **raw** e o formato **JSON**: o Postman só põe o `Content-Type: application/json` quando você escolhe JSON ali, e sem esse header muitos servidores nem tentam ler o corpo.
 
 ## O primeiro dígito conta a história
 
-Repare naquele 200. Toda resposta vem com um número de três dígitos, o **status**, que diz como foi. Você não precisa decorar dezenas deles, porque **o primeiro dígito já conta a história**:
+Toda resposta vem com um **status** de três dígitos. Você não precisa decorar dezenas deles: **o primeiro dígito já conta a história**.
 
 | Faixa | Quer dizer | Exemplos |
 |---|---|---|
 | **2xx** | deu certo | `200 OK`, `201 Created` |
-| **3xx** | vá pra outro lugar (redirecionamento) | `301`, `304` |
+| **3xx** | vá pra outro lugar | `301`, `304` |
 | **4xx** | **você** pediu errado | `400` dados inválidos, `401` não autenticado, `403` sem permissão, `404` não existe |
 | **5xx** | o **servidor** falhou | `500` erro interno, `503` fora do ar |
 
-Se for guardar uma coisa só desta seção, guarde a diferença entre 4 e 5. Com **4xx**, o problema está no seu pedido: a rota, o token, os dados. É você quem conserta. Com **5xx**, o servidor quebrou, e o problema está do lado dele. Essa distinção economiza muito tempo de investigação.
+A diferença que mais economiza tempo é entre 4 e 5. Com **4xx**, o problema está no seu pedido (rota, token, dados) e é você quem conserta. Com **5xx**, o servidor quebrou: vá olhar o log dele.
 
-O 4xx que mais aparece no dia a dia é o **401 Unauthorized**: o servidor não sabe quem você é. Quando ele aparecer, confira se o token está na aba **Authorization** (ou no header certo), se a variável do token foi mesmo preenchida, e se ele não expirou. E não confunda com o **403**: no 403, o servidor sabe muito bem quem você é, mas você não tem permissão pra fazer aquilo.
+O 4xx do dia a dia é o **401**: o servidor não sabe quem você é. Confira se o token está na aba **Authorization**, se a variável dele foi preenchida e se não expirou. Não confunda com o **403**: aí o servidor sabe quem você é, mas você não tem permissão.
 
-E se nem chegar resposta nenhuma, só um erro de conexão? Aí o problema vem antes do HTTP: o servidor não está rodando, a porta está errada, ou você usou `https://` num servidor local que só fala `http://localhost:PORTA`.
+E se não vier resposta nenhuma, só um erro de conexão, o problema vem antes do HTTP: o servidor não está rodando, a porta está errada, ou você usou `https://` num servidor local que só fala `http://localhost:3000`.
 
-## Coleções e ambientes: organizar o trabalho
+## Coleções e ambientes
 
-Depois de algumas requisições, a bagunça começa. As **coleções** resolvem isso: são pastas que agrupam as requisições de uma API ("Usuários", "Pedidos"). E elas podem ser exportadas e compartilhadas, então uma coleção bem feita vira uma documentação viva de como usar a API.
+Depois de algumas requisições, vem a bagunça. As **coleções** são pastas que agrupam as requisições de uma API ("Usuários", "Pedidos"), e podem ser exportadas e compartilhadas: uma coleção bem feita vira uma documentação viva da API.
 
-O segundo problema é mais sutil. A mesma API roda no seu computador (`http://localhost:3000`) e em produção (`https://api.meusite.com`). Se o endereço estiver escrito em cada requisição, você vai, cedo ou tarde, testar uma coisa em produção achando que estava no local. Os **ambientes** evitam isso: guardam as variáveis que mudam, e você usa nas requisições com chaves duplas.
+O segundo problema é mais perigoso. A mesma API roda no seu computador e em produção. Com o endereço escrito em cada requisição, cedo ou tarde você testa algo em produção achando que estava no local. Os **ambientes** guardam os valores que mudam, e você usa com chaves duplas:
 
 ```text
 {{base_url}}/usuarios
 Authorization: Bearer {{token}}
 ```
 
-Você cria um ambiente "Dev" com `base_url = http://localhost:3000`, e outro "Prod" com o endereço de produção. Trocar de um pro outro é um clique no seletor, e todas as requisições mudam juntas.
+Um ambiente "Dev" com `base_url = http://localhost:3000`, outro "Prod" com o endereço real, e trocar é um clique no seletor do topo.
 
-Um cuidado importante ao compartilhar: **não salve tokens reais em coleções que outras pessoas vão ver**, principalmente de produção. Deixe o valor da variável vazio, e cada pessoa preenche no próprio ambiente.
+> [!warning] Erro comum
+> Exportar e compartilhar uma coleção com um token real dentro. Quem receber o arquivo pode agir em seu nome, e se ele cair num repositório público, o token vazou. Deixe o valor da variável vazio na coleção e cada pessoa preenche no próprio ambiente.
 
 ## Testes e o token que se preenche sozinho
 
-Cada requisição tem uma aba **Tests** (ou **Scripts**, nas versões mais novas) onde você escreve pequenos testes em JavaScript, que rodam depois que a resposta chega:
+Cada requisição tem a aba **Scripts → Post-response** (em versões antigas, **Tests**), onde você escreve pequenos testes em JavaScript que rodam depois que a resposta chega:
 
-```javascript
-pm.test("Status é 201", function () {
-    pm.response.to.have.status(201);
+```js
+pm.test("Status é 201", () => {
+  pm.response.to.have.status(201);           // falha se o status for outro
 });
 
-pm.test("Resposta contém id", function () {
-    const json = pm.response.json();
-    pm.expect(json).to.have.property("id");
+pm.test("Resposta tem id", () => {
+  const json = pm.response.json();           // lê o corpo como JSON
+  pm.expect(json).to.have.property("id");
 });
 ```
 
-Com alguns testes assim e o **Collection Runner**, que roda a coleção inteira de uma vez, você ganha uma pequena bateria de testes da sua API. Mudou o código? Roda tudo e vê se continua verde.
+Com testes assim e o **Collection Runner**, que roda a coleção inteira de uma vez, você tem uma bateria de testes da API: mudou o código, roda tudo e vê se continua verde.
 
-Os scripts têm um uso ainda mais prático no dia a dia. Toda API com login devolve um token, e todas as outras requisições precisam dele. Em vez de copiar e colar o token a cada login, coloque isto na aba de testes da requisição de login:
+O uso mais prático no dia a dia é outro. Toda API com login devolve um token que as outras requisições precisam. Em vez de copiar e colar, ponha isto no Post-response da requisição de login:
 
-```javascript
+```js
 const json = pm.response.json();
-pm.environment.set("token", json.token);
+pm.environment.set("token", json.token);     // guarda no ambiente ativo
 ```
 
-Agora você faz login uma vez, e o `{{token}}` de todas as outras requisições fica preenchido sozinho.
+Agora você faz login uma vez e o `{{token}}` de todas as outras se preenche sozinho. Na aba **Authorization** da coleção, escolha **Bearer Token** com `{{token}}` e todas as requisições herdam.
 
-Falando em login: a aba **Authorization** de cada requisição (ou da coleção inteira, pra todas herdarem) já sabe montar os tipos de autenticação mais comuns. O que você vai usar quase sempre é o **Bearer Token**, mas também tem Basic Auth, API Key e OAuth 2.0.
+> [!info]- Aprofundamento: rodar a coleção no terminal
+> O **Newman** roda uma coleção exportada pela linha de comando (`npx newman run colecao.json -e ambiente.json`). É assim que times colocam os testes do Postman na CI.
 
-Uma curiosidade: o Postman nasceu em 2012 como uma extensão do Chrome, criada por Abhinav Asthana pra facilitar o próprio trabalho testando APIs. Cresceu até virar um programa e uma plataforma enorme. Se um dia ele parecer pesado demais, o [[Insomnia]] tem a mesma ideia numa interface mais leve.
+## Resumo
 
-## O essencial
+- Status: 2xx deu certo, 4xx você pediu errado, 5xx o servidor falhou.
+- Uma requisição tem método, URL, headers e body; JSON no body pede raw + JSON.
+- 401 é "não sei quem você é" (confira o token); 403 é "sei, mas você não pode".
+- Coleções organizam; ambientes guardam o que muda (`{{base_url}}`, `{{token}}`).
+- Nada de token real em coleção compartilhada.
 
-1. Uma requisição tem método, URL, headers e body.
-2. Status: 2xx deu certo, 4xx você pediu errado, 5xx o servidor falhou.
-3. 401 é "não sei quem você é" (confira o token); 403 é "sei, mas você não pode".
-4. Coleções organizam; ambientes guardam o que muda (`{{base_url}}`, `{{token}}`). Nada de token real em coleção compartilhada.
+## Pratique
 
-## Agora é com você
+**Desafio (35 min).** Monte uma coleção "Estudo API" sobre o JSONPlaceholder, como se fosse a documentação de uma API do seu time. Crie um ambiente com `base_url = https://jsonplaceholder.typicode.com` e as requisições `GET /posts/1`, `GET /users/{{autor_id}}` e `POST /posts` (com body JSON de `title`, `body` e `userId`). A primeira deve guardar o `userId` da resposta em `autor_id`, pra segunda buscar o autor. Escreva um teste de status em cada uma e rode tudo no Collection Runner.
 
-Use o JSONPlaceholder pra montar uma coleção "Estudo API" com `GET /posts`, `GET /posts/1` e um `POST /posts` com body JSON. Crie um ambiente com `base_url`, troque todas as URLs por `{{base_url}}`, escreva um teste de status em cada requisição, e rode tudo no Collection Runner.
+> [!todo] Pronto quando
+> - nenhuma requisição tem a URL base escrita à mão;
+> - o Runner passa nos três testes, com o `POST` esperando `201`;
+> - a busca do autor devolve `Leanne Graham` sem você digitar o id;
+> - mudando a primeira pra `/posts/11` e rodando de novo, a busca do autor traz outro usuário.
 
-Depois, troque a API de mentira por uma de verdade, de algo que você curte: a [PokéAPI](https://pokeapi.co), ou a [Jikan](https://jikan.moe) pra animes. APIs reais têm paginação, erro e dados aninhados, e é aí que se aprende. Monte uma coleção com pelo menos 5 requisições em pastas, com ambiente. Faça um **encadeamento**: uma requisição guarda um valor da resposta com `pm.environment.set`, e a próxima usa esse valor. Escreva um teste de status e de um campo do JSON em cada uma. Você terminou quando o Runner passar em tudo e outra pessoa conseguir importar a sua coleção e usar sem te perguntar nada. Se quiser ir além, rode a coleção pelo terminal com o **Newman**, provoque um erro de propósito (um 404, um parâmetro inválido) e escreva o teste dele, ou refaça tudo no [[Insomnia]] pra comparar.
+> [!tip]- Dica
+> No Runner, a ordem importa: a requisição que guarda o `autor_id` precisa rodar antes da que usa. Arraste as requisições na coleção pra ordem certa.
 
-Daqui, siga pro [[Insomnia]] ou aprofunde em [[Status Codes]].
+> [!success]- Solução
+> Post-response de `GET {{base_url}}/posts/1`:
+> ```js
+> pm.test("Status é 200", () => pm.response.to.have.status(200));
+> pm.environment.set("autor_id", pm.response.json().userId); // guarda pra próxima
+> ```
+> Post-response de `POST {{base_url}}/posts` (body raw, JSON):
+> ```js
+> pm.test("Status é 201", () => pm.response.to.have.status(201));
+> pm.test("Criou com id", () => pm.expect(pm.response.json()).to.have.property("id"));
+> ```
+> A busca do autor só precisa do teste de status `200`. O erro mais comum é rodar sem nenhum ambiente selecionado: `{{base_url}}` não é substituído e o Postman tenta abrir a URL literal, que dá erro de conexão. Detalhe do JSONPlaceholder: o `POST` responde `201`, mas não salva de verdade; um `GET` no id criado devolve `404`.
 
----
+## Me teste
 
-## 🧠 Me teste
+> [!question]- Quais são as quatro partes de uma requisição, e qual delas um `GET` normalmente não tem?
+> Método, URL, headers e body. O `GET` normalmente não tem body, porque só pede pra ver algo.
 
-> [!question]- Quais partes formam uma requisição HTTP?
-> Método (GET, POST...), URL (com query params), headers e body.
+> [!question]- Deu `401 Unauthorized`. O que significa e o que você confere?
+> O servidor não sabe quem você é. Confira se o token está na aba Authorization (ou no header certo), se a variável dele está preenchida no ambiente ativo e se ele não expirou.
 
 > [!question]- Qual a diferença entre coleção e ambiente?
-> **Coleção** agrupa requisições (a API organizada). **Ambiente** guarda variáveis (`base_url`, `token`) que mudam entre dev e produção.
+> A coleção agrupa as requisições de uma API. O ambiente guarda as variáveis que mudam entre lugares, como `base_url` e `token`, e você troca todas com um clique.
 
-> [!question]- Deu `401 Unauthorized`. O que significa e o que checar?
-> Falta autenticação ou ela é inválida. Cheque o header `Authorization`, se o token expirou e se o ambiente certo está ativo.
+> [!question]- A chamada pra sua API local não recebe resposta nenhuma, só erro de conexão. O que checar?
+> Se o servidor está rodando, se a porta está certa e se você não usou `https://` num servidor local que só fala `http`.
 
-> [!question]- Qual a diferença entre 401 e 403?
-> 401: o servidor não sabe quem você é. 403: sabe, mas você não tem permissão.
-
-> [!question]- Erro de conexão ao chamar uma API local. O que checar?
-> O servidor está rodando? Porta certa? `http` vs `https`? `localhost` vs `127.0.0.1`?
-
-> [!question]- Escreva um teste que verifica se o status é 200.
-> `pm.test("Status 200", () => pm.response.to.have.status(200));`
-
-> [!question]- Sintaxe de variável no Postman
-> `{{nome}}`
-
-> [!question]- GET vs POST
-> GET busca dados · POST envia/cria
-
-> [!question]- Status 2xx / 4xx / 5xx
-> sucesso / erro do cliente / erro do servidor
-
-> [!question]- Status 404
-> recurso não encontrado
-
-> [!question]- Salvar o token via script
-> `pm.environment.set("token", valor)`
-
-> [!question]+ A requisição voltou `401 Unauthorized`. Qual a causa mais provável?
-> - a) A rota não existe
-> - b) O servidor caiu
-> - c) O token está ausente, expirado ou no header errado
-> - d) O corpo JSON tem um campo a mais
+> [!question]+ A requisição voltou `403 Forbidden`. O que isso quer dizer?
+> - a) O token está ausente ou expirou
+> - b) O servidor sabe quem você é, mas você não tem permissão pra isso
+> - c) A rota não existe
+> - d) O servidor caiu
 >
 > > [!check]- Resposta
-> > **c)** 401 é sobre **autenticação**: o servidor não sabe quem você é. Rota inexistente é 404, servidor com problema é 5xx, e corpo inválido costuma ser 400/422.
+> > **b)** 403 é falta de permissão com a identidade já conhecida. A a) é a confusão clássica: token ausente ou expirado dá 401. Rota inexistente é 404, e servidor com problema é 5xx.
 
-> [!question]+ Qual faixa de status indica erro **do cliente** (do seu lado da requisição)?
+> [!question]+ Qual faixa de status indica que o erro está no seu pedido?
 > - a) 2xx
 > - b) 3xx
-> - c) 4xx
-> - d) 5xx
+> - c) 5xx
+> - d) 4xx
 >
 > > [!check]- Resposta
-> > **c)** 4xx = você mandou algo errado (rota, token, dados). 5xx = o servidor falhou. 2xx = deu certo. 3xx = redirecionamento.
+> > **d)** 4xx quer dizer que você mandou algo errado: rota, token ou dados. A confusão comum é a c): 5xx é o servidor que falhou, e aí a investigação é no log dele.
 
----
-
-## Pra consultar depois
+## Consulta rápida
 
 | Recurso | O que faz |
 |---|---|
-| `{{variavel}}` | Usa uma variável de ambiente ou coleção |
+| `{{variavel}}` | Usa uma variável do ambiente ou da coleção |
 | `pm.test()` / `pm.expect()` | Define um teste / faz uma verificação |
+| `pm.response.to.have.status(200)` | Confere o status |
 | `pm.response.json()` | Lê o corpo da resposta como JSON |
-| `pm.environment.set()` | Salva uma variável de ambiente |
-| **Collection Runner** | Roda a coleção inteira |
+| `pm.environment.set("nome", valor)` | Salva uma variável no ambiente ativo |
+| Collection Runner | Roda a coleção inteira, em ordem |
 
-**Pra ler:** o [Postman Learning Center](https://learning.postman.com) tem tutoriais curtos pra cada recurso; a parte de "Writing tests" vale uma leitura. O [JSONPlaceholder](https://jsonplaceholder.typicode.com) é a API falsa pra treinar à vontade.
+- [Postman Docs](https://learning.postman.com/docs/): a documentação oficial; a parte de escrever scripts e testes é a que mais vale.
 
-## Minhas anotações
+## Conexões
 
-**O que eu entendi, com as minhas palavras:**
-- 
-
-**Onde eu travei:**
-- 
+**Antes:** [[DevTools]] · **Depois:** [[HTTP]] · **Relacionados:** [[Insomnia]], [[Status Codes]], [[Servidor HTTP com Node.js]], [[Gestão de Secrets]]
