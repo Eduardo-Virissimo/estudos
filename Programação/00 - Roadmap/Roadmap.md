@@ -659,6 +659,30 @@ nome: Programação
 - [ ] [[Structs em C]] — baixa · agrupar dados num tipo próprio, o "objeto" sem métodos que existia antes das classes.
 - [ ] [[Depurando C com gdb e Valgrind]] — baixa · achar onde o programa quebrou (`gdb`) e onde a memória vazou ou foi corrompida (Valgrind).
 
+## PHP (opcional)
+
+> Uma segunda linguagem de back-end, das mais pedidas em vagas no Brasil (agências, e-commerce, sistemas internos). Dá pra estudar a partir do Estágio 4: aqui você aprende a linguagem sem framework, traduzindo do TypeScript que já sabe. Projeto sugerido: reescrever em PHP o [[Gerenciador de Tarefas no Terminal]] (só `add`, `list` e `done`, salvando em JSON), com classes, enum e autoload do Composer, e comparar com a versão em TypeScript.
+
+- [ ] [[PHP para Quem Sabe TypeScript]] — media · a sintaxe do PHP traduzida do que você já sabe: `$variáveis`, strings, funções, `===` e o `strict_types`.
+- [ ] [[Arrays no PHP]] — media · o array que é lista e dicionário ao mesmo tempo, `foreach` e as funções `array_*` com as suas pegadinhas.
+- [ ] [[Recursos do PHP 8]] — media · tipos, `match`, enums, `readonly`, promoção no construtor e argumentos nomeados: o PHP moderno que o Laravel usa.
+- [ ] [[Orientação a Objetos no PHP]] — media · classes, namespaces, interfaces, traits e exceções, do jeito que aparecem no código de um projeto Laravel.
+- [ ] [[Composer]] — media · o npm do PHP: `composer.json`, `composer.lock`, `vendor/` e o autoload PSR-4.
+
+## Laravel (opcional)
+
+> O framework de PHP que o mercado usa: rotas, ORM, validação, login e testes já prontos. Faça depois do módulo *PHP* e de *Construindo uma API* e *Banco de Dados* (Estágio 4): os conceitos são os mesmos, aqui você aprende o jeito Laravel de fazer. Projeto do módulo: a [[API de Tarefas em Laravel]].
+
+- [ ] [[Estrutura de um Projeto Laravel]] — media · criar o projeto, o que tem em cada pasta, o `artisan`, o `.env` e o caminho de uma requisição.
+- [ ] [[Migrations, Seeders e Factories no Laravel]] — media · a estrutura do banco versionada e dados de teste gerados com um comando.
+- [ ] [[Eloquent ORM]] — media · models, consultas, relacionamentos e o `with()` que evita o N+1.
+- [ ] [[Rotas e Controllers no Laravel]] — media · `routes/api.php`, `apiResource`, route model binding, middlewares e API Resources pra formatar o JSON.
+- [ ] [[Validação no Laravel]] — media · regras de validação e Form Requests: o 422 com os erros por campo, sem `if` espalhado.
+- [ ] [[Autenticação com Laravel Sanctum]] — media · login com token pra API e policies pra garantir que cada usuário só mexe no que é dele.
+- [ ] [[Testes no Laravel]] — media · testes de feature com Pest: requisição HTTP de verdade, banco limpo a cada teste.
+- [ ] [[Blade]] — baixa · o template do Laravel pra páginas renderizadas no servidor; comum em sistemas legados e painéis internos.
+- [ ] [[Filas e Jobs no Laravel]] — baixa · tirar tarefas lentas (e-mail, relatório) da requisição e rodar em segundo plano com um worker.
+
 ---
 
 # Estágio 8 · IA no desenvolvimento · destaque
