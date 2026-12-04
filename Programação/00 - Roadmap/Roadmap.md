@@ -161,6 +161,16 @@ nome: Programação
 - [ ] [[Complexidade Amortizada]] — baixa · custo médio de uma operação ao longo de várias execuções (ex: array dinâmico que redimensiona). *(pode pular pra júnior)*
 - [ ] [[Trade-offs Tempo x Espaço]] — media · decidir entre usar mais memória para ganhar velocidade, ou vice-versa.
 
+## Live Coding
+
+> Resolver um problema ao vivo, com alguém olhando: o formato de entrevista técnica mais comum pra júnior. Dá pra fazer junto com Estruturas de Dados e Algoritmos: o treino puxa só as notas que mais caem. Projeto do módulo: o [[Treino de Live Coding]], quatro semanas com um problema por dia.
+
+- [ ] [[Como Funciona um Live Coding]] — alta · o que o entrevistador avalia, os formatos (algoritmo, tarefa prática, código existente, revisão) e como narrar o raciocínio.
+- [ ] [[Roteiro de Live Coding]] — alta · os seis passos, do enunciado ao código testado: entender, exemplos, força bruta, otimizar, codar narrando, testar.
+- [ ] [[Reconhecer o Padrão do Problema]] — alta · o sinal no enunciado que aponta pro mapa, dois ponteiros, janela, pilha, busca binária ou BFS/DFS.
+- [ ] [[TypeScript para Live Coding]] — media · as linhas que têm que sair sem consultar e as armadilhas da linguagem que derrubam em entrevista.
+- [ ] [[Quando Você Trava no Live Coding]] — alta · sair do branco sem ficar em silêncio, usar a dica do entrevistador e achar o bug com um trace.
+
 ---
 
 # Estágio 3 · Código profissional
