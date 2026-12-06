@@ -84,6 +84,9 @@ No binário, os **nomes dos campos não viajam**: vai só a etiqueta (o número)
 | BSON | armazenamento interno do MongoDB | não |
 | Protocol Buffers | comunicação rápida entre serviços (gRPC) | não |
 
+> [!warning] Erro comum
+> Mudar o número de um campo no `.proto` (ou reaproveitar o número de um campo apagado). Como só o número viaja no binário, o serviço que ainda usa o `.proto` antigo lê o valor no campo errado, sem nenhum erro: um `rank` vira `nick` em silêncio. Números de campo são para sempre: campo novo ganha número novo, e campo apagado tem o número marcado como `reserved`.
+
 ## Resumo
 
 - Mesmo dado, quatro roupas: muda quem lê, o tamanho e o custo de ler, não o conteúdo.

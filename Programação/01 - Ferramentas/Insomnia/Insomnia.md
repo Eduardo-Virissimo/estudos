@@ -5,8 +5,9 @@ tempo: 30 min
 revisao: 10 min
 pre-requisitos:
   - "[[Postman]]"
-proximo: "[[HTTP]]"
+proximo: "[[Lógica de Programação]]"
 relacionados:
+  - "[[HTTP]]"
   - "[[GraphQL e gRPC]]"
   - "[[Variáveis de Ambiente]]"
   - "[[Gestão de Secrets]]"
@@ -130,4 +131,4 @@ Quando o erro não faz sentido, abra a **Timeline**. Ela mostra a requisição c
 
 ## Conexões
 
-**Antes:** [[Postman]] · **Depois:** [[HTTP]] · **Relacionados:** [[GraphQL e gRPC|GraphQL]], [[Variáveis de Ambiente]], [[Gestão de Secrets]]
+**Antes:** [[Postman]] · **Depois:** [[Lógica de Programação]] · **Relacionados:** [[HTTP]], [[GraphQL e gRPC|GraphQL]], [[Variáveis de Ambiente]], [[Gestão de Secrets]]

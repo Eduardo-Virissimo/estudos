@@ -79,6 +79,9 @@ As mensagens viajam em binário ([[XML, BSON e Protocol Buffers|Protocol Buffers
 | Serviços internos conversando muito, com contrato rígido | gRPC |
 | Não sabe | REST: é o padrão, todo mundo sabe usar, e dá pra mudar depois |
 
+> [!warning] Erro comum
+> Trocar REST por GraphQL num projeto pequeno "porque é moderno". Com um front e um back, você ganha pouco (o front já pede só o que precisa) e paga caro: schema, resolvers, cuidado com N+1 e consultas abusivas, e o cache HTTP que vinha de graça. GraphQL resolve o problema de **muitos clientes diferentes**; se você não tem esse problema, fique no REST.
+
 ## Resumo
 
 - REST é o cardápio fixo, GraphQL é o self-service, gRPC é o telefone interno da cozinha.

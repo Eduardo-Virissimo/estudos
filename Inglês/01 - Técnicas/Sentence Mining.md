@@ -138,4 +138,4 @@ A revisão funciona porque o Anki mostra cada cartão em intervalos que crescem:
 
 ## Conexões
 
-**Antes:** [[Input Compreensível]] · [[Leitura Extensiva]] · **Depois:** [[Shadowing]] · **Relacionados:** [[Rotina de Estudo de Inglês]] · [[Output com Correção]]
+**Antes:** [[Input Compreensível]] · [[Leitura Extensiva]] · **Depois:** [[Shadowing]] · **Relacionados:** [[Rotina de Estudo de Inglês]], [[Output com Correção]]

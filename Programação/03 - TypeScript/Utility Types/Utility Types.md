@@ -6,8 +6,9 @@ revisao: 15 min
 pre-requisitos:
   - "[[Generics]]"
   - "[[Interfaces e Type Aliases]]"
-proximo: "[[Validação com Zod]]"
+proximo: "[[Git Básico]]"
 relacionados:
+  - "[[Validação com Zod]]"
   - "[[Union Types e Narrowing]]"
   - "[[Objetos e Arrays no JavaScript]]"
   - "[[ORM e Prisma]]"
@@ -270,4 +271,4 @@ type Nome  = NonNullable<string | null | undefined>; // string
 
 ## Conexões
 
-**Antes:** [[Generics]], [[Interfaces e Type Aliases]] · **Depois:** [[Validação com Zod]] · **Relacionados:** [[Union Types e Narrowing]], [[Objetos e Arrays no JavaScript]], [[ORM e Prisma|ORM]]
+**Antes:** [[Generics]], [[Interfaces e Type Aliases]] · **Depois:** [[Git Básico]] · **Relacionados:** [[Validação com Zod]], [[Union Types e Narrowing]], [[Objetos e Arrays no JavaScript]], [[ORM e Prisma|ORM]]

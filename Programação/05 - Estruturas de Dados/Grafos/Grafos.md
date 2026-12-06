@@ -6,8 +6,9 @@ revisao: 15 min
 pre-requisitos:
   - "[[Árvore Binária]]"
   - "[[Hash Table]]"
-proximo: "[[DFS (Busca em Profundidade)]]"
+proximo: "[[Busca Linear]]"
 relacionados:
+  - "[[DFS (Busca em Profundidade)]]"
   - "[[BFS (Busca em Largura)]]"
   - "[[Dijkstra]]"
   - "[[Matrizes]]"
@@ -229,4 +230,4 @@ Quando um problema fala de **coisas** e **relações entre elas** e pergunta sob
 
 ## Conexões
 
-**Antes:** [[Árvore Binária]], [[Hash Table]] · **Depois:** [[DFS (Busca em Profundidade)]] · **Relacionados:** [[BFS (Busca em Largura)]], [[Dijkstra]], [[Matrizes]] · **Projeto:** [[Estruturas de Dados do Zero]]
+**Antes:** [[Árvore Binária]], [[Hash Table]] · **Depois:** [[Busca Linear]] · **Relacionados:** [[DFS (Busca em Profundidade)]], [[BFS (Busca em Largura)]], [[Dijkstra]], [[Matrizes]] · **Projeto:** [[Estruturas de Dados do Zero]]

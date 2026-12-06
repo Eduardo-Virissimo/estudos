@@ -5,8 +5,9 @@ tempo: 50 min
 revisao: 15 min
 pre-requisitos:
   - "[[Terminal]]"
-proximo: "[[Regex]]"
+proximo: "[[PowerShell]]"
 relacionados:
+  - "[[Regex]]"
   - "[[PowerShell]]"
   - "[[SSH]]"
   - "[[Linter]]"
@@ -244,4 +245,4 @@ touch "relatorio final.pdf" foto.png backup.zip LEIAME
 
 ## Conexões
 
-**Antes:** [[Terminal]] · **Depois:** [[Regex]] · **Relacionados:** [[PowerShell]], [[SSH]], [[Linter]], [[Docker]]
+**Antes:** [[Terminal]] · **Depois:** [[PowerShell]] · **Relacionados:** [[Regex]], [[SSH]], [[Linter]], [[Docker]]

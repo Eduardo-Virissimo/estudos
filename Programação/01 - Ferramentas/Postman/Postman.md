@@ -5,8 +5,9 @@ tempo: 45 min
 revisao: 15 min
 pre-requisitos:
   - "[[DevTools]]"
-proximo: "[[HTTP]]"
+proximo: "[[Insomnia]]"
 relacionados:
+  - "[[HTTP]]"
   - "[[Insomnia]]"
   - "[[Status Codes]]"
   - "[[Servidor HTTP com Node.js]]"
@@ -191,4 +192,4 @@ Agora você faz login uma vez e o `{{token}}` de todas as outras se preenche soz
 
 ## Conexões
 
-**Antes:** [[DevTools]] · **Depois:** [[HTTP]] · **Relacionados:** [[Insomnia]], [[Status Codes]], [[Servidor HTTP com Node.js]], [[Gestão de Secrets]]
+**Antes:** [[DevTools]] · **Depois:** [[Insomnia]] · **Relacionados:** [[HTTP]], [[Status Codes]], [[Servidor HTTP com Node.js]], [[Gestão de Secrets]]

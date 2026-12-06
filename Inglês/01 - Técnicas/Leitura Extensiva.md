@@ -137,4 +137,4 @@ Quinze a vinte minutos por dia valem mais que uma tarde por semana. E o que mais
 
 ## Conexões
 
-**Antes:** [[Input Compreensível]] · **Depois:** [[Sentence Mining]] · **Relacionados:** [[Diagnóstico de Nível]] · [[Ler Documentação]]
+**Antes:** [[Input Compreensível]] · **Depois:** [[Sentence Mining]] · **Relacionados:** [[Diagnóstico de Nível]], [[Ler Documentação]]

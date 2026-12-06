@@ -144,4 +144,4 @@ Comece com 30 minutos e só aumente quando estiver fácil manter. Melhor um háb
 
 ## Conexões
 
-**Antes:** [[Como Aprender Inglês]] · [[Diagnóstico de Nível]] · **Depois:** [[Input Compreensível]] · **Relacionados:** [[Sentence Mining]] · [[Output com Correção]]
+**Antes:** [[Como Aprender Inglês]] · [[Diagnóstico de Nível]] · **Depois:** [[Input Compreensível]] · **Relacionados:** [[Sentence Mining]], [[Output com Correção]]

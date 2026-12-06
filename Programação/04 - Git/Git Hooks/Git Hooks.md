@@ -7,7 +7,7 @@ pre-requisitos:
   - "[[Conventional Commits]]"
   - "[[Linter]]"
   - "[[Formatter]]"
-proximo: "[[CI e CD com GitHub Actions]]"
+proximo: "[[Arrays]]"
 relacionados:
   - "[[Entrada e Saída]]"
   - "[[Configurando um Projeto TypeScript]]"
@@ -197,4 +197,4 @@ No [[Gerenciador de Tarefas no Terminal]], a etapa 7 pede a suíte de testes rod
 
 ## Conexões
 
-**Antes:** [[Conventional Commits]], [[Linter]], [[Formatter]] · **Depois:** [[CI e CD com GitHub Actions|GitHub Actions]] · **Relacionados:** [[Entrada e Saída]], [[Configurando um Projeto TypeScript]], [[CI e CD com GitHub Actions|CI/CD]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]
+**Antes:** [[Conventional Commits]], [[Linter]], [[Formatter]] · **Depois:** [[Arrays]] · **Relacionados:** [[Entrada e Saída]], [[Configurando um Projeto TypeScript]], [[CI e CD com GitHub Actions|CI/CD]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

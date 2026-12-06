@@ -5,8 +5,9 @@ tempo: 50 min
 revisao: 10 min
 pre-requisitos:
   - "[[Terminal]]"
-proximo: "[[GitHub e Pull Requests]]"
+proximo: "[[DevTools]]"
 relacionados:
+  - "[[GitHub e Pull Requests]]"
   - "[[Git Básico]]"
   - "[[Bash]]"
   - "[[Docker]]"
@@ -198,4 +199,4 @@ No caso do GitHub, as impressões digitais oficiais estão publicadas na documen
 
 ## Conexões
 
-**Antes:** [[Terminal]] · **Depois:** [[GitHub e Pull Requests]] · **Relacionados:** [[Git Básico]], [[Bash]], [[Docker]]
+**Antes:** [[Terminal]] · **Depois:** [[DevTools]] · **Relacionados:** [[GitHub e Pull Requests]], [[Git Básico]], [[Bash]], [[Docker]]

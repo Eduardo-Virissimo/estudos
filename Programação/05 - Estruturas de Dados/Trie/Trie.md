@@ -6,8 +6,9 @@ revisao: 10 min
 pre-requisitos:
   - "[[Árvore Binária]]"
   - "[[Map e Set no JavaScript]]"
-proximo: "[[Grafos]]"
+proximo: "[[Union-Find (Disjoint Set)]]"
 relacionados:
+  - "[[Grafos]]"
   - "[[Strings]]"
   - "[[Set]]"
   - "[[DFS (Busca em Profundidade)]]"
@@ -233,4 +234,4 @@ Maiúsculas e acentos também contam: "Programação" e "programacao" são camin
 
 ## Conexões
 
-**Antes:** [[Árvore Binária]], [[Map e Set no JavaScript]] · **Depois:** [[Grafos]] · **Relacionados:** [[Strings]], [[Set]], [[DFS (Busca em Profundidade)]] · **Projeto:** [[Estruturas de Dados do Zero]]
+**Antes:** [[Árvore Binária]], [[Map e Set no JavaScript]] · **Depois:** [[Union-Find (Disjoint Set)]] · **Relacionados:** [[Grafos]], [[Strings]], [[Set]], [[DFS (Busca em Profundidade)]] · **Projeto:** [[Estruturas de Dados do Zero]]

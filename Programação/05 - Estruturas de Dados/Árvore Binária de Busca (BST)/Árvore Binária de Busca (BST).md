@@ -5,8 +5,9 @@ tempo: 1h20
 revisao: 15 min
 pre-requisitos:
   - "[[Árvore Binária]]"
-proximo: "[[Heap (Estrutura de Dados)]]"
+proximo: "[[Árvores Balanceadas (AVL e Rubro-Negra)]]"
 relacionados:
+  - "[[Heap (Estrutura de Dados)]]"
   - "[[Árvores Balanceadas (AVL e Rubro-Negra)]]"
   - "[[Busca Binária]]"
   - "[[Set]]"
@@ -346,4 +347,4 @@ No [[Estruturas de Dados do Zero]], esta classe vai pra `src/bst.ts`: é uma das
 
 ## Conexões
 
-**Antes:** [[Árvore Binária]] · **Depois:** [[Heap (Estrutura de Dados)]] · **Relacionados:** [[Árvores Balanceadas (AVL e Rubro-Negra)]], [[Busca Binária]], [[Set]], [[Recursão]] · **Projeto:** [[Estruturas de Dados do Zero]]
+**Antes:** [[Árvore Binária]] · **Depois:** [[Árvores Balanceadas (AVL e Rubro-Negra)]] · **Relacionados:** [[Heap (Estrutura de Dados)]], [[Busca Binária]], [[Set]], [[Recursão]] · **Projeto:** [[Estruturas de Dados do Zero]]

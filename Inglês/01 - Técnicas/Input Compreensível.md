@@ -158,4 +158,4 @@ O **passivo** é o podcast enquanto você lava a louça. Treina o ouvido, acostu
 
 ## Conexões
 
-**Antes:** [[Como Aprender Inglês]] · [[Diagnóstico de Nível]] · **Depois:** [[Leitura Extensiva]] · **Relacionados:** [[Shadowing]] · [[Sentence Mining]]
+**Antes:** [[Como Aprender Inglês]] · [[Diagnóstico de Nível]] · **Depois:** [[Leitura Extensiva]] · **Relacionados:** [[Shadowing]], [[Sentence Mining]]

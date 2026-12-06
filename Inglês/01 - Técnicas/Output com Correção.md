@@ -6,8 +6,9 @@ revisao: 10 min
 pre-requisitos:
   - "[[Input Compreensível]]"
   - "[[Shadowing]]"
-proximo: "[[Inglês em Commits, Issues e PRs]]"
+proximo: "[[Sons do Inglês e IPA]]"
 relacionados:
+  - "[[Inglês em Commits, Issues e PRs]]"
   - "[[Sentence Mining]]"
   - "[[Conversação]]"
   - "[[Inglês em Reuniões e Daily]]"
@@ -151,4 +152,4 @@ Pra quem programa, existe um output com correção que ainda conta pro portfóli
 
 ## Conexões
 
-**Antes:** [[Input Compreensível]] · [[Shadowing]] · **Depois:** [[Inglês em Commits, Issues e PRs]] · **Relacionados:** [[Sentence Mining]] · [[Conversação]] · [[Inglês em Reuniões e Daily]]
+**Antes:** [[Input Compreensível]] · [[Shadowing]] · **Depois:** [[Sons do Inglês e IPA]] · **Relacionados:** [[Inglês em Commits, Issues e PRs]], [[Sentence Mining]], [[Conversação]], [[Inglês em Reuniões e Daily]]

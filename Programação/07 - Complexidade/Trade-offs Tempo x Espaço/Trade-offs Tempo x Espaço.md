@@ -5,8 +5,9 @@ tempo: 50 min
 revisao: 10 min
 pre-requisitos:
   - "[[Big O]]"
-proximo: "[[Clean Code]]"
+proximo: "[[Como Funciona um Live Coding]]"
 relacionados:
+  - "[[Clean Code]]"
   - "[[Map e Set no JavaScript]]"
   - "[[Programação Dinâmica]]"
   - "[[Cache]]"
@@ -230,4 +231,4 @@ No [[Estruturas de Dados do Zero]], escolha cinco exercícios já resolvidos e e
 
 ## Conexões
 
-**Antes:** [[Big O]] · **Depois:** [[Clean Code]] · **Relacionados:** [[Map e Set no JavaScript]], [[Programação Dinâmica]], [[Cache]], [[Índices e EXPLAIN|Índices]]
+**Antes:** [[Big O]] · **Depois:** [[Como Funciona um Live Coding]] · **Relacionados:** [[Clean Code]], [[Map e Set no JavaScript]], [[Programação Dinâmica]], [[Cache]], [[Índices e EXPLAIN|Índices]]

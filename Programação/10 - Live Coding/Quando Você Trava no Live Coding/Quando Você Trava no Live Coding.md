@@ -5,8 +5,9 @@ tempo: 50 min
 revisao: 10 min
 pre-requisitos:
   - "[[Roteiro de Live Coding]]"
-proximo: "[[Entrevistas Técnicas]]"
+proximo: "[[Clean Code]]"
 relacionados:
+  - "[[Entrevistas Técnicas]]"
   - "[[Ler Mensagens de Erro]]"
   - "[[Como Fazer Boas Perguntas]]"
   - "[[Comunicação]]"
@@ -202,4 +203,4 @@ Uma entrega incompleta bem explicada mostra que você sabe onde está, e isso co
 
 ## Conexões
 
-**Antes:** [[Roteiro de Live Coding]] · **Depois:** [[Entrevistas Técnicas]] · **Relacionados:** [[Ler Mensagens de Erro]], [[Como Fazer Boas Perguntas]], [[Comunicação]] · **Projeto:** [[Treino de Live Coding]]
+**Antes:** [[Roteiro de Live Coding]] · **Depois:** [[Clean Code]] · **Relacionados:** [[Entrevistas Técnicas]], [[Ler Mensagens de Erro]], [[Como Fazer Boas Perguntas]], [[Comunicação]] · **Projeto:** [[Treino de Live Coding]]

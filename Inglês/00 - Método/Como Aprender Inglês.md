@@ -162,4 +162,4 @@ Se você já tentou e empacou, quase certeza que foi por um destes. Todos têm s
 
 ## Conexões
 
-**Antes:** esta é a nota de partida · **Depois:** [[Diagnóstico de Nível]] · **Relacionados:** [[Input Compreensível]] · [[Output com Correção]] · [[Rotina de Estudo de Inglês]]
+**Antes:** esta é a nota de partida · **Depois:** [[Diagnóstico de Nível]] · **Relacionados:** [[Input Compreensível]], [[Output com Correção]], [[Rotina de Estudo de Inglês]]

@@ -6,8 +6,9 @@ revisao: 15 min
 pre-requisitos:
   - "[[Perguntas e Negativas]]"
   - "[[Imperativo]]"
-proximo: "[[Conversação]]"
+proximo: "[[Present Perfect]]"
 relacionados:
+  - "[[Conversação]]"
   - "[[Inglês em Reuniões e Daily]]"
   - "[[Inglês em Commits, Issues e PRs]]"
 tags:
@@ -188,4 +189,4 @@ Escreva as respostas **antes** de abrir o gabarito. Errou 3 ou mais num bloco? R
 
 ## Conexões
 
-**Antes:** [[Perguntas e Negativas]], [[Imperativo]] · **Depois:** [[Conversação]] · **Relacionados:** [[Inglês em Reuniões e Daily]], [[Inglês em Commits, Issues e PRs]]
+**Antes:** [[Perguntas e Negativas]], [[Imperativo]] · **Depois:** [[Present Perfect]] · **Relacionados:** [[Conversação]], [[Inglês em Reuniões e Daily]], [[Inglês em Commits, Issues e PRs]]

@@ -5,8 +5,9 @@ tempo: 40 min
 revisao: 10 min
 pre-requisitos:
   - "[[Gerenciador de Pacotes]]"
-proximo: "[[Git Básico]]"
+proximo: "[[Regex]]"
 relacionados:
+  - "[[Git Básico]]"
   - "[[Linter]]"
   - "[[VS Code]]"
   - "[[Git Hooks]]"
@@ -208,4 +209,4 @@ Se você misturar isso com uma correção de bug, ninguém acha a correção no 
 
 ## Conexões
 
-**Antes:** [[Gerenciador de Pacotes]] · **Depois:** [[Git Básico]] · **Relacionados:** [[Linter]], [[VS Code]], [[Git Hooks]], [[Conventional Commits]]
+**Antes:** [[Gerenciador de Pacotes]] · **Depois:** [[Regex]] · **Relacionados:** [[Git Básico]], [[Linter]], [[VS Code]], [[Git Hooks]], [[Conventional Commits]]

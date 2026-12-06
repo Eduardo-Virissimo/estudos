@@ -2,14 +2,14 @@
 # 📚 Estudo e Revisões
 
 Este repositório é onde eu guardo meus estudos e revisões. 😁  
-_Ainda está crescendo: estou escrevendo aos poucos, estágio por estágio._
+_Todos os tópicos do Roadmap e da trilha de Inglês estão escritos. Agora é estudar: o conteúdo cresce conforme eu uso._
 
 ## 🗂️ Como está organizado
 
 | Área | O que tem | Comece por |
 |---|---|---|
-| 💻 **Programação** | Roadmap em 8 estágios, do primeiro terminal até IA. Os Estágios 1 e 2 estão escritos por inteiro. | [[Roadmap]] |
-| 🇺🇸 **Inglês** | Método, técnicas, nível A1–A2 completo e inglês para programação | [[Inglês]] |
+| 💻 **Programação** | Roadmap em 8 estágios, do primeiro terminal até IA, mais Matemática, Soft Skills e Carreira em paralelo | [[Roadmap]] |
+| 🇺🇸 **Inglês** | Método, técnicas, níveis A1–A2, B1 e B2+ e inglês para programação (reuniões, entrevistas) | [[Inglês]] |
 | 💡 **Ideias de Projetos** | Os projetos de cada estágio e outras ideias pro portfólio | [[Gerenciador de Tarefas no Terminal]] |
 | 📓 **Diário** | Um dia por nota (`YYYY-MM-DD.md`): o que estudei e quanto tempo | botão *Iniciar sessão* da Ficha |
 | 🧩 **Templates** | O modelo de nota de estudo e o do diário | [Template](Templates/Template.md) |
@@ -25,30 +25,32 @@ O método segue o que a pesquisa sobre aprendizagem mostra que funciona:
 
 1. **Abro a Ficha do herói** (plugin *Estudos RPG*, abre sozinho) e clico em **Iniciar sessão**: o cronômetro registra o tempo no diário.
 2. **Pego o próximo tópico** no painel *Próximos passos*. Os tópicos estão em ordem: cada um usa o anterior.
-3. **Leio a nota como um capítulo**, de cima a baixo. Ela mesma diz o que é mais importante ("se esquecer tudo, lembre disto"), e o **O essencial** no fim resume em 3 a 5 itens.
-4. **Faço o desafio** (*aprender fazendo*): o **Agora é com você** no fim da nota. Em Programação, ele costuma construir uma peça do projeto do estágio. Travou? Volto no trecho e tento de novo.
+3. **Leio a nota de cima a baixo.** O quadro **Por que isso importa** diz pra que serve, o **Ao final, você consegue** diz onde quero chegar, e o **Resumo** fecha em 5 itens.
+4. **Faço o Pratique** (*aprender fazendo*): desafio nos temas que pedem mão na massa, exercícios com gabarito nos mais simples. Em Programação, ele costuma construir uma peça do projeto do estágio. Travou? Volto no trecho e tento de novo.
 5. **Me testo sem olhar** (*recuperação ativa*): as perguntas do **🧠 Me teste** aparecem no painel **Revisar**, uma nota por vez.
 6. **Revejo no tempo certo** (*repetição espaçada*): "Lembrei" afasta a próxima revisão (3 → 7 → 14 → 30 → 60 dias); "Esqueci" traz de volta amanhã. Entram no máximo 10 notas novas por dia, pra fila não virar uma parede.
-7. **Explico com as minhas palavras** (*técnica Feynman*): o **Minhas anotações** no fim da nota, com "o que eu entendi" e "onde eu travei".
+7. **Explico com as minhas palavras** (*técnica Feynman*): conto o gancho da nota em voz alta, ou escrevo no diário o que entendi e onde travei.
 8. **Intercalo**: um tópico de Programação e um de Inglês na mesma semana fixam mais que um bloco só.
 9. **Subo o nível**: 📝 escrito → 🔨 praticado → 🚀 usado em projeto (propriedade `nivel`).
 
 ### 📖 Como é uma nota
 
-As notas são escritas como **capítulos de livro**, não como fichas: começam por uma cena ou um problema real, os títulos contam a história, o erro comum aparece no momento em que eu o cometeria, e um mesmo exemplo volta ao longo da nota. O exemplo pronto pra copiar o tom é a nota [[Bash]].
+Toda nota começa por um **gancho**: uma analogia do dia a dia que faz o assunto grudar (a câmera da voz passiva, o hambúrguer do parágrafo, o narrador do live coding). Os títulos contam o raciocínio, os exemplos vêm do mercado (o Duos, o gerenciador de tarefas, uma API de verdade) e o **erro comum** aparece onde eu o cometeria. O modelo está em [Template](Templates/Template.md), e uma boa nota pra copiar o tom é [[Bash]].
 
 O que toda nota tem, nesta ordem:
 
 | Parte | Pra quê |
 |---|---|
-| Texto do capítulo | Explicar, com o porquê antes do como |
-| **O essencial** | 3 a 5 ideias pra guardar |
-| **Agora é com você** | O desafio (e, quando faz sentido, um projeto), dizendo onde fazer |
-| **🧠 Me teste** | Perguntas abertas + 1 ou 2 de múltipla escolha. A Ficha lê daqui. |
-| **Pra consultar depois** | Tabela de consulta (quando o assunto tem sintaxe) e 2 a 4 leituras com o porquê de cada uma |
-| **Minhas anotações** | O que eu entendi e onde travei, com as minhas palavras |
+| **Por que isso importa** | Pra que serve, em 3 a 4 linhas. As de importância baixa avisam que dá pra pular pra júnior. |
+| **Ao final, você consegue** | 3 coisas que vou saber fazer |
+| Texto, com o gancho e o **Erro comum** | Explicar, com o porquê antes do como |
+| **Resumo** | 5 ideias pra guardar |
+| **Pratique** | Desafio (com *Pronto quando*, dica e solução escondida) nos temas relevantes; exercícios com gabarito escondido nos simples. Em Programação, começa por **Onde fazer**. |
+| **Me teste** | Perguntas abertas (uma sempre liga a um pré-requisito) + 1 ou 2 de múltipla escolha. A Ficha lê daqui. |
+| **Consulta rápida** | Tabela pra consultar depois, quando o assunto tem sintaxe |
+| **Conexões** | Antes, depois e relacionados |
 
-As notas de gramática e vocabulário de Inglês têm, além disso, uma seção **🏋️ Exercícios** com o gabarito escondido.
+A propriedade `importancia` (alta, media, baixa) diz onde pôr energia, e `proximo` segue a ordem da trilha.
 
 ## ➕ Como adicionar conteúdo
 
@@ -58,7 +60,7 @@ As notas de gramática e vocabulário de Inglês têm, além disso, uma seção 
 | Uma trilha nova (Matemática, Design…) | Nota com `tipo: trilha`. Títulos `#` viram estágios, `##` viram módulos, e cada `- [ ] [[Nota]] — descrição` vira um tópico. |
 | Uma pergunta pra revisão | Callout `> [!question]- Pergunta` com a resposta na linha `> …` de baixo, dentro do 🧠 Me teste. |
 | Uma pergunta de múltipla escolha | Callout `> [!question]+` com as alternativas `> - a) …` e a resposta num callout aninhado `> > [!check]- Resposta` começando pela letra (`> > **b)** …`). Só 1 ou 2 por nota, nas pegadinhas, com a letra certa variando: ver o template. |
-| Exercícios com gabarito (Inglês) | Seção `## 🏋️ Exercícios` e o gabarito em `> [!success]- Gabarito`. Nunca `[!question]`, que a Ficha leria como pergunta de revisão. |
+| Exercícios com gabarito | Dentro do **Pratique**, em `### Exercícios`, com o gabarito em `> [!success]- Gabarito`. Nunca `[!question]`, que a Ficha leria como pergunta de revisão. |
 | Um desafio ou projeto | No **Pratique**, logo abaixo do título, uma linha `**Onde fazer:**` com um dos quatro lugares da regra abaixo. O validador (`node .sistema/conteudo/validar.ts`) acusa nota de Programação sem essa linha. |
 
 ## 📍 Onde fazer os desafios e projetos

@@ -5,7 +5,7 @@ tempo: 35 min
 revisao: 10 min
 pre-requisitos:
   - "[[Autenticação com Laravel Sanctum]]"
-proximo: "[[API de Tarefas em Laravel]]"
+proximo: "[[LLMs]]"
 relacionados:
   - "[[Retry, Timeout e Fallback]]"
   - "[[Redis]]"
@@ -173,4 +173,4 @@ php artisan queue:retry all     # devolve todos pra fila (depois de corrigir a c
 
 ## Conexões
 
-**Antes:** [[Autenticação com Laravel Sanctum]] · **Depois:** [[API de Tarefas em Laravel]] · **Relacionados:** [[Retry, Timeout e Fallback|Retry]], [[Retry, Timeout e Fallback|Backoff Exponencial]], [[Redis]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Autenticação com Laravel Sanctum]] · **Depois:** [[LLMs]] · **Relacionados:** [[Retry, Timeout e Fallback|Retry]], [[Retry, Timeout e Fallback|Backoff Exponencial]], [[Redis]] · **Projeto:** [[API de Tarefas em Laravel]]

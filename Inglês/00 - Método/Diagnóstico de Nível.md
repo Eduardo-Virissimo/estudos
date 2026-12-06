@@ -131,4 +131,4 @@ Refaça a autoavaliação **a cada três meses**. Ver o progresso ("em agosto eu
 
 ## Conexões
 
-**Antes:** [[Como Aprender Inglês]] · **Depois:** [[Rotina de Estudo de Inglês]] · **Relacionados:** [[Input Compreensível]] · [[Leitura Extensiva]]
+**Antes:** [[Como Aprender Inglês]] · **Depois:** [[Rotina de Estudo de Inglês]] · **Relacionados:** [[Input Compreensível]], [[Leitura Extensiva]]
