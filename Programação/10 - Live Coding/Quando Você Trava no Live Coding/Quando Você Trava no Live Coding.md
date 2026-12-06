@@ -131,7 +131,9 @@ Uma entrega incompleta bem explicada mostra que você sabe onde está, e isso co
 
 ## Pratique
 
-**Desafio (25 min).** A busca binária do tópico "O código deu errado" foi pro code review, e o colega diz que ela falha. Copie a função `buscar` exatamente como está na nota para `~/lab/live-coding/busca.ts`. Antes de mudar qualquer coisa, escreva, num comentário, o trace de `buscar([5], 5)`. Depois corrija o bug e teste.
+**Onde fazer:** no repositório de estudos, em `praticas/live-coding/`.
+
+**Desafio (25 min).** A busca binária do tópico "O código deu errado" foi pro code review, e o colega diz que ela falha. Copie a função `buscar` exatamente como está na nota para `praticas/live-coding/busca.ts`. Antes de mudar qualquer coisa, escreva, num comentário, o trace de `buscar([5], 5)`. Depois corrija o bug e teste.
 
 > [!todo] Pronto quando
 > - o comentário tem o trace de `buscar([5], 5)` mostrando onde a função erra;

@@ -63,7 +63,7 @@ Fora do escopo: dependências vulneráveis (exige acesso ao código do site, e o
 ## Etapas
 
 ### Etapa 1: o caminho de uma URL
-Antes de codar, escreva no README, com as suas palavras, o que acontece entre digitar a URL e a página aparecer. Cada parágrafo vai virar uma verificação. Usa: [[O que Acontece ao Digitar uma URL]], [[Modelo TCP/IP]], [[IP]], [[Versões do HTTP]].
+Antes de codar, escreva no README, com as suas palavras, o que acontece entre digitar a URL e a página aparecer. Cada parágrafo vai virar uma verificação. Usa: [[O que Acontece ao Digitar uma URL]], [[Camadas de Rede (TCP-IP e OSI)|Modelo TCP/IP]], [[Endereços IP e Sub-redes|IP]], [[Versões do HTTP]].
 **Pronta quando:** o README tem o caminho em até 10 passos e cada passo diz qual verificação da ferramenta olha pra ele.
 
 ### Etapa 2: DNS e prova de posse
@@ -71,7 +71,7 @@ Resolva os endereços com `dns.promises.resolve4` e `resolve6`. Gere um código 
 **Pronta quando:** sem o registro TXT a ferramenta se recusa a continuar, e com ele mostra os endereços.
 
 ### Etapa 3: TLS e HTTPS
-Abra a conexão com `tls.connect` (passando `servername`), leia o certificado e a versão do protocolo. Depois, peça `http://` com `fetch` e `redirect: "manual"` pra ver se volta um 301 ou 308 pra `https://`. Usa: [[TLS]], [[Certificados Digitais]], [[HTTPS]], [[TCP]].
+Abra a conexão com `tls.connect` (passando `servername`), leia o certificado e a versão do protocolo. Depois, peça `http://` com `fetch` e `redirect: "manual"` pra ver se volta um 301 ou 308 pra `https://`. Usa: [[HTTPS e TLS|TLS]], [[HTTPS e TLS|Certificados Digitais]], [[HTTPS e TLS|HTTPS]], [[TCP e UDP|TCP]].
 **Pronta quando:** um certificado vencido ou de outro domínio aparece como gravidade alta, com a data ou o nome na evidência.
 
 ### Etapa 4: cabeçalhos e cookies
@@ -79,7 +79,7 @@ Leia os cabeçalhos da resposta e os cookies com `headers.getSetCookie()`. Pra c
 **Pronta quando:** analisar um site sem nenhum cabeçalho de segurança gera um item por cabeçalho, cada um com recomendação.
 
 ### Etapa 5: portas e o relatório
-Teste cada porta com `net.connect` e um tempo limite de 3 segundos, uma de cada vez. Junte tudo no relatório em Markdown. Usa: [[Portas]], [[Firewall]], [[TCP]].
+Teste cada porta com `net.connect` e um tempo limite de 3 segundos, uma de cada vez. Junte tudo no relatório em Markdown. Usa: [[TCP e UDP|Portas]], [[NAT, DHCP e Firewall|Firewall]], [[TCP e UDP|TCP]].
 **Pronta quando:** uma porta fechada não trava a ferramenta, e o relatório final abre bonito no GitHub.
 
 ## Pronto quando
@@ -95,4 +95,4 @@ No README: o que a ferramenta faz em uma frase, um aviso claro de que ela só an
 
 ## Conexões
 
-**Tópicos usados:** [[DNS]] · [[TLS]] · [[HTTPS]] · [[Certificados Digitais]] · [[Cabeçalhos de Segurança]] · [[Portas]] · [[O que Acontece ao Digitar uma URL]] · **Relacionados:** [[Desenvolvimento de Aplicativo para Gerenciamento de Conteúdo em Televisões]] · [[Plataforma de Matchmaking para Duos em Jogos]]
+**Tópicos usados:** [[DNS]] · [[HTTPS e TLS|TLS]] · [[HTTPS e TLS|HTTPS]] · [[HTTPS e TLS|Certificados Digitais]] · [[Cabeçalhos de Segurança]] · [[TCP e UDP|Portas]] · [[O que Acontece ao Digitar uma URL]] · **Relacionados:** [[Desenvolvimento de Aplicativo para Gerenciamento de Conteúdo em Televisões]] · [[Plataforma de Matchmaking para Duos em Jogos]]

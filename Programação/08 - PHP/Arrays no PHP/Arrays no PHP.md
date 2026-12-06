@@ -137,6 +137,8 @@ Pra ler JSON, use `json_decode($texto, true)`: o `true` devolve arrays associati
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/php-base`, fora do repositório de estudos (a pasta `php-base` vira um projeto Composer, com pacotes próprios, na nota [[Composer]]).
+
 **Desafio (30 min).** Em `~/lab/php-base`, crie um `tarefas.json` com este conteúdo e um `listar.php` que imprime as tarefas pendentes, da prioridade mais alta pra mais baixa. Com `--json`, em vez do texto, ele imprime só os títulos como lista JSON.
 
 ```json

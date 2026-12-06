@@ -88,7 +88,9 @@ A diferença está em **uma linha**: o que vai pro heap. No Dijkstra, a priorida
 
 ## Pratique
 
-**Desafio (30 min).** Você precisa ligar 5 filiais (numeradas de 0 a 4) numa rede privada. Os links possíveis e o custo mensal de cada um, em milhares de reais, estão abaixo. Em `~/lab/mst/rede.ts`, implemente o Kruskal e mostre quais links contratar e o custo total. Antes de codar, resolva à mão no papel.
+**Onde fazer:** no repositório de estudos, em `praticas/mst/`.
+
+**Desafio (30 min).** Você precisa ligar 5 filiais (numeradas de 0 a 4) numa rede privada. Os links possíveis e o custo mensal de cada um, em milhares de reais, estão abaixo. Em `praticas/mst/rede.ts`, implemente o Kruskal e mostre quais links contratar e o custo total. Antes de codar, resolva à mão no papel.
 
 ```ts
 const links = [

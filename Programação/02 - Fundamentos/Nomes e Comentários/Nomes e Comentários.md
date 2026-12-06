@@ -9,7 +9,6 @@ proximo: "[[Ler Mensagens de Erro]]"
 relacionados:
   - "[[Modularização]]"
   - "[[Clean Code]]"
-  - "[[Legibilidade]]"
 tags:
   - programacao/fundamentos
 nivel: escrito
@@ -156,7 +155,9 @@ export function proximoIntervalo(atualDias: number, acertou: boolean): number {
 
 ## Pratique
 
-**Desafio (25 min).** Uma colega pediu sua revisão em dois trechos. Faça em `~/lab/nomes/revisao.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/nomes/`.
+
+**Desafio (25 min).** Uma colega pediu sua revisão em dois trechos. Faça em `praticas/nomes/revisao.ts`.
 
 **Parte 1.** Reescreva **só os nomes** desta função, sem mudar a lógica:
 
@@ -262,4 +263,4 @@ const pedido = await buscarPedido(id);
 
 ## Conexões
 
-**Antes:** [[Funções]] · **Depois:** [[Ler Mensagens de Erro]] · **Relacionados:** [[Modularização]], [[Clean Code]], [[Legibilidade]]
+**Antes:** [[Funções]] · **Depois:** [[Ler Mensagens de Erro]] · **Relacionados:** [[Modularização]], [[Clean Code]], [[Clean Code|Legibilidade]]

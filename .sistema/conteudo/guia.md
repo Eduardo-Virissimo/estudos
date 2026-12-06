@@ -86,9 +86,20 @@ Nenhuma outra seção `##` fora dessa lista. Subseções `###` dentro das seçõ
 
 ## Pratique
 
-**Desafio** de 20 a 40 min, em texto: o contexto (realista), o que fazer e onde (`~/lab/<nome>` ou no projeto).
+**Desafio** de 20 a 40 min, em texto: o contexto (realista) e o que fazer. Em nota de Programação, a **primeira linha** do Pratique é `**Onde fazer:**`, dizendo um destes quatro lugares (o validador acusa se faltar):
+
+| Lugar | Quando | Como escrever |
+|---|---|---|
+| Repositório de estudos | Exercício de 1 sessão, poucos arquivos, que roda com o TypeScript de `praticas/` (`npx tsx`). É o padrão: na dúvida, é aqui. | `**Onde fazer:** no repositório de estudos, em praticas/<pasta>/.` |
+| Laboratório | O exercício cria um repositório Git próprio, instala pacotes só dele (`npm init`/`npm install`, Composer), usa Docker, ou é pra quebrar de propósito. | `**Onde fazer:** num laboratório descartável, em ~/lab/<pasta>, fora do repositório de estudos (<motivo>).` |
+| Repositório próprio | Faz parte de um projeto: outras notas continuam dele, você vai usar no dia a dia ou vai pro portfólio. | `**Onde fazer:** no repositório próprio <nome> (projeto [[<Projeto>]]).` |
+| Na ferramenta | Não sobra código: navegador, app, papel, configuração do sistema. | `**Onde fazer:** no Postman; não sobra código pra guardar.` |
+
+Na nota, os caminhos e nomes de repositório vão entre crases. Use `<pasta>` curta, sem acento nem espaço (`funcoes`, `quiz`, `ordenacao`), e o mesmo caminho no texto do desafio. O motivo do laboratório vai entre parênteses, numa frase. Regra completa e exemplos: seção "Onde fazer os desafios e projetos" do `README.md`.
 
 ```markdown
+**Onde fazer:** no repositório de estudos, em `praticas/quiz/`.
+
 **Desafio (30 min).** Contexto e tarefa.
 
 > [!todo] Pronto quando

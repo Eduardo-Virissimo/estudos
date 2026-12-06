@@ -40,7 +40,8 @@ function foraDeCodigo(corpo: string[], deslocamento: number): { n: number; texto
   const out: { n: number; texto: string }[] = [];
   let emCodigo = false;
   corpo.forEach((texto, i) => {
-    if (/^\s*(```|~~~)/.test(texto)) { emCodigo = !emCodigo; return; }
+    // A cerca pode estar dentro de callout ("> ```ts" na Solução), com um ou mais ">".
+    if (/^\s*(>\s*)*(```|~~~)/.test(texto)) { emCodigo = !emCodigo; return; }
     if (!emCodigo) out.push({ n: i + deslocamento + 1, texto });
   });
   return out;
@@ -70,6 +71,7 @@ export function validarNota(caminho: string, texto: string, ctx: Contexto): stri
   for (const h of h2) if (/^\d+\./.test(h.nome)) erros.push(`título numerado na linha ${h.n} ("${h.nome}"); o plugin numera sozinho`);
 
   if (tipo === "nota" || tipo === "metodo") erros.push(...estruturaDeNota(linhas, h2, tipo));
+  if (tipo === "nota" && /(^|[\\/])Programação[\\/]/.test(caminho)) erros.push(...ondeFazer(linhas));
   if (tipo === "projeto") for (const s of SECOES_PROJETO) if (!h2.some((h) => h.nome === s)) erros.push(`seção "## ${s}" ausente (projeto)`);
   if (tipo === "nota" || tipo === "metodo") erros.push(...meTeste(corpo.join("\n")));
 
@@ -116,6 +118,20 @@ function estruturaDeNota(linhas: { n: number; texto: string }[], h2: { n: number
   }
   if (j < resto.length) erros.push(`seções sobrando depois do Resumo: ${resto.slice(j).join(", ")}`);
   return erros;
+}
+
+/**
+ * Em Programação, a primeira linha do Pratique diz onde fazer o desafio (regra no README:
+ * repositório de estudos em praticas/, laboratório ~/lab, repositório próprio do projeto ou na ferramenta).
+ */
+function ondeFazer(linhas: { n: number; texto: string }[]): string[] {
+  const i = linhas.findIndex((l) => l.texto.trim() === "## Pratique");
+  if (i < 0) return []; // a falta do Pratique já é acusada na estrutura
+  const primeira = linhas.slice(i + 1).find((l) => l.texto.trim() !== "");
+  if (!primeira || !primeira.texto.startsWith("**Onde fazer:**")) {
+    return ['Pratique: a primeira linha deve ser "**Onde fazer:** ..." (repositório de estudos em praticas/, laboratório ~/lab, repositório próprio ou na ferramenta; ver README)'];
+  }
+  return [];
 }
 
 function meTeste(texto: string): string[] {

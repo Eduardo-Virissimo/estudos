@@ -76,7 +76,7 @@ Rotas com `apiResource`, controller, Form Requests e API Resource. Ainda sem log
 **Pronta quando:** dá pra criar, listar, editar e apagar pelo Insomnia, e um `POST` sem título volta 422 com `errors.title`.
 
 ### Etapa 3: login e dono
-Instale o Sanctum, crie as rotas de autenticação, proteja as rotas de tarefa e crie a policy. Troque o "usuário fixo" pelo `$request->user()`. Usa: [[Autenticação com Laravel Sanctum]], [[Hash de Senha (bcrypt e Argon2)]], [[Autorização]].
+Instale o Sanctum, crie as rotas de autenticação, proteja as rotas de tarefa e crie a policy. Troque o "usuário fixo" pelo `$request->user()`. Usa: [[Autenticação com Laravel Sanctum]], [[Hash de Senha (bcrypt e Argon2)]], [[Autorização e RBAC|Autorização]].
 **Pronta quando:** sem token volta 401, com o token de outro usuário volta 403, e a listagem só traz as tarefas do dono.
 
 ### Etapa 4: testes e publicação

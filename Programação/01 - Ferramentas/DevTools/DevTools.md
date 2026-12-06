@@ -111,7 +111,9 @@ A aba **Application** mostra o que o site guardou no navegador: `localStorage`, 
 
 ## Pratique
 
-**Desafio (30 min).** Um colega te manda uma página de perfil que mostra "undefined" no lugar do nome do usuário e pede ajuda. Crie `~/lab/devtools/index.html` com o código abaixo, sirva a pasta com `npx serve` e abra o endereço que ele mostrar. Use **só as DevTools** pra achar a causa antes de mexer no código.
+**Onde fazer:** no repositório de estudos, em `praticas/devtools/`.
+
+**Desafio (30 min).** Um colega te manda uma página de perfil que mostra "undefined" no lugar do nome do usuário e pede ajuda. Crie `praticas/devtools/index.html` com o código abaixo, sirva a pasta com `npx serve` e abra o endereço que ele mostrar. Use **só as DevTools** pra achar a causa antes de mexer no código.
 
 ```html
 <!doctype html>

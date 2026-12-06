@@ -216,7 +216,9 @@ Toda a bagunça fica no `interpretar`. Depois dele, o `switch` não confere mais
 
 ## Pratique
 
-**Desafio (40 min).** Você está fazendo o indicador de downloads de um app. Em `~/lab/download/download.ts`, modele o estado com uma união discriminada de quatro variantes: `"pendente"`; `"baixando"`, com `progresso: number` (0 a 100); `"concluido"`, com `caminho: string`; e `"falhou"`, com `erro: string` e `tentativas: number`. Escreva:
+**Onde fazer:** no repositório de estudos, em `praticas/download/`.
+
+**Desafio (40 min).** Você está fazendo o indicador de downloads de um app. Em `praticas/download/download.ts`, modele o estado com uma união discriminada de quatro variantes: `"pendente"`; `"baixando"`, com `progresso: number` (0 a 100); `"concluido"`, com `caminho: string`; e `"falhou"`, com `erro: string` e `tentativas: number`. Escreva:
 
 1. `descrever(d: Download): string`, com `switch` e a checagem exaustiva com `never`;
 2. `avancar(d: Download): Download`, que simula o próximo passo: pendente → baixando 0% → +25% a cada chamada → concluído (com um caminho qualquer) ao chegar em 100.

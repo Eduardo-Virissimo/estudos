@@ -8,9 +8,9 @@ pre-requisitos:
   - "[[Funções]]"
 proximo: "[[Promises]]"
 relacionados:
-  - "[[Classes]]"
+  - "[[Orientação a Objetos]]"
   - "[[Encapsulamento]]"
-  - "[[Herança]]"
+  - "[[Herança e Polimorfismo]]"
 projeto:
   - "[[Estruturas de Dados do Zero]]"
 tags:
@@ -189,7 +189,7 @@ ListaDeTarefas.comTitulos("Semana", ["Estudar", "Treinar"]); // chamado na class
 > [!info]- Aprofundamento: o atalho `constructor(public nome: string)`
 > O TypeScript aceita declarar e atribuir a propriedade no próprio parâmetro: `constructor(readonly nome: string) {}`. É curto, mas é sintaxe **só do TypeScript**: o Node rodando arquivos `.ts` direto (sem `tsx` nem `tsc`) recusa esse atalho. A opção `erasableSyntaxOnly` do `tsconfig` (TypeScript 5.8+) acusa esse uso. Se o projeto roda `.ts` direto no Node, use a forma longa.
 
-Um conselho final: **não use classe pra tudo**. Um cálculo é uma função pura. A classe vale a pena quando há **estado e regras** que precisam andar juntos, como a lista que não aceita título repetido. Quando usar herança e quando preferir [[Composição]] é assunto de [[Classes]], no Estágio 3.
+Um conselho final: **não use classe pra tudo**. Um cálculo é uma função pura. A classe vale a pena quando há **estado e regras** que precisam andar juntos, como a lista que não aceita título repetido. Quando usar herança e quando preferir [[Composição e Agregação|Composição]] é assunto de [[Orientação a Objetos]], no Estágio 3.
 
 ## Resumo
 
@@ -201,7 +201,9 @@ Um conselho final: **não use classe pra tudo**. Um cálculo é uma função pur
 
 ## Pratique
 
-**Desafio (40 min).** Você quer cronometrar as suas sessões de estudo. Em `~/lab/cronometro/cronometro.ts`, crie a classe `Cronometro` com `iniciar()`, `pausar()`, `retomar()` e `parar()`, que devolve os minutos totais. Guarde o estado em campos `#`: o momento de início, o tempo acumulado e o status `"parado" | "rodando" | "pausado"`. Chamadas fora de ordem (pausar um cronômetro parado, iniciar um que já roda) lançam `Error` com mensagem clara. Exponha o status com um getter. Pra testar sem esperar minutos de verdade, receba no constructor uma função `relogio = () => Date.now()` e, no teste, passe um relógio falso.
+**Onde fazer:** no repositório de estudos, em `praticas/cronometro/`.
+
+**Desafio (40 min).** Você quer cronometrar as suas sessões de estudo. Em `praticas/cronometro/cronometro.ts`, crie a classe `Cronometro` com `iniciar()`, `pausar()`, `retomar()` e `parar()`, que devolve os minutos totais. Guarde o estado em campos `#`: o momento de início, o tempo acumulado e o status `"parado" | "rodando" | "pausado"`. Chamadas fora de ordem (pausar um cronômetro parado, iniciar um que já roda) lançam `Error` com mensagem clara. Exponha o status com um getter. Pra testar sem esperar minutos de verdade, receba no constructor uma função `relogio = () => Date.now()` e, no teste, passe um relógio falso.
 
 > [!todo] Pronto quando
 > - com um relógio falso, iniciar → avançar 10 min → pausar → avançar 5 min → retomar → avançar 20 min → parar devolve `30`;
@@ -318,4 +320,4 @@ No [[Estruturas de Dados do Zero]], pilha, fila e hash table são exatamente ist
 
 ## Conexões
 
-**Antes:** [[Interfaces e Type Aliases]], [[Funções]] · **Depois:** [[Promises]] · **Relacionados:** [[Classes]], [[Encapsulamento]], [[Herança]] · **Projeto:** [[Estruturas de Dados do Zero]]
+**Antes:** [[Interfaces e Type Aliases]], [[Funções]] · **Depois:** [[Promises]] · **Relacionados:** [[Orientação a Objetos]], [[Encapsulamento]], [[Herança e Polimorfismo|Herança]] · **Projeto:** [[Estruturas de Dados do Zero]]

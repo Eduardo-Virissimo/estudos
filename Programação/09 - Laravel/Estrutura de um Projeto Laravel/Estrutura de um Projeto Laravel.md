@@ -10,7 +10,7 @@ proximo: "[[Migrations, Seeders e Factories no Laravel]]"
 relacionados:
   - "[[Variáveis de Ambiente]]"
   - "[[Organização de Pastas de um Projeto]]"
-  - "[[MVC]]"
+  - "[[MVC e Arquitetura em Camadas]]"
 projeto:
   - "[[API de Tarefas em Laravel]]"
 tags:
@@ -66,7 +66,7 @@ Você vai passar 90% do tempo em cinco lugares: `app/`, `routes/`, `database/`, 
 | `tests/` | `Feature/` (testes por HTTP) e `Unit/` |
 | `.env` | configuração deste ambiente: banco, chaves, debug |
 
-O `app/` segue o PSR-4 que você viu no [[Composer]]: `App\Models\Task` está em `app/Models/Task.php`. A divisão entre controller, model e view é o padrão [[MVC]].
+O `app/` segue o PSR-4 que você viu no [[Composer]]: `App\Models\Task` está em `app/Models/Task.php`. A divisão entre controller, model e view é o padrão [[MVC e Arquitetura em Camadas|MVC]].
 
 ## `.env` e `config()`: configuração do jeito certo
 
@@ -142,6 +142,8 @@ O `tinker` vale ouro: dentro dele, `App\Models\User::count()` consulta o banco d
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
+
 **Desafio (30 min).** Crie o projeto `tarefas-api` (o mesmo que vira a [[API de Tarefas em Laravel]]). Mude o nome da aplicação pra "Tarefas API" pelo `.env` e crie duas rotas em `routes/web.php`: `GET /ping`, que devolve o nome lido com `config()`, e `GET /quebra`, que lança uma exceção com a mensagem "teste de log". Ache essa mensagem no log.
 
 > [!todo] Pronto quando
@@ -193,4 +195,4 @@ O `tinker` vale ouro: dentro dele, `App\Models\User::count()` consulta o banco d
 
 ## Conexões
 
-**Antes:** [[Composer]], [[HTTP]] · **Depois:** [[Migrations, Seeders e Factories no Laravel]] · **Relacionados:** [[Variáveis de Ambiente]], [[Organização de Pastas de um Projeto]], [[MVC]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Composer]], [[HTTP]] · **Depois:** [[Migrations, Seeders e Factories no Laravel]] · **Relacionados:** [[Variáveis de Ambiente]], [[Organização de Pastas de um Projeto]], [[MVC e Arquitetura em Camadas|MVC]] · **Projeto:** [[API de Tarefas em Laravel]]

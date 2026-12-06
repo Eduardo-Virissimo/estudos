@@ -5,12 +5,12 @@ tempo: 55 min
 revisao: 15 min
 pre-requisitos:
   - "[[Recursos do PHP 8]]"
-  - "[[Classes]]"
+  - "[[Classes no TypeScript]]"
 proximo: "[[Composer]]"
 relacionados:
-  - "[[Interfaces]]"
+  - "[[Interfaces e Classes Abstratas]]"
   - "[[Classes no TypeScript]]"
-  - "[[Exceptions]]"
+  - "[[Exceções e try-catch]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
 tags:
@@ -22,7 +22,7 @@ revisado:
 # Orientação a Objetos no PHP
 
 > [!abstract] Por que isso importa
-> Abra qualquer arquivo de um projeto Laravel e a primeira linha depois do `<?php` é um `namespace`, seguida de uma pilha de `use`. Dentro da classe, mais `use` (que agora significa outra coisa), `::class`, `self::` e exceções customizadas. Os conceitos de [[Classes]] e [[Interfaces]] você já tem; esta nota é o vocabulário do PHP pra eles, pra você ler um model ou controller sem travar.
+> Abra qualquer arquivo de um projeto Laravel e a primeira linha depois do `<?php` é um `namespace`, seguida de uma pilha de `use`. Dentro da classe, mais `use` (que agora significa outra coisa), `::class`, `self::` e exceções customizadas. Os conceitos de [[Classes no TypeScript|Classes]] e [[Interfaces e Classes Abstratas|Interfaces]] você já tem; esta nota é o vocabulário do PHP pra eles, pra você ler um model ou controller sem travar.
 
 **Ao final, você consegue:**
 - organizar classes em namespaces e importar com `use`, sem o erro "Class not found";
@@ -154,6 +154,8 @@ Herde de `RuntimeException` (erro que só aparece na execução) ou `DomainExcep
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/php-base`, fora do repositório de estudos (a pasta `php-base` vira um projeto Composer, com pacotes próprios, na nota [[Composer]]).
+
 **Desafio (35 min).** Em `~/lab/php-base/oo.php`, crie a interface `TaskRepository` (com `add` e `all`), a implementação `InMemoryTaskRepository` e a exceção `DuplicateTaskException`. O `add` lança a exceção se já existir uma tarefa com o mesmo título, ignorando maiúsculas. No fim do script, adicione "Estudar PHP", "Revisar Git" e "estudar php", capture a exceção e imprima a mensagem e o total.
 
 > [!todo] Pronto quando
@@ -249,4 +251,4 @@ Herde de `RuntimeException` (erro que só aparece na execução) ou `DomainExcep
 
 ## Conexões
 
-**Antes:** [[Recursos do PHP 8]], [[Classes]] · **Depois:** [[Composer]] · **Relacionados:** [[Interfaces]], [[Classes no TypeScript]], [[Exceptions]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]
+**Antes:** [[Recursos do PHP 8]], [[Classes no TypeScript|Classes]] · **Depois:** [[Composer]] · **Relacionados:** [[Interfaces e Classes Abstratas|Interfaces]], [[Classes no TypeScript]], [[Exceções e try-catch|Exceptions]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

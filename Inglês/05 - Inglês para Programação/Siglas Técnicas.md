@@ -72,10 +72,10 @@ O segundo grupo são **conceitos de verdade**. Você não precisa decorar agora:
 | **JSON** | JavaScript Object Notation | formato de dados em texto | [[JSON]] |
 | **HTTP** | HyperText Transfer Protocol | o protocolo da web | [[HTTP]] |
 | **URL** | Uniform Resource Locator | o endereço de um recurso | – |
-| **CRUD** | Create, Read, Update, Delete | as 4 operações básicas com dados | [[CRUD]] |
-| **SQL** | Structured Query Language | a linguagem dos bancos relacionais | [[SQL]] |
-| **ORM** | Object-Relational Mapping | traduz objetos do código em tabelas do banco | [[ORM]] |
-| **CI/CD** | Continuous Integration / Continuous Delivery (ou Deployment) | testar e entregar automaticamente | [[CI/CD]] |
+| **CRUD** | Create, Read, Update, Delete | as 4 operações básicas com dados | [[CRUD em SQL\|CRUD]] |
+| **SQL** | Structured Query Language | a linguagem dos bancos relacionais | [[PostgreSQL\|SQL]] |
+| **ORM** | Object-Relational Mapping | traduz objetos do código em tabelas do banco | [[ORM e Prisma\|ORM]] |
+| **CI/CD** | Continuous Integration / Continuous Delivery (ou Deployment) | testar e entregar automaticamente | [[CI e CD com GitHub Actions\|CI/CD]] |
 | **TDD** | Test-Driven Development | escrever o teste antes do código | [[TDD (Test Driven Development)]] |
 | **LTS** | Long-Term Support | versão com suporte longo | [[Node.js]] |
 | **MVP** | Minimum Viable Product | a menor versão útil de um produto | – |

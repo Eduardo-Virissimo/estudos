@@ -8,7 +8,7 @@ pre-requisitos:
   - "[[Terminal]]"
 proximo: "[[Paradigmas de Programação]]"
 relacionados:
-  - "[[Stack Trace]]"
+  - "[[Debugger no VS Code]]"
   - "[[Debugging]]"
   - "[[Como Fazer Boas Perguntas]]"
   - "[[Escopo]]"
@@ -46,7 +46,7 @@ Parece assustador, mas são só três informações.
 
 O **tipo** é `TypeError`: você usou um valor do jeito errado. O **o quê** é a frase depois dos dois pontos: "não consigo ler propriedades de `undefined` (tentando ler `toUpperCase`)". Ou seja, alguma coisa antes do `.toUpperCase()` é `undefined`, e olhando a linha, é `tarefa.titulo`. O **onde** é `main.ts:12:29`: arquivo, linha 12, coluna 29. O erro até desenha um `^` apontando.
 
-As linhas que começam com `at` são a **pilha de chamadas** (a [[Stack Trace]]): o caminho que o programa fez até o erro. A de cima é onde explodiu; a de baixo, quem chamou essa função; e assim por diante. A pilha pode ter dezenas de linhas. A dica de ouro: **procure a primeira linha que é do seu código** e ignore `node:internal` e `node_modules`.
+As linhas que começam com `at` são a **pilha de chamadas** (o **stack trace**): o caminho que o programa fez até o erro. A de cima é onde explodiu; a de baixo, quem chamou essa função; e assim por diante. A pilha pode ter dezenas de linhas. A dica de ouro: **procure a primeira linha que é do seu código** e ignore `node:internal` e `node_modules`.
 
 > [!warning] Erro comum
 > Ler só a primeira palavra. "Deu TypeError" não ajuda ninguém, nem você. A resposta está na frase inteira e no `arquivo:linha`. No [[VS Code]], `Ctrl + clique` no caminho do erro abre o arquivo direto na linha.
@@ -134,7 +134,9 @@ Um erro de tipo costuma gerar outros em cascata. Corrija o **primeiro** da lista
 
 ## Pratique
 
-**Desafio (35 min).** Quebrar as coisas de propósito é o jeito mais rápido de perder o medo delas. Em `~/lab/erros/erros.ts`, provoque estes erros, **um de cada vez** (comente o anterior antes de escrever o próximo), rodando com `npx tsx erros.ts`:
+**Onde fazer:** no repositório de estudos, em `praticas/erros/`.
+
+**Desafio (35 min).** Quebrar as coisas de propósito é o jeito mais rápido de perder o medo delas. Em `praticas/erros/erros.ts`, provoque estes erros, **um de cada vez** (comente o anterior antes de escrever o próximo), rodando com `npx tsx erros.ts`:
 
 1. um `ReferenceError`;
 2. um `TypeError` de `undefined`;
@@ -227,4 +229,4 @@ Por fim, num arquivo separado, `tipo.ts`, escreva `const n: number = "5";` e rod
 
 ## Conexões
 
-**Antes:** [[Funções]], [[Terminal]] · **Depois:** [[Paradigmas de Programação]] · **Relacionados:** [[Stack Trace]], [[Debugging]], [[Como Fazer Boas Perguntas]], [[Escopo]]
+**Antes:** [[Funções]], [[Terminal]] · **Depois:** [[Paradigmas de Programação]] · **Relacionados:** [[Debugging]], [[Debugger no VS Code]], [[Como Fazer Boas Perguntas]], [[Escopo]]

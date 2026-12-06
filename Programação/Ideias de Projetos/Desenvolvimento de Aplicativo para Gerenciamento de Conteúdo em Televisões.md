@@ -57,27 +57,27 @@ Fora do escopo: app nativo pra Android TV e conversão de formatos de vídeo. O 
 ## Etapas
 
 ### Etapa 1: decidir a arquitetura
-Escreva um ADR curto: monólito ou microsserviços? A resposta sensata aqui é um monólito em camadas mais um processo separado de worker pra fila; o valor está em escrever o porquê e o que mudaria essa decisão. Desenhe o fluxo: painel → API → banco e storage, API → fila → worker, API → player. Usa: [[Arquitetura em Camadas]], [[Monólito]], [[Microsserviços]], [[ADR (Architecture Decision Record)]].
+Escreva um ADR curto: monólito ou microsserviços? A resposta sensata aqui é um monólito em camadas mais um processo separado de worker pra fila; o valor está em escrever o porquê e o que mudaria essa decisão. Desenhe o fluxo: painel → API → banco e storage, API → fila → worker, API → player. Usa: [[MVC e Arquitetura em Camadas|Arquitetura em Camadas]], [[Monólito e Microsserviços|Monólito]], [[Monólito e Microsserviços|Microsserviços]], [[Documentação|ADR (Architecture Decision Record)]].
 **Pronta quando:** o ADR e o desenho estão no README e você explica a escolha em dois minutos.
 
 ### Etapa 2: API, painel e pareamento
-CRUD de playlists e o pareamento: o player pede um código, o painel confirma, o player recebe um token que guarda no navegador. Confirmar o mesmo código duas vezes não pode criar duas TVs. Usa: [[REST]], [[Idempotência]], [[PostgreSQL]], [[Prisma]].
+CRUD de playlists e o pareamento: o player pede um código, o painel confirma, o player recebe um token que guarda no navegador. Confirmar o mesmo código duas vezes não pode criar duas TVs. Usa: [[REST]], [[REST|Idempotência]], [[PostgreSQL]], [[ORM e Prisma|Prisma]].
 **Pronta quando:** uma TV pareada aparece no painel com nome, e repetir a confirmação devolve a mesma TV.
 
 ### Etapa 3: upload e miniaturas
-O arquivo vai pro storage, não pro banco; o banco guarda só a chave e os metadados. Depois do upload, a API coloca um job na fila e responde na hora; o worker gera a miniatura. Use BullMQ com Redis, ou uma tabela de jobs no Postgres. Se o worker falhar, o job tenta de novo com espera crescente. Usa: [[Object Storage]], [[Background Jobs]], [[Filas de Mensagens]], [[Retry]], [[Backoff Exponencial]], [[Event Driven]].
+O arquivo vai pro storage, não pro banco; o banco guarda só a chave e os metadados. Depois do upload, a API coloca um job na fila e responde na hora; o worker gera a miniatura. Use BullMQ com Redis, ou uma tabela de jobs no Postgres. Se o worker falhar, o job tenta de novo com espera crescente. Usa: [[Object Storage]], [[Filas e Background Jobs|Background Jobs]], [[Filas e Background Jobs|Filas de Mensagens]], [[Retry, Timeout e Fallback|Retry]], [[Retry, Timeout e Fallback|Backoff Exponencial]], [[Event Driven e CQRS|Event Driven]].
 **Pronta quando:** o upload responde antes da miniatura existir, a miniatura aparece segundos depois, e derrubar o worker por um minuto não perde nenhum job.
 
 ### Etapa 4: o player e o tempo real
-O player toca a playlist em loop e abre um `EventSource` pro endpoint de eventos da TV. O `EventSource` não deixa mandar o header `Authorization`, então o token da TV vai num cookie ou na URL. O servidor mantém a lista de conexões abertas e avisa as TVs certas quando uma playlist muda. Cada TV manda um sinal de vida a cada 30 segundos; quem não manda há mais de 60 fica offline. Usa: [[Server-Sent Events]], [[WebSockets]], [[Event Loop]], [[Disponibilidade]].
+O player toca a playlist em loop e abre um `EventSource` pro endpoint de eventos da TV. O `EventSource` não deixa mandar o header `Authorization`, então o token da TV vai num cookie ou na URL. O servidor mantém a lista de conexões abertas e avisa as TVs certas quando uma playlist muda. Cada TV manda um sinal de vida a cada 30 segundos; quem não manda há mais de 60 fica offline. Usa: [[WebSockets e SSE|Server-Sent Events]], [[WebSockets e SSE|WebSockets]], [[Event Loop]], [[Escalabilidade e Disponibilidade|Disponibilidade]].
 **Pronta quando:** com duas abas de player abertas, trocar a playlist no painel muda as duas em até 5 segundos, e fechar uma aba a deixa offline no painel em até um minuto.
 
 ### Etapa 5: aguentar a rede ruim
-O player guarda a última playlist e continua tocando se a API cair. Trate a corrida de dois administradores editando a mesma playlist: cada playlist tem uma `versao`, e salvar com versão velha devolve `409`. Usa: [[Cache]], [[Estratégias de Cache]], [[Race Condition]], [[Consistência Eventual]].
+O player guarda a última playlist e continua tocando se a API cair. Trate a corrida de dois administradores editando a mesma playlist: cada playlist tem uma `versao`, e salvar com versão velha devolve `409`. Usa: [[Cache]], [[Cache|Estratégias de Cache]], [[Race Condition]], [[Replicação, Sharding e CAP|Consistência Eventual]].
 **Pronta quando:** com a API desligada o player segue tocando, e ao religar ele se atualiza sozinho.
 
 ### Etapa 6: extras e o que mudaria com escala
-Faça os extras que quiser. Depois, escreva no README como o sistema mudaria com mil TVs: o que fica lento primeiro e o que você faria. Usa: [[Upload em Partes]], [[Escalabilidade]].
+Faça os extras que quiser. Depois, escreva no README como o sistema mudaria com mil TVs: o que fica lento primeiro e o que você faria. Usa: [[Object Storage|Upload em Partes]], [[Escalabilidade e Disponibilidade|Escalabilidade]].
 **Pronta quando:** a seção "E com mil telas?" está no README.
 
 ## Pronto quando
@@ -93,4 +93,4 @@ No README: um vídeo curto com o painel de um lado e duas TVs (podem ser abas) d
 
 ## Conexões
 
-**Tópicos usados:** [[Server-Sent Events]] · [[Background Jobs]] · [[Filas de Mensagens]] · [[Object Storage]] · [[Monólito]] · [[Race Condition]] · [[Cache]] · **Relacionados:** [[Plataforma de Matchmaking para Duos em Jogos]] · [[Plataforma de Análise de Vulnerabilidades de Segurança para Websites]]
+**Tópicos usados:** [[WebSockets e SSE|Server-Sent Events]] · [[Filas e Background Jobs|Background Jobs]] · [[Filas e Background Jobs|Filas de Mensagens]] · [[Object Storage]] · [[Monólito e Microsserviços|Monólito]] · [[Race Condition]] · [[Cache]] · **Relacionados:** [[Plataforma de Matchmaking para Duos em Jogos]] · [[Plataforma de Análise de Vulnerabilidades de Segurança para Websites]]

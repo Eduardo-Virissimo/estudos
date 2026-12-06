@@ -171,6 +171,8 @@ O nome vem de "colher cerejas": você escolhe só as que quer. Os usos típicos 
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/rebase-lab`, fora do repositório de estudos (o desafio cria um repositório Git próprio).
+
 **Desafio (40 min).** Simule o pedido do revisor num repositório de teste em `~/lab/rebase-lab`. Monte a situação com estes comandos:
 
 ```bash

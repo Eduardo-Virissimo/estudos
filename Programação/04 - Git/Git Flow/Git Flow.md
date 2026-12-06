@@ -9,8 +9,7 @@ pre-requisitos:
 proximo: "[[Git Hooks]]"
 relacionados:
   - "[[Tags e Versionamento Semântico]]"
-  - "[[GitHub Actions]]"
-  - "[[CI/CD]]"
+  - "[[CI e CD com GitHub Actions]]"
 tags:
   - programacao/git
 nivel: escrito
@@ -37,7 +36,7 @@ main   ●────●────●────●────●   (sempre
          ●     ●     ●          (branches curtas, sempre com PR)
 ```
 
-Você cria uma branch a partir da `main`, faz commits pequenos, abre o PR, espera revisão e testes automáticos ([[GitHub Actions]]) e faz o merge. Uma regra só sustenta tudo: **a `main` sempre funciona.** Correção urgente segue o mesmo caminho: branch `fix/...`, PR, merge.
+Você cria uma branch a partir da `main`, faz commits pequenos, abre o PR, espera revisão e testes automáticos ([[CI e CD com GitHub Actions|GitHub Actions]]) e faz o merge. Uma regra só sustenta tudo: **a `main` sempre funciona.** Correção urgente segue o mesmo caminho: branch `fix/...`, PR, merge.
 
 Pra regra não depender da atenção de cada um, **proteja a `main`** no GitHub (Settings, em Branches ou Rulesets): exija PR antes do merge, exija que os checks passem e bloqueie push forçado. Sem isso, um `git push --force` acidental pode apagar o trabalho do time.
 
@@ -99,6 +98,8 @@ Exige testes automáticos fortes e disciplina. Pra escolher:
 
 ## Pratique
 
+**Onde fazer:** a proteção da `main` num repositório seu no GitHub (o `modelo-ts` serve); o hotfix num laboratório descartável, em `~/lab/gitflow`, fora do repositório de estudos (ele cria um repositório Git próprio).
+
 **Desafio (25 min).** Num repositório seu no GitHub, configure a proteção da `main` exigindo PR e bloqueando force push. Tente um `git push` direto na `main` e veja a recusa. Depois, em `~/lab/gitflow`, simule um hotfix do Git Flow: crie `develop` a partir da `main`, faça um commit numa `hotfix/1.0.1` saída da `main` e junte nas duas com `--no-ff`, com tag `v1.0.1`.
 
 > [!todo] Pronto quando
@@ -148,4 +149,4 @@ Exige testes automáticos fortes e disciplina. Pra escolher:
 
 ## Conexões
 
-**Antes:** [[Branches, Merge e Conflitos]], [[GitHub e Pull Requests]] · **Depois:** [[Git Hooks]] · **Relacionados:** [[Tags e Versionamento Semântico]], [[GitHub Actions]], [[CI/CD]]
+**Antes:** [[Branches, Merge e Conflitos]], [[GitHub e Pull Requests]] · **Depois:** [[Git Hooks]] · **Relacionados:** [[Tags e Versionamento Semântico]], [[CI e CD com GitHub Actions|GitHub Actions]], [[CI e CD com GitHub Actions|CI/CD]]

@@ -136,7 +136,9 @@ Nenhum dos três é um método de string. São jeitos de pensar que funcionam em
 
 ## Pratique
 
-**Desafio (40 min).** O time precisa de três utilitários de texto pro cadastro. Em `~/lab/strings/texto.ts`, escreva:
+**Onde fazer:** no repositório de estudos, em `praticas/strings/`.
+
+**Desafio (40 min).** O time precisa de três utilitários de texto pro cadastro. Em `praticas/strings/texto.ts`, escreva:
 
 - `ehPalindromo(frase)`, que ignora espaços, pontuação, maiúsculas e acentos ("Socorram-me, subi no ônibus em Marrocos" é palíndromo), usando dois ponteiros em vez de inverter a string;
 - `saoAnagramas(a, b)`, sem `sort`, com um `Map` de frequência, ignorando maiúsculas ("Roma" e "amor" são anagramas);

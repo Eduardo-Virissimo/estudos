@@ -125,6 +125,8 @@ Quando um problema fala de **coisas** e **relações entre elas** e pergunta sob
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `estruturas-do-zero` (projeto [[Estruturas de Dados do Zero]]).
+
 **Desafio (40 min).** No [[Estruturas de Dados do Zero]], crie `src/grafo.ts` com uma classe `Grafo` que recebe `dirigido` no construtor e tem `adicionarVertice`, `adicionarAresta(a, b)`, `removerAresta(a, b)`, `vizinhos(v)`, `grau(v)` e `vertices()`. Depois, em `dependencias.ts`, leia o `package-lock.json` de um projeto seu, monte o grafo dirigido "pacote → dependência" e imprima os 5 pacotes de que mais pacotes dependem (o grau de **entrada**). No `package-lock.json` atual, a chave `packages` tem entradas como `"node_modules/debug"`, cada uma com um objeto `dependencies` opcional.
 
 > [!todo] Pronto quando

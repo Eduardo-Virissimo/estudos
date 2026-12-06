@@ -109,7 +109,9 @@ O que o exemplo mostrou: os passos 1 a 4 levaram uns 12 minutos e nenhuma linha 
 
 ## Pratique
 
-**Desafio (30 min).** O jogo de palavras do app sorteia uma palavra e o usuário tem que digitar outra com **exatamente as mesmas letras**, em qualquer ordem (um anagrama). Em `~/lab/live-coding/anagrama.ts`, escreva `saoAnagramas(a: string, b: string): boolean`.
+**Onde fazer:** no repositório de estudos, em `praticas/live-coding/`.
+
+**Desafio (30 min).** O jogo de palavras do app sorteia uma palavra e o usuário tem que digitar outra com **exatamente as mesmas letras**, em qualquer ordem (um anagrama). Em `praticas/live-coding/anagrama.ts`, escreva `saoAnagramas(a: string, b: string): boolean`.
 
 Siga o roteiro **por escrito**: antes da função, escreva os passos 1 a 4 como comentários (suas perguntas e as respostas que você assumiu, os exemplos, a força bruta com o custo, a ideia otimizada com o custo). Só então escreva a função e, embaixo, os testes.
 

@@ -116,6 +116,8 @@ Mudou a seção `autoload` do `composer.json`? Rode `composer dump-autoload` pra
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/php-base`, fora do repositório de estudos (o desafio instala pacotes com o Composer).
+
 **Desafio (30 min).** Transforme o `~/lab/php-base` num projeto Composer. Mova o enum `Prioridade` e a classe `Tarefa` da nota [[Recursos do PHP 8]] pra `src/Prioridade.php` e `src/Tarefa.php`, no namespace `Lab`. Crie `bin/tarefa.php`, que usa as duas classes sem nenhum `require` além do autoload. Instale o `nesbot/carbon` e imprima a data de hoje no fim.
 
 > [!todo] Pronto quando

@@ -9,7 +9,7 @@ proximo: "[[Desfazendo Mudanças (Reset e Revert)]]"
 relacionados:
   - "[[Git Básico]]"
   - "[[Rebase e Cherry Pick]]"
-  - "[[Git Worktrees]]"
+  - "[[Agentes em Paralelo e Git Worktrees]]"
 tags:
   - programacao/git
 nivel: escrito
@@ -113,7 +113,7 @@ git stash drop        # agora sim, tira da lista
 Se o stash é antigo e o código andou demais, há um caminho mais tranquilo: `git stash branch feat/retomada stash@{0}` cria uma branch nova no commit onde você estava quando guardou e aplica o stash lá, sem conflito.
 
 > [!info]- Aprofundamento: guardar só uma parte
-> `git stash push -m "só o css" src/estilo.css` guarda só aquele arquivo. `git stash push -p` pergunta trecho por trecho o que guardar. E, pra interrupções longas, as [[Git Worktrees]] abrem outra branch em outra pasta, sem precisar guardar nada.
+> `git stash push -m "só o css" src/estilo.css` guarda só aquele arquivo. `git stash push -p` pergunta trecho por trecho o que guardar. E, pra interrupções longas, as [[Agentes em Paralelo e Git Worktrees|Git Worktrees]] abrem outra branch em outra pasta, sem precisar guardar nada.
 
 ## Resumo
 
@@ -124,6 +124,8 @@ Se o stash é antigo e o código andou demais, há um caminho mais tranquilo: `g
 - Stash é pra interrupção curta; trabalho que importa vira commit numa branch.
 
 ## Pratique
+
+**Onde fazer:** num laboratório descartável, em `~/lab/stash-lab`, fora do repositório de estudos (o desafio cria um repositório Git próprio).
 
 **Desafio (20 min).** Simule a interrupção urgente em `~/lab/stash-lab`:
 
@@ -209,4 +211,4 @@ Guarde tudo com um nome, vá pra `main`, faça um commit "fix: hotfix" mudando o
 
 ## Conexões
 
-**Antes:** [[Branches, Merge e Conflitos]] · **Depois:** [[Desfazendo Mudanças (Reset e Revert)]] · **Relacionados:** [[Git Básico]], [[Rebase e Cherry Pick]], [[Git Worktrees]]
+**Antes:** [[Branches, Merge e Conflitos]] · **Depois:** [[Desfazendo Mudanças (Reset e Revert)]] · **Relacionados:** [[Git Básico]], [[Rebase e Cherry Pick]], [[Agentes em Paralelo e Git Worktrees|Git Worktrees]]

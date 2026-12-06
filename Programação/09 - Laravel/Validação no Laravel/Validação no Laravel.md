@@ -5,7 +5,7 @@ tempo: 50 min
 revisao: 15 min
 pre-requisitos:
   - "[[Rotas e Controllers no Laravel]]"
-  - "[[Validação]]"
+  - "[[Validação com Zod]]"
 proximo: "[[Autenticação com Laravel Sanctum]]"
 relacionados:
   - "[[Validação com Zod]]"
@@ -142,6 +142,8 @@ O `validated()` é a peça que fecha a segurança vista no [[Eloquent ORM]]: só
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
+
 **Desafio (30 min).** No `tarefas-api`, crie `StoreTaskRequest` e `UpdateTaskRequest` com as regras desta nota pra `title`, `priority` e `due_date` (e `done` só no update) e use os dois no `TaskController`, salvando com `validated()`.
 
 > [!todo] Pronto quando
@@ -212,4 +214,4 @@ O `validated()` é a peça que fecha a segurança vista no [[Eloquent ORM]]: só
 
 ## Conexões
 
-**Antes:** [[Rotas e Controllers no Laravel]], [[Validação]] · **Depois:** [[Autenticação com Laravel Sanctum]] · **Relacionados:** [[Validação com Zod]], [[Status Codes]], [[Tratamento de Erros na API]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Rotas e Controllers no Laravel]], [[Validação com Zod|Validação]] · **Depois:** [[Autenticação com Laravel Sanctum]] · **Relacionados:** [[Validação com Zod]], [[Status Codes]], [[Tratamento de Erros na API]] · **Projeto:** [[API de Tarefas em Laravel]]

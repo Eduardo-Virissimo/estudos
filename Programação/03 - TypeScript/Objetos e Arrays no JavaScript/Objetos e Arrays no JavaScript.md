@@ -189,7 +189,9 @@ Em código moderno, prefira a coluna da direita.
 
 ## Pratique
 
-**Desafio (40 min).** Uma API de filmes devolveu uma lista, e a tela de "recomendados" precisa de algumas respostas. Em `~/lab/filmes/filmes.ts`, monte uma lista com pelo menos 6 filmes que você conhece, cada um com `titulo`, `ano`, `nota` e `generos` (array de textos). Usando **só métodos de array, sem nenhum `for`**, descubra:
+**Onde fazer:** no repositório de estudos, em `praticas/filmes/`.
+
+**Desafio (40 min).** Uma API de filmes devolveu uma lista, e a tela de "recomendados" precisa de algumas respostas. Em `praticas/filmes/filmes.ts`, monte uma lista com pelo menos 6 filmes que você conhece, cada um com `titulo`, `ano`, `nota` e `generos` (array de textos). Usando **só métodos de array, sem nenhum `for`**, descubra:
 
 1. os títulos dos filmes com nota 8 ou mais, em ordem alfabética;
 2. a média das notas;

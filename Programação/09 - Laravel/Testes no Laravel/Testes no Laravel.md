@@ -8,7 +8,7 @@ pre-requisitos:
   - "[[Testes de Integração]]"
 proximo: "[[Blade]]"
 relacionados:
-  - "[[Supertest]]"
+  - "[[Testes de Integração]]"
   - "[[Vitest]]"
   - "[[TDD (Test Driven Development)]]"
 projeto:
@@ -31,7 +31,7 @@ revisado:
 
 ## Pest e o teste de feature
 
-O Laravel vem com dois tipos de teste: `tests/Unit` (uma classe isolada, sem framework) e `tests/Feature` (a aplicação inteira, por HTTP, como o [[Supertest]] faz no Node). Numa API, a maior parte do valor está no de feature. Se você escolheu **Pest** ao criar o projeto, a sintaxe é parecida com a do [[Vitest]]:
+O Laravel vem com dois tipos de teste: `tests/Unit` (uma classe isolada, sem framework) e `tests/Feature` (a aplicação inteira, por HTTP, como o [[Testes de Integração|Supertest]] faz no Node). Numa API, a maior parte do valor está no de feature. Se você escolheu **Pest** ao criar o projeto, a sintaxe é parecida com a do [[Vitest]]:
 
 ```bash
 php artisan make:test TaskTest        # cria tests/Feature/TaskTest.php
@@ -133,6 +133,8 @@ Repare que o `assertDatabaseHas` confere o **efeito** (a linha foi gravada com o
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
+
 **Desafio (40 min).** No `tarefas-api`, escreva os cinco testes do requisito do projeto em `tests/Feature/TaskTest.php`: criar (201 e gravado no banco), listar só as próprias, validação (422), tarefa alheia (403) e sem login (401). Depois, quebre a policy de propósito (faça o `update` devolver `true`) e veja o teste certo falhar.
 
 > [!todo] Pronto quando
@@ -200,4 +202,4 @@ Repare que o `assertDatabaseHas` confere o **efeito** (a linha foi gravada com o
 
 ## Conexões
 
-**Antes:** [[Autenticação com Laravel Sanctum]], [[Testes de Integração]] · **Depois:** [[Blade]] · **Relacionados:** [[Supertest]], [[Vitest]], [[TDD (Test Driven Development)]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Autenticação com Laravel Sanctum]], [[Testes de Integração]] · **Depois:** [[Blade]] · **Relacionados:** [[Testes de Integração|Supertest]], [[Vitest]], [[TDD (Test Driven Development)]] · **Projeto:** [[API de Tarefas em Laravel]]

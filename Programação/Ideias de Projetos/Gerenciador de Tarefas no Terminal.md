@@ -91,7 +91,7 @@ Cada extra entra numa branch própria, por pull request, com um `CHANGELOG.md` a
 **Pronta quando:** pelo menos dois extras entraram por PR e cada um tem a sua tag (`v1.1.0`, `v1.2.0`).
 
 ### Etapa 7: profissionalizar (Estágio 3)
-Volte ao projeto depois do Estágio 3: escreva testes das regras, trate erros de forma centralizada e refatore o que ficou confuso. Usa: [[Testes Unitários]], [[Vitest]], [[Refatoração]], [[Tratamento Global de Erros]], [[Code Smells]].
+Volte ao projeto depois do Estágio 3: escreva testes das regras, trate erros de forma centralizada e refatore o que ficou confuso. Usa: [[Testes Automatizados|Testes Unitários]], [[Vitest]], [[Code Smells e Refatoração|Refatoração]], [[Exceções e try-catch|Tratamento Global de Erros]], [[Code Smells e Refatoração|Code Smells]].
 **Pronta quando:** `regras.ts` tem testes pra todos os comandos e a suíte roda num hook antes de cada commit.
 
 ## Pronto quando
@@ -107,4 +107,4 @@ No README, coloque: o que o programa faz em uma frase, um GIF ou print do termin
 
 ## Conexões
 
-**Tópicos usados:** [[Funções]] · [[Union Types e Narrowing]] · [[Async e Await]] · [[Ler e Escrever Arquivos]] · [[Git Básico]] · [[GitHub e Pull Requests]] · [[Testes Unitários]] · **Relacionados:** [[Estruturas de Dados do Zero]]
+**Tópicos usados:** [[Funções]] · [[Union Types e Narrowing]] · [[Async e Await]] · [[Ler e Escrever Arquivos]] · [[Git Básico]] · [[GitHub e Pull Requests]] · [[Testes Automatizados|Testes Unitários]] · **Relacionados:** [[Estruturas de Dados do Zero]]

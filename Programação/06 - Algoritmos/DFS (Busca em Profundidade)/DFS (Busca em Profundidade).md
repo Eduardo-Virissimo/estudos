@@ -172,7 +172,9 @@ Com as arestas no sentido "depende de", a lista já sai na ordem de execução: 
 
 ## Pratique
 
-**Desafio (40 min).** O pipeline de CI do seu time tem etapas com dependências, num `pipeline.json`. Em `~/lab/dfs/pipeline.ts`, leia o arquivo, imprima uma ordem válida de execução e, se houver dependência circular, mostre **o ciclo inteiro** e termine com código de saída `1`.
+**Onde fazer:** no repositório de estudos, em `praticas/dfs/`.
+
+**Desafio (40 min).** O pipeline de CI do seu time tem etapas com dependências, num `pipeline.json`. Em `praticas/dfs/pipeline.ts`, leia o arquivo, imprima uma ordem válida de execução e, se houver dependência circular, mostre **o ciclo inteiro** e termine com código de saída `1`.
 
 ```json
 {

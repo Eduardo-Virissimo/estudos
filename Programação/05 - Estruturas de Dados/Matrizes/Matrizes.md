@@ -148,7 +148,9 @@ girarHorario([[1, 2], [3, 4]]); // [[3, 1], [4, 2]]
 
 ## Pratique
 
-**Desafio (40 min).** Escreva o Jogo da Vida de Conway no terminal, em `~/lab/vida/vida.ts`. Cada casa de uma grade 10×10 está viva ou morta. A cada geração, uma célula viva com 2 ou 3 vizinhas vivas (contando as diagonais) continua viva; uma morta com exatamente 3 vizinhas vivas nasce; todas as outras morrem ou continuam mortas. Comece com um "planador" no canto (linhas `.#.`, `..#` e `###`) e imprima 10 gerações, usando `#` pra viva e `.` pra morta. Rode com `npx tsx vida.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/vida/`.
+
+**Desafio (40 min).** Escreva o Jogo da Vida de Conway no terminal, em `praticas/vida/vida.ts`. Cada casa de uma grade 10×10 está viva ou morta. A cada geração, uma célula viva com 2 ou 3 vizinhas vivas (contando as diagonais) continua viva; uma morta com exatamente 3 vizinhas vivas nasce; todas as outras morrem ou continuam mortas. Comece com um "planador" no canto (linhas `.#.`, `..#` e `###`) e imprima 10 gerações, usando `#` pra viva e `.` pra morta. Rode com `npx tsx vida.ts`.
 
 > [!todo] Pronto quando
 > - o planador anda na diagonal: depois de 4 gerações, o mesmo desenho aparece uma casa abaixo e uma à direita;

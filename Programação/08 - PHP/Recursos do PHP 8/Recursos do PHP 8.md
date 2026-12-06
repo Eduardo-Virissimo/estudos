@@ -146,6 +146,8 @@ $cidade = $usuario?->endereco?->cidade ?? 'não informada';
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/php-base`, fora do repositório de estudos (a pasta `php-base` vira um projeto Composer, com pacotes próprios, na nota [[Composer]]).
+
 **Desafio (30 min).** Em `~/lab/php-base`, reescreva o `tarefa.php` da nota [[PHP para Quem Sabe TypeScript]] como `tarefa8.php`: crie o enum `Prioridade` (com o método `peso()`), a classe `Tarefa` com promoção e `readonly`, e um método `formatar(): string` na classe. A prioridade vem do terminal; se for inválida, mostre uma mensagem com as opções e saia com código 1.
 
 > [!todo] Pronto quando

@@ -162,7 +162,9 @@ Adicionar um status novo é adicionar uma linha. A regra: `switch` quando cada c
 
 ## Pratique
 
-**Desafio (30 min).** O cadastro do seu sistema precisa avisar o usuário sobre a força da senha. Em `~/lab/senha/forca.ts`, escreva `forcaSenha(senha: string): string`, que devolve `"fraca"`, `"média"` ou `"forte"`. Regras: menos de 8 caracteres é fraca; 8 ou mais, com número **e** letra maiúscula, é forte; o resto é média. Pra testar número e maiúscula, use `/[0-9]/.test(senha)` e `/[A-Z]/.test(senha)` (a nota de [[Regex]] explica). Teste com `"abc"`, `"abcdefgh"`, `"Abcdefg1"` e `""`.
+**Onde fazer:** no repositório de estudos, em `praticas/senha/`.
+
+**Desafio (30 min).** O cadastro do seu sistema precisa avisar o usuário sobre a força da senha. Em `praticas/senha/forca.ts`, escreva `forcaSenha(senha: string): string`, que devolve `"fraca"`, `"média"` ou `"forte"`. Regras: menos de 8 caracteres é fraca; 8 ou mais, com número **e** letra maiúscula, é forte; o resto é média. Pra testar número e maiúscula, use `/[0-9]/.test(senha)` e `/[A-Z]/.test(senha)` (a nota de [[Regex]] explica). Teste com `"abc"`, `"abcdefgh"`, `"Abcdefg1"` e `""`.
 
 > [!todo] Pronto quando
 > - os 4 testes mostram fraca, média, forte e fraca, nessa ordem;

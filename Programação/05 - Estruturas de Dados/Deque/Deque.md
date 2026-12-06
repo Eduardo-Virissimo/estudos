@@ -96,7 +96,9 @@ O segredo é o `%` (resto da divisão). Com 8 posições, `(7 + 1) % 8` dá 0: p
 
 ## Pratique
 
-**Desafio (25 min).** Em `~/lab/deque/deque.ts`, copie o `Deque` da nota, troque a capacidade inicial pra 4 e complete `inserirNoFim`, `removerDaFrente`, `crescer` e um `*[Symbol.iterator]` que percorre da frente pro fim. Teste a volta no círculo: insira no fim 1, 2 e 3, remova da frente duas vezes, insira no fim 4, 5, 6 e 7 (o quarto obriga a crescer no meio da volta) e imprima `[...deque]`. Rode com `npx tsx deque.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/deque/`.
+
+**Desafio (25 min).** Em `praticas/deque/deque.ts`, copie o `Deque` da nota, troque a capacidade inicial pra 4 e complete `inserirNoFim`, `removerDaFrente`, `crescer` e um `*[Symbol.iterator]` que percorre da frente pro fim. Teste a volta no círculo: insira no fim 1, 2 e 3, remova da frente duas vezes, insira no fim 4, 5, 6 e 7 (o quarto obriga a crescer no meio da volta) e imprima `[...deque]`. Rode com `npx tsx deque.ts`.
 
 > [!todo] Pronto quando
 > - o teste imprime `[3, 4, 5, 6, 7]`;

@@ -137,10 +137,12 @@ echo $?        # 0 = passou, qualquer outro número = falhou
 
 ## Pratique
 
-**Desafio (20 min).** Faça tudo no Git Bash (ou no terminal do Linux/macOS), sem abrir o explorador de arquivos nenhuma vez. Em `~/lab/laboratorio`: crie os arquivos `a.txt`, `b.txt` e `c.txt`; escreva `teste` dentro do `a.txt` com `echo`; acrescente uma segunda linha `mais um` sem apagar a primeira; copie o `a.txt` pra `d.txt` (`cp origem destino`); apague `b.txt` e `c.txt`. Por fim, entre na pasta de um projeto seu (ou do vault) e conte quantos arquivos têm a palavra `TODO`.
+**Onde fazer:** no repositório de estudos, em `praticas/laboratorio/`.
+
+**Desafio (20 min).** Faça tudo no Git Bash (ou no terminal do Linux/macOS), sem abrir o explorador de arquivos nenhuma vez. Em `praticas/laboratorio`: crie os arquivos `a.txt`, `b.txt` e `c.txt`; escreva `teste` dentro do `a.txt` com `echo`; acrescente uma segunda linha `mais um` sem apagar a primeira; copie o `a.txt` pra `d.txt` (`cp origem destino`); apague `b.txt` e `c.txt`. Por fim, entre na pasta de um projeto seu (ou do vault) e conte quantos arquivos têm a palavra `TODO`.
 
 > [!todo] Pronto quando
-> - `ls -la` em `~/lab/laboratorio` mostra só `a.txt` e `d.txt`;
+> - `ls -la` em `praticas/laboratorio` mostra só `a.txt` e `d.txt`;
 > - `cat d.txt` mostra duas linhas: `teste` e `mais um`;
 > - você contou os arquivos com `TODO` com um único comando, usando `|`.
 
@@ -149,7 +151,7 @@ echo $?        # 0 = passou, qualquer outro número = falhou
 
 > [!success]- Solução
 > ```bash
-> mkdir -p ~/lab/laboratorio && cd ~/lab/laboratorio   # cria e entra (só entra se criou)
+> mkdir -p praticas/laboratorio && cd praticas/laboratorio   # cria e entra (só entra se criou)
 > touch a.txt b.txt c.txt
 > echo "teste" > a.txt          # > cria/substitui
 > echo "mais um" >> a.txt       # >> acrescenta

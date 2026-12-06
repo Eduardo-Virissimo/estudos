@@ -137,6 +137,7 @@ nome: Inglês
 > **Objetivo:** Trabalhar em inglês: ler documentação, escrever código e se comunicar com o time.
 > **Pronto pra seguir quando** você resolve problemas lendo só documentação em inglês e escreve PRs e issues em inglês.
 > Pode começar já no A2: documentação é inglês simples e repetitivo, e você já conhece o assunto.
+> **Projeto da trilha:** [[Apresentar um Projeto em Inglês]]: README em inglês, um vídeo de 2 minutos mostrando o projeto e respostas prontas pras perguntas de entrevista sobre ele.
 
 ## Ler e escrever no trabalho
 

@@ -154,7 +154,9 @@ O truque que mais aparece em entrevista é a **BFS com várias origens**: em vez
 
 ## Pratique
 
-**Desafio (35 min).** Você está fazendo o sistema de segurança de um galpão. A planta é uma grade de texto: `.` é corredor, `#` é parede e `S` é saída de emergência. Em `~/lab/bfs/saidas.ts`, escreva `distanciasAteSaida(planta: string[]): number[][]`, que devolve, pra cada casa, quantos passos faltam até a saída **mais próxima** (`-1` em parede ou em casa sem saída alcançável). Imprima a grade de resultados com `console.table`.
+**Onde fazer:** no repositório de estudos, em `praticas/bfs/`.
+
+**Desafio (35 min).** Você está fazendo o sistema de segurança de um galpão. A planta é uma grade de texto: `.` é corredor, `#` é parede e `S` é saída de emergência. Em `praticas/bfs/saidas.ts`, escreva `distanciasAteSaida(planta: string[]): number[][]`, que devolve, pra cada casa, quantos passos faltam até a saída **mais próxima** (`-1` em parede ou em casa sem saída alcançável). Imprima a grade de resultados com `console.table`.
 
 ```ts
 const planta = [

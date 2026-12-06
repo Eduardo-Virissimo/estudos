@@ -147,7 +147,9 @@ E capriche no **README**, a capa do repositório: o que é, como instalar, como 
 
 ## Pratique
 
-**Desafio (40 min).** Publique no GitHub o repositório de `~/lab/git-basico` (ou o seu projeto TypeScript) e faça o ciclo completo de um PR sozinho. Crie uma issue "Adicionar seção Como usar no README". Numa branch `docs/como-usar`, faça dois commits e abra o PR com descrição no formato da nota e `Closes #1`. Comente uma linha do seu próprio PR, corrija com um novo commit e faça o merge pelo site. Por fim, atualize a `main` local e apague a branch.
+**Onde fazer:** no repositório próprio `modelo-ts`, de [[Configurando um Projeto TypeScript]], publicado no GitHub.
+
+**Desafio (40 min).** Publique no GitHub o seu `modelo-ts` (o projeto modelo de [[Configurando um Projeto TypeScript]]) e faça o ciclo completo de um PR sozinho. Crie uma issue "Adicionar seção Como usar no README". Numa branch `docs/como-usar`, faça dois commits e abra o PR com descrição no formato da nota e `Closes #1`. Comente uma linha do seu próprio PR, corrija com um novo commit e faça o merge pelo site. Por fim, atualize a `main` local e apague a branch.
 
 > [!todo] Pronto quando
 > - a issue #1 aparece como fechada pelo PR, sem você fechar à mão;
@@ -159,8 +161,8 @@ E capriche no **README**, a capa do repositório: o que é, como instalar, como 
 
 > [!success]- Solução
 > ```bash
-> cd ~/lab/git-basico
-> gh repo create git-basico --public --source=. --push   # cria e envia a main
+> cd ~/projetos/modelo-ts
+> gh repo create modelo-ts --public --source=. --push   # cria e envia a main
 > gh issue create --title "Adicionar seção Como usar no README" --body "Explicar como rodar."
 >
 > git switch -c docs/como-usar

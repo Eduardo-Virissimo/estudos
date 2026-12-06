@@ -128,7 +128,9 @@ Essa mesma característica faz o merge sort brilhar em **ordenação externa**: 
 
 ## Pratique
 
-**Desafio (35 min).** Em `~/lab/ordenacao/merge.ts`, escreva um `mergeSort<T>(lista, comparar)` genérico, que recebe a função de comparação como o `sort` de verdade e **não altera** a lista recebida. Conte quantas comparações ele faz e rode com 5 mil números em três situações: aleatórios, já ordenados e invertidos. Depois prove a estabilidade: ordene tarefas por prioridade e confira que as de mesma prioridade continuam na ordem de criação. Rode com `npx tsx merge.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/ordenacao/`.
+
+**Desafio (35 min).** Em `praticas/ordenacao/merge.ts`, escreva um `mergeSort<T>(lista, comparar)` genérico, que recebe a função de comparação como o `sort` de verdade e **não altera** a lista recebida. Conte quantas comparações ele faz e rode com 5 mil números em três situações: aleatórios, já ordenados e invertidos. Depois prove a estabilidade: ordene tarefas por prioridade e confira que as de mesma prioridade continuam na ordem de criação. Rode com `npx tsx merge.ts`.
 
 > [!todo] Pronto quando
 > - nos três casos, o resultado é igual ao de `toSorted` e a contagem fica abaixo de 62 mil (n log₂ n, com n = 5 mil);

@@ -77,7 +77,9 @@ O jeito de verificar é uma pergunta só: **quantas vezes cada item pode partici
 
 ## Pratique
 
-**Desafio (30 min).** Você vai ver a diferença entre dobrar e somar com números. Em `~/lab/amortizada/crescer.ts`, escreva uma função `simular(n, crescer)` que finge inserir n itens num array com capacidade inicial 1: quando o tamanho chega na capacidade, ela calcula a nova capacidade com `crescer(capacidade)` e soma o tamanho atual nas cópias. Ela devolve o total de cópias e a **maior cópia num único push**. Rode com n = 100.000 pra `c => c * 2` e pra `c => c + 10` e mostre com `console.table`. Se você fez o `ArrayDinamico` da nota de [[Arrays]], pode usar ele no lugar da simulação.
+**Onde fazer:** no repositório de estudos, em `praticas/amortizada/`.
+
+**Desafio (30 min).** Você vai ver a diferença entre dobrar e somar com números. Em `praticas/amortizada/crescer.ts`, escreva uma função `simular(n, crescer)` que finge inserir n itens num array com capacidade inicial 1: quando o tamanho chega na capacidade, ela calcula a nova capacidade com `crescer(capacidade)` e soma o tamanho atual nas cópias. Ela devolve o total de cópias e a **maior cópia num único push**. Rode com n = 100.000 pra `c => c * 2` e pra `c => c + 10` e mostre com `console.table`. Se você fez o `ArrayDinamico` da nota de [[Arrays]], pode usar ele no lugar da simulação.
 
 > [!todo] Pronto quando
 > - dobrando, o total de cópias fica abaixo de 200 mil (menos de 2 por item);

@@ -135,6 +135,8 @@ E uma terceira cai em entrevista: a **fila com duas pilhas**. Você empilha tudo
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `estruturas-do-zero` (projeto [[Estruturas de Dados do Zero]]).
+
 **Desafio (35 min).** No [[Estruturas de Dados do Zero]], coloque a `Fila<T>` desta nota em `src/fila.ts` e crie `benchmark.ts` na raiz: enfileire n números e desenfileire todos, uma vez com a sua `Fila` e outra com `push`/`shift` num array puro, medindo cada um com `performance.now()`. Rode com n = 100 mil e n = 300 mil (`npx tsx benchmark.ts`) e anote os quatro tempos no README.
 
 > [!todo] Pronto quando

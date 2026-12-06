@@ -8,10 +8,10 @@ pre-requisitos:
   - "[[Gerenciador de Pacotes]]"
 proximo: "[[Docker Compose]]"
 relacionados:
-  - "[[Dockerfile]]"
-  - "[[Volumes]]"
+  - "[[Docker Compose]]"
   - "[[Variáveis de Ambiente]]"
-  - "[[CI/CD]]"
+  - "[[CI e CD com GitHub Actions]]"
+  - "[[Virtualização]]"
 projeto:
   - "[[Plataforma de Matchmaking para Duos em Jogos]]"
 tags:
@@ -52,11 +52,11 @@ docker run --rm node:22-alpine node -e "console.log(process.version)"
 
 Você nem tem Node 22 instalado e o comando funcionou. Esse é o ponto: a imagem trouxe o Node junto.
 
-E a diferença pra uma [[Máquina Virtual]]? A VM simula um computador **inteiro**, com sistema operacional completo dentro: é pesada e leva minutos pra ligar. O container **compartilha** o núcleo do sistema da máquina e isola só a aplicação: é leve e liga em segundos.
+E a diferença pra uma [[Virtualização|máquina virtual]]? A VM simula um computador **inteiro**, com sistema operacional completo dentro: é pesada e leva minutos pra ligar. O container **compartilha** o núcleo do sistema da máquina e isola só a aplicação: é leve e liga em segundos.
 
 ## O Dockerfile: a receita da imagem
 
-O [[Dockerfile]] é um arquivo de texto com a receita da imagem, um passo por linha:
+O **Dockerfile** é um arquivo de texto com a receita da imagem, um passo por linha:
 
 ```dockerfile
 # Base: Node 22 na versão alpine (bem pequena)
@@ -182,7 +182,7 @@ Três detalhes desse arquivo resolvem os problemas mais comuns.
 
 **O host do banco é `db`, o nome do serviço.** O compose cria uma rede onde cada serviço acha o outro pelo nome. Usar `localhost` na `DATABASE_URL` não funciona, pelo motivo da seção anterior: dentro do container da API, `localhost` é a própria API.
 
-**O volume guarda os dados.** Containers são descartáveis: o que fica dentro deles some quando são removidos. Ótimo pra aplicação, péssimo pro banco. Um **volume** ([[Volumes]]) guarda os dados fora do container, e eles sobrevivem a um `down` seguido de `up`.
+**O volume guarda os dados.** Containers são descartáveis: o que fica dentro deles some quando são removidos. Ótimo pra aplicação, péssimo pro banco. Um **volume** ([[Docker Compose|Volumes]]) guarda os dados fora do container, e eles sobrevivem a um `down` seguido de `up`.
 
 **A senha não está no arquivo.** O `${POSTGRES_PASSWORD}` é lido de um arquivo `.env` na mesma pasta, que fica fora do Git (no `.gitignore`). Assim o `compose.yaml` vai pro repositório sem segredo nenhum. Mais sobre isso em [[Variáveis de Ambiente]].
 
@@ -230,6 +230,8 @@ O fluxo é quase sempre o mesmo. O container não aparece no `docker ps`? Ele pa
 - `.dockerignore` mantém `node_modules`, `.git` e `.env` fora da imagem; senha fica no `.env`, fora do Git.
 
 ## Pratique
+
+**Onde fazer:** num laboratório descartável, em `~/lab/docker-api`, fora do repositório de estudos (o desafio usa Docker e um projeto npm próprio).
 
 **Desafio (40 min).** Seu time quer que qualquer pessoa suba a API de exemplo com um comando só. Em `~/lab/docker-api`, rode `npm init -y`, `npm pkg set type=module` e `npm install` (isso gera o `package-lock.json` que o `npm ci` exige). Crie este `server.js`:
 
@@ -323,4 +325,4 @@ Na [[Plataforma de Matchmaking para Duos em Jogos]], a etapa de DevOps usa este 
 
 ## Conexões
 
-**Antes:** [[Terminal]], [[Gerenciador de Pacotes]] · **Depois:** [[Docker Compose]] · **Relacionados:** [[Dockerfile]], [[Volumes]], [[Variáveis de Ambiente]], [[CI/CD]] · **Projeto:** [[Plataforma de Matchmaking para Duos em Jogos]]
+**Antes:** [[Terminal]], [[Gerenciador de Pacotes]] · **Depois:** [[Docker Compose]] · **Relacionados:** [[Virtualização]], [[Variáveis de Ambiente]], [[CI e CD com GitHub Actions|CI/CD]] · **Projeto:** [[Plataforma de Matchmaking para Duos em Jogos]]

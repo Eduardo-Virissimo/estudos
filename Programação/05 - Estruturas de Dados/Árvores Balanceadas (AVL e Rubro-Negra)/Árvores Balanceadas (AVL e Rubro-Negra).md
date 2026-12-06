@@ -99,6 +99,8 @@ E os bancos de dados usam a **B-tree**, uma prima destas com centenas de filhos 
 
 ## Pratique
 
+**Onde fazer:** no navegador (a visualização da USFCA) e no papel; não sobra código pra guardar.
+
 **Desafio (25 min).** Sem implementar a árvore inteira. Abra a [visualização de AVL da USFCA](https://www.cs.usfca.edu/~galles/visualization/AVLtree.html) e insira 10, 20, 30, 40, 50, 25, um de cada vez. Antes de cada inserção, desenhe no papel como a árvore vai ficar e qual rotação vai acontecer (nenhuma, simples ou dupla). Depois compare com a animação. Por fim, repita com os mesmos números na [rubro-negra](https://www.cs.usfca.edu/~galles/visualization/RedBlack.html) e anote qual das duas terminou mais baixa.
 
 > [!todo] Pronto quando

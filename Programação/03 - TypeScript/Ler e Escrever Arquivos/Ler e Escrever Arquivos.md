@@ -162,6 +162,8 @@ Se o programa cair durante o `writeFile`, quem fica pela metade é o `.tmp`, e o
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/diario`, fora do repositório de estudos (o programa gera arquivos `.md`, que apareceriam como notas no Obsidian).
+
 **Desafio (40 min).** Construa um diário de estudos de linha de comando em `~/lab/diario/diario.ts`. `npx tsx diario.ts "Hoje estudei Promises"` acrescenta a linha, com a hora, no arquivo `diario/AAAA-MM-DD.md` ao lado do script, um arquivo por dia (com a data **local**, lembrando do bug das 21h em [[Datas e Fusos Horários]]). `--hoje` mostra o arquivo de hoje, e `--lista` mostra todos os dias com a quantidade de linhas de cada um. Crie a pasta se ela não existir e trate o dia sem anotações.
 
 > [!todo] Pronto quando

@@ -7,8 +7,7 @@ pre-requisitos:
   - "[[Autenticação com Laravel Sanctum]]"
 proximo: "[[API de Tarefas em Laravel]]"
 relacionados:
-  - "[[Retry]]"
-  - "[[Backoff Exponencial]]"
+  - "[[Retry, Timeout e Fallback]]"
   - "[[Redis]]"
 projeto:
   - "[[API de Tarefas em Laravel]]"
@@ -87,7 +86,7 @@ Em produção, um programa como o Supervisor mantém o `queue:work` sempre de p�
 
 ## Quando o job falha
 
-Serviço externo cai. Um job pode tentar de novo sozinho, esperando entre as tentativas ([[Retry]] com espera, como no [[Backoff Exponencial]]):
+Serviço externo cai. Um job pode tentar de novo sozinho, esperando entre as tentativas ([[Retry, Timeout e Fallback|Retry]] com espera, como no [[Retry, Timeout e Fallback|Backoff Exponencial]]):
 
 ```php
 class SendWelcomeEmail implements ShouldQueue
@@ -118,6 +117,8 @@ php artisan queue:retry all     # devolve todos pra fila (depois de corrigir a c
 - `QUEUE_CONNECTION=database` pra começar; `sync` roda na hora, sem fila.
 
 ## Pratique
+
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
 
 **Desafio (25 min).** No `tarefas-api`, crie o job `SendWelcomeEmail` desta nota e despache no `register` do `AuthController`. Confirme que o cadastro não espera o e-mail e que o worker o envia depois.
 
@@ -172,4 +173,4 @@ php artisan queue:retry all     # devolve todos pra fila (depois de corrigir a c
 
 ## Conexões
 
-**Antes:** [[Autenticação com Laravel Sanctum]] · **Depois:** [[API de Tarefas em Laravel]] · **Relacionados:** [[Retry]], [[Backoff Exponencial]], [[Redis]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Autenticação com Laravel Sanctum]] · **Depois:** [[API de Tarefas em Laravel]] · **Relacionados:** [[Retry, Timeout e Fallback|Retry]], [[Retry, Timeout e Fallback|Backoff Exponencial]], [[Redis]] · **Projeto:** [[API de Tarefas em Laravel]]

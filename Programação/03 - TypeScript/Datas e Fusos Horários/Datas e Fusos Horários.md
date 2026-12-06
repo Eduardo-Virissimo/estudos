@@ -152,7 +152,9 @@ Uma data sozinha vira UTC; data e hora sem `Z` vira horário local. Ninguém lem
 
 ## Pratique
 
-**Desafio (45 min).** Crie em `~/lab/prazo/prazo.ts` uma calculadora de prazos pro terminal. Ela recebe uma data ISO por argumento (`npx tsx prazo.ts 2026-12-25T00:00:00-03:00`) e mostra: a data por extenso em português, no fuso de São Paulo; o prazo relativo ("em 40 dias", "ontem"); e o mesmo instante no horário de Tóquio (`timeZone: "Asia/Tokyo"`). Data inválida ou ausente mostra uma mensagem de erro e termina com código de saída `1`.
+**Onde fazer:** no repositório de estudos, em `praticas/prazo/`.
+
+**Desafio (45 min).** Crie em `praticas/prazo/prazo.ts` uma calculadora de prazos pro terminal. Ela recebe uma data ISO por argumento (`npx tsx prazo.ts 2026-12-25T00:00:00-03:00`) e mostra: a data por extenso em português, no fuso de São Paulo; o prazo relativo ("em 40 dias", "ontem"); e o mesmo instante no horário de Tóquio (`timeZone: "Asia/Tokyo"`). Data inválida ou ausente mostra uma mensagem de erro e termina com código de saída `1`.
 
 > [!todo] Pronto quando
 > - uma data futura e uma passada mostram o relativo certo;

@@ -41,7 +41,7 @@ null == undefined  // true
 5 !== 3            // true (diferente)
 ```
 
-O `==` tenta "ajudar": converte os dois lados pro mesmo tipo e só depois compara. O resultado são verdades estranhas como `0 == ""`. O `===` compara **valor e tipo**, sem converter nada. A regra é simples: **sempre `===` e `!==`**. Faça de conta que o `==` não existe; a regra `eqeqeq` do [[Linter]] cobra isso por você.
+O `==` tenta "ajudar": converte os dois lados pro mesmo tipo e só depois compara. O resultado são verdades estranhas como `0 == ""`. O `===` compara **valor e tipo**, sem converter nada. A regra é simples: **sempre `===` e `!==`**. Faça de conta que o `==` não existe; a regra `eqeqeq` do [[Linter]] cobra isso por você. A única exceção que você vai ver em código de time é `x == null`, que pega `null` e `undefined` de uma vez; se o seu time não usa, escreva `x === null || x === undefined`.
 
 > [!warning] Erro comum
 > `if (x = 5)`, com um igual só, não compara nada: **guarda** 5 em `x`, e o `if` entra sempre. O ESLint acusa com a regra `no-cond-assign`, que já vem ligada na configuração recomendada.
@@ -104,6 +104,8 @@ Os operadores de conta são os de sempre, `+ - * /`, mais dois que você vai usa
 
 O `%` resolve problemas reais: saber se um número é **par** (`n % 2 === 0`), fazer algo **a cada N** voltas num laço (`i % 3 === 0`) e **dar a volta** num ciclo, como no relógio: `(22 + 5) % 24` dá `3`. Pra divisão inteira, `Math.floor(7 / 2)` dá `3`.
 
+Dois cuidados com contas. Com negativo, o resto fica negativo: `(2 - 5) % 24` dá `-3`, não `21`; pra voltar no relógio, some o ciclo antes, `(2 - 5 + 24) % 24`. E nunca compare decimais com `===`: `0.1 + 0.2 === 0.3` dá `false`, porque `0.1 + 0.2` vale `0.30000000000000004` (o porquê está em [[Ponto Flutuante]]). Com dinheiro, faça a conta em centavos inteiros.
+
 Dois atalhos aparecem em todo código. A **atribuição composta**, que pega o valor atual, faz a conta e guarda de volta, e o **ternário**, que escolhe entre dois valores numa linha:
 
 ```ts
@@ -133,7 +135,9 @@ Por fim, a ordem das operações. Como na matemática, `*` e `/` vêm antes de `
 
 ## Pratique
 
-**Desafio (30 min).** Duas partes, em `~/lab/operadores`.
+**Onde fazer:** no repositório de estudos, em `praticas/operadores/`.
+
+**Desafio (30 min).** Duas partes, em `praticas/operadores`.
 
 **Parte 1, previsão (10 min).** Antes de rodar, escreva num papel o resultado de cada linha. Depois abra o `node` no terminal (o modo interativo aceita JavaScript direto), cole uma por uma e compare:
 

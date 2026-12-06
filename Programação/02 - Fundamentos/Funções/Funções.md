@@ -8,8 +8,8 @@ pre-requisitos:
   - "[[Estruturas de Repetição]]"
 proximo: "[[Escopo]]"
 relacionados:
-  - "[[Funções Puras]]"
-  - "[[Higher Order Functions]]"
+  - "[[Funções Puras e Imutabilidade]]"
+  - "[[Higher Order Functions e Currying]]"
   - "[[Modularização]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
@@ -122,7 +122,7 @@ function salvarPedido(pedido: Pedido): void {
 }
 ```
 
-Programa sem efeito nenhum não serve pra nada. A ideia não é eliminar os efeitos, é **separar**: regras e cálculos em funções puras, efeitos nas bordas (num `main` que lê a entrada, chama as puras e mostra a saída). Função pura é fácil de **testar** (chama e confere, sem arquivo nem internet) e de **entender** (tudo o que ela usa está nos parâmetros). A nota [[Funções Puras]] aprofunda.
+Programa sem efeito nenhum não serve pra nada. A ideia não é eliminar os efeitos, é **separar**: regras e cálculos em funções puras, efeitos nas bordas (num `main` que lê a entrada, chama as puras e mostra a saída). Função pura é fácil de **testar** (chama e confere, sem arquivo nem internet) e de **entender** (tudo o que ela usa está nos parâmetros). A nota [[Funções Puras e Imutabilidade|Funções Puras]] aprofunda.
 
 > [!warning] Erro comum
 > O efeito colateral escondido. Se a função recebe uma lista e faz `lista.push(item)`, ela altera a lista **de quem chamou**, que não faz ideia de que ela mudou. Pra manter a função pura, devolva uma cópia nova: `[...lista, item]` (ou `{ ...objeto, nome: "x" }` pra objetos).
@@ -190,7 +190,7 @@ function repetir(vezes: number, acao: (i: number) => void): void {
 repetir(3, (i) => console.log(`tentativa ${i + 1}`)); // tentativa 1, 2, 3
 ```
 
-`repetir` sabe **quantas vezes**; você diz **o quê**. Você já usa isso em `lista.map((n) => n * 2)`: a arrow é um callback que o `map` chama pra cada item. É a base do `map`, do `filter`, dos eventos de clique e das [[Promises]]. A nota [[Higher Order Functions]] vai a fundo.
+`repetir` sabe **quantas vezes**; você diz **o quê**. Você já usa isso em `lista.map((n) => n * 2)`: a arrow é um callback que o `map` chama pra cada item. É a base do `map`, do `filter`, dos eventos de clique e das [[Promises]]. A nota [[Higher Order Functions e Currying|Higher Order Functions]] vai a fundo.
 
 > [!info]- Aprofundamento: devolver mais de uma coisa
 > Uma função tem um `return` só, mas ele pode devolver um objeto, que quem chamou desmonta com desestruturação:
@@ -212,7 +212,9 @@ repetir(3, (i) => console.log(`tentativa ${i + 1}`)); // tentativa 1, 2, 3
 
 ## Pratique
 
-**Desafio (40 min).** O time precisa de utilitários de texto pra validar campos de um formulário. Em `~/lab/funcoes/texto.ts`, escreva, sem usar os métodos prontos equivalentes:
+**Onde fazer:** no repositório de estudos, em `praticas/funcoes/`.
+
+**Desafio (40 min).** O time precisa de utilitários de texto pra validar campos de um formulário. Em `praticas/funcoes/texto.ts`, escreva, sem usar os métodos prontos equivalentes:
 
 - `contarVogais(texto)`: quantas vogais tem (considere só `aeiou`, sem acento);
 - `inverter(texto)`: com laço, sem `.reverse()`;
@@ -317,4 +319,4 @@ No [[Gerenciador de Tarefas no Terminal]], a etapa 2 é este tópico na prática
 
 ## Conexões
 
-**Antes:** [[Estruturas Condicionais]], [[Estruturas de Repetição]] · **Depois:** [[Escopo]] · **Relacionados:** [[Funções Puras]], [[Higher Order Functions]], [[Modularização]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]
+**Antes:** [[Estruturas Condicionais]], [[Estruturas de Repetição]] · **Depois:** [[Escopo]] · **Relacionados:** [[Funções Puras e Imutabilidade|Funções Puras]], [[Higher Order Functions e Currying|Higher Order Functions]], [[Modularização]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

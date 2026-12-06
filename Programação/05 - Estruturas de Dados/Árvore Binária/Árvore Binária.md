@@ -150,6 +150,8 @@ Guarde essa imagem da árvore torta: ela é o grande problema da [[Árvore Biná
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `estruturas-do-zero` (projeto [[Estruturas de Dados do Zero]]).
+
 **Desafio (40 min).** No [[Estruturas de Dados do Zero]], crie `src/arvore.ts` com a `NoArvore` desta nota e quatro funções recursivas, todas com o caso base no `null`: `contarFolhas`, `espelhar` (troca esquerda e direita em todos os nós, o famoso *Invert Binary Tree*), `iguais(a, b)` (mesma forma e mesmos valores) e `caminhos` (todos os caminhos da raiz até cada folha). Antes de cada uma, escreva num comentário a frase "a resposta de um nó é...". Teste com a árvore do exemplo e com `null`.
 
 > [!todo] Pronto quando

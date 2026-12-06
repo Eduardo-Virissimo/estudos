@@ -135,7 +135,9 @@ O `concluido` fica sublinhado na hora: `Property 'concluido' does not exist on t
 
 ## Pratique
 
-**Desafio (30 min).** Um colega escreveu, em JavaScript puro, a função de desconto de uma loja e jura que ela "funciona". Em `~/lab/desconto/desconto.js`, escreva `aplicarDesconto(preco, porcentagem)`, que devolve o preço com desconto, e chame com quatro entradas erradas: um texto (`"100"`), um `undefined`, uma porcentagem de `150` e os argumentos trocados (`aplicarDesconto(10, 200)` querendo dizer preço 200 e 10%). Rode com `node desconto.js` e anote o que sai em cada caso. Depois copie pra `desconto.ts`, adicione os tipos e veja quais erros o TypeScript pega **antes** de rodar.
+**Onde fazer:** no repositório de estudos, em `praticas/desconto/`.
+
+**Desafio (30 min).** Um colega escreveu, em JavaScript puro, a função de desconto de uma loja e jura que ela "funciona". Em `praticas/desconto/desconto.js`, escreva `aplicarDesconto(preco, porcentagem)`, que devolve o preço com desconto, e chame com quatro entradas erradas: um texto (`"100"`), um `undefined`, uma porcentagem de `150` e os argumentos trocados (`aplicarDesconto(10, 200)` querendo dizer preço 200 e 10%). Rode com `node desconto.js` e anote o que sai em cada caso. Depois copie pra `desconto.ts`, adicione os tipos e veja quais erros o TypeScript pega **antes** de rodar.
 
 > [!todo] Pronto quando
 > - você tem uma tabela com as quatro entradas, o que o JavaScript devolveu e se o TypeScript acusou;

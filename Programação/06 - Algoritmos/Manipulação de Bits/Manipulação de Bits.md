@@ -9,7 +9,7 @@ proximo: "[[Big O]]"
 relacionados:
   - "[[Bash]]"
   - "[[Hash Table]]"
-  - "[[Complemento de Dois]]"
+  - "[[Binário e Hexadecimal]]"
 tags:
   - programacao/algoritmos
 nivel: escrito
@@ -93,7 +93,7 @@ Agora a pegadinha. No JavaScript, os números têm 64 bits com casas decimais, m
 -8 >>> 1;          // 2147483644: o >>> trata o número como sem sinal
 ```
 
-Até uns 2 bilhões, tudo funciona. Acima disso, bits somem sem aviso. Pra mais, o `BigInt` (`1n << 40n`) tem os mesmos operadores sem esse limite. E o `>>> 0`, que aparece em funções de hash como a da [[Hash Table]], serve pra forçar um inteiro sem sinal. Os negativos são guardados em [[Complemento de Dois]], por isso `~0` dá `-1`.
+Até uns 2 bilhões, tudo funciona. Acima disso, bits somem sem aviso. Pra mais, o `BigInt` (`1n << 40n`) tem os mesmos operadores sem esse limite. E o `>>> 0`, que aparece em funções de hash como a da [[Hash Table]], serve pra forçar um inteiro sem sinal. Os negativos são guardados em [[Binário e Hexadecimal|Complemento de Dois]], por isso `~0` dá `-1`.
 
 ## Resumo
 
@@ -105,7 +105,9 @@ Até uns 2 bilhões, tudo funciona. Acima disso, bits somem sem aviso. Pra mais,
 
 ## Pratique
 
-**Desafio (25 min).** O painel admin do seu time guarda as permissões de cada usuário numa coluna inteira, em vez de cinco colunas booleanas. Em `~/lab/bits/permissoes.ts`, defina cinco permissões (ver, criar, editar, apagar, administrar) e as funções `conceder(perm, nome)`, `revogar(perm, nome)`, `tem(perm, nome)` e `listar(perm)`, que devolve os nomes das permissões ligadas. Rode com `npx tsx permissoes.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/bits/`.
+
+**Desafio (25 min).** O painel admin do seu time guarda as permissões de cada usuário numa coluna inteira, em vez de cinco colunas booleanas. Em `praticas/bits/permissoes.ts`, defina cinco permissões (ver, criar, editar, apagar, administrar) e as funções `conceder(perm, nome)`, `revogar(perm, nome)`, `tem(perm, nome)` e `listar(perm)`, que devolve os nomes das permissões ligadas. Rode com `npx tsx permissoes.ts`.
 
 > [!todo] Pronto quando
 > - conceder "ver" e "editar" a partir de `0` dá `5`, e `listar(5)` devolve `["ver", "editar"]`;
@@ -193,4 +195,4 @@ Até uns 2 bilhões, tudo funciona. Acima disso, bits somem sem aviso. Pra mais,
 
 ## Conexões
 
-**Antes:** [[Operadores e Expressões]] · **Depois:** [[Big O]] · **Relacionados:** [[Bash]], [[Hash Table]], [[Complemento de Dois]]
+**Antes:** [[Operadores e Expressões]] · **Depois:** [[Big O]] · **Relacionados:** [[Bash]], [[Hash Table]], [[Binário e Hexadecimal|Complemento de Dois]]

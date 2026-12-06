@@ -10,7 +10,7 @@ relacionados:
   - "[[Async e Await]]"
   - "[[Configurando um Projeto TypeScript]]"
   - "[[Git Hooks]]"
-  - "[[GitHub Actions]]"
+  - "[[CI e CD com GitHub Actions]]"
 tags:
   - programacao/ferramentas
 nivel: escrito
@@ -117,6 +117,8 @@ E o linter só protege se roda. Crie o script `"lint": "eslint ."` no `package.j
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/linter`, fora do repositório de estudos (o desafio instala o ESLint num projeto npm próprio).
+
 **Desafio (30 min).** Monte o lint do seu projeto modelo de TypeScript. Em `~/lab/linter`, crie um projeto com `"type": "module"`, instale ESLint e typescript-eslint e configure o `eslint.config.js` com as regras recomendadas, `eqeqeq` e o modo com tipos (`recommendedTypeChecked`). Crie um script `lint`. Depois escreva `src/index.ts` com quatro pecados: uma variável nunca usada, um `==`, um parâmetro tipado como `any` e uma função `async` chamada sem `await`. Rode, leia cada aviso e corrija.
 
 > [!todo] Pronto quando
@@ -197,4 +199,4 @@ E o linter só protege se roda. Crie o script `"lint": "eslint ."` no `package.j
 
 ## Conexões
 
-**Antes:** [[Gerenciador de Pacotes]] · **Depois:** [[Formatter]] · **Relacionados:** [[Async e Await]], [[Configurando um Projeto TypeScript]], [[Git Hooks]], [[GitHub Actions]]
+**Antes:** [[Gerenciador de Pacotes]] · **Depois:** [[Formatter]] · **Relacionados:** [[Async e Await]], [[Configurando um Projeto TypeScript]], [[Git Hooks]], [[CI e CD com GitHub Actions|GitHub Actions]]

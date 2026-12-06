@@ -179,7 +179,9 @@ Mesmo com tempo **zero**, o timer roda por último. A regra: primeiro todo o có
 
 ## Pratique
 
-**Desafio (30 min).** Um serviço instável de pagamentos falha às vezes, e você quer ver como cada estratégia se comporta. Em `~/lab/promises/`:
+**Onde fazer:** no repositório de estudos, em `praticas/promises/`.
+
+**Desafio (30 min).** Um serviço instável de pagamentos falha às vezes, e você quer ver como cada estratégia se comporta. Em `praticas/promises/`:
 
 1. Antes de rodar, escreva num papel a ordem em que as letras aparecem:
    ```ts

@@ -21,6 +21,7 @@ COMO ESCREVER (este bloco some no modo leitura; o guia completo está em .sistem
 - Leitura (sem Pratique e Me teste), como TETO: alta até 15 min, media até 10, baixa até 6 (~150 palavras por minuto). Mais curto é melhor se o tema couber.
 - Sem emoji. Títulos ## sem número (o plugin numera). Frases curtas, segunda pessoa, exemplo em toda seção.
 - Detalhe que não é essencial vai num "> [!info]- Aprofundamento: ...". Termo de outra nota: explique em uma frase e linke.
+- Pratique de Programação começa com "**Onde fazer:**": repositório de estudos (praticas/), laboratório (~/lab), repositório próprio do projeto ou na ferramenta. Regra no README, seção "Onde fazer os desafios e projetos".
 - Toda pergunta tem resposta. Pelo menos 1 de múltipla escolha, com a letra certa no começo da explicação.
 - Confira com: node .sistema/conteudo/validar.ts "caminho/da/nota.md"
 %%
@@ -60,6 +61,8 @@ COMO ESCREVER (este bloco some no modo leitura; o guia completo está em .sistem
 - [ideia]
 
 ## Pratique
+
+**Onde fazer:** [no repositório de estudos, em `praticas/<pasta>/` · num laboratório descartável, em `~/lab/<pasta>` (se cria repositório Git, instala pacotes ou usa Docker) · no repositório próprio `<nome>` (se é parte de um projeto) · na ferramenta (navegador, app, papel)]
 
 **Desafio ([20-40] min).** [Contexto realista e o que fazer, em texto.]
 

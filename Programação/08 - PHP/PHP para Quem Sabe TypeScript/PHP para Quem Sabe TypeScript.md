@@ -142,6 +142,8 @@ Repare que o PHP não para no `Undefined variable`: ele avisa (Warning), usa `nu
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/php-base`, fora do repositório de estudos (a pasta `php-base` vira um projeto Composer, com pacotes próprios, na nota [[Composer]]).
+
 **Desafio (25 min).** Em `~/lab/php-base`, crie `tarefa.php`: ele recebe pelo terminal um título e uma prioridade opcional e imprime a tarefa formatada. Use `strict_types`, uma função `formatarTarefa(string $titulo, bool $feita, string $prioridade = 'media'): string` e leia os argumentos em `$argv` (o `process.argv` do PHP: `$argv[1]` é o primeiro argumento). Sem título, mostre como usar e saia com código 1.
 
 > [!todo] Pronto quando

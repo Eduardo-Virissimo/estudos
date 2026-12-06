@@ -10,7 +10,7 @@ proximo: "[[Union Types e Narrowing]]"
 relacionados:
   - "[[Utility Types]]"
   - "[[Generics]]"
-  - "[[Interfaces]]"
+  - "[[Interfaces e Classes Abstratas]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
 tags:
@@ -124,7 +124,7 @@ const r: Ponto = { x: 1, y: 2, z: 3 };
 Quando você escreve o objeto **direto** na atribuição, um campo a mais provavelmente é engano (talvez você quisesse escrever outro campo), então o TypeScript reclama. Passando por uma variável, como o `p`, ele aceita.
 
 > [!warning] Erro comum
-> Achar que o tipo confere os dados quando o programa roda. Tipos **somem** depois de compilados. Em `const tarefas = JSON.parse(texto) as Tarefa[]`, o `as` só diz ao TypeScript "confie em mim"; se o arquivo tiver `{ "titulo": 42 }`, nada reclama, e o erro aparece lá na frente. Dado que vem de fora (arquivo, API, formulário) precisa de [[Validação]] de verdade, assunto do Estágio 3.
+> Achar que o tipo confere os dados quando o programa roda. Tipos **somem** depois de compilados. Em `const tarefas = JSON.parse(texto) as Tarefa[]`, o `as` só diz ao TypeScript "confie em mim"; se o arquivo tiver `{ "titulo": 42 }`, nada reclama, e o erro aparece lá na frente. Dado que vem de fora (arquivo, API, formulário) precisa de [[Validação com Zod|Validação]] de verdade, assunto do Estágio 3.
 
 ## Dicionários, extensões e métodos
 
@@ -185,7 +185,9 @@ Na prática, os times seguem uma de duas regras: **`type` pra tudo**, ou **`inte
 
 ## Pratique
 
-**Desafio (40 min).** Você está montando o back-end de um app de leitura. Em `~/lab/biblioteca/modelo.ts`, crie os tipos `Autor`, `Livro` (com `autor: Autor`, `lidoEm?: string` e `nota?: 1 | 2 | 3 | 4 | 5`) e `Estante`, um `Record<string, Livro[]>` em que a chave é o nome da estante. Escreva `livrosLidos(estante: Estante): Livro[]` e `mediaDasNotas(livros: Livro[]): number | null`, que devolve `null` se nenhum livro tem nota. Crie dados de exemplo com 2 estantes e 5 livros.
+**Onde fazer:** no repositório de estudos, em `praticas/biblioteca/`.
+
+**Desafio (40 min).** Você está montando o back-end de um app de leitura. Em `praticas/biblioteca/modelo.ts`, crie os tipos `Autor`, `Livro` (com `autor: Autor`, `lidoEm?: string` e `nota?: 1 | 2 | 3 | 4 | 5`) e `Estante`, um `Record<string, Livro[]>` em que a chave é o nome da estante. Escreva `livrosLidos(estante: Estante): Livro[]` e `mediaDasNotas(livros: Livro[]): number | null`, que devolve `null` se nenhum livro tem nota. Crie dados de exemplo com 2 estantes e 5 livros.
 
 > [!todo] Pronto quando
 > - `livrosLidos` devolve só os livros com `lidoEm` e `mediaDasNotas` dá o número certo (e `null` pra uma lista sem notas);
@@ -298,4 +300,4 @@ No [[Gerenciador de Tarefas no Terminal]], a Etapa 2 começa pelo `tipos.ts`: o 
 
 ## Conexões
 
-**Antes:** [[Tipos Básicos do TypeScript]], [[null e undefined]] · **Depois:** [[Union Types e Narrowing]] · **Relacionados:** [[Utility Types]], [[Generics]], [[Interfaces]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]
+**Antes:** [[Tipos Básicos do TypeScript]], [[null e undefined]] · **Depois:** [[Union Types e Narrowing]] · **Relacionados:** [[Utility Types]], [[Generics]], [[Interfaces e Classes Abstratas|Interfaces]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

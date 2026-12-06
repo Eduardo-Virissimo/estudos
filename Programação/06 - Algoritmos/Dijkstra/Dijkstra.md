@@ -118,7 +118,9 @@ pai.get("B");  // "D": a rota é A -> D -> B
 
 ## Pratique
 
-**Desafio (30 min).** Uma mensagem sai do servidor `sp` e é repassada pela rede da empresa. Cada ligação é de mão única e tem uma latência em ms. Em `~/lab/dijkstra/rede.ts`, use o `dijkstra` da nota pra responder: quanto tempo até **todos** os servidores receberem? Se algum nunca recebe, devolva `-1`.
+**Onde fazer:** no repositório de estudos, em `praticas/dijkstra/`.
+
+**Desafio (30 min).** Uma mensagem sai do servidor `sp` e é repassada pela rede da empresa. Cada ligação é de mão única e tem uma latência em ms. Em `praticas/dijkstra/rede.ts`, use o `dijkstra` da nota pra responder: quanto tempo até **todos** os servidores receberem? Se algum nunca recebe, devolva `-1`.
 
 ```ts
 const ligacoes: [string, string, number][] = [

@@ -128,6 +128,8 @@ Isso sobe o **MAJOR** (1.4.2 → 2.0.0). Com as mensagens estruturadas, ferramen
 
 ## Pratique
 
+**Onde fazer:** no papel pra reescrever as mensagens; os cinco commits de verdade, nos repositórios dos seus projetos.
+
 **Desafio (25 min).** Você entrou num time e o tech lead pediu pra limpar o histórico de uma branch antes do PR. Reescreva estas mensagens no padrão (a descrição do que o commit mudou está entre parênteses):
 
 1. `arrumei` (o comando `done` aceitava id negativo; agora recusa)

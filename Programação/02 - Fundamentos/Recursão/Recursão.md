@@ -138,7 +138,9 @@ Cada valor agora é calculado uma vez só. Essa ideia de "não recalcular" é o 
 
 ## Pratique
 
-**Desafio (40 min).** Em `~/lab/recursao/recursao.ts`, escreva três funções recursivas, do simples ao útil. Antes de cada uma, anote num comentário qual é o caso base e como o problema diminui.
+**Onde fazer:** no repositório de estudos, em `praticas/recursao/`.
+
+**Desafio (40 min).** Em `praticas/recursao/recursao.ts`, escreva três funções recursivas, do simples ao útil. Antes de cada uma, anote num comentário qual é o caso base e como o problema diminui.
 
 1. `somarAte(n)`: soma de 1 até n. `somarAte(4)` dá `10`.
 2. `inverterTexto(t)`: o primeiro caractere vai pro fim do inverso do resto. `inverterTexto("abc")` dá `"cba"`.

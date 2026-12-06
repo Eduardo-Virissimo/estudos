@@ -159,6 +159,8 @@ O que o exemplo mostrou: o mesmo enunciado pede padrões diferentes conforme **u
 
 ## Pratique
 
+**Onde fazer:** no repositório de estudos, em `praticas/live-coding/`.
+
 ### Exercícios
 
 Para cada enunciado, diga o padrão provável e o sinal que te levou a ele.
@@ -182,7 +184,7 @@ Para cada enunciado, diga o padrão provável e o sinal que te levou a ele.
 > 7. Heap: "os k maiores". Com poucos itens, ordenar e pegar 3 também serve (O(n log n)); diga isso.
 > 8. Programação dinâmica: "de quantas formas", e a força bruta recalcula os mesmos degraus muitas vezes.
 
-**Desafio (25 min).** O app de investimentos mostra, para o histórico de preços de uma ação (um por dia), o maior lucro que daria pra ter tido comprando num dia e vendendo num dia **depois**. Em `~/lab/live-coding/lucro.ts`, escreva `maiorLucro(precos: number[]): number`, que devolve 0 se não der pra lucrar. Antes de codar, escreva num comentário o sinal e o padrão que você escolheu.
+**Desafio (25 min).** O app de investimentos mostra, para o histórico de preços de uma ação (um por dia), o maior lucro que daria pra ter tido comprando num dia e vendendo num dia **depois**. Em `praticas/live-coding/lucro.ts`, escreva `maiorLucro(precos: number[]): number`, que devolve 0 se não der pra lucrar. Antes de codar, escreva num comentário o sinal e o padrão que você escolheu.
 
 > [!todo] Pronto quando
 > - `maiorLucro([7, 1, 5, 3, 6, 4])` dá `5` (compra a 1, vende a 6);

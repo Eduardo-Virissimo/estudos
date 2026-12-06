@@ -118,6 +118,8 @@ Agora você faz login uma vez e o `{{token}}` de todas as outras se preenche soz
 
 ## Pratique
 
+**Onde fazer:** no Postman; não sobra código pra guardar.
+
 **Desafio (35 min).** Monte uma coleção "Estudo API" sobre o JSONPlaceholder, como se fosse a documentação de uma API do seu time. Crie um ambiente com `base_url = https://jsonplaceholder.typicode.com` e as requisições `GET /posts/1`, `GET /users/{{autor_id}}` e `POST /posts` (com body JSON de `title`, `body` e `userId`). A primeira deve guardar o `userId` da resposta em `autor_id`, pra segunda buscar o autor. Escreva um teste de status em cada uma e rode tudo no Collection Runner.
 
 > [!todo] Pronto quando

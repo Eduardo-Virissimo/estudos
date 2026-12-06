@@ -122,7 +122,9 @@ Na prática, numa entrevista: tendo uma ideia gulosa, tente quebrá-la por dois 
 
 ## Pratique
 
-**Desafio (35 min).** Seu time vai lançar uma máquina de troco num país com moedas diferentes, e alguém propôs usar o algoritmo guloso. Você vai provar, com código, quando isso é seguro. Em `~/lab/guloso/estresse.ts`, escreva `trocoGuloso(moedas, valor)` e `trocoMinimo(moedas, valor)` (a versão com programação dinâmica, que sempre acerta), as duas devolvendo **quantas moedas** usam. Depois faça um teste de estresse: gere conjuntos de moedas aleatórios (sempre com a de 1, pra todo valor ter troco), valores de 1 a 50, e imprima o primeiro caso em que os dois discordam. Rode com `npx tsx estresse.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/guloso/`.
+
+**Desafio (35 min).** Seu time vai lançar uma máquina de troco num país com moedas diferentes, e alguém propôs usar o algoritmo guloso. Você vai provar, com código, quando isso é seguro. Em `praticas/guloso/estresse.ts`, escreva `trocoGuloso(moedas, valor)` e `trocoMinimo(moedas, valor)` (a versão com programação dinâmica, que sempre acerta), as duas devolvendo **quantas moedas** usam. Depois faça um teste de estresse: gere conjuntos de moedas aleatórios (sempre com a de 1, pra todo valor ter troco), valores de 1 a 50, e imprima o primeiro caso em que os dois discordam. Rode com `npx tsx estresse.ts`.
 
 > [!todo] Pronto quando
 > - `trocoGuloso([50, 25, 10, 5, 1], 87)` e `trocoMinimo` com os mesmos dados dão `5`;

@@ -111,9 +111,12 @@ Number("10");       // 10
 Number("10abc");    // NaN  (Not a Number: não deu pra converter)
 Number("3,5");      // NaN  ← vírgula brasileira não é decimal em JS
 parseInt("10px");   // 10   (lê o número até onde der)
+parseInt("3.9");    // 3    (só a parte inteira)
 String(42);         // "42"
 (42.5).toFixed(2);  // "42.50" (texto com 2 casas)
 ```
+
+**`Number` ou `parseInt`?** Pra validar entrada, `Number`: ele recusa o texto inteiro se tiver lixo. O `parseInt("10abc")` dá `10` e esconde o problema. Deixe o `parseInt` pra quando você quer mesmo ler só o começo, como em `"10px"`.
 
 Com isso, o `soma.ts` fica certo, e ainda avisa quando recebe lixo:
 
@@ -144,7 +147,9 @@ O exemplo mostrou o padrão que você vai repetir em toda API e todo CLI: **conv
 
 ## Pratique
 
-**Desafio (30 min).** Um app de saúde recebe a temperatura digitada pelo usuário e mostra em Fahrenheit. Em `~/lab/temperatura/temperatura.ts`, escreva uma função `converter(entrada: string): string` que converte de Celsius pra Fahrenheit (`F = C × 9/5 + 32`) e devolve o texto com uma casa decimal, como `36.5°C = 97.7°F`. Chame com as entradas `"36.5"`, `"36,5"`, `"abc"`, `""` e `"-40"` e mostre cada resultado.
+**Onde fazer:** no repositório de estudos, em `praticas/temperatura/`.
+
+**Desafio (30 min).** Um app de saúde recebe a temperatura digitada pelo usuário e mostra em Fahrenheit. Em `praticas/temperatura/temperatura.ts`, escreva uma função `converter(entrada: string): string` que converte de Celsius pra Fahrenheit (`F = C × 9/5 + 32`) e devolve o texto com uma casa decimal, como `36.5°C = 97.7°F`. Chame com as entradas `"36.5"`, `"36,5"`, `"abc"`, `""` e `"-40"` e mostre cada resultado.
 
 > [!todo] Pronto quando
 > - `"36.5"` e `"36,5"` mostram `36.5°C = 97.7°F` (a vírgula é aceita);

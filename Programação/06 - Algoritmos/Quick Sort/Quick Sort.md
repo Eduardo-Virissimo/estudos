@@ -128,7 +128,9 @@ E o `sort` do JavaScript usa qual? Nenhum dos dois puro. O V8 (Chrome e Node) us
 
 ## Pratique
 
-**Desafio (35 min).** Seu time vai ordenar relatórios que chegam do banco quase sempre já ordenados por data, e alguém sugeriu um quick sort "simples". Prove com números por que o pivô importa. Em `~/lab/quicksort/medir.ts`, escreva o quick sort da nota com um contador de comparações e uma opção de pivô fixo (o último) ou aleatório. Rode as duas versões num array de 5 mil números **já ordenado** e num **embaralhado**, e mostre o resultado com `console.table`.
+**Onde fazer:** no repositório de estudos, em `praticas/quicksort/`.
+
+**Desafio (35 min).** Seu time vai ordenar relatórios que chegam do banco quase sempre já ordenados por data, e alguém sugeriu um quick sort "simples". Prove com números por que o pivô importa. Em `praticas/quicksort/medir.ts`, escreva o quick sort da nota com um contador de comparações e uma opção de pivô fixo (o último) ou aleatório. Rode as duas versões num array de 5 mil números **já ordenado** e num **embaralhado**, e mostre o resultado com `console.table`.
 
 > [!todo] Pronto quando
 > - o pivô fixo no array ordenado passa de 12 milhões de comparações;

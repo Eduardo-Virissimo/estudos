@@ -118,6 +118,8 @@ A pergunta certa nunca é "busca linear é ruim?". É: **quantas vezes eu vou pr
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `estruturas-do-zero` (projeto [[Estruturas de Dados do Zero]]).
+
 **Desafio (30 min).** O gerenciador de tarefas do seu time ganhou um comando que recebe a lista de ids concluídos pelo celular e marca as tarefas. Funciona com 20 tarefas, mas um usuário com 50 mil reclamou de lentidão. No [[Estruturas de Dados do Zero]], crie `exercicios/concluir-tarefas.ts` com 50 mil tarefas e 50 mil ids e escreva duas versões da função que marca as concluídas: uma com `includes` dentro do `map` e outra com um `Set`. Meça cada uma com `performance.now()` e anote os dois tempos e o Big-O de cada versão num comentário no topo do arquivo.
 
 > [!todo] Pronto quando

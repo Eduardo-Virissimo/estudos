@@ -125,6 +125,8 @@ Por fim, o seu **perfil** (`$PROFILE`) é um script que roda toda vez que o Powe
 
 ## Pratique
 
+**Onde fazer:** no seu `$PROFILE` do PowerShell, que é onde a função precisa morar pra existir em todo terminal.
+
 **Desafio (30 min).** Seus projetos de estudo em `~\lab` estão ocupando espaço com `node_modules`. Crie no seu `$PROFILE` uma função `Get-NodeModules` que, pra cada pasta direta de `~\lab` que tenha um `node_modules`, mostra o caminho e o tamanho em MB, do maior pro menor. Depois use o resultado pra simular, com `-WhatIf`, a remoção dos que passam de 100 MB.
 
 > [!todo] Pronto quando

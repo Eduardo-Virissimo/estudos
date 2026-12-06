@@ -133,6 +133,8 @@ Se você misturar isso com uma correção de bug, ninguém acha a correção no 
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/formatter`, fora do repositório de estudos (o desafio cria um projeto npm e um repositório Git próprios).
+
 **Desafio (25 min).** Você entrou num projeto sem padrão de formatação. Crie `~/lab/formatter`, rode `npm init -y` e crie `src/app.js` bem bagunçado (tudo numa linha, aspas misturadas, sem espaços). Faça um commit assim mesmo, como se fosse o código antigo. Depois configure o Prettier do jeito do time: instalação com versão fixa, `.prettierrc`, `.prettierignore`, os scripts `format` e `format:check` e o formatar ao salvar do VS Code. Por fim, formate o projeto num commit separado.
 
 > [!todo] Pronto quando

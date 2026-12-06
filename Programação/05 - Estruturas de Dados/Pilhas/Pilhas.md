@@ -137,7 +137,9 @@ A recursão usa a pilha do sistema, que tem tamanho limitado. A versão com laç
 
 ## Pratique
 
-**Desafio (35 min).** Você vai escrever uma calculadora de **notação polonesa reversa**, o formato que calculadoras HP e muitos interpretadores usam por dentro: os operadores vêm depois dos números, então `"3 4 + 2 *"` dá 14. Cada número vai pra pilha; cada operador tira dois, calcula e empilha o resultado. Em `~/lab/pilha/rpn.ts`, crie `calcularRPN(expressao)` usando a `Pilha<T>` da nota, com `+`, `-`, `*` e `/`. Expressões quebradas, como `"3 +"`, `"1 2"` ou `""`, devem lançar um erro com mensagem clara. Rode com `npx tsx rpn.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/pilha/`.
+
+**Desafio (35 min).** Você vai escrever uma calculadora de **notação polonesa reversa**, o formato que calculadoras HP e muitos interpretadores usam por dentro: os operadores vêm depois dos números, então `"3 4 + 2 *"` dá 14. Cada número vai pra pilha; cada operador tira dois, calcula e empilha o resultado. Em `praticas/pilha/rpn.ts`, crie `calcularRPN(expressao)` usando a `Pilha<T>` da nota, com `+`, `-`, `*` e `/`. Expressões quebradas, como `"3 +"`, `"1 2"` ou `""`, devem lançar um erro com mensagem clara. Rode com `npx tsx rpn.ts`.
 
 > [!todo] Pronto quando
 > - `calcularRPN("3 4 + 2 *")` dá `14` e `calcularRPN("10 4 -")` dá `6` (não `-6`);

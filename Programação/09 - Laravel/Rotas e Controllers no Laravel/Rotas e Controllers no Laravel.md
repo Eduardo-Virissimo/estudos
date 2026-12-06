@@ -154,6 +154,8 @@ O resource embrulha tudo em `data`, e a coleção paginada ganha `links` e `meta
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
+
 **Desafio (40 min).** No `tarefas-api`, monte o CRUD de tarefas: `apiResource`, `TaskController` e `TaskResource`. A autenticação ainda não existe, então use a primeira usuária do banco como dona de tudo (vai mudar na nota [[Autenticação com Laravel Sanctum]]). No `store`, valide só o mínimo com `$request->validate(['title' => ['required', 'string', 'max:120']])`, que você aprofunda em [[Validação no Laravel]]. Teste pelo Insomnia ou `curl` (no PowerShell, `curl.exe`).
 
 > [!todo] Pronto quando

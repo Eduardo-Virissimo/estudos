@@ -9,8 +9,8 @@ pre-requisitos:
 proximo: "[[Nomes e Comentários]]"
 relacionados:
   - "[[Módulos ES (import e export)]]"
-  - "[[Responsabilidade Única]]"
-  - "[[Refatoração]]"
+  - "[[Clean Code]]"
+  - "[[Code Smells e Refatoração]]"
   - "[[Organização de Pastas de um Projeto]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
@@ -45,7 +45,7 @@ Uma pergunta resolve a maioria dos casos: **"por que motivo este código mudaria
 | o jeito de ler comandos muda (novos argumentos) | `cli.ts` |
 | o jeito de guardar muda (JSON vira banco) | `armazenamento.ts` |
 
-Se um dia as tarefas forem pra um banco de dados, você mexe só no `armazenamento.ts`. As regras e a formatação nem ficam sabendo. Esse princípio tem nome e nota própria: [[Responsabilidade Única]].
+Se um dia as tarefas forem pra um banco de dados, você mexe só no `armazenamento.ts`. As regras e a formatação nem ficam sabendo. Esse princípio tem nome e nota própria: [[Clean Code|Responsabilidade Única]].
 
 > [!warning] Erro comum
 > O arquivo `utils.ts`. Ele começa com uma função inocente e um ano depois tem 40 funções sem relação nenhuma. "Utilitário" não é uma responsabilidade, é uma gaveta de bagunça. Se a função é de datas, vai pra `datas.ts`; se é de texto, pra `texto.ts`.
@@ -122,7 +122,7 @@ As regras não importam ninguém além dos tipos. O ganho é enorme: você testa
 
 Sinais de que um arquivo pede divisão: ele passou de umas 300 linhas (ou uma função passou de umas 30); você rola a tela procurando as coisas; o nome é genérico (`utils.ts`, `helpers.ts`); ou mudar uma regra exige mexer em cinco lugares.
 
-O exagero oposto também atrapalha. Dez arquivos de cinco linhas obrigam a abrir dez abas pra entender uma coisa simples. O conselho é **comece com um arquivo e divida quando doer**. Uma boa divisão nasce de refatorar um código que você já entende ([[Refatoração]]), não de prever o futuro. Dividir antes de entender o problema cria fronteiras nos lugares errados, e mover fronteira depois dá mais trabalho do que não ter dividido.
+O exagero oposto também atrapalha. Dez arquivos de cinco linhas obrigam a abrir dez abas pra entender uma coisa simples. O conselho é **comece com um arquivo e divida quando doer**. Uma boa divisão nasce de refatorar um código que você já entende ([[Code Smells e Refatoração|Refatoração]]), não de prever o futuro. Dividir antes de entender o problema cria fronteiras nos lugares errados, e mover fronteira depois dá mais trabalho do que não ter dividido.
 
 > [!info]- Aprofundamento: módulos profundos
 > No livro *A Philosophy of Software Design*, John Ousterhout chama de **módulo profundo** aquele com uma interface pequena e muita coisa escondida, como o `armazenamento.ts`, que expõe duas funções e esconde arquivo, caminho e formato. Módulo raso é o contrário: interface grande que esconde pouco. Quanto mais profundo, menos quem usa precisa saber.
@@ -136,6 +136,8 @@ O exagero oposto também atrapalha. Dez arquivos de cinco linhas obrigam a abrir
 - Comece com um arquivo e divida quando doer.
 
 ## Pratique
+
+**Onde fazer:** num laboratório descartável, em `~/lab/notas`, fora do repositório de estudos (o desafio cria um `package.json` próprio).
 
 **Desafio (40 min).** Herdaram pra você este script de notas escolares, tudo num arquivo só. Em `~/lab/notas`, rode `npm init -y` e `npm pkg set type=module` (pra usar `await` no topo do arquivo), salve o código como `notas.ts` e confira que ele funciona com `npx tsx notas.ts 8 6.5 9`. Depois divida em `regras.ts`, `terminal.ts`, `historico.ts` e `main.ts`.
 
@@ -264,4 +266,4 @@ Este é o mesmo corte do [[Gerenciador de Tarefas no Terminal]]: na etapa 2 voc�
 
 ## Conexões
 
-**Antes:** [[Funções]], [[Escopo]] · **Depois:** [[Nomes e Comentários]] · **Relacionados:** [[Módulos ES (import e export)]], [[Responsabilidade Única]], [[Refatoração]], [[Organização de Pastas de um Projeto]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]
+**Antes:** [[Funções]], [[Escopo]] · **Depois:** [[Nomes e Comentários]] · **Relacionados:** [[Módulos ES (import e export)]], [[Clean Code|Responsabilidade Única]], [[Code Smells e Refatoração|Refatoração]], [[Organização de Pastas de um Projeto]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

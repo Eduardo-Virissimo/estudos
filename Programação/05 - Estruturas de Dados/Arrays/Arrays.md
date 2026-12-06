@@ -135,7 +135,9 @@ Quando você remove o item `i`, o próximo cai na posição `i`, mas o laço já
 
 ## Pratique
 
-**Desafio (35 min).** Monte o seu próprio array dinâmico pra ver a [[Complexidade Amortizada]] acontecer. Em `~/lab/array-dinamico/array-dinamico.ts`, crie a classe `ArrayDinamico<T>` **sem usar `push`**: ela guarda um array interno com capacidade inicial 2, um contador `tamanho` e um contador `copias`. Os métodos são `adicionar(x)`, `obter(i)` e `removerUltimo()`. Quando a capacidade acabar, crie um array interno com o dobro do tamanho e copie os elementos um a um, somando 1 em `copias` a cada elemento copiado. No fim do arquivo, adicione mil números e imprima `tamanho` e `copias`. Rode com `npx tsx array-dinamico.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/array-dinamico/`.
+
+**Desafio (35 min).** Monte o seu próprio array dinâmico pra ver a [[Complexidade Amortizada]] acontecer. Em `praticas/array-dinamico/array-dinamico.ts`, crie a classe `ArrayDinamico<T>` **sem usar `push`**: ela guarda um array interno com capacidade inicial 2, um contador `tamanho` e um contador `copias`. Os métodos são `adicionar(x)`, `obter(i)` e `removerUltimo()`. Quando a capacidade acabar, crie um array interno com o dobro do tamanho e copie os elementos um a um, somando 1 em `copias` a cada elemento copiado. No fim do arquivo, adicione mil números e imprima `tamanho` e `copias`. Rode com `npx tsx array-dinamico.ts`.
 
 > [!todo] Pronto quando
 > - adicionando 1000 itens, o programa imprime `copias` perto de 1000 (e não perto de meio milhão);

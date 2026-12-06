@@ -40,6 +40,9 @@ const CORPO = [
   "- ponto",
   "",
   "## Pratique",
+  "",
+  "**Onde fazer:** no repositório de estudos, em `praticas/async/`.",
+  "",
   "Desafio.",
   "",
   ME_TESTE,
@@ -84,6 +87,17 @@ describe("validarNota", () => {
     tem(problemas(`${valida}
 ## Minhas anotações
 `), /Minhas anotações/);
+  });
+  it("Pratique de Programação começa com 'Onde fazer:'", () => {
+    const sem = valida.replace("**Onde fazer:** no repositório de estudos, em `praticas/async/`.\n\n", "");
+    tem(problemas(sem), /Onde fazer/);
+    tem(problemas(valida.replace("**Onde fazer:** no repositório de estudos, em `praticas/async/`.\n\nDesafio.", "Desafio.\n\n**Onde fazer:** no repositório de estudos.")), /Onde fazer/);
+    tem(problemas(sem, "Programação\\x\\Async e Await.md"), /Onde fazer/); // caminho com barra do Windows
+    assert.deepEqual(problemas(sem, "Inglês/x/Async e Await.md"), []); // Inglês não tem onde fazer
+  });
+  it("código dentro de callout (Solução) não conta como link nem emoji", () => {
+    const comSolucao = valida.replace("Desafio.", "Desafio.\n\n> [!success]- Solução\n> ```ts\n> const m = new Map([[\"a\", \"b\"]]); // 🔥\n> ```");
+    assert.deepEqual(problemas(comSolucao), []);
   });
   it("Consulta rápida é opcional, entre Me teste e Conexões", () => {
     assert.deepEqual(problemas(valida.replace("## Conexões", "## Consulta rápida\n| a | b |\n|---|---|\n\n## Conexões")), []);

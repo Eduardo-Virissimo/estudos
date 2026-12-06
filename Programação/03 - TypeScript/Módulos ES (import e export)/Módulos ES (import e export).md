@@ -166,6 +166,8 @@ import { criar, calcularXp } from "./dominio/index.js";
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/modulos`, fora do repositório de estudos (o desafio quebra de propósito o `package.json` do projeto).
+
 **Desafio (35 min).** Você herdou um script de um arquivo só e precisa dividi-lo antes de abrir o PR. Em `~/lab/modulos` (projeto com `"type": "module"`, `tsx` e `tsconfig` com `NodeNext`, como em [[Configurando um Projeto TypeScript]]), crie `src/main.ts` com este conteúdo e depois separe em `tipos.ts`, `regras.ts`, `formatar.ts` e `main.ts`:
 
 ```ts

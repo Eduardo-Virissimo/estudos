@@ -146,7 +146,9 @@ Se o enunciado pede só a **quantidade** de soluções ou o **melhor valor**, e 
 
 ## Pratique
 
-**Desafio (35 min).** O caixa de uma loja precisa listar todas as formas de dar um troco usando notas de valores dados, com repetição. Em `~/lab/backtracking/troco.ts`, escreva `formasDeTroco(notas: number[], valor: number): number[][]`. A ordem não importa: `[2, 10]` e `[10, 2]` são a mesma forma e só podem aparecer uma vez.
+**Onde fazer:** no repositório de estudos, em `praticas/backtracking/`.
+
+**Desafio (35 min).** O caixa de uma loja precisa listar todas as formas de dar um troco usando notas de valores dados, com repetição. Em `praticas/backtracking/troco.ts`, escreva `formasDeTroco(notas: number[], valor: number): number[][]`. A ordem não importa: `[2, 10]` e `[10, 2]` são a mesma forma e só podem aparecer uma vez.
 
 > [!todo] Pronto quando
 > - `formasDeTroco([2, 5, 10], 12)` devolve 3 formas: `[2, 2, 2, 2, 2, 2]`, `[2, 5, 5]` e `[2, 10]`;

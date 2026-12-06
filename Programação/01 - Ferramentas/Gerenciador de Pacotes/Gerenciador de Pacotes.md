@@ -150,6 +150,8 @@ Todo pacote que você instala é **código de outra pessoa rodando na sua máqui
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/quando`, fora do repositório de estudos (o desafio cria um projeto npm com dependências próprias).
+
 **Desafio (35 min).** Transforme o exemplo das datas num comando de terminal de verdade, igual aos que você instala do npm. Em `~/lab/quando`, crie um projeto com `date-fns` como dependência e `prettier` como dependência de desenvolvimento, e um `index.js` que recebe uma data (`quando 2026-01-15`) e imprime a distância até hoje em português. Configure o `package.json` pra que, depois de `npm link`, o comando `quando` funcione de qualquer pasta. Por fim, simule a CI: apague o `node_modules` e reinstale com `npm ci`.
 
 > [!todo] Pronto quando

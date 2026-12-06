@@ -156,15 +156,17 @@ Por fim, o `~/.bashrc` é um script que roda sozinho toda vez que você abre o B
 
 ## Pratique
 
-**Desafio (30 min).** Sua pasta de Downloads virou um depósito. Crie `~/lab/organizar/organizar.sh`, que recebe uma pasta como argumento (ou usa `~/Downloads` se não vier nada) e move cada arquivo pra uma subpasta com o nome da extensão: `pdf/`, `png/`, `zip/`. Arquivo sem extensão fica onde está. Teste numa pasta de mentira antes:
+**Onde fazer:** no repositório de estudos, em `praticas/organizar/`.
+
+**Desafio (30 min).** Sua pasta de Downloads virou um depósito. Crie `praticas/organizar/organizar.sh`, que recebe uma pasta como argumento (ou usa `~/Downloads` se não vier nada) e move cada arquivo pra uma subpasta com o nome da extensão: `pdf/`, `png/`, `zip/`. Arquivo sem extensão fica onde está. Teste numa pasta de mentira antes:
 
 ```bash
-mkdir -p ~/lab/organizar/teste && cd ~/lab/organizar/teste
+mkdir -p praticas/organizar/teste && cd praticas/organizar/teste
 touch "relatorio final.pdf" foto.png backup.zip LEIAME
 ```
 
 > [!todo] Pronto quando
-> - `./organizar.sh ~/lab/organizar/teste` deixa `relatorio final.pdf` dentro de `pdf/`, com o espaço no nome intacto;
+> - `./organizar.sh praticas/organizar/teste` deixa `relatorio final.pdf` dentro de `pdf/`, com o espaço no nome intacto;
 > - `LEIAME` continua na pasta, fora de qualquer subpasta;
 > - rodar de novo não dá erro nem cria pasta estranha;
 > - o ShellCheck não aponta nenhum problema.

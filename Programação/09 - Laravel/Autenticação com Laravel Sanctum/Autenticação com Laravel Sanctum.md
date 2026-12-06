@@ -8,10 +8,10 @@ pre-requisitos:
   - "[[Autenticação]]"
 proximo: "[[Testes no Laravel]]"
 relacionados:
-  - "[[Autorização]]"
-  - "[[JWT]]"
+  - "[[Autorização e RBAC]]"
+  - "[[JWT e Refresh Token]]"
   - "[[Hash de Senha (bcrypt e Argon2)]]"
-  - "[[Headers]]"
+  - "[[HTTP]]"
 projeto:
   - "[[API de Tarefas em Laravel]]"
 tags:
@@ -54,7 +54,7 @@ O fluxo é o de qualquer token de API:
    Authorization: Bearer 1|kD8x...        -> o Sanctum acha o token e sabe quem é
 ```
 
-Diferente do [[JWT]], o token do Sanctum não carrega dados: é uma chave aleatória guardada (com hash) no banco. A vantagem é que **revogar é apagar a linha**: logout de verdade, na hora, coisa que o JWT não faz sem esforço extra.
+Diferente do [[JWT e Refresh Token|JWT]], o token do Sanctum não carrega dados: é uma chave aleatória guardada (com hash) no banco. A vantagem é que **revogar é apagar a linha**: logout de verdade, na hora, coisa que o JWT não faz sem esforço extra.
 
 ## Cadastro, login e logout
 
@@ -129,7 +129,7 @@ No `TaskController`, o `owner()` provisório some: tudo passa a partir de `$requ
 
 ## Autorização: isso é seu?
 
-Filtrar a listagem não basta. A rota `GET /api/tasks/{task}` busca qualquer tarefa pelo id, de qualquer pessoa. Quem decide se o usuário pode ver, editar ou apagar **aquela** tarefa é uma **policy** ([[Autorização]]):
+Filtrar a listagem não basta. A rota `GET /api/tasks/{task}` busca qualquer tarefa pelo id, de qualquer pessoa. Quem decide se o usuário pode ver, editar ou apagar **aquela** tarefa é uma **policy** ([[Autorização e RBAC|Autorização]]):
 
 ```bash
 php artisan make:policy TaskPolicy --model=Task
@@ -183,6 +183,8 @@ Faça o mesmo no `show` (`'view'`) e no `destroy` (`'delete'`). Assim a resposta
 - Filtrar a listagem pelo usuário **e** autorizar cada ação no item: um não substitui o outro.
 
 ## Pratique
+
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
 
 **Desafio (40 min).** No `tarefas-api`, adicione cadastro, login e logout, proteja as rotas de tarefa, crie a `TaskPolicy` e troque o `owner()` por `$request->user()` em todo o controller. Teste com duas contas (Ana e Bia).
 
@@ -257,4 +259,4 @@ Faça o mesmo no `show` (`'view'`) e no `destroy` (`'delete'`). Assim a resposta
 
 ## Conexões
 
-**Antes:** [[Validação no Laravel]], [[Autenticação]] · **Depois:** [[Testes no Laravel]] · **Relacionados:** [[Autorização]], [[JWT]], [[Hash de Senha (bcrypt e Argon2)]], [[Headers]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Validação no Laravel]], [[Autenticação]] · **Depois:** [[Testes no Laravel]] · **Relacionados:** [[Autorização e RBAC|Autorização]], [[JWT e Refresh Token|JWT]], [[Hash de Senha (bcrypt e Argon2)]], [[HTTP|Headers]] · **Projeto:** [[API de Tarefas em Laravel]]

@@ -139,7 +139,9 @@ O que o exemplo mostrou: quase tudo é método de array que você já usa no dia
 
 ## Pratique
 
-**Desafio (30 min).** O time de observabilidade quer saber as palavras que mais aparecem nos logs de erro do dia. Em `~/lab/live-coding/top-palavras.ts`, escreva `topPalavras(texto: string, k: number): string[]`, que devolve as `k` palavras mais frequentes, da mais pra menos frequente, ignorando maiúsculas. No empate, ordem alfabética. Faça **num editor sem autocompletar** (o Bloco de Notas serve) e só rode no final.
+**Onde fazer:** no repositório de estudos, em `praticas/live-coding/`.
+
+**Desafio (30 min).** O time de observabilidade quer saber as palavras que mais aparecem nos logs de erro do dia. Em `praticas/live-coding/top-palavras.ts`, escreva `topPalavras(texto: string, k: number): string[]`, que devolve as `k` palavras mais frequentes, da mais pra menos frequente, ignorando maiúsculas. No empate, ordem alfabética. Faça **num editor sem autocompletar** (o Bloco de Notas serve) e só rode no final.
 
 ```ts
 topPalavras("erro timeout erro OK erro Timeout", 2); // ['erro', 'timeout']

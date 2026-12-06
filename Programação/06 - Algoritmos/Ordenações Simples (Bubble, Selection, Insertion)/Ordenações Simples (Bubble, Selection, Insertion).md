@@ -117,7 +117,9 @@ Falta um conceito: uma ordenação é **estável** quando itens empatados mantê
 
 ## Pratique
 
-**Desafio (25 min).** No [[Gerenciador de Tarefas no Terminal]], o `list` precisa mostrar as tarefas de prioridade alta primeiro e, dentro da mesma prioridade, o prazo mais próximo. Em `~/lab/ordenacao/simples.ts`, escreva um `insertionSort` genérico que recebe a função de comparação, como o `sort` de verdade (`insertionSort(lista, (a, b) => a - b)`), e use-o pra ordenar uma lista de tarefas `{ titulo, prioridade: "alta" | "media" | "baixa", prazo: "2026-12-05" }`. Rode com `npx tsx simples.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/ordenacao/`.
+
+**Desafio (25 min).** No [[Gerenciador de Tarefas no Terminal]], o `list` precisa mostrar as tarefas de prioridade alta primeiro e, dentro da mesma prioridade, o prazo mais próximo. Em `praticas/ordenacao/simples.ts`, escreva um `insertionSort` genérico que recebe a função de comparação, como o `sort` de verdade (`insertionSort(lista, (a, b) => a - b)`), e use-o pra ordenar uma lista de tarefas `{ titulo, prioridade: "alta" | "media" | "baixa", prazo: "2026-12-05" }`. Rode com `npx tsx simples.ts`.
 
 > [!todo] Pronto quando
 > - em 100 arrays aleatórios de números, o resultado é igual ao de `toSorted((a, b) => a - b)` (conferido com `assert.deepEqual`);

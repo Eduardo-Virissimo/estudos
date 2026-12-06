@@ -108,7 +108,9 @@ No merge sort, cada subproblema aparece uma vez só. Em alguns problemas, ao div
 
 ## Pratique
 
-**Desafio (35 min).** O time de busca lançou uma versão nova do ranking e quer medir o quanto ela mudou a ordem dos resultados. A versão nova chega como a lista das posições antigas: `[2, 0, 1]` quer dizer que o 1º de hoje era o 3º de ontem. A medida é o número de **inversões**: pares `i < j` com `a[i] > a[j]`. Em `~/lab/divisao/inversoes.ts`, escreva `contarInversoes(a)` em O(n log n), adaptando o merge sort, e confira contra uma versão de força bruta O(n²). Rode com `npx tsx inversoes.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/divisao/`.
+
+**Desafio (35 min).** O time de busca lançou uma versão nova do ranking e quer medir o quanto ela mudou a ordem dos resultados. A versão nova chega como a lista das posições antigas: `[2, 0, 1]` quer dizer que o 1º de hoje era o 3º de ontem. A medida é o número de **inversões**: pares `i < j` com `a[i] > a[j]`. Em `praticas/divisao/inversoes.ts`, escreva `contarInversoes(a)` em O(n log n), adaptando o merge sort, e confira contra uma versão de força bruta O(n²). Rode com `npx tsx inversoes.ts`.
 
 > [!todo] Pronto quando
 > - `contarInversoes([2, 0, 1])` dá `2`, uma lista ordenada dá `0` e `[3, 2, 1, 0]` dá `6`;

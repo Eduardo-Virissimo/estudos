@@ -149,7 +149,9 @@ const lista = [...tags];                      // Set → array
 
 ## Pratique
 
-**Desafio (30 min).** O time quer saber quais palavras aparecem mais nas mensagens de commit do projeto, pra montar um guia de estilo. Crie `~/lab/palavras/contar.ts`, que recebe um texto (pode ser a saída de `git log --oneline` de qualquer repositório seu, colada numa constante) e mostra as 5 palavras mais frequentes, ignorando palavras muito comuns (`de`, `a`, `o`, `e`, `que`, `the`, `to`). Mostre também quantas palavras **diferentes** existem.
+**Onde fazer:** no repositório de estudos, em `praticas/palavras/`.
+
+**Desafio (30 min).** O time quer saber quais palavras aparecem mais nas mensagens de commit do projeto, pra montar um guia de estilo. Crie `praticas/palavras/contar.ts`, que recebe um texto (pode ser a saída de `git log --oneline` de qualquer repositório seu, colada numa constante) e mostra as 5 palavras mais frequentes, ignorando palavras muito comuns (`de`, `a`, `o`, `e`, `que`, `the`, `to`). Mostre também quantas palavras **diferentes** existem.
 
 > [!todo] Pronto quando
 > - `npx tsx contar.ts` mostra um ranking de 5 palavras com a contagem de cada uma;

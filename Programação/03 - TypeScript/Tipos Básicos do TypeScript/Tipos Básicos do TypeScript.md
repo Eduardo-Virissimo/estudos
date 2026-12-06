@@ -181,7 +181,9 @@ O **`void`** é o comum. O **`never`** é o tipo de algo que não pode acontecer
 
 ## Pratique
 
-**Desafio (35 min).** O quadro de tarefas do time tem três colunas e uma tela de estatísticas. Em `~/lab/tipos/quadro.ts` (num projeto com `strict: true`), escreva, **sem nenhum `any` e sem nenhum `as`** (o `as const` é permitido):
+**Onde fazer:** no repositório de estudos, em `praticas/tipos/`.
+
+**Desafio (35 min).** O quadro de tarefas do time tem três colunas e uma tela de estatísticas. Em `praticas/tipos/quadro.ts` (num projeto com `strict: true`), escreva, **sem nenhum `any` e sem nenhum `as`** (o `as const` é permitido):
 
 1. `type Status` com `"a fazer"`, `"fazendo"` e `"feito"`, derivado de uma lista com `as const`;
 2. `avancar(status: Status): Status`, que leva de "a fazer" pra "fazendo", de "fazendo" pra "feito", e mantém "feito";

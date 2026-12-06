@@ -5,7 +5,7 @@ tempo: 45 min
 revisao: 10 min
 pre-requisitos:
   - "[[Terminal]]"
-proximo: "[[Gerenciador de Pacotes]]"
+proximo: "[[Markdown]]"
 relacionados:
   - "[[Formatter]]"
   - "[[Linter]]"
@@ -128,7 +128,9 @@ Editor ficou lento? Quase sempre é extensão demais. Rode "Developer: Show Runn
 
 ## Pratique
 
-**Desafio (30 min).** Monte um projeto de treino em `~/lab/editor`, do jeito que um time configuraria. Abra a pasta com `code .`, crie `.vscode/settings.json` com formatação ao salvar pelo Prettier e `.vscode/extensions.json` recomendando Prettier e ESLint. Crie o `total.js` da nota, escrito bem bagunçado (tudo numa linha, espaços sobrando), salve e veja ele se arrumar. Depois ache o bug com breakpoint, sem usar `console.log`, e corrija. Por fim, renomeie `itens` pra `carrinho` com `F2`.
+**Onde fazer:** no repositório de estudos, em `praticas/editor/`.
+
+**Desafio (30 min).** Monte um projeto de treino em `praticas/editor`, do jeito que um time configuraria. Abra a pasta com `code .`, crie `.vscode/settings.json` com formatação ao salvar pelo Prettier e `.vscode/extensions.json` recomendando Prettier e ESLint. Crie o `total.js` da nota, escrito bem bagunçado (tudo numa linha, espaços sobrando), salve e veja ele se arrumar. Depois ache o bug com breakpoint, sem usar `console.log`, e corrija. Por fim, renomeie `itens` pra `carrinho` com `F2`.
 
 > [!todo] Pronto quando
 > - salvar o `total.js` bagunçado deixa o código formatado sozinho;
@@ -137,11 +139,11 @@ Editor ficou lento? Quase sempre é extensão demais. Rode "Developer: Show Runn
 > - você fez tudo sem sair do VS Code (o terminal integrado conta).
 
 > [!tip]- Dica
-> Se salvar não formata, confira três coisas: a extensão Prettier está instalada, o `files.autoSave` não é `afterDelay`, e você abriu a **pasta** `~/lab/editor`, não só o arquivo. O Debug Terminal fica na Palette, procurando por "JavaScript Debug Terminal".
+> Se salvar não formata, confira três coisas: a extensão Prettier está instalada, o `files.autoSave` não é `afterDelay`, e você abriu a **pasta** `praticas/editor`, não só o arquivo. O Debug Terminal fica na Palette, procurando por "JavaScript Debug Terminal".
 
 > [!success]- Solução
 > ```jsonc
-> // ~/lab/editor/.vscode/settings.json
+> // praticas/editor/.vscode/settings.json
 > {
 >   "editor.formatOnSave": true,
 >   "editor.defaultFormatter": "esbenp.prettier-vscode",
@@ -149,7 +151,7 @@ Editor ficou lento? Quase sempre é extensão demais. Rode "Developer: Show Runn
 > }
 > ```
 > ```json
-> // ~/lab/editor/.vscode/extensions.json
+> // praticas/editor/.vscode/extensions.json
 > { "recommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"] }
 > ```
 > ```js
@@ -211,4 +213,4 @@ Editor ficou lento? Quase sempre é extensão demais. Rode "Developer: Show Runn
 
 ## Conexões
 
-**Antes:** [[Terminal]] · **Depois:** [[Gerenciador de Pacotes]] · **Relacionados:** [[Formatter]], [[Linter]], [[Git Básico]]
+**Antes:** [[Terminal]] · **Depois:** [[Markdown]] · **Relacionados:** [[Formatter]], [[Linter]], [[Git Básico]]

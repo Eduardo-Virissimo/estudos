@@ -144,7 +144,9 @@ Maiúsculas e acentos também contam: "Programação" e "programacao" são camin
 
 ## Pratique
 
-**Desafio (25 min).** Faça um autocomplete de títulos de notas. Em `~/lab/trie/autocomplete.ts`, insira na trie os títulos `"Promises"`, `"Programação Dinâmica"`, `"Pilhas"`, `"Arrays"`, `"Async e Await"`, `"Árvore Binária"` e `"Árvore Binária de Busca (BST)"`. Normalize pra inserir e buscar (minúsculas, sem acento), mas mostre o título original. O script recebe o prefixo pelo terminal e imprime até 5 sugestões: `npx tsx autocomplete.ts arv`.
+**Onde fazer:** no repositório de estudos, em `praticas/trie/`.
+
+**Desafio (25 min).** Faça um autocomplete de títulos de notas. Em `praticas/trie/autocomplete.ts`, insira na trie os títulos `"Promises"`, `"Programação Dinâmica"`, `"Pilhas"`, `"Arrays"`, `"Async e Await"`, `"Árvore Binária"` e `"Árvore Binária de Busca (BST)"`. Normalize pra inserir e buscar (minúsculas, sem acento), mas mostre o título original. O script recebe o prefixo pelo terminal e imprime até 5 sugestões: `npx tsx autocomplete.ts arv`.
 
 > [!todo] Pronto quando
 > - `arv` mostra os dois títulos de árvore, com acento e maiúsculas originais;

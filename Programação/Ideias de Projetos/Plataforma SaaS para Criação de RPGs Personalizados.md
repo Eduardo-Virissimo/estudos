@@ -50,7 +50,7 @@ A ideia antiga tinha duas direções: RPG narrativo ou mesa online. Este projeto
 ## Etapas
 
 ### Etapa 1: o modelo dos dados
-Três tabelas: `historias`, `cenas` e `escolhas` (cena de origem, cena de destino, texto). Suba a API com o mesmo esqueleto do Matchmaking. Usa: [[Modelagem e Diagrama ER]], [[PostgreSQL]], [[Prisma]], [[REST]], [[Autenticação]].
+Três tabelas: `historias`, `cenas` e `escolhas` (cena de origem, cena de destino, texto). Suba a API com o mesmo esqueleto do Matchmaking. Usa: [[Modelagem e Diagrama ER]], [[PostgreSQL]], [[ORM e Prisma|Prisma]], [[REST]], [[Autenticação]].
 **Pronta quando:** dá pra criar pela API uma história com 5 cenas e as escolhas entre elas.
 
 ### Etapa 2: o editor
@@ -62,7 +62,7 @@ Trate as cenas como vértices e as escolhas como arestas. Uma BFS a partir da ce
 **Pronta quando:** uma cena solta e um laço sem saída aparecem como erro e impedem a publicação.
 
 ### Etapa 4: publicar e jogar
-Publicar gera um identificador curto e uma rota pública de leitura. A tela de jogo mostra a cena e as escolhas; o texto entra como texto puro, então um `<script>` escrito por um autor não roda no navegador de quem joga. Usa: [[Roteamento no Front-end]], [[XSS]], [[Deploy em PaaS]].
+Publicar gera um identificador curto e uma rota pública de leitura. A tela de jogo mostra a cena e as escolhas; o texto entra como texto puro, então um `<script>` escrito por um autor não roda no navegador de quem joga. Usa: [[Roteamento no Front-end]], [[XSS e Sanitização|XSS]], [[Deploy|Deploy em PaaS]].
 **Pronta quando:** alguém sem conta joga do início a um final pelo link, no celular.
 
 ## Pronto quando
@@ -78,4 +78,4 @@ No README: o link de uma história publicada pra jogar, um GIF do editor, o diag
 
 ## Conexões
 
-**Tópicos usados:** [[Grafos]] · [[BFS (Busca em Largura)]] · [[React]] · [[REST]] · [[PostgreSQL]] · [[XSS]] · **Relacionados:** [[Estruturas de Dados do Zero]] · [[Plataforma de Matchmaking para Duos em Jogos]]
+**Tópicos usados:** [[Grafos]] · [[BFS (Busca em Largura)]] · [[React]] · [[REST]] · [[PostgreSQL]] · [[XSS e Sanitização|XSS]] · **Relacionados:** [[Estruturas de Dados do Zero]] · [[Plataforma de Matchmaking para Duos em Jogos]]

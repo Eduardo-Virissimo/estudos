@@ -185,7 +185,9 @@ Remova o 50 da árvore do exemplo acompanhando o código no papel. O sucessor é
 
 ## Pratique
 
-**Desafio (40 min).** Em `~/lab/bst/bst.ts`, monte a `ArvoreBusca` da nota com `inserir`, `contem`, `remover`, `emOrdem`, `menor` e `altura` (árvore vazia tem altura 0; um nó só, altura 1). Confira com `assert` os três casos de remoção, inclusive remover a raiz, e que `emOrdem()` continua crescente depois de cada um. Depois faça o experimento: insira os números de 1 a 1000 em ordem e imprima a altura; insira os mesmos 1000 embaralhados numa árvore nova e imprima de novo. Rode com `npx tsx bst.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/bst/`.
+
+**Desafio (40 min).** Em `praticas/bst/bst.ts`, monte a `ArvoreBusca` da nota com `inserir`, `contem`, `remover`, `emOrdem`, `menor` e `altura` (árvore vazia tem altura 0; um nó só, altura 1). Confira com `assert` os três casos de remoção, inclusive remover a raiz, e que `emOrdem()` continua crescente depois de cada um. Depois faça o experimento: insira os números de 1 a 1000 em ordem e imprima a altura; insira os mesmos 1000 embaralhados numa árvore nova e imprima de novo. Rode com `npx tsx bst.ts`.
 
 > [!todo] Pronto quando
 > - os `assert` passam pros três casos de remoção e pra remoção da raiz;

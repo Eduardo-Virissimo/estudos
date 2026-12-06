@@ -10,7 +10,7 @@ proximo: "[[Validação com Zod]]"
 relacionados:
   - "[[Union Types e Narrowing]]"
   - "[[Objetos e Arrays no JavaScript]]"
-  - "[[ORM]]"
+  - "[[ORM e Prisma]]"
 tags:
   - programacao/typescript
 nivel: escrito
@@ -179,7 +179,9 @@ type Nome  = NonNullable<string | null | undefined>; // string
 
 ## Pratique
 
-**Desafio (35 min).** Você vai montar a parte de tipos de um cadastro de livros, do jeito que uma API faria. Em `~/lab/livros/tipos.ts`, crie a `interface Livro` com `id: number`, `titulo`, `autor`, `paginas: number`, `lido: boolean`, `nota?: 1 | 2 | 3 | 4 | 5` e `adicionadoEm: string`. Derive, sem repetir nenhum campo: `NovoLivro` (sem `id` e `adicionadoEm`), `AtualizarLivro` (tudo opcional, sem `id` e `adicionadoEm`) e `CartaoLivro` (só `titulo`, `autor` e `nota`). Escreva `adicionar(lista, dados: NovoLivro)` e `atualizar(livro, mudancas: AtualizarLivro)`, ambas devolvendo dados novos sem alterar os originais. Por fim, adicione `genero: string` ao `Livro`.
+**Onde fazer:** no repositório de estudos, em `praticas/livros/`.
+
+**Desafio (35 min).** Você vai montar a parte de tipos de um cadastro de livros, do jeito que uma API faria. Em `praticas/livros/tipos.ts`, crie a `interface Livro` com `id: number`, `titulo`, `autor`, `paginas: number`, `lido: boolean`, `nota?: 1 | 2 | 3 | 4 | 5` e `adicionadoEm: string`. Derive, sem repetir nenhum campo: `NovoLivro` (sem `id` e `adicionadoEm`), `AtualizarLivro` (tudo opcional, sem `id` e `adicionadoEm`) e `CartaoLivro` (só `titulo`, `autor` e `nota`). Escreva `adicionar(lista, dados: NovoLivro)` e `atualizar(livro, mudancas: AtualizarLivro)`, ambas devolvendo dados novos sem alterar os originais. Por fim, adicione `genero: string` ao `Livro`.
 
 > [!todo] Pronto quando
 > - passar o mouse em `NovoLivro`, `AtualizarLivro` e `CartaoLivro` mostra exatamente os campos pedidos;
@@ -268,4 +270,4 @@ type Nome  = NonNullable<string | null | undefined>; // string
 
 ## Conexões
 
-**Antes:** [[Generics]], [[Interfaces e Type Aliases]] · **Depois:** [[Validação com Zod]] · **Relacionados:** [[Union Types e Narrowing]], [[Objetos e Arrays no JavaScript]], [[ORM]]
+**Antes:** [[Generics]], [[Interfaces e Type Aliases]] · **Depois:** [[Validação com Zod]] · **Relacionados:** [[Union Types e Narrowing]], [[Objetos e Arrays no JavaScript]], [[ORM e Prisma|ORM]]

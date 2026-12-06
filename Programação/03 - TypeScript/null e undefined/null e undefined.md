@@ -165,7 +165,9 @@ O último importa quando você salva dados num arquivo ou manda numa API: **JSON
 
 ## Pratique
 
-**Desafio (30 min).** Num sistema de projetos, a tela de detalhe mostra quem é o responsável. Em `~/lab/responsavel/index.ts`, com `strict` ligado, escreva `nomeDoResponsavel(projetos, idProjeto)`. Cada projeto tem `id: number` e `responsavel?: { nome: string; apelido?: string | null }`. A função devolve o apelido; se não houver apelido (ausente, `null` ou `""`), o nome; se não houver responsável, `"ninguém"`; se o projeto não existir, `"projeto não encontrado"`. Sem nenhum `!` e sem `any`.
+**Onde fazer:** no repositório de estudos, em `praticas/responsavel/`.
+
+**Desafio (30 min).** Num sistema de projetos, a tela de detalhe mostra quem é o responsável. Em `praticas/responsavel/index.ts`, com `strict` ligado, escreva `nomeDoResponsavel(projetos, idProjeto)`. Cada projeto tem `id: number` e `responsavel?: { nome: string; apelido?: string | null }`. A função devolve o apelido; se não houver apelido (ausente, `null` ou `""`), o nome; se não houver responsável, `"ninguém"`; se o projeto não existir, `"projeto não encontrado"`. Sem nenhum `!` e sem `any`.
 
 > [!todo] Pronto quando
 > - `npx tsc --noEmit` passa sem erros;

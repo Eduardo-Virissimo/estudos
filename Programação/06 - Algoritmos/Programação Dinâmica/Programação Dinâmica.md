@@ -154,7 +154,9 @@ O custo é O(valor × moedas). Testar todas as combinações seria exponencial: 
 
 ## Pratique
 
-**Desafio (35 min).** Um e-commerce vende parafusos só em pacotes de 6, 9 e 20 unidades, e o cliente quer uma quantidade **exata**. Em `~/lab/pd/pacotes.ts`, escreva `menorPedido(pacotes: number[], qtd: number): number[] | null`, que devolve **quais** pacotes mandar usando o menor número possível, ou `null` se não der. Escreva no comentário do topo o estado, a transição e os casos base **antes** do código.
+**Onde fazer:** no repositório de estudos, em `praticas/pd/`.
+
+**Desafio (35 min).** Um e-commerce vende parafusos só em pacotes de 6, 9 e 20 unidades, e o cliente quer uma quantidade **exata**. Em `praticas/pd/pacotes.ts`, escreva `menorPedido(pacotes: number[], qtd: number): number[] | null`, que devolve **quais** pacotes mandar usando o menor número possível, ou `null` se não der. Escreva no comentário do topo o estado, a transição e os casos base **antes** do código.
 
 > [!todo] Pronto quando
 > - `menorPedido([6, 9, 20], 24)` devolve 3 pacotes (9, 9 e 6, em qualquer ordem), e não falha como o guloso, que pega 20 e fica preso com 4;

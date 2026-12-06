@@ -184,7 +184,9 @@ Uma última dica: pra não esperar pra sempre uma resposta que não vem, dê um 
 
 ## Pratique
 
-**Desafio (40 min).** Seu time quer um verificador de sites pra rodar antes de cada deploy. Crie `~/lab/verificador/verificar.ts`, que recebe URLs por argumento e testa todas:
+**Onde fazer:** no repositório de estudos, em `praticas/verificador/`.
+
+**Desafio (40 min).** Seu time quer um verificador de sites pra rodar antes de cada deploy. Crie `praticas/verificador/verificar.ts`, que recebe URLs por argumento e testa todas:
 
 ```bash
 npx tsx verificar.ts https://github.com https://developer.mozilla.org https://naoexiste.tld

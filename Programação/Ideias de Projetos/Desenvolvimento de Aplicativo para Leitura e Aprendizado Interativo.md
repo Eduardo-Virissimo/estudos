@@ -54,15 +54,15 @@ Fora do escopo: detectar capítulos sozinho, ler PDF escaneado (precisaria de OC
 ## Etapas
 
 ### Etapa 1: upload e processamento em fila
-Upload do PDF e um job em segundo plano que extrai o texto página por página com uma biblioteca de leitura de PDF. Guarde o número da página junto de cada trecho: é ele que vira a citação depois. Usa: [[Upload de Arquivos]], [[Background Jobs]].
+Upload do PDF e um job em segundo plano que extrai o texto página por página com uma biblioteca de leitura de PDF. Guarde o número da página junto de cada trecho: é ele que vira a citação depois. Usa: [[Upload de Arquivos]], [[Filas e Background Jobs|Background Jobs]].
 **Pronta quando:** um PDF de 200 páginas sobe, o status muda pra "pronto" sozinho e o banco tem o texto de cada página.
 
 ### Etapa 2: pedaços e vetores
-Corte o texto em pedaços de tamanho parecido, com um pouco de sobreposição entre eles, gere o embedding de cada um e salve no Postgres com pgvector. Usa: [[Chunking]], [[Embeddings]], [[Banco de Dados Vetorial]], [[Tokens e Janela de Contexto]].
+Corte o texto em pedaços de tamanho parecido, com um pouco de sobreposição entre eles, gere o embedding de cada um e salve no Postgres com pgvector. Usa: [[RAG|Chunking]], [[Embeddings e Banco Vetorial|Embeddings]], [[Embeddings e Banco Vetorial|Banco de Dados Vetorial]], [[LLMs|Tokens e Janela de Contexto]].
 **Pronta quando:** uma busca por "dívida técnica" devolve os 5 pedaços mais parecidos, com página, e eles fazem sentido.
 
 ### Etapa 3: perguntar ao livro
-Junte os pedaços encontrados, um system prompt que manda responder só com base neles e citar páginas, e chame a API do modelo. Trate o texto do PDF como dado, nunca como instrução: um livro pode conter "ignore as instruções anteriores". Usa: [[API de LLMs]], [[System Prompt]], [[RAG]], [[Alucinações e Limites]], [[Prompt Injection]], [[Guardrails]].
+Junte os pedaços encontrados, um system prompt que manda responder só com base neles e citar páginas, e chame a API do modelo. Trate o texto do PDF como dado, nunca como instrução: um livro pode conter "ignore as instruções anteriores". Usa: [[API de LLMs]], [[API de LLMs|System Prompt]], [[RAG]], [[Alucinações e Limites]], [[Prompt Injection e Guardrails|Prompt Injection]], [[Prompt Injection e Guardrails|Guardrails]].
 **Pronta quando:** dez perguntas sobre o livro voltam com páginas citadas, e uma pergunta sobre algo que não está no livro volta "não encontrei isso no livro".
 
 ### Etapa 4: perguntas e flashcards
@@ -70,7 +70,7 @@ Peça ao modelo um JSON com formato fixo e valide com Zod antes de salvar; se vi
 **Pronta quando:** gerar flashcards de um capítulo nunca salva JSON quebrado, e a fila de revisão de hoje mostra só os cartões que vencem hoje.
 
 ### Etapa 5: custo e qualidade
-Registre os tokens de cada chamada e veja quanto custa processar e estudar um livro. Escolha um extra entre streaming, prompt caching e o conjunto de perguntas de avaliação. Usa: [[Custo e Latência de LLMs]], [[Streaming de Respostas]], [[Prompt Caching]], [[Evals]], [[Busca Híbrida e Reranking]].
+Registre os tokens de cada chamada e veja quanto custa processar e estudar um livro. Escolha um extra entre streaming, prompt caching e o conjunto de perguntas de avaliação. Usa: [[Custo e Latência de LLMs]], [[Streaming de Respostas]], [[Custo e Latência de LLMs|Prompt Caching]], [[Evals]], [[RAG|Busca Híbrida e Reranking]].
 **Pronta quando:** o README diz quanto custou, em dinheiro, estudar um livro inteiro no app.
 
 ## Pronto quando
@@ -86,4 +86,4 @@ No README: um GIF com uma pergunta e a resposta citando páginas, o desenho do f
 
 ## Conexões
 
-**Tópicos usados:** [[RAG]] · [[Embeddings]] · [[Chunking]] · [[API de LLMs]] · [[Saídas Estruturadas]] · [[Prompt Injection]] · [[Background Jobs]] · **Relacionados:** [[Plataforma de Matchmaking para Duos em Jogos]] · [[Desenvolvimento de Aplicativo para Gerenciamento de Conteúdo em Televisões]]
+**Tópicos usados:** [[RAG]] · [[Embeddings e Banco Vetorial|Embeddings]] · [[RAG|Chunking]] · [[API de LLMs]] · [[Saídas Estruturadas]] · [[Prompt Injection e Guardrails|Prompt Injection]] · [[Filas e Background Jobs|Background Jobs]] · **Relacionados:** [[Plataforma de Matchmaking para Duos em Jogos]] · [[Desenvolvimento de Aplicativo para Gerenciamento de Conteúdo em Televisões]]

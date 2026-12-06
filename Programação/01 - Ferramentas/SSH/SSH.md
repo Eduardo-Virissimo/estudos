@@ -119,6 +119,8 @@ No caso do GitHub, as impressões digitais oficiais estão publicadas na documen
 
 ## Pratique
 
+**Onde fazer:** na sua máquina (`~/.ssh`) e no GitHub; a chave privada nunca entra em repositório nenhum.
+
 **Desafio (35 min).** Passe um repositório seu do GitHub (o do vault serve) a usar SSH no Windows. Gere uma chave `ed25519` **com passphrase**, deixe o ssh-agent do Windows guardando ela, cadastre a pública no GitHub (Settings > SSH and GPG keys > New SSH key) e troque o remote do repositório de HTTPS pra SSH. Por fim, faça um commit e um push.
 
 > [!todo] Pronto quando

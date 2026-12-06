@@ -141,6 +141,8 @@ Com [[Conventional Commits]], ferramentas leem as mensagens desde a última vers
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/versoes-lab`, fora do repositório de estudos (o desafio cria um repositório Git e um projeto npm próprios).
+
 **Desafio (30 min).** Lance três versões de um projeto de teste em `~/lab/versoes-lab`:
 
 ```bash

@@ -201,6 +201,8 @@ Com 1.000 commits entre o bom e o ruim, são uns 10 testes.
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `estruturas-do-zero` (projeto [[Estruturas de Dados do Zero]]).
+
 **Desafio (40 min).** O serviço do seu time grava logs em ordem de horário (`ts`, em milissegundos), e o suporte sempre pede "tudo a partir das 14h". No [[Estruturas de Dados do Zero]], crie `exercicios/busca-binaria.ts` com duas funções: `buscaBinaria(lista, alvo)`, escrita **sem olhar a nota**, só lembrando da regra do intervalo, e `aPartirDe(logs, desde)`, que devolve todos os logs com `ts >= desde`. Escreva os testes em `testes/busca-binaria.test.ts` com `node:test` e rode com `npx tsx --test "testes/**/*.test.ts"`.
 
 > [!todo] Pronto quando

@@ -161,6 +161,8 @@ As duas branches mudaram a mesma linha, cada uma pra uma cor. O `git log --graph
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab`, fora do repositório de estudos (o desafio cria repositórios Git próprios).
+
 **Desafio (40 min).** Em `~/lab`, resolva três tipos de conflito no mesmo repositório. Primeiro, reproduza o exemplo da nota (ele cria a pasta `conflito`) e resolva escolhendo **um** lado. Depois, crie um arquivo `limite.ts` com `const LIMITE = 50;`; numa branch, renomeie a variável pra `LIMITE_TAREFAS`; na `main`, mude o valor pra `100`; resolva **combinando** os dois. Por fim, provoque outro conflito, comece o merge e desista com `git merge --abort`.
 
 > [!todo] Pronto quando

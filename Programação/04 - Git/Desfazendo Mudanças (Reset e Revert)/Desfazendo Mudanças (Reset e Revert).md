@@ -10,7 +10,7 @@ proximo: "[[Tags e Versionamento Semântico]]"
 relacionados:
   - "[[Stash]]"
   - "[[Rebase e Cherry Pick]]"
-  - "[[Rollback]]"
+  - "[[Rollback e Estratégias de Deploy]]"
 tags:
   - programacao/git
 nivel: escrito
@@ -104,7 +104,7 @@ git push         # push normal, sem forçar nada
 A ── B ── x9 ── R   ← main   (R desfaz o x9)
 ```
 
-O histórico continua contando a verdade: "fizemos x9, depois desfizemos". Ninguém força nada, e a história de todo mundo continua batendo. É o jeito certo de desfazer algo na `main` compartilhada, e é o que um [[Rollback]] de código costuma fazer.
+O histórico continua contando a verdade: "fizemos x9, depois desfizemos". Ninguém força nada, e a história de todo mundo continua batendo. É o jeito certo de desfazer algo na `main` compartilhada, e é o que um [[Rollback e Estratégias de Deploy|Rollback]] de código costuma fazer.
 
 A diferença em uma frase: **reset tira commits do histórico (reescreve); revert adiciona um commit que desfaz (preserva).**
 
@@ -139,6 +139,8 @@ O limite: o reflog só lembra de **commits**. Uma mudança que **nunca foi commi
 - `git clean -n` antes do `git clean -fd`.
 
 ## Pratique
+
+**Onde fazer:** num laboratório descartável, em `~/lab/desfazer`, fora do repositório de estudos (o desafio cria um repositório Git próprio e quebra ele de propósito).
 
 **Desafio (30 min).** Em `~/lab/desfazer`, erre de propósito e conserte. Faça quatro commits (`c1` a `c4`, cada um adicionando uma linha num `notas.txt`). Junte `c3` e `c4` num só com `reset --soft`. Depois rode `git reset --hard HEAD~2` "sem querer" e recupere tudo com o `reflog`. Faça mais um commit, finja que ele já foi pro GitHub e desfaça com `revert`. Por fim, crie dois arquivos lixo e limpe com `clean`, rodando o `-n` antes.
 
@@ -218,4 +220,4 @@ O limite: o reflog só lembra de **commits**. Uma mudança que **nunca foi commi
 
 ## Conexões
 
-**Antes:** [[Git Básico]], [[Branches, Merge e Conflitos]] · **Depois:** [[Tags e Versionamento Semântico]] · **Relacionados:** [[Stash]], [[Rebase e Cherry Pick]], [[Rollback]]
+**Antes:** [[Git Básico]], [[Branches, Merge e Conflitos]] · **Depois:** [[Tags e Versionamento Semântico]] · **Relacionados:** [[Stash]], [[Rebase e Cherry Pick]], [[Rollback e Estratégias de Deploy|Rollback]]

@@ -174,7 +174,9 @@ tarefas/
 
 ## Pratique
 
-**Desafio (45 min).** Crie em `~/lab/modelo-ts` um **projeto modelo**, que você vai copiar pra começar todos os próximos. Monte do zero, sem olhar esta nota: `git init`, `package.json` com os quatro scripts, o `tsconfig.json` enxuto e o `.gitignore`. Escreva um `src/main.ts` com o erro do `tarefas[5]` de propósito e confirme a diferença entre `dev` e `check`. Depois corrija, rode `build`, rode `start` e abra o `dist/main.js` pra ver no que o seu TypeScript se transformou. Termine com o primeiro commit.
+**Onde fazer:** no repositório próprio `modelo-ts`, fora do repositório de estudos: ele é o modelo que [[Git Hooks]] e [[GitHub e Pull Requests]] continuam, então merece ir pro GitHub.
+
+**Desafio (45 min).** Crie na sua pasta de projetos (ex.: `~/projetos/modelo-ts`) um **projeto modelo**, que você vai copiar pra começar todos os próximos. Monte do zero, sem olhar esta nota: `git init`, `package.json` com os quatro scripts, o `tsconfig.json` enxuto e o `.gitignore`. Escreva um `src/main.ts` com o erro do `tarefas[5]` de propósito e confirme a diferença entre `dev` e `check`. Depois corrija, rode `build`, rode `start` e abra o `dist/main.js` pra ver no que o seu TypeScript se transformou. Termine com o primeiro commit.
 
 > [!todo] Pronto quando
 > - com o erro, `npm run dev` explode rodando e `npm run check` acusa `TS18048` sem rodar;
@@ -186,7 +188,7 @@ tarefas/
 
 > [!success]- Solução
 > ```bash
-> mkdir -p ~/lab/modelo-ts && cd ~/lab/modelo-ts
+> mkdir -p ~/projetos/modelo-ts && cd ~/projetos/modelo-ts
 > git init
 > npm init -y
 > npm install -D typescript tsx @types/node

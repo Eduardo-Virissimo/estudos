@@ -148,6 +148,8 @@ Parece estranho usar um heap de **mínimo** pra achar os **maiores**. Pense assi
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `estruturas-do-zero` (projeto [[Estruturas de Dados do Zero]]).
+
 **Desafio (40 min).** No [[Estruturas de Dados do Zero]], transforme o `MinHeap` num `Heap<T>` genérico em `src/heap.ts`, que recebe a função de comparação no construtor (negativa quando o primeiro argumento deve sair antes). Depois escreva duas coisas: um teste que insere mil números aleatórios e extrai todos, conferindo que saem em ordem crescente; e uma função `kEsimoMaior(nums, k)` com o truque do min-heap de tamanho K (é o problema *Kth Largest Element in an Array* do LeetCode).
 
 > [!todo] Pronto quando

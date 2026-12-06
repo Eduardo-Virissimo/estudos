@@ -105,7 +105,9 @@ No código do dia a dia, o `sort` pronto resolve. A ideia, porém, aparece toda 
 
 ## Pratique
 
-**Desafio (25 min).** O painel de monitoramento do seu time precisa do p50, do p95 e do p99 dos tempos de resposta. Em `~/lab/ordenacao/percentis.ts`, gere 1 milhão de tempos inteiros entre 0 e 5000 ms e escreva `percentil(tempos, max, p)` usando um array de contagem, **sem ordenar**. Use o método do posto mais próximo: o percentil p é o valor na posição `Math.ceil(p / 100 * n)` da lista ordenada (contando a partir de 1). Rode com `npx tsx percentis.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/ordenacao/`.
+
+**Desafio (25 min).** O painel de monitoramento do seu time precisa do p50, do p95 e do p99 dos tempos de resposta. Em `praticas/ordenacao/percentis.ts`, gere 1 milhão de tempos inteiros entre 0 e 5000 ms e escreva `percentil(tempos, max, p)` usando um array de contagem, **sem ordenar**. Use o método do posto mais próximo: o percentil p é o valor na posição `Math.ceil(p / 100 * n)` da lista ordenada (contando a partir de 1). Rode com `npx tsx percentis.ts`.
 
 > [!todo] Pronto quando
 > - p50, p95 e p99 batem com os valores lidos de `tempos.toSorted((a, b) => a - b)`;

@@ -162,7 +162,9 @@ Um aviso pra fechar: generic bom deixa o código mais **fácil de usar**, não m
 
 ## Pratique
 
-**Desafio (35 min).** Você vai criar dois utilitários genéricos pra reaproveitar em todo projeto, em `~/lab/generics/util.ts`. O primeiro, `agruparPor(lista, chave)`, recebe uma lista e uma função que diz a chave de cada item, e devolve um objeto com os itens agrupados. O segundo, `tentar(fn)`, roda uma função e devolve um `Resultado<T>`: `{ ok: true, valor }` se deu certo, `{ ok: false, erro }` se lançou exceção. Teste com uma lista de tarefas que têm `prioridade: "baixa" | "media" | "alta"`.
+**Onde fazer:** no repositório de estudos, em `praticas/generics/`.
+
+**Desafio (35 min).** Você vai criar dois utilitários genéricos pra reaproveitar em todo projeto, em `praticas/generics/util.ts`. O primeiro, `agruparPor(lista, chave)`, recebe uma lista e uma função que diz a chave de cada item, e devolve um objeto com os itens agrupados. O segundo, `tentar(fn)`, roda uma função e devolve um `Resultado<T>`: `{ ok: true, valor }` se deu certo, `{ ok: false, erro }` se lançou exceção. Teste com uma lista de tarefas que têm `prioridade: "baixa" | "media" | "alta"`.
 
 > [!todo] Pronto quando
 > - passando o mouse sobre `agruparPor(tarefas, (t) => t.prioridade).alta`, o editor mostra `Tarefa[] | undefined`;

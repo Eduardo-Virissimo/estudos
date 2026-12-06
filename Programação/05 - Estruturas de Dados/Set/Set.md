@@ -135,7 +135,9 @@ new Set([{ id: 1 }, { id: 1 }].map((o) => o.id)).size; // 1: deduplica pelo id
 
 ## Pratique
 
-**Desafio (35 min).** O campeonato acabou e o organizador quer um relatório. Em `~/lab/set/campeonato.ts`, comece com duas listas: `inscricoes = ["ana", "bia", "ana", "caio", "bia", "duda"]` e `checkins = ["bia", "caio", "edu", "caio"]`. Escreva funções que respondam, todas em O(n):
+**Onde fazer:** no repositório de estudos, em `praticas/set/`.
+
+**Desafio (35 min).** O campeonato acabou e o organizador quer um relatório. Em `praticas/set/campeonato.ts`, comece com duas listas: `inscricoes = ["ana", "bia", "ana", "caio", "bia", "duda"]` e `checkins = ["bia", "caio", "edu", "caio"]`. Escreva funções que respondam, todas em O(n):
 
 - quem se inscreveu mais de uma vez;
 - quem se inscreveu e não apareceu;

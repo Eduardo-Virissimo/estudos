@@ -5,11 +5,11 @@ tempo: 50 min
 revisao: 15 min
 pre-requisitos:
   - "[[Estrutura de um Projeto Laravel]]"
-  - "[[Migrations]]"
+  - "[[Migrations e Seeds]]"
 proximo: "[[Eloquent ORM]]"
 relacionados:
-  - "[[Seeds]]"
-  - "[[Chave Estrangeira]]"
+  - "[[Migrations e Seeds]]"
+  - "[[Chaves e Constraints]]"
   - "[[Modelagem e Diagrama ER]]"
 projeto:
   - "[[API de Tarefas em Laravel]]"
@@ -31,7 +31,7 @@ revisado:
 
 ## Migration: a tabela em código
 
-Uma [[Migrations|migration]] é um arquivo com duas funções: `up()` aplica a mudança e `down()` desfaz. O Laravel guarda numa tabela (`migrations`) quais já rodaram, então cada uma roda uma vez só em cada banco.
+Uma [[Migrations e Seeds|migration]] é um arquivo com duas funções: `up()` aplica a mudança e `down()` desfaz. O Laravel guarda numa tabela (`migrations`) quais já rodaram, então cada uma roda uma vez só em cada banco.
 
 ```bash
 php artisan make:model Task -mf     # cria o model Task, a migration (-m) e a factory (-f)
@@ -62,7 +62,7 @@ return new class extends Migration
 };
 ```
 
-O nome da tabela no plural (`tasks`) e a coluna `user_id` seguem a **convenção** do Laravel. Seguindo ela, o `constrained()` descobre sozinho que a [[Chave Estrangeira]] aponta pra `users`, e o Eloquent (próxima nota) liga tudo sem configuração.
+O nome da tabela no plural (`tasks`) e a coluna `user_id` seguem a **convenção** do Laravel. Seguindo ela, o `constrained()` descobre sozinho que a [[Chaves e Constraints|Chave Estrangeira]] aponta pra `users`, e o Eloquent (próxima nota) liga tudo sem configuração.
 
 ```bash
 php artisan migrate              # roda as migrations pendentes
@@ -167,6 +167,8 @@ O `migrate:fresh --seed` é o comando que você vai rodar mais: mudou a estrutur
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
+
 **Desafio (35 min).** No projeto `tarefas-api`, crie o model `Task` com migration e factory (as colunas desta nota), o estado `done()` e o `DatabaseSeeder` com uma usuária de teste e 20 tarefas dela. Depois, adicione o `due_date` com uma segunda migration e faça a factory preencher um prazo em metade das tarefas.
 
 > [!todo] Pronto quando
@@ -228,4 +230,4 @@ O `migrate:fresh --seed` é o comando que você vai rodar mais: mudou a estrutur
 
 ## Conexões
 
-**Antes:** [[Estrutura de um Projeto Laravel]], [[Migrations]] · **Depois:** [[Eloquent ORM]] · **Relacionados:** [[Seeds]], [[Chave Estrangeira]], [[Modelagem e Diagrama ER]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Estrutura de um Projeto Laravel]], [[Migrations e Seeds|Migrations]] · **Depois:** [[Eloquent ORM]] · **Relacionados:** [[Migrations e Seeds|Seeds]], [[Chaves e Constraints|Chave Estrangeira]], [[Modelagem e Diagrama ER]] · **Projeto:** [[API de Tarefas em Laravel]]

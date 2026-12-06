@@ -110,7 +110,9 @@ E o que ele **não** faz: separar grupos (não existe "desunir") nem dizer o cam
 
 ## Pratique
 
-**Desafio (25 min).** Você cuida da rede de um escritório com 6 computadores (numerados de 0 a 5) e recebe a lista de cabos instalados: `[[0, 1], [1, 2], [3, 4], [2, 0]]`. Em `~/lab/union-find/rede.ts`, use a classe da nota pra responder: quantas redes isoladas existem, quais cabos são redundantes (ligam dois computadores que já se falavam) e se os computadores 0 e 4 conseguem se comunicar. Rode com `npx tsx rede.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/union-find/`.
+
+**Desafio (25 min).** Você cuida da rede de um escritório com 6 computadores (numerados de 0 a 5) e recebe a lista de cabos instalados: `[[0, 1], [1, 2], [3, 4], [2, 0]]`. Em `praticas/union-find/rede.ts`, use a classe da nota pra responder: quantas redes isoladas existem, quais cabos são redundantes (ligam dois computadores que já se falavam) e se os computadores 0 e 4 conseguem se comunicar. Rode com `npx tsx rede.ts`.
 
 > [!todo] Pronto quando
 > - o programa diz que há 3 redes isoladas ({0, 1, 2}, {3, 4} e {5});

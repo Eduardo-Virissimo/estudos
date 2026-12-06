@@ -87,7 +87,7 @@ Escreva um `roadmap.json` à mão, com dois estágios, e a página que lê esse 
 **Pronta quando:** a página abre no celular, mostra os dois estágios com barra de progresso e nada vaza pra fora da tela.
 
 ### Etapa 2: o parser do Roadmap
-Ache o `Roadmap.md` pelo nome, não por um caminho fixo (a pasta dele pode mudar de nome), e leia linha por linha. Uma variável diz se você está dentro de um bloco de código; fora dele, uma expressão regular reconhece estágio, módulo e tópico. Separe a função pura `interpretar(texto: string)` da parte que lê e grava arquivos, pra conseguir testar. Usa: [[Ler e Escrever Arquivos]], [[Regex]], [[Strings]], [[Testes Unitários]].
+Ache o `Roadmap.md` pelo nome, não por um caminho fixo (a pasta dele pode mudar de nome), e leia linha por linha. Uma variável diz se você está dentro de um bloco de código; fora dele, uma expressão regular reconhece estágio, módulo e tópico. Separe a função pura `interpretar(texto: string)` da parte que lê e grava arquivos, pra conseguir testar. Usa: [[Ler e Escrever Arquivos]], [[Regex]], [[Strings]], [[Testes Automatizados|Testes Unitários]].
 **Pronta quando:** a contagem de feitos e total de um estágio no JSON bate com a sua contagem manual, e um teste prova que um checklist dentro de bloco de código não entra.
 
 ### Etapa 3: ligar os tópicos às notas
@@ -95,7 +95,7 @@ Percorra as pastas do vault, monte um `Map` de nome da nota pro caminho relativo
 **Pronta quando:** os tópicos com nota viram links que abrem a nota certa no GitHub, e os sem nota aparecem como texto.
 
 ### Etapa 4: publicar sozinho
-Crie o workflow: um checkout do repositório do site, um segundo checkout do vault (o `actions/checkout` aceita `repository` e `path`), o build e o deploy no Pages. Os gatilhos são `push`, `schedule` (uma vez por dia) e `workflow_dispatch`. O workflow que publica o site de leitura do vault, em `.sistema/site/deploy.yml`, é um bom modelo pras partes de upload e deploy. Usa: [[CI/CD]], [[GitHub Actions]], [[Pipelines]], [[Deploy]].
+Crie o workflow: um checkout do repositório do site, um segundo checkout do vault (o `actions/checkout` aceita `repository` e `path`), o build e o deploy no Pages. Os gatilhos são `push`, `schedule` (uma vez por dia) e `workflow_dispatch`. O workflow que publica o site de leitura do vault, em `.sistema/site/deploy.yml`, é um bom modelo pras partes de upload e deploy. Usa: [[CI e CD com GitHub Actions|CI/CD]], [[CI e CD com GitHub Actions|GitHub Actions]], [[CI e CD com GitHub Actions|Pipelines]], [[Deploy]].
 **Pronta quando:** você marca um tópico como feito no vault, faz o push, roda o workflow pelo botão e o número muda no site.
 
 > [!warning] Erro comum
@@ -122,4 +122,4 @@ No README, coloque: o link do site, um print no celular, um desenho simples do f
 
 ## Conexões
 
-**Tópicos usados:** [[Regex]] · [[Ler e Escrever Arquivos]] · [[JSON]] · [[HTML Semântico]] · [[Design Responsivo]] · [[GitHub Actions]] · [[Deploy]] · **Relacionados:** [[Plataforma de Matchmaking para Duos em Jogos]] · [[Gerenciador de Tarefas no Terminal]]
+**Tópicos usados:** [[Regex]] · [[Ler e Escrever Arquivos]] · [[JSON]] · [[HTML Semântico]] · [[Design Responsivo]] · [[CI e CD com GitHub Actions|GitHub Actions]] · [[Deploy]] · **Relacionados:** [[Plataforma de Matchmaking para Duos em Jogos]] · [[Gerenciador de Tarefas no Terminal]]

@@ -87,7 +87,23 @@ const [peso, altura] = process.argv.slice(2).map(Number); // 70 e 1.75
 
 Vieram quatro coisas, não duas. As duas primeiras posições são **sempre** o caminho do Node e o caminho do seu arquivo. Os argumentos de verdade começam na terceira, por isso o `.slice(2)`.
 
-Argumento é ótimo pra ferramenta que roda de uma vez, sem conversa: o `tarefas add "Estudar"` do [[Gerenciador de Tarefas no Terminal]] funciona assim.
+Argumento é ótimo pra ferramenta que roda de uma vez, sem conversa: o `tarefas add "Estudar"` do [[Gerenciador de Tarefas no Terminal]] funciona assim. E se o texto tiver espaço? É o terminal que separa os argumentos: `add Estudar TS` chega como dois (`"Estudar"` e `"TS"`), e `add "Estudar TS"`, com aspas, chega como um só.
+
+> [!info]- Aprofundamento: flags como `--prioridade alta`
+> Separar flags na mão vira uma pilha de `if`. O Node já traz um leitor pronto, o `parseArgs`:
+> ```ts
+> import { parseArgs } from "node:util";
+>
+> // npx tsx tarefas.ts add "Estudar" --prioridade alta
+> const { values, positionals } = parseArgs({
+>   args: process.argv.slice(2),
+>   options: { prioridade: { type: "string", short: "p" } }, // aceita --prioridade e -p
+>   allowPositionals: true,                                  // permite "add" e "Estudar"
+> });
+> console.log(positionals);       // [ 'add', 'Estudar' ]
+> console.log(values.prioridade); // 'alta' (ou undefined, se não veio)
+> ```
+> Uma flag que não está em `options` faz o `parseArgs` lançar um erro: trate com `try/catch` (ver [[Exceções e try-catch]]) e mostre o jeito certo de usar.
 
 > [!warning] Erro comum
 > Esquecer o `.slice(2)`. Aí o seu "primeiro argumento" é o caminho do `node.exe`, e `Number` disso dá `NaN`. Na primeira vez, esse erro confunde muito, porque você jura que passou um número.
@@ -134,7 +150,7 @@ async function lerNumero(rl: readline.Interface, pergunta: string): Promise<numb
 
 async function main() {
   let [peso, altura] = process.argv.slice(2).map(Number);
-  if (!peso || !altura) { // faltou argumento (ou veio 0/NaN): pergunta
+  if (!(peso > 0 && altura > 0)) { // faltou argumento ou veio inválido (NaN, 0, negativo): pergunta
     const rl = readline.createInterface({ input, output });
     peso = await lerNumero(rl, "Peso (kg): ");
     altura = await lerNumero(rl, "Altura (m): ");
@@ -159,6 +175,8 @@ if (!entradaValida) {
 
 Pra ver o código do último comando: `echo $?` no Bash, `$LASTEXITCODE` no PowerShell.
 
+E o `process.exit(1)`? Ele também sinaliza erro, mas **mata o programa na hora**: o que ainda estava sendo escrito na tela ou num arquivo redirecionado pode ser cortado no meio. O `process.exitCode = 1` deixa o programa terminar o que falta e sair sozinho. Use o `exitCode`; o `exit()` só quando precisar parar ali mesmo.
+
 ## Resumo
 
 - Tudo o que vem de fora é string: converta com `Number()` e valide o vazio (que vira `0`), o `NaN` e o fora do intervalo.
@@ -169,12 +187,14 @@ Pra ver o código do último comando: `echo $?` no Bash, `$LASTEXITCODE` no Powe
 
 ## Pratique
 
-**Desafio (35 min).** Crie `~/lab/quiz/quiz.ts`: um quiz de 3 perguntas no terminal (a capital do Brasil, quanto é 7 x 8 e o ano atual). Pergunte com `readline`, compare cada resposta ignorando maiúsculas e espaços, mostre a pontuação e uma tabela com `console.table` (pergunta, sua resposta, se acertou). Se acertar menos de 2, termine com código de saída `1`.
+**Onde fazer:** no repositório de estudos, em `praticas/quiz/`.
+
+**Desafio (35 min).** Crie `praticas/quiz/quiz.ts`: um quiz de 3 perguntas no terminal (a capital do Brasil, quanto é 7 x 8 e o ano atual). Pergunte com `readline`, compare cada resposta ignorando maiúsculas e espaços, mostre a pontuação e uma tabela com `console.table` (pergunta, sua resposta, se acertou). Se acertar menos de 2, termine com código de saída `1`.
 
 > [!todo] Pronto quando
 > - responder `" BRASÍLIA "` conta como certo;
 > - o programa termina sozinho depois da última pergunta;
-> - `npx tsx quiz.ts; echo $?` mostra `1` quando você erra de propósito e `0` quando acerta tudo.
+> - `npx tsx quiz.ts; echo $?` (no PowerShell, `npx tsx quiz.ts; $LASTEXITCODE`) mostra `1` quando você erra de propósito e `0` quando acerta tudo.
 
 > [!tip]- Dica
 > Guarde as perguntas num array de objetos `{ texto, certa }` e percorra com `for...of`. Normalize a resposta com `.trim().toLowerCase()` antes de comparar.
@@ -254,6 +274,7 @@ No [[Gerenciador de Tarefas no Terminal]], a etapa da linha de comando usa exata
 | `console.error(x)` | Mostra na saída de erro (stderr) |
 | `console.table(lista)` | Mostra uma tabela |
 | `process.argv.slice(2)` | Os argumentos passados no terminal |
+| `parseArgs({ ... })` (`node:util`) | Lê flags como `--prioridade alta` |
 | `await rl.question("?")` | Pergunta e espera a resposta |
 | `rl.close()` | Encerra a leitura do teclado |
 | `process.exitCode = 1` | Termina sinalizando erro |

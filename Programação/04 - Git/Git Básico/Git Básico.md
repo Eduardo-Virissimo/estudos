@@ -169,6 +169,8 @@ Se preferir botões, a aba **Source Control** do [[VS Code]] (`Ctrl + Shift + G`
 
 ## Pratique
 
+**Onde fazer:** num laboratório descartável, em `~/lab/git-basico`, fora do repositório de estudos (o desafio cria um repositório Git próprio).
+
 **Desafio (30 min).** Em `~/lab/git-basico`, crie um repositório com `.gitignore` (incluindo `.env`) e `README.md`, e faça o primeiro commit. Crie três arquivos (`regras.ts`, `cli.ts`, `formatar.ts`) com uma linha cada e faça **dois commits separados**: um com `regras.ts` e `cli.ts`, outro com `formatar.ts`. Antes de cada commit, confira `git diff --staged`. Depois faça um commit com a mensagem errada de propósito e corrija com `--amend`. Por fim, crie um `.env`, commite ele "sem querer" com `git add -f .env` e tire do Git sem apagar do disco.
 
 > [!todo] Pronto quando

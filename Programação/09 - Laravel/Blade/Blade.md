@@ -8,9 +8,9 @@ pre-requisitos:
   - "[[HTML Semântico]]"
 proximo: "[[Filas e Jobs no Laravel]]"
 relacionados:
-  - "[[XSS]]"
+  - "[[XSS e Sanitização]]"
   - "[[CSRF]]"
-  - "[[MVC]]"
+  - "[[MVC e Arquitetura em Camadas]]"
 projeto:
   - "[[API de Tarefas em Laravel]]"
 tags:
@@ -63,7 +63,7 @@ O `@forelse` é um `foreach` com o caso da lista vazia embutido, o que toda tela
 
 ## `{{ }}` escapa, `{!! !!}` não
 
-O `{{ $x }}` passa o valor por `htmlspecialchars` antes de imprimir: se alguém cadastrar uma tarefa com o título `<script>alert(1)</script>`, a página mostra o texto, e o script **não roda**. Essa é a proteção padrão contra [[XSS]].
+O `{{ $x }}` passa o valor por `htmlspecialchars` antes de imprimir: se alguém cadastrar uma tarefa com o título `<script>alert(1)</script>`, a página mostra o texto, e o script **não roda**. Essa é a proteção padrão contra [[XSS e Sanitização|XSS]].
 
 O `{!! $x !!}` imprime o valor cru, como HTML. Ele existe pra quando o conteúdo é HTML que **você** gerou e confia.
 
@@ -120,6 +120,8 @@ Pra não repetir o `<html>`, o `<head>` e o menu em toda página, crie um **comp
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
+
 **Desafio (20 min).** No `tarefas-api`, crie a página `GET /tarefas` (em `routes/web.php`) que lista as 20 tarefas mais recentes usando um componente de layout, com "(feita)" nas concluídas e uma mensagem quando não houver nenhuma. Depois, cadastre pelo `tinker` uma tarefa com o título `<b>negrito?</b>` e veja como ela aparece.
 
 > [!todo] Pronto quando
@@ -169,4 +171,4 @@ Pra não repetir o `<html>`, o `<head>` e o menu em toda página, crie um **comp
 
 ## Conexões
 
-**Antes:** [[Rotas e Controllers no Laravel]], [[HTML Semântico]] · **Depois:** [[Filas e Jobs no Laravel]] · **Relacionados:** [[XSS]], [[CSRF]], [[MVC]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Rotas e Controllers no Laravel]], [[HTML Semântico]] · **Depois:** [[Filas e Jobs no Laravel]] · **Relacionados:** [[XSS e Sanitização|XSS]], [[CSRF]], [[MVC e Arquitetura em Camadas|MVC]] · **Projeto:** [[API de Tarefas em Laravel]]

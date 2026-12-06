@@ -128,7 +128,7 @@ O **teste de mesa** é executar o algoritmo no papel, anotando o valor de cada v
 | volta 2 | 80 | 200 | 1 |
 | fim | – | 200 | 1 |
 
-Num exemplo desse tamanho parece exagero. Mas quando um laço não faz o que você espera, montar essa tabela volta por volta mostra exatamente onde o raciocínio desviou. E é treino: os primeiros 20 problemas doem; lá pelo 50º você começa a reconhecer padrões ("isso é um acumulador", "isso é um SE dentro de um laço").
+Num exemplo desse tamanho parece exagero. Mas quando um laço não faz o que você espera, montar essa tabela volta por volta mostra exatamente onde o raciocínio desviou. Quando o código já existe e a tabela ficaria grande demais pro papel, o [[Debugger no VS Code]] faz o mesmo trabalho: pausa a execução e mostra o valor de cada variável, volta por volta. E é treino: os primeiros 20 problemas doem; lá pelo 50º você começa a reconhecer padrões ("isso é um acumulador", "isso é um SE dentro de um laço").
 
 ## Resumo
 
@@ -139,6 +139,8 @@ Num exemplo desse tamanho parece exagero. Mas quando um laço não faz o que voc
 - Travou? Volte pro pseudocódigo ou faça um teste de mesa.
 
 ## Pratique
+
+**Onde fazer:** no papel, sem computador, como num quadro branco de entrevista.
 
 **Desafio (35 min).** Sem computador, só com papel, como num quadro branco de entrevista. Pra cada problema abaixo, escreva entrada, processamento e saída, o pseudocódigo e um teste de mesa:
 
@@ -208,7 +210,7 @@ No [[Gerenciador de Tarefas no Terminal]], comece cada comando assim: escreva em
 
 | Pseudocódigo | Vira em TypeScript |
 |---|---|
-| `LER x` | entrada: `process.argv`, `readline` |
+| `LER x` | `process.argv` ou `readline` (ver [[Entrada e Saída]]) |
 | `MOSTRAR x` | `console.log(x)` |
 | `x ← 5` | `let x = 5` |
 | `SE ... ENTÃO ... SENÃO` | `if (...) { } else { }` |

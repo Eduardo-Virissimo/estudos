@@ -5,13 +5,12 @@ tempo: 55 min
 revisao: 15 min
 pre-requisitos:
   - "[[Migrations, Seeders e Factories no Laravel]]"
-  - "[[ORM]]"
+  - "[[ORM e Prisma]]"
 proximo: "[[Rotas e Controllers no Laravel]]"
 relacionados:
   - "[[Problema N+1]]"
-  - "[[Eager Loading]]"
-  - "[[Prisma]]"
-  - "[[SQL]]"
+  - "[[ORM e Prisma]]"
+  - "[[PostgreSQL]]"
 projeto:
   - "[[API de Tarefas em Laravel]]"
 tags:
@@ -32,7 +31,7 @@ revisado:
 
 ## Model: uma classe por tabela
 
-Um model é uma classe que representa uma tabela ([[ORM]]). Pela convenção, `Task` usa a tabela `tasks`, a chave `id` e as colunas `created_at`/`updated_at`. Sem configurar nada, as colunas viram propriedades:
+Um model é uma classe que representa uma tabela ([[ORM e Prisma|ORM]]). Pela convenção, `Task` usa a tabela `tasks`, a chave `id` e as colunas `created_at`/`updated_at`. Sem configurar nada, as colunas viram propriedades:
 
 ```php
 // app/Models/Task.php
@@ -135,7 +134,7 @@ foreach ($tasks as $task) {
 }                                      // total: 101 consultas
 ```
 
-Esse é o [[Problema N+1]]: com 10 tarefas no seu banco, ninguém percebe; com 10 mil em produção, a página trava. A correção é o [[Eager Loading]], que carrega as relações de uma vez:
+Esse é o [[Problema N+1]]: com 10 tarefas no seu banco, ninguém percebe; com 10 mil em produção, a página trava. A correção é o [[Problema N+1|Eager Loading]], que carrega as relações de uma vez:
 
 ```php
 $tasks = Task::with('user')->get();    // 2 consultas: as tarefas + os usuários delas (WHERE id IN (...))
@@ -170,6 +169,8 @@ public function boot(): void
 - Casts convertem colunas pra `bool`, data e enum automaticamente.
 
 ## Pratique
+
+**Onde fazer:** no repositório próprio `tarefas-api` (projeto [[API de Tarefas em Laravel]]).
 
 **Desafio (35 min).** No `tarefas-api`, complete o model `Task` (fillable, casts com o enum `Priority`, relação `user`) e adicione a relação `tasks` no `User`. Ligue o `preventLazyLoading`. Depois, no `tinker`, prove o N+1 e a correção contando as consultas.
 
@@ -243,4 +244,4 @@ public function boot(): void
 
 ## Conexões
 
-**Antes:** [[Migrations, Seeders e Factories no Laravel]], [[ORM]] · **Depois:** [[Rotas e Controllers no Laravel]] · **Relacionados:** [[Problema N+1]], [[Eager Loading]], [[Prisma]], [[SQL]] · **Projeto:** [[API de Tarefas em Laravel]]
+**Antes:** [[Migrations, Seeders e Factories no Laravel]], [[ORM e Prisma|ORM]] · **Depois:** [[Rotas e Controllers no Laravel]] · **Relacionados:** [[Problema N+1]], [[Problema N+1|Eager Loading]], [[ORM e Prisma|Prisma]], [[PostgreSQL|SQL]] · **Projeto:** [[API de Tarefas em Laravel]]

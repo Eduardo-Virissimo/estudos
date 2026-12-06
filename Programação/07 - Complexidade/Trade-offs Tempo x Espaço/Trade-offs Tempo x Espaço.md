@@ -10,7 +10,7 @@ relacionados:
   - "[[Map e Set no JavaScript]]"
   - "[[Programação Dinâmica]]"
   - "[[Cache]]"
-  - "[[Índices]]"
+  - "[[Índices e EXPLAIN]]"
 projeto:
 tags:
   - programacao/complexidade
@@ -102,7 +102,7 @@ const porId = new Map(usuarios.map((u) => [u.id, u]));
 porId.get(9); // { id: 9, nome: "Bia" }
 ```
 
-Num banco de dados, é isso que um [[Índices|índice]] faz: ocupa espaço em disco e deixa as escritas um pouco mais lentas, e em troca a busca deixa de ler a tabela inteira.
+Num banco de dados, é isso que um [[Índices e EXPLAIN|índice]] faz: ocupa espaço em disco e deixa as escritas um pouco mais lentas, e em troca a busca deixa de ler a tabela inteira.
 
 ## O caminho inverso: gastar tempo pra economizar memória
 
@@ -147,7 +147,9 @@ E existe um custo que o Big O não mostra: **complexidade do código**. Um cache
 
 ## Pratique
 
-**Desafio (35 min).** O dashboard de vendas do seu time está lento. Ele tem as vendas diárias dos últimos dez anos e, a cada tela aberta, responde milhares de perguntas "total do dia i ao dia j". Em `~/lab/prefixos/vendas.ts`, gere 3.650 valores aleatórios de venda e 100 mil pares `[i, j]` aleatórios com `i <= j`. Responda todas as perguntas de dois jeitos: somando o trecho com um laço a cada pergunta e com soma de prefixos. Meça os dois com `performance.now()`, confira que as respostas são iguais e escreva num comentário qual você usaria se fosse uma pergunta só.
+**Onde fazer:** no repositório de estudos, em `praticas/prefixos/`.
+
+**Desafio (35 min).** O dashboard de vendas do seu time está lento. Ele tem as vendas diárias dos últimos dez anos e, a cada tela aberta, responde milhares de perguntas "total do dia i ao dia j". Em `praticas/prefixos/vendas.ts`, gere 3.650 valores aleatórios de venda e 100 mil pares `[i, j]` aleatórios com `i <= j`. Responda todas as perguntas de dois jeitos: somando o trecho com um laço a cada pergunta e com soma de prefixos. Meça os dois com `performance.now()`, confira que as respostas são iguais e escreva num comentário qual você usaria se fosse uma pergunta só.
 
 > [!todo] Pronto quando
 > - os dois jeitos dão exatamente os mesmos totais pras 100 mil perguntas;
@@ -228,4 +230,4 @@ No [[Estruturas de Dados do Zero]], escolha cinco exercícios já resolvidos e e
 
 ## Conexões
 
-**Antes:** [[Big O]] · **Depois:** [[Clean Code]] · **Relacionados:** [[Map e Set no JavaScript]], [[Programação Dinâmica]], [[Cache]], [[Índices]]
+**Antes:** [[Big O]] · **Depois:** [[Clean Code]] · **Relacionados:** [[Map e Set no JavaScript]], [[Programação Dinâmica]], [[Cache]], [[Índices e EXPLAIN|Índices]]

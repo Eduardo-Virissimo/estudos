@@ -106,7 +106,9 @@ Onde ele aparece de verdade é como **plano B**: o *introsort*, usado no `std::s
 
 ## Pratique
 
-**Desafio (25 min).** Em `~/lab/ordenacao/heap.ts`, escreva o `heapSort` da nota sem olhar e prove que ele funciona: compare com `toSorted` em 200 arrays aleatórios, incluindo os casos de borda (vazio, um item, todos iguais, negativos). Depois confira a afirmação da nota: conte as trocas da fase 1 com 100 mil números. Rode com `npx tsx heap.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/ordenacao/`.
+
+**Desafio (25 min).** Em `praticas/ordenacao/heap.ts`, escreva o `heapSort` da nota sem olhar e prove que ele funciona: compare com `toSorted` em 200 arrays aleatórios, incluindo os casos de borda (vazio, um item, todos iguais, negativos). Depois confira a afirmação da nota: conte as trocas da fase 1 com 100 mil números. Rode com `npx tsx heap.ts`.
 
 > [!todo] Pronto quando
 > - os 200 arrays e os casos de borda saem iguais ao `toSorted((a, b) => a - b)`;

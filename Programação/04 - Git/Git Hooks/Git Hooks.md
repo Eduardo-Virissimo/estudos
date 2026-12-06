@@ -7,11 +7,11 @@ pre-requisitos:
   - "[[Conventional Commits]]"
   - "[[Linter]]"
   - "[[Formatter]]"
-proximo: "[[GitHub Actions]]"
+proximo: "[[CI e CD com GitHub Actions]]"
 relacionados:
   - "[[Entrada e Saída]]"
   - "[[Configurando um Projeto TypeScript]]"
-  - "[[CI/CD]]"
+  - "[[CI e CD com GitHub Actions]]"
 projeto:
   - "[[Gerenciador de Tarefas no Terminal]]"
 tags:
@@ -121,7 +121,7 @@ Qualquer pessoa pula os hooks:
 git commit --no-verify -m "wip"   # ignora o pre-commit e o commit-msg
 ```
 
-Isso existe pra emergências e rascunhos locais, e mostra o limite: hooks rodam **no computador de cada pessoa**, e cada pessoa pode desligar. O hook é a **primeira linha de defesa**: aviso rápido, antes de enviar. A **garantia** vem da CI ([[GitHub Actions]]) rodando as mesmas checagens em cada PR, com a `main` protegida exigindo que elas passem ([[Git Flow]]).
+Isso existe pra emergências e rascunhos locais, e mostra o limite: hooks rodam **no computador de cada pessoa**, e cada pessoa pode desligar. O hook é a **primeira linha de defesa**: aviso rápido, antes de enviar. A **garantia** vem da CI ([[CI e CD com GitHub Actions|GitHub Actions]]) rodando as mesmas checagens em cada PR, com a `main` protegida exigindo que elas passem ([[Git Flow]]).
 
 ## Resumo
 
@@ -131,6 +131,8 @@ Isso existe pra emergências e rascunhos locais, e mostra o limite: hooks rodam 
 - lint-staged deixa o hook rápido; hook pode ser pulado, a garantia é a CI.
 
 ## Pratique
+
+**Onde fazer:** no repositório próprio `modelo-ts`, de [[Configurando um Projeto TypeScript]].
 
 **Desafio (35 min).** No projeto de [[Configurando um Projeto TypeScript]] (ou num novo com `npm init -y` e `"type": "module"`), configure Husky, lint-staged e commitlint como na nota. Teste dois bloqueios: um commit com mensagem `"ajustes"` e um commit com erro de tipo. Depois clone o repositório em outra pasta, rode `npm install` e confirme que os hooks vieram junto.
 
@@ -195,4 +197,4 @@ No [[Gerenciador de Tarefas no Terminal]], a etapa 7 pede a suíte de testes rod
 
 ## Conexões
 
-**Antes:** [[Conventional Commits]], [[Linter]], [[Formatter]] · **Depois:** [[GitHub Actions]] · **Relacionados:** [[Entrada e Saída]], [[Configurando um Projeto TypeScript]], [[CI/CD]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]
+**Antes:** [[Conventional Commits]], [[Linter]], [[Formatter]] · **Depois:** [[CI e CD com GitHub Actions|GitHub Actions]] · **Relacionados:** [[Entrada e Saída]], [[Configurando um Projeto TypeScript]], [[CI e CD com GitHub Actions|CI/CD]] · **Projeto:** [[Gerenciador de Tarefas no Terminal]]

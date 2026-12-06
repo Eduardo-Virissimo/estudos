@@ -158,6 +158,8 @@ O(n) de tempo, pagando O(n) de memória. Essa troca, memória por velocidade, é
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `estruturas-do-zero` (projeto [[Estruturas de Dados do Zero]]).
+
 **Desafio (40 min).** No [[Estruturas de Dados do Zero]], coloque a `TabelaHash<V>` e a função `hash` desta nota em `src/hash-table.ts` e complete com `has(chave)`, `delete(chave)` (devolve `true` ou `false` e diminui o `tamanho`) e `estatisticas()`, que devolve o tamanho do maior balde e quantos baldes estão vazios. Num `estatisticas.ts`, insira 10 mil chaves (`"usuario-0"` a `"usuario-9999"`) e imprima as estatísticas. Depois troque a função de hash por uma ruim, que só soma os códigos das letras, e rode de novo.
 
 > [!todo] Pronto quando

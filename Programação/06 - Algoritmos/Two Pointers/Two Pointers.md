@@ -117,7 +117,9 @@ O(n) de tempo e O(1) de memória. O mesmo par acha o **meio** de uma lista numa 
 
 ## Pratique
 
-**Desafio (30 min).** Toda noite, o financeiro compara os pedidos **pagos no gateway** com os pedidos **registrados no banco**. Pedido pago e não registrado é cliente que pagou e não vai receber. As duas listas de IDs chegam ordenadas e podem ter milhões de itens. Em `~/lab/dois-ponteiros/conciliar.ts`, escreva `soNoGateway(gateway: number[], banco: number[]): number[]`, que devolve os IDs que estão no gateway e não estão no banco, em O(n + m) e **sem** `Set` ou `Map`.
+**Onde fazer:** no repositório de estudos, em `praticas/dois-ponteiros/`.
+
+**Desafio (30 min).** Toda noite, o financeiro compara os pedidos **pagos no gateway** com os pedidos **registrados no banco**. Pedido pago e não registrado é cliente que pagou e não vai receber. As duas listas de IDs chegam ordenadas e podem ter milhões de itens. Em `praticas/dois-ponteiros/conciliar.ts`, escreva `soNoGateway(gateway: number[], banco: number[]): number[]`, que devolve os IDs que estão no gateway e não estão no banco, em O(n + m) e **sem** `Set` ou `Map`.
 
 ```ts
 const gateway = [101, 102, 105, 107, 110];

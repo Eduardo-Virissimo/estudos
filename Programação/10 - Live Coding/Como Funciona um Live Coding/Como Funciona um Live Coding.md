@@ -103,7 +103,9 @@ Os comentários são o que você **falaria**, não o que escreveria no código. 
 
 ## Pratique
 
-**Desafio (25 min).** Treino de narração, sem pressão de resolver algo difícil. O time de busca quer mostrar as palavras de uma frase na ordem inversa. Em `~/lab/live-coding/inverter.ts`, escreva `inverterPalavras(frase: string): string`, que transforma `"eu gosto de TypeScript"` em `"TypeScript de gosto eu"` e ignora espaços sobrando.
+**Onde fazer:** no repositório de estudos, em `praticas/live-coding/`.
+
+**Desafio (25 min).** Treino de narração, sem pressão de resolver algo difícil. O time de busca quer mostrar as palavras de uma frase na ordem inversa. Em `praticas/live-coding/inverter.ts`, escreva `inverterPalavras(frase: string): string`, que transforma `"eu gosto de TypeScript"` em `"TypeScript de gosto eu"` e ignora espaços sobrando.
 
 O problema é fácil de propósito: o treino é **falar**. Grave a tela com sua voz (no Windows, `Win + Alt + R` grava a janela atual) e narre do começo ao fim. Depois assista a gravação e conte os silêncios de mais de 30 segundos.
 

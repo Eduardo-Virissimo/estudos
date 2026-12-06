@@ -9,8 +9,8 @@ pre-requisitos:
 proximo: "[[JavaScript e TypeScript]]"
 relacionados:
   - "[[Classes no TypeScript]]"
-  - "[[Funções Puras]]"
-  - "[[SQL]]"
+  - "[[Funções Puras e Imutabilidade]]"
+  - "[[PostgreSQL]]"
 tags:
   - programacao/fundamentos
 nivel: escrito
@@ -77,7 +77,7 @@ class ListaDeTarefas {
 
 O `private` impede que alguém de fora mexa na lista direto. O único caminho é pelos métodos, e são eles que garantem as regras. Isso é o essencial da OO, que você vai ver a fundo em [[Classes no TypeScript]]. Uma classe com tudo público e só `get` e `set` não é orientação a objetos: é um objeto com burocracia.
 
-O **funcional** é um declarativo com regras extras: funções **puras** (mesma entrada, mesma saída, sem efeito colateral), **nada é alterado** (em vez de mudar uma lista, você cria uma nova) e **funções são valores**, passadas pra outras funções, como no `map` e no `filter`. É o estilo do React e de boa parte do JavaScript moderno. O assunto continua em [[Funções Puras]].
+O **funcional** é um declarativo com regras extras: funções **puras** (mesma entrada, mesma saída, sem efeito colateral), **nada é alterado** (em vez de mudar uma lista, você cria uma nova) e **funções são valores**, passadas pra outras funções, como no `map` e no `filter`. É o estilo do React e de boa parte do JavaScript moderno. O assunto continua em [[Funções Puras e Imutabilidade|Funções Puras]].
 
 ## Nenhum é o certo
 
@@ -102,7 +102,9 @@ O TypeScript é **multiparadigma**, e um código bom costuma misturar: funções
 
 ## Pratique
 
-**Desafio (25 min).** Em `~/lab/paradigmas/turma.ts`, dada a lista `alunos` abaixo, gere os nomes dos aprovados (nota de 7 pra cima) em ordem alfabética, de três jeitos: com `for` (imperativo), com `filter`, `map` e `sort` (funcional) e com uma classe `Turma` que tem um método `aprovados()` (orientado a objetos).
+**Onde fazer:** no repositório de estudos, em `praticas/paradigmas/`.
+
+**Desafio (25 min).** Em `praticas/paradigmas/turma.ts`, dada a lista `alunos` abaixo, gere os nomes dos aprovados (nota de 7 pra cima) em ordem alfabética, de três jeitos: com `for` (imperativo), com `filter`, `map` e `sort` (funcional) e com uma classe `Turma` que tem um método `aprovados()` (orientado a objetos).
 
 ```ts
 const alunos = [
@@ -170,4 +172,4 @@ const alunos = [
 
 ## Conexões
 
-**Antes:** [[Funções]], [[Estruturas de Repetição]] · **Depois:** [[JavaScript e TypeScript]] · **Relacionados:** [[Classes no TypeScript]], [[Funções Puras]], [[SQL]]
+**Antes:** [[Funções]], [[Estruturas de Repetição]] · **Depois:** [[JavaScript e TypeScript]] · **Relacionados:** [[Classes no TypeScript]], [[Funções Puras e Imutabilidade|Funções Puras]], [[PostgreSQL|SQL]]

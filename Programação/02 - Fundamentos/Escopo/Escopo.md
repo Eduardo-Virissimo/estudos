@@ -157,7 +157,9 @@ proximoId(); // 2
 
 ## Pratique
 
-**Desafio (30 min).** Em `~/lab/escopo/`, faça duas coisas.
+**Onde fazer:** no repositório de estudos, em `praticas/escopo/`.
+
+**Desafio (30 min).** Em `praticas/escopo/`, faça duas coisas.
 
 Primeiro, um teste de previsão. Antes de rodar, escreva num papel o que cada `console.log` mostra, na ordem:
 

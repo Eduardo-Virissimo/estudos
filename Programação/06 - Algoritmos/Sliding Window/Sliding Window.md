@@ -119,7 +119,9 @@ Os sinais no enunciado: **subarray** ou **substring** (trecho **contíguo**) e u
 
 ## Pratique
 
-**Desafio (30 min).** O time de plataforma quer um alerta: "se houver muitos erros em qualquer intervalo de 60 segundos, avise". Você recebe os horários dos erros do último deploy, em segundos e **já em ordem crescente**. Em `~/lab/janela/alerta.ts`, escreva `piorMinuto(tempos: number[]): { erros: number; inicio: number }`, que devolve o maior número de erros dentro de um intervalo de menos de 60 segundos e o horário em que esse intervalo começa.
+**Onde fazer:** no repositório de estudos, em `praticas/janela/`.
+
+**Desafio (30 min).** O time de plataforma quer um alerta: "se houver muitos erros em qualquer intervalo de 60 segundos, avise". Você recebe os horários dos erros do último deploy, em segundos e **já em ordem crescente**. Em `praticas/janela/alerta.ts`, escreva `piorMinuto(tempos: number[]): { erros: number; inicio: number }`, que devolve o maior número de erros dentro de um intervalo de menos de 60 segundos e o horário em que esse intervalo começa.
 
 ```ts
 const tempos = [3, 10, 15, 70, 72, 75, 80, 90, 125, 200];

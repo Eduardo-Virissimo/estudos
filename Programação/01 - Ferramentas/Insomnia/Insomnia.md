@@ -7,7 +7,7 @@ pre-requisitos:
   - "[[Postman]]"
 proximo: "[[HTTP]]"
 relacionados:
-  - "[[GraphQL]]"
+  - "[[GraphQL e gRPC]]"
   - "[[Variáveis de Ambiente]]"
   - "[[Gestão de Secrets]]"
 tags:
@@ -69,7 +69,7 @@ Quando o erro não faz sentido, abra a **Timeline**. Ela mostra a requisição c
 > Erro de certificado SSL ao testar a API no seu computador. Em desenvolvimento, use `http://localhost`. Desligar a validação de certificado nas preferências só vale pra teste local: com API real, é ela que garante que você fala com o servidor certo.
 
 > [!info]- Aprofundamento: GraphQL e importação
-> No [[GraphQL]], a API tem uma URL só e você escreve quais campos quer receber. O Insomnia lê o schema da API e autocompleta os campos enquanto você digita, o que facilita explorar uma API desconhecida. Ele também importa coleções do Postman e especificações OpenAPI.
+> No [[GraphQL e gRPC|GraphQL]], a API tem uma URL só e você escreve quais campos quer receber. O Insomnia lê o schema da API e autocompleta os campos enquanto você digita, o que facilita explorar uma API desconhecida. Ele também importa coleções do Postman e especificações OpenAPI.
 
 ## Resumo
 
@@ -79,6 +79,8 @@ Quando o erro não faz sentido, abra a **Timeline**. Ela mostra a requisição c
 - Erro estranho: olhe a Timeline, que mostra a requisição crua.
 
 ## Pratique
+
+**Onde fazer:** no Insomnia; não sobra código pra guardar.
 
 **Desafio (20 min).** Monte no Insomnia uma coleção "Estudo API" com um ambiente `base_url = https://jsonplaceholder.typicode.com`. Crie `GET {{ _.base_url }}/posts/1`. Depois crie uma segunda requisição que busca o **autor** desse post, `GET {{ _.base_url }}/users/<id>`, onde o id vem do campo `userId` da resposta da primeira, por Response tag, sem digitar o número.
 
@@ -128,4 +130,4 @@ Quando o erro não faz sentido, abra a **Timeline**. Ela mostra a requisição c
 
 ## Conexões
 
-**Antes:** [[Postman]] · **Depois:** [[HTTP]] · **Relacionados:** [[GraphQL]], [[Variáveis de Ambiente]], [[Gestão de Secrets]]
+**Antes:** [[Postman]] · **Depois:** [[HTTP]] · **Relacionados:** [[GraphQL e gRPC|GraphQL]], [[Variáveis de Ambiente]], [[Gestão de Secrets]]

@@ -142,7 +142,9 @@ Pra terminar um script avisando que algo deu errado, defina o **código de saíd
 
 ## Pratique
 
-**Desafio (25 min).** Antes de abrir uma issue num projeto open source, pedem que você cole as informações do seu ambiente. Crie `~/lab/node-info/info.ts`, que mostra: a versão do Node (`process.version`), o sistema (`process.platform`), a pasta atual (`process.cwd()`), os argumentos recebidos e o valor da variável `AMBIENTE` (ou `"desenvolvimento"` se ela não existir). Se receber o argumento `--falhar`, o script termina com código de saída 1.
+**Onde fazer:** no repositório de estudos, em `praticas/node-info/`.
+
+**Desafio (25 min).** Antes de abrir uma issue num projeto open source, pedem que você cole as informações do seu ambiente. Crie `praticas/node-info/info.ts`, que mostra: a versão do Node (`process.version`), o sistema (`process.platform`), a pasta atual (`process.cwd()`), os argumentos recebidos e o valor da variável `AMBIENTE` (ou `"desenvolvimento"` se ela não existir). Se receber o argumento `--falhar`, o script termina com código de saída 1.
 
 > [!todo] Pronto quando
 > - `npx tsx info.ts a b c` mostra as cinco informações, com `[ 'a', 'b', 'c' ]` nos argumentos;

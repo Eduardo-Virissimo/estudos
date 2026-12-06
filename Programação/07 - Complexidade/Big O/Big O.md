@@ -164,7 +164,9 @@ A versão com dois laços era O(n²) de tempo e O(1) de espaço. Esta é O(n) de
 
 ## Pratique
 
-**Desafio (40 min).** Você vai ver a história do começo acontecer com os próprios olhos. Em `~/lab/big-o/medir.ts`, escreva três versões de `temRepetido(nums: number[])`: uma O(n²) com dois laços, uma O(n log n) que ordena uma cópia e compara vizinhos, e uma O(n) com `Set`. Meça o tempo de cada uma com n = 1.000, 10.000 e 100.000 usando `performance.now()` e mostre tudo com `console.table`. Rode com `npx tsx medir.ts`.
+**Onde fazer:** no repositório de estudos, em `praticas/big-o/`.
+
+**Desafio (40 min).** Você vai ver a história do começo acontecer com os próprios olhos. Em `praticas/big-o/medir.ts`, escreva três versões de `temRepetido(nums: number[])`: uma O(n²) com dois laços, uma O(n log n) que ordena uma cópia e compara vizinhos, e uma O(n) com `Set`. Meça o tempo de cada uma com n = 1.000, 10.000 e 100.000 usando `performance.now()` e mostre tudo com `console.table`. Rode com `npx tsx medir.ts`.
 
 > [!todo] Pronto quando
 > - a tabela mostra as três versões nos três tamanhos;

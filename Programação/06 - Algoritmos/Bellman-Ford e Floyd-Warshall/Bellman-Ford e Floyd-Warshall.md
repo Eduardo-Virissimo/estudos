@@ -101,7 +101,9 @@ Três laços, **O(V³)**: bom até algumas centenas de vértices. Se no fim algu
 
 ## Pratique
 
-**Desafio (30 min).** Monte o detector de arbitragem do sistema de câmbio. Em `~/lab/cambio/arbitragem.ts`, crie as arestas a partir destas taxas e rode o `bellmanFord` da nota saindo de `BRL`:
+**Onde fazer:** no repositório de estudos, em `praticas/cambio/`.
+
+**Desafio (30 min).** Monte o detector de arbitragem do sistema de câmbio. Em `praticas/cambio/arbitragem.ts`, crie as arestas a partir destas taxas e rode o `bellmanFord` da nota saindo de `BRL`:
 
 ```ts
 const taxas: [string, string, number][] = [

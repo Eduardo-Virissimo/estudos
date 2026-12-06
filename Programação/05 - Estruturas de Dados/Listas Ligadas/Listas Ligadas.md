@@ -167,6 +167,8 @@ No JavaScript do dia a dia, o array quase sempre ganha: é compacto e muito otim
 
 ## Pratique
 
+**Onde fazer:** no repositório próprio `estruturas-do-zero` (projeto [[Estruturas de Dados do Zero]]).
+
 **Desafio (40 min).** No [[Estruturas de Dados do Zero]], crie `src/lista-ligada.ts` com o `No` e a `ListaLigada<T>` desta nota e complete com `obter(i)`, `removerValor(valor)` (remove a primeira ocorrência e devolve `true` ou `false`), `inverter()` e `[Symbol.iterator]`, pra que `[...lista]` funcione. O `removerValor` é o difícil: escreva os testes em `testes/lista-ligada.test.ts` **antes** do método, cobrindo remover a cabeça, remover a cauda, remover o único elemento e não achar nada. Rode com `npx tsx --test "testes/**/*.test.ts"`.
 
 > [!todo] Pronto quando

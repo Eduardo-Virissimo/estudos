@@ -59,22 +59,22 @@ As notas de gramática e vocabulário de Inglês têm, além disso, uma seção 
 | Uma pergunta pra revisão | Callout `> [!question]- Pergunta` com a resposta na linha `> …` de baixo, dentro do 🧠 Me teste. |
 | Uma pergunta de múltipla escolha | Callout `> [!question]+` com as alternativas `> - a) …` e a resposta num callout aninhado `> > [!check]- Resposta` começando pela letra (`> > **b)** …`). Só 1 ou 2 por nota, nas pegadinhas, com a letra certa variando: ver o template. |
 | Exercícios com gabarito (Inglês) | Seção `## 🏋️ Exercícios` e o gabarito em `> [!success]- Gabarito`. Nunca `[!question]`, que a Ficha leria como pergunta de revisão. |
-| Um desafio ou projeto | No **Agora é com você**, em texto corrido, dizendo onde fazer com um dos símbolos da regra abaixo (📁, 🧪 ou 📦). |
+| Um desafio ou projeto | No **Pratique**, logo abaixo do título, uma linha `**Onde fazer:**` com um dos quatro lugares da regra abaixo. O validador (`node .sistema/conteudo/validar.ts`) acusa nota de Programação sem essa linha. |
 
 ## 📍 Onde fazer os desafios e projetos
 
-Nem todo exercício cabe no vault, e nem todo merece um repositório no GitHub. Cada **Agora é com você** diz onde fazer, com um destes símbolos:
+Nem todo exercício cabe no repositório de estudos, e nem todo merece um repositório próprio no GitHub. Todo **Pratique** de Programação começa com uma linha `**Onde fazer:**` dizendo um destes quatro lugares:
 
 | Onde | Quando | Exemplos |
 |---|---|---|
-| 📁 **No vault**: `Programação/Práticas/<Nome da nota>/` | Exercício de 1 sessão, poucos arquivos, que roda com `npx tsx arquivo.ts`. Fica versionado junto com o estudo. A pasta é criada no primeiro desafio. | biblioteca de funções de texto, Jogo da Vida, script de Bash |
-| 🧪 **Laboratório**: `~/lab/<nome>` (fora do vault, sem GitHub) | Precisa de **`git init` próprio**, de **`npm init`/`npm install` só dele**, de **Docker**, ou é pra quebrar de propósito. Apague quando terminar. | conflitos de merge, `reset --hard`, ESLint do zero, compose com Mongo |
-| 📦 **Repositório próprio no GitHub** | Algo que você vai **usar** ou **evoluir** em várias sessões, que **outras notas continuam**, ou que entra no **portfólio**. README, `.gitignore` e commits no padrão desde o primeiro arquivo. | os projetos dos estágios ([[Gerenciador de Tarefas no Terminal\|tarefas]], [[Estruturas de Dados do Zero\|estruturas-do-zero]]), tudo de *Ideias de Projetos* |
-| 🧰 **Onde a ferramenta mora** | Não gera código pra guardar: navegador, app, configuração do sistema, ou um script que serve o próprio vault (`.sistema/scripts/`). | DevTools, Postman, `~/.ssh`, `$PROFILE` |
+| 📁 **No repositório de estudos**: `praticas/<pasta>/` | Exercício de 1 sessão, poucos arquivos, que roda com o TypeScript que o [`praticas/`](praticas/README.md) já tem (`npx tsx arquivo.ts`). Fica versionado junto com as notas. | funções de texto, Jogo da Vida, algoritmos, script de Bash |
+| 🧪 **Laboratório**: `~/lab/<pasta>` (fora do repositório, sem GitHub) | O exercício cria um **repositório Git próprio**, instala **pacotes só dele** (`npm install`, Composer), usa **Docker**, ou é pra quebrar de propósito. Apague quando terminar. | conflitos de merge, `reset --hard`, ESLint do zero, Docker |
+| 📦 **Repositório próprio no GitHub** | Faz parte de um **projeto**: algo que você vai **usar** ou **evoluir** em várias sessões, que **outras notas continuam**, ou que entra no **portfólio**. README, `.gitignore` e commits no padrão desde o primeiro arquivo. | `modelo-ts`, [[Estruturas de Dados do Zero\|estruturas-do-zero]], [[API de Tarefas em Laravel\|tarefas-api]], tudo de *Ideias de Projetos* |
+| 🧰 **Na própria ferramenta** | Não gera código pra guardar: navegador, app, papel, configuração do sistema. | Postman, Insomnia, `$PROFILE`, `~/.ssh`, pseudocódigo no papel |
 
-**Por que não tudo no vault:** um `git init` dentro do vault cria um repositório dentro de outro, e o Git e o backup automático do Obsidian se perdem; `node_modules` e volumes do Docker dentro do OneDrive deixam a sincronização lenta. **Por que não um repo pra cada exercício:** 50 repositórios de 20 minutos poluem o GitHub e escondem os projetos que importam.
+**Por que não tudo no repositório de estudos:** um `git init` lá dentro cria um repositório dentro de outro, e o Git e o backup automático do Obsidian se perdem; `node_modules` de cada exercício incharia o vault. **Por que não um repo pra cada exercício:** 50 repositórios de 20 minutos poluem o GitHub e escondem os projetos que importam.
 
-**Na dúvida:** comece no 📁 vault. Se crescer (ganhou dependências próprias, você quer usar no dia a dia, outra nota vai continuar dele), **promova** pra 📦 repo próprio: crie o repositório e leve o código. É o caminho do núcleo do gerenciador: as regras nascem como funções puras no desafio de [[Funções]] e viram o repo `tarefas` em [[Configurando um Projeto TypeScript]].
+**Na dúvida:** comece no 📁 repositório de estudos. Se crescer (ganhou dependências próprias, você quer usar no dia a dia, outra nota vai continuar dele), **promova** pra 📦 repo próprio: crie o repositório e leve o código. É o caminho do núcleo do gerenciador: as regras nascem como funções puras no desafio de [[Funções]] e viram o repo `tarefas` em [[Configurando um Projeto TypeScript]].
 
 Detalhes e o código do plugin: `.sistema/estudos-rpg/README.md`.
 

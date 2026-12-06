@@ -145,7 +145,9 @@ Laço dentro de laço funciona, mas fique de olho no custo: o de dentro roda int
 
 ## Pratique
 
-**Desafio (35 min).** Crie `~/lab/adivinhe/jogo.ts`: o jogo "adivinhe o número". Sorteie um número de 1 a 100 com `Math.floor(Math.random() * 100) + 1`. Num `while`, peça um palpite com `readline` e responda "maior", "menor" ou "acertou". Conte as tentativas e mostre no fim. Se o usuário digitar algo que não é número, avise e **não** conte como tentativa.
+**Onde fazer:** no repositório de estudos, em `praticas/adivinhe/`.
+
+**Desafio (35 min).** Crie `praticas/adivinhe/jogo.ts`: o jogo "adivinhe o número". Sorteie um número de 1 a 100 com `Math.floor(Math.random() * 100) + 1`. Num `while`, peça um palpite com `readline` e responda "maior", "menor" ou "acertou". Conte as tentativas e mostre no fim. Se o usuário digitar algo que não é número, avise e **não** conte como tentativa.
 
 > [!todo] Pronto quando
 > - dá pra jogar até acertar, e o programa termina sozinho;

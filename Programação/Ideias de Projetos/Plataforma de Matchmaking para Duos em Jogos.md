@@ -71,35 +71,35 @@ Fora do escopo, mesmo como extra: integração com Riot, Steam ou Discord, trios
 ## Etapas
 
 ### Etapa 1: planejar antes de codar
-Escreva de 8 a 12 histórias de usuário ("Como jogador, quero filtrar por região pra achar gente com ping bom"), coloque num quadro Kanban no GitHub Projects e desenhe o diagrama ER: `usuarios`, `perfis_jogo`, `curtidas`. Registre a escolha da stack num ADR curto. Usa: [[User Stories]], [[Backlog]], [[Kanban]], [[Modelagem e Diagrama ER]], [[ADR (Architecture Decision Record)]].
+Escreva de 8 a 12 histórias de usuário ("Como jogador, quero filtrar por região pra achar gente com ping bom"), coloque num quadro Kanban no GitHub Projects e desenhe o diagrama ER: `usuarios`, `perfis_jogo`, `curtidas`. Registre a escolha da stack num ADR curto. Usa: [[Requisitos e User Stories|User Stories]], [[Scrum e Kanban|Backlog]], [[Scrum e Kanban|Kanban]], [[Modelagem e Diagrama ER]], [[Documentação|ADR (Architecture Decision Record)]].
 **Pronta quando:** o quadro tem as histórias em ordem de prioridade e o diagrama ER está no README.
 
 ### Etapa 2: API e banco
-Suba o PostgreSQL com Docker Compose, crie as tabelas com migrations do Prisma e escreva o seed. Separe rotas, controllers e acesso ao banco em pastas. Usa: [[Servidor HTTP com Node.js]], [[Rotas e Controllers]], [[Organização de Pastas de um Projeto]], [[PostgreSQL]], [[SQL]], [[ORM]], [[Prisma]], [[Migrations]], [[Seeds]], [[Chave Primária]], [[Chave Estrangeira]], [[Constraints]], [[Variáveis de Ambiente]], [[Docker Compose]].
+Suba o PostgreSQL com Docker Compose, crie as tabelas com migrations do Prisma e escreva o seed. Separe rotas, controllers e acesso ao banco em pastas. Usa: [[Servidor HTTP com Node.js]], [[Rotas e Controllers]], [[Organização de Pastas de um Projeto]], [[PostgreSQL]], [[PostgreSQL|SQL]], [[ORM e Prisma|ORM]], [[ORM e Prisma|Prisma]], [[Migrations e Seeds|Migrations]], [[Migrations e Seeds|Seeds]], [[Chaves e Constraints|Chave Primária]], [[Chaves e Constraints|Chave Estrangeira]], [[Chaves e Constraints|Constraints]], [[Variáveis de Ambiente]], [[Docker Compose]].
 **Pronta quando:** `npx prisma migrate dev` e o seed rodam do zero, e `GET /jogadores` devolve os 30 jogadores em JSON.
 
 ### Etapa 3: cadastro e login
-Cadastro com hash da senha (bcrypt ou Argon2), login que devolve um JWT e um middleware que confere o token. Erros passam por um tratador central com o status certo. Usa: [[Autenticação]], [[Autorização]], [[Hash de Senha (bcrypt e Argon2)]], [[JWT]], [[Middlewares]], [[Validação com Zod]], [[Tratamento de Erros na API]], [[Status Codes]], [[Headers]], [[HTTP]].
+Cadastro com hash da senha (bcrypt ou Argon2), login que devolve um JWT e um middleware que confere o token. Erros passam por um tratador central com o status certo. Usa: [[Autenticação]], [[Autorização e RBAC|Autorização]], [[Hash de Senha (bcrypt e Argon2)]], [[JWT e Refresh Token|JWT]], [[Middlewares]], [[Validação com Zod]], [[Tratamento de Erros na API]], [[Status Codes]], [[HTTP|Headers]], [[HTTP]].
 **Pronta quando:** sem token a rota protegida devolve `401`, e no banco a senha aparece só como hash.
 
 ### Etapa 4: perfil e busca
-CRUD do perfil de jogo e a busca com filtros e paginação. Crie índices nas colunas filtradas e traga o usuário junto do perfil numa consulta só. Usa: [[REST]], [[CRUD]], [[Paginação e Filtros]], [[JOIN]], [[Índices]], [[Problema N+1]], [[SQL Injection]].
+CRUD do perfil de jogo e a busca com filtros e paginação. Crie índices nas colunas filtradas e traga o usuário junto do perfil numa consulta só. Usa: [[REST]], [[CRUD em SQL|CRUD]], [[Paginação e Filtros]], [[JOIN]], [[Índices e EXPLAIN|Índices]], [[Problema N+1]], [[SQL Injection]].
 **Pronta quando:** a busca combina os quatro filtros, devolve 20 por página, e editar o perfil de outro usuário devolve `403`.
 
 ### Etapa 5: curtidas e match
-Tabela `curtidas` com restrição única no par (quem curtiu, quem foi curtido). Ao curtir, grave a curtida e confira se existe a recíproca dentro de uma transação. Aqui começam os testes: escreva testes de integração do login e da curtida, que são as regras que não podem quebrar. Usa: [[Transações]], [[Constraints]], [[Testes de Integração]], [[Vitest]], [[Supertest]].
+Tabela `curtidas` com restrição única no par (quem curtiu, quem foi curtido). Ao curtir, grave a curtida e confira se existe a recíproca dentro de uma transação. Aqui começam os testes: escreva testes de integração do login e da curtida, que são as regras que não podem quebrar. Usa: [[Transações e ACID|Transações]], [[Chaves e Constraints|Constraints]], [[Testes de Integração]], [[Vitest]], [[Testes de Integração|Supertest]].
 **Pronta quando:** A curte B e B curte A, os dois veem o outro em "Meus matches", curtir de novo não cria linha duplicada, e um teste automatizado prova as três coisas.
 
 ### Etapa 6: o front-end
-Telas de login, cadastro, perfil, busca e matches. Os dados vêm da API com TanStack Query; o token vai no header `Authorization`. Configure o CORS na API pra aceitar só a origem do seu front. Usa: [[Vite]], [[React]], [[Componentes e Props]], [[Estado e Hooks]], [[Formulários no React]], [[TanStack Query]], [[Roteamento no Front-end]], [[Fetch API]], [[JSON]], [[HTML Semântico]], [[CSS Básico]], [[Flexbox e Grid]], [[Tailwind CSS]], [[Design Responsivo]], [[CORS]], [[XSS]].
+Telas de login, cadastro, perfil, busca e matches. Os dados vêm da API com TanStack Query; o token vai no header `Authorization`. Configure o CORS na API pra aceitar só a origem do seu front. Usa: [[Vite]], [[React]], [[Componentes e Props]], [[Estado e Hooks]], [[Formulários no React]], [[TanStack Query]], [[Roteamento no Front-end]], [[Fetch API]], [[JSON]], [[HTML Semântico]], [[CSS Básico]], [[Flexbox e Grid]], [[Tailwind CSS]], [[Design Responsivo]], [[CORS]], [[XSS e Sanitização|XSS]].
 **Pronta quando:** dá pra cadastrar, montar o perfil, buscar, curtir e ver o match pelo navegador, inclusive no celular.
 
 ### Etapa 7: colocar no ar (Estágio 5)
-Escreva o Dockerfile da API, um workflow que roda os testes a cada push e faz o deploy numa plataforma PaaS, com os segredos fora do código. Adicione `/health`, logs estruturados e um serviço de rastreamento de erros. Usa: [[Docker]], [[Dockerfile]], [[Volumes]], [[CI/CD]], [[GitHub Actions]], [[Deploy]], [[Deploy em PaaS]], [[Ambientes (dev, staging, prod)]], [[Gestão de Secrets]], [[Health Check]], [[Logs Estruturados]], [[Logs Centralizados]], [[Rastreamento de Erros]], [[Monitoramento]], [[Rollback]].
+Escreva o Dockerfile da API, um workflow que roda os testes a cada push e faz o deploy numa plataforma PaaS, com os segredos fora do código. Adicione `/health`, logs estruturados e um serviço de rastreamento de erros. Usa: [[Docker]], [[Docker|Dockerfile]], [[Docker Compose|Volumes]], [[CI e CD com GitHub Actions|CI/CD]], [[CI e CD com GitHub Actions|GitHub Actions]], [[Deploy]], [[Deploy|Deploy em PaaS]], [[Ambientes (dev, staging, prod)]], [[Gestão de Secrets]], [[Deploy|Health Check]], [[Logs|Logs Estruturados]], [[Observabilidade|Logs Centralizados]], [[Rastreamento de Erros]], [[Observabilidade|Monitoramento]], [[Rollback e Estratégias de Deploy|Rollback]].
 **Pronta quando:** um push na `main` com teste quebrado não chega a produção, um push correto chega sozinho, e a URL pública está no README.
 
 ### Etapa 8: extras
-Um de cada vez, cada um numa branch com PR. Usa: [[WebSockets]], [[Refresh Token]], [[Rate Limiting]], [[Domínio e DNS na Prática]].
+Um de cada vez, cada um numa branch com PR. Usa: [[WebSockets e SSE|WebSockets]], [[JWT e Refresh Token|Refresh Token]], [[Rate Limiting]], [[Domínio e DNS na Prática]].
 **Pronta quando:** cada extra feito está no ar e listado no README.
 
 ## Pronto quando
@@ -115,4 +115,4 @@ No README, coloque: o que é em uma frase, o link do site no ar, um GIF do fluxo
 
 ## Conexões
 
-**Tópicos usados:** [[React]] · [[REST]] · [[PostgreSQL]] · [[Prisma]] · [[JWT]] · [[Validação com Zod]] · [[Docker]] · [[GitHub Actions]] · **Relacionados:** [[Gerenciador de Tarefas no Terminal]] · [[Site de Roadmap para o Vault de Estudos]]
+**Tópicos usados:** [[React]] · [[REST]] · [[PostgreSQL]] · [[ORM e Prisma|Prisma]] · [[JWT e Refresh Token|JWT]] · [[Validação com Zod]] · [[Docker]] · [[CI e CD com GitHub Actions|GitHub Actions]] · **Relacionados:** [[Gerenciador de Tarefas no Terminal]] · [[Site de Roadmap para o Vault de Estudos]]
