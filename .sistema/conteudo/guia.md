@@ -80,11 +80,15 @@ Nenhuma outra seção `##` fora dessa lista. Subseções `###` dentro das seçõ
 - **Nenhum emoji**, em lugar nenhum (o validador acusa). Nem nos títulos, nem em listas, nem em callouts.
 - Exemplos de **mercado**: API REST, CLI, Git em time, revisão de código, deploy, entrevista técnica, e-mail/reunião em inglês.
 - Use um **exemplo que volta**: um caso do começo que a nota vai resolvendo (ex.: o gerenciador de tarefas).
+- Toda nota tem um **gancho**: uma imagem concreta que carrega a ideia central e não desgruda (a pilha de pratos e o Ctrl+Z em Pilhas; o porteiro em Middleware; a nota fiscal em Logs). Ele aparece na primeira seção de conteúdo e **volta no primeiro item do Resumo**. Uma imagem só, bem escolhida, vale mais que três analogias soltas.
+- **Direto ao ponto**: comece cada seção pelo que se faz, não pela história do conceito. Se dá pra dizer em uma frase, diga em uma.
 - **Nenhuma dúvida no ar**: se o texto levanta uma pergunta ("e se o arquivo não existir?"), responde ali mesmo.
 - Termo que tem nota própria: explique em uma frase **e** linke (`[[Promises]]`) na primeira vez.
 - Nada inventado: comandos e código precisam funcionar como escritos (TypeScript 5, Node 22+, ESM, Git 2.4x). Se não tiver certeza de um detalhe, não escreva o detalhe.
 
 ## Pratique
+
+**Desafio ou exercícios?** Desafio prático só onde ele rende: tema de importância **alta**, ou **media** que se usa com as mãos (ferramenta, código, comando). Tema **baixa**, ou teórico (conceito de sistemas, história, princípio sem código próprio), leva só `### Exercícios`: 4 a 8 itens curtos (prever a saída, achar o erro, escolher entre opções, explicar em uma frase, completar), com `> [!success]- Gabarito` no fim. Nesse caso, a primeira linha é `**Onde fazer:** no papel ou de cabeça; não sobra código.` (ou `praticas/<pasta>/` se os exercícios rodam código).
 
 **Desafio** de 20 a 40 min, em texto: o contexto (realista) e o que fazer. Em nota de Programação, a **primeira linha** do Pratique é `**Onde fazer:**`, dizendo um destes quatro lugares (o validador acusa se faltar):
 
@@ -137,6 +141,7 @@ Na nota, os caminhos e nomes de repositório vão entre crases. Use `<pasta>` cu
 ```
 
 - A letra certa **varia** entre as perguntas (não seja sempre a b).
+- Quando a nota tem pré-requisito, **uma** pergunta puxa um conceito dele aplicado ao tema novo (ex.: em Vitest, "por que uma função pura é fácil de testar?"). É revisão espaçada sem você perceber.
 - A explicação da múltipla escolha **começa** com a letra em negrito: `**c)**`.
 - Pergunta nunca exige algo que a nota não ensinou.
 

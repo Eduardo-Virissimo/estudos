@@ -38,7 +38,7 @@ Authorization: Bearer eyJhbGciOi...
 }
 ```
 
-O projeto tem duas partes que andam juntas. O **front-end** é um app React (Vite) com as telas de login, cadastro, meu perfil, busca e matches. O **back-end** é uma API em Node com Express ou Fastify, PostgreSQL e Prisma. As duas ficam no mesmo repositório, em `web/` e `api/`.
+O projeto tem duas partes que andam juntas. O **front-end** é um app React (Vite) com as telas de login, cadastro, meu perfil, busca e matches. O **back-end** é uma API em Node com Express ou Fastify, PostgreSQL e Prisma. As duas ficam no mesmo repositório, `duos`, nas pastas `web/` e `api/`.
 
 ## Requisitos
 
