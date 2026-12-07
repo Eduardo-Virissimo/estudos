@@ -199,21 +199,21 @@ echo $?        # 0 = passou, qualquer outro número = falhou
 
 ## Consulta rápida
 
-| Comando | O que faz |
-|---|---|
-| `pwd` | Mostra a pasta atual |
-| `ls` / `ls -la` | Lista / com detalhes e ocultos |
-| `cd pasta` / `cd ..` / `cd ~` / `cd -` | Entra / sobe / vai pra home / volta pra anterior |
-| `mkdir -p a/b` / `touch arq` | Cria pastas / cria arquivo vazio |
-| `cp origem destino` / `mv origem destino` | Copia / move ou renomeia |
-| `rm arq` / `rm -rf pasta` | Apaga arquivo / pasta inteira (sem volta) |
-| `cat arq` | Mostra o conteúdo |
-| `grep -rn "texto" .` | Procura um texto nos arquivos, com a linha |
-| `cmd1 \| cmd2` | A saída de um vira entrada do outro |
-| `>` / `>>` | Grava substituindo / acrescentando |
-| `cmd1 && cmd2` | Roda o segundo só se o primeiro deu certo |
-| `echo $?` | Código de saída do último comando |
-| `Ctrl + C` / `Ctrl + R` / `Tab` | Para o comando / busca no histórico / completa |
+| Comando                                   | O que faz                                        |
+| ----------------------------------------- | ------------------------------------------------ |
+| `pwd`                                     | Mostra a pasta atual                             |
+| `ls` / `ls -la`                           | Lista / com detalhes e ocultos                   |
+| `cd pasta` / `cd ..` / `cd ~` / `cd -`    | Entra / sobe / vai pra home / volta pra anterior |
+| `mkdir -p a/b` / `touch arq`              | Cria pastas / cria arquivo vazio                 |
+| `cp origem destino` / `mv origem destino` | Copia / move ou renomeia                         |
+| `rm arq` / `rm -rf pasta`                 | Apaga arquivo / pasta inteira (sem volta)        |
+| `cat arq`                                 | Mostra o conteúdo                                |
+| `grep -rn "texto" .`                      | Procura um texto nos arquivos, com a linha       |
+| `cmd1 \| cmd2`                            | A saída de um vira entrada do outro              |
+| `>` / `>>`                                | Grava substituindo / acrescentando               |
+| `cmd1 && cmd2`                            | Roda o segundo só se o primeiro deu certo        |
+| `echo $?`                                 | Código de saída do último comando                |
+| `Ctrl + C` / `Ctrl + R` / `Tab`           | Para o comando / busca no histórico / completa   |
 
 - [Windows Terminal (Microsoft Learn)](https://learn.microsoft.com/windows/terminal/): como escolher o shell padrão, criar perfis e dividir painéis.
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/): a referência oficial do Bash, pra quando precisar do detalhe de um operador.
