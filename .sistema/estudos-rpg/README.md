@@ -55,7 +55,7 @@ src/
     notas.ts           ajuda o visual das notas: cor do caderno na aba e números das seções (h2)
     settingsTab.ts     tela de configurações
 test/domain.test.ts  testes das regras do jogo
-styles.css           visual "grade suíça em linho" (o mesmo do snippet Configs/obsidian/snippets/estudos-visual.css)
+styles.css           visual "caderno colorido" (o mesmo do snippet Configs/obsidian/snippets/estudos-visual.css)
 ```
 
 Fluxo: **vault muda → `Indexer` monta um `Snapshot` → `progress.ts` calcula XP/conquistas → a view redesenha.**

@@ -1,95 +1,95 @@
 /* =====================================================================
-   Estudos · visual "grade suíça em linho" (só no tema claro)
-   Notas e interface do Obsidian. A ficha do plugin estudos-rpg usa o mesmo mundo
-   (.sistema/estudos-rpg/styles.css).
+   Estudos · visual "caderno colorido" (só no tema claro)
+   Notas e interface do Obsidian.
 
-   Papel quase branco, tinta marrom-escura, verde-sálvia, madeira e ocre. Grotesca pesada nos
-   títulos e na interface, Literata no texto corrido, JetBrains Mono no código.
-   Cantos vivos, sem gradiente; a estrutura é feita de fios de 2px em tinta e de
-   campos chapados na cor do caderno.
+   Ideia: cada tipo de coisa tem a sua cor, sempre a mesma, pra você reconhecer de longe:
+     Por que isso importa  → índigo      Erro comum      → vermelho
+     Me teste (pergunta)   → violeta     Resposta        → verde
+     Pronto quando         → turquesa    Dica            → âmbar
+     Solução / Gabarito    → verde       Info            → azul
+     código inline         → rosa        bloco de código → painel escuro colorido
+   E cada caderno (pasta de topo) tem a sua cor de destaque: Programação índigo,
+   Inglês coral, Diário âmbar, Templates cinza. A nota pega a cor da pasta pelo atributo
+   data-erpg-caminho, que o plugin estudos-rpg põe em cada aba (sem o plugin, fica índigo).
 
-   Cor do caderno: cada pasta de topo tem a sua (bloco 2). A nota pega a cor da pasta
-   pelo atributo data-erpg-caminho, que o plugin estudos-rpg põe em cada aba.
-   Sem o plugin, tudo cai no verde. Os números das seções (01, 02…) também vêm do plugin.
+   Fontes: Plus Jakarta Sans nos títulos e na interface, Source Sans 3 no texto,
+   JetBrains Mono no código.
 
-   Pra ajustar: cores no bloco 1, cadernos no bloco 2. Nada mais tem cor escrita à mão.
+   Pra ajustar: cores no bloco 1, cadernos no bloco 2, cores dos quadros no bloco 6.
    ===================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap");
 
 /* ---------- 1. Paleta ---------- */
 body.theme-light {
-  --ev-linho: #fafaf8;
-  --ev-linho-2: #efefec;
-  --ev-linho-3: #e4e4df;
+  --ev-papel: #fcfbf8;
+  --ev-papel-2: #f4f2ee;
+  --ev-papel-3: #ebe8e2;
   --ev-folha: #ffffff;
-  --ev-codigo: #f1f1ed;
-  --ev-tinta: #262320;
-  --ev-tinta-2: #5c5853;
-  --ev-apagado: #73706a;
-  --ev-fio: #e0dfd9;
-  --ev-fio-2: #cbc9c1;
+  --ev-tinta: #1d2433;
+  --ev-tinta-2: #4b5468;
+  --ev-apagado: #7a8194;
+  --ev-fio: #e6e3dc;
+  --ev-fio-2: #d4d0c6;
 
-  --ev-verde: #4f6e3e;
-  --ev-verde-forte: #405a32;
-  --ev-verde-campo: #b9cba9;
-  --ev-verde-leve: #e2e9d8;
-  --ev-madeira: #7a5638;
-  --ev-madeira-campo: #d8c3a5;
-  --ev-madeira-leve: #ede3d3;
-  --ev-ocre: #8a6420;
-  --ev-ocre-campo: #e3cc94;
-  --ev-ocre-leve: #f2e8cf;
-  --ev-perigo: #a2412b;
+  --ev-indigo: #4f46e5;   --ev-indigo-forte: #3730a3; --ev-indigo-campo: #c7c4fb; --ev-indigo-leve: #eef0ff;
+  --ev-coral: #e8590c;    --ev-coral-forte: #b4400a;  --ev-coral-campo: #ffc9a8;  --ev-coral-leve: #fff1e8;
+  --ev-ambar: #c27c0e;    --ev-ambar-forte: #8f5a06;  --ev-ambar-campo: #f5d98a;  --ev-ambar-leve: #fdf5dc;
+  --ev-ardosia: #64748b;  --ev-ardosia-forte: #334155; --ev-ardosia-campo: #cbd5e1; --ev-ardosia-leve: #f1f5f9;
+  --ev-verde: #16a34a;
+  --ev-vermelho: #dc2626;
+  --ev-rosa: #c2255c;     --ev-rosa-leve: #fff0f6;
+  --ev-marca-texto: #fff3a3;
 
-  --ev-ui: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
-  --ev-texto: "Literata", Georgia, "Times New Roman", serif;
+  --ev-ui: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --ev-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --ev-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
 
   /* Caderno padrão (nota fora de qualquer caderno) */
-  --caderno: var(--ev-verde);
-  --caderno-campo: var(--ev-verde-campo);
-  --caderno-leve: var(--ev-verde-leve);
+  --caderno: var(--ev-indigo);
+  --caderno-forte: var(--ev-indigo-forte);
+  --caderno-campo: var(--ev-indigo-campo);
+  --caderno-leve: var(--ev-indigo-leve);
 
   /* ---- Variáveis do próprio Obsidian ---- */
-  --accent-h: 97;
-  --accent-s: 28%;
-  --accent-l: 34%;
-  --color-accent: var(--ev-verde);
-  --color-accent-1: var(--ev-verde-forte);
-  --color-accent-2: var(--ev-verde-forte);
+  --accent-h: 243;
+  --accent-s: 75%;
+  --accent-l: 59%;
+  --color-accent: var(--ev-indigo);
+  --color-accent-1: var(--ev-indigo-forte);
+  --color-accent-2: var(--ev-indigo-forte);
 
-  --background-primary: var(--ev-linho);
+  --background-primary: var(--ev-papel);
   --background-primary-alt: var(--ev-folha);
-  --background-secondary: var(--ev-linho-2);
-  --background-secondary-alt: var(--ev-linho-3);
+  --background-secondary: var(--ev-papel-2);
+  --background-secondary-alt: var(--ev-papel-3);
   --background-modifier-border: var(--ev-fio);
   --background-modifier-border-hover: var(--ev-fio-2);
-  --background-modifier-border-focus: var(--ev-verde);
-  --background-modifier-hover: rgba(42, 37, 32, 0.06);
-  --background-modifier-active-hover: rgba(79, 110, 62, 0.14);
+  --background-modifier-border-focus: var(--ev-indigo);
+  --background-modifier-hover: rgba(29, 36, 51, 0.05);
+  --background-modifier-active-hover: rgba(79, 70, 229, 0.12);
   --background-modifier-form-field: var(--ev-folha);
   --background-modifier-form-field-highlighted: var(--ev-folha);
 
   --text-normal: var(--ev-tinta);
   --text-muted: var(--ev-tinta-2);
   --text-faint: var(--ev-apagado);
-  --text-accent: var(--ev-verde);
-  --text-accent-hover: var(--ev-madeira);
+  --text-accent: var(--ev-indigo);
+  --text-accent-hover: var(--ev-indigo-forte);
   --text-on-accent: var(--ev-folha);
-  --text-selection: rgba(185, 203, 169, 0.6);
-  --text-highlight-bg: rgba(227, 204, 148, 0.6);
-  --text-highlight-bg-active: rgba(227, 204, 148, 0.9);
+  --text-selection: rgba(199, 196, 251, 0.55);
+  --text-highlight-bg: var(--ev-marca-texto);
+  --text-highlight-bg-active: #ffe066;
   --interactive-normal: var(--ev-folha);
-  --interactive-hover: var(--ev-linho-2);
-  --interactive-accent: var(--ev-verde);
-  --interactive-accent-hover: var(--ev-verde-forte);
-  --caret-color: var(--ev-verde);
+  --interactive-hover: var(--ev-papel-2);
+  --interactive-accent: var(--ev-indigo);
+  --interactive-accent-hover: var(--ev-indigo-forte);
+  --caret-color: var(--ev-indigo);
 
-  --titlebar-background: var(--ev-linho-2);
-  --titlebar-background-focused: var(--ev-linho-2);
-  --tab-container-background: var(--ev-linho-2);
-  --ribbon-background: var(--ev-linho-2);
-  --status-bar-background: var(--ev-linho-2);
+  --titlebar-background: var(--ev-papel-2);
+  --titlebar-background-focused: var(--ev-papel-2);
+  --tab-container-background: var(--ev-papel-2);
+  --ribbon-background: var(--ev-papel-2);
+  --status-bar-background: var(--ev-papel-2);
   --status-bar-border-color: var(--ev-fio);
   --divider-color: var(--ev-fio);
   --scrollbar-thumb-bg: var(--ev-fio-2);
@@ -98,99 +98,101 @@ body.theme-light {
   --font-interface-theme: var(--ev-ui);
   --font-text-theme: var(--ev-texto);
   --font-monospace-theme: var(--ev-mono);
-  --font-text-size: 17px;
-  --line-height-normal: 1.72;
+  --font-text-size: 17.5px;
+  --line-height-normal: 1.7;
   --file-line-width: 100%; /* texto na largura da aba; a margem dos lados vem de --ev-margem (bloco 4) */
-  --p-spacing: 1.15rem;
-  --bold-weight: 600;
+  --p-spacing: 1.1rem;
+  --bold-weight: 700;
   --bold-color: var(--ev-tinta);
+  --italic-color: var(--ev-tinta-2);
 
-  --radius-s: 2px;
-  --radius-m: 3px;
-  --radius-l: 4px;
-  --radius-xl: 6px;
-  --shadow-s: 0 1px 2px rgba(42, 37, 32, 0.08), 0 2px 8px rgba(42, 37, 32, 0.06);
-  --shadow-l: 0 2px 6px rgba(42, 37, 32, 0.08), 0 12px 32px rgba(42, 37, 32, 0.12);
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+  --shadow-s: 0 1px 2px rgba(29, 36, 51, 0.06), 0 2px 8px rgba(29, 36, 51, 0.05);
+  --shadow-l: 0 4px 10px rgba(29, 36, 51, 0.06), 0 16px 40px rgba(29, 36, 51, 0.12);
 
   --inline-title-font: var(--ev-ui);
-  --inline-title-size: 3.3em;
-  --inline-title-weight: 900;
-  --inline-title-line-height: 0.98;
+  --inline-title-size: 2.6em;
+  --inline-title-weight: 800;
+  --inline-title-line-height: 1.08;
   --inline-title-color: var(--ev-tinta);
   --h1-font: var(--ev-ui); --h2-font: var(--ev-ui); --h3-font: var(--ev-ui);
   --h4-font: var(--ev-ui); --h5-font: var(--ev-ui); --h6-font: var(--ev-ui);
-  --h1-size: 3.3em; --h2-size: 1.75em; --h3-size: 1.3em; --h4-size: 1em; --h5-size: 0.9em; --h6-size: 0.85em;
-  --h1-weight: 900; --h2-weight: 800; --h3-weight: 700; --h4-weight: 800; --h5-weight: 800; --h6-weight: 700;
-  --h1-line-height: 0.98; --h2-line-height: 1.12; --h3-line-height: 1.25;
-  --h1-color: var(--ev-tinta); --h2-color: var(--ev-tinta); --h3-color: var(--ev-tinta);
+  --h1-size: 2.6em; --h2-size: 1.6em; --h3-size: 1.22em; --h4-size: 1em; --h5-size: 0.9em; --h6-size: 0.85em;
+  --h1-weight: 800; --h2-weight: 800; --h3-weight: 700; --h4-weight: 700; --h5-weight: 700; --h6-weight: 700;
+  --h1-line-height: 1.08; --h2-line-height: 1.2; --h3-line-height: 1.3;
+  --h1-color: var(--ev-tinta); --h2-color: var(--ev-tinta); --h3-color: var(--caderno-forte);
   --h4-color: var(--ev-tinta-2); --h5-color: var(--ev-tinta-2); --h6-color: var(--ev-tinta-2);
 
-  --link-color: var(--ev-verde);
-  --link-color-hover: var(--ev-madeira);
-  --link-external-color: var(--ev-madeira);
-  --link-external-color-hover: var(--ev-tinta);
-  --link-unresolved-color: var(--ev-ocre);
+  --link-color: var(--caderno);
+  --link-color-hover: var(--caderno-forte);
+  --link-external-color: #1c7ed6;
+  --link-external-color-hover: #1864ab;
+  --link-unresolved-color: var(--ev-apagado);
   --link-unresolved-opacity: 1;
-  --link-unresolved-decoration-color: var(--ev-ocre-campo);
+  --link-unresolved-decoration-color: var(--ev-fio-2);
 
-  --code-background: var(--ev-codigo);
-  --code-normal: var(--ev-tinta);
-  --code-size: 0.84em;
-  --code-radius: 2px;
-  --code-comment: #76726b;
-  --code-keyword: var(--ev-madeira);
-  --code-string: var(--ev-verde);
-  --code-function: #3f5a6e;
-  --code-property: var(--ev-madeira);
-  --code-value: var(--ev-ocre);
-  --code-tag: var(--ev-madeira);
-  --code-operator: var(--ev-tinta-2);
-  --code-punctuation: var(--ev-tinta-2);
-  --code-important: var(--ev-perigo);
+  /* Bloco de código: painel escuro com sintaxe colorida */
+  --code-background: #1e1e2e;
+  --code-normal: #cdd6f4;
+  --code-size: 0.86em;
+  --code-radius: 10px;
+  --code-comment: #8b90a8;
+  --code-keyword: #cba6f7;
+  --code-string: #a6e3a1;
+  --code-function: #89b4fa;
+  --code-property: #f9e2af;
+  --code-value: #fab387;
+  --code-tag: #f38ba8;
+  --code-operator: #89dceb;
+  --code-punctuation: #a6adc8;
+  --code-important: #f38ba8;
 
-  --blockquote-border-thickness: 2px;
-  --blockquote-border-color: var(--ev-fio-2);
+  --blockquote-border-thickness: 4px;
+  --blockquote-border-color: var(--caderno-campo);
   --blockquote-color: var(--ev-tinta-2);
-  --hr-color: var(--ev-tinta);
-  --hr-thickness: 2px;
+  --hr-color: var(--caderno-campo);
+  --hr-thickness: 3px;
   --table-border-color: var(--ev-fio);
-  --table-header-background: transparent;
-  --table-header-color: var(--ev-tinta);
+  --table-header-background: var(--caderno-leve);
+  --table-header-color: var(--caderno-forte);
   --list-marker-color: var(--caderno);
-  --checkbox-radius: 2px;
-  --checkbox-color: var(--ev-verde);
-  --checkbox-color-hover: var(--ev-verde-forte);
-  --checkbox-border-color: var(--ev-tinta-2);
+  --checkbox-radius: 5px;
+  --checkbox-color: var(--caderno);
+  --checkbox-color-hover: var(--caderno-forte);
+  --checkbox-border-color: var(--ev-fio-2);
   --checkbox-marker-color: var(--ev-folha);
   --checklist-done-color: var(--ev-apagado);
-  --tag-background: var(--ev-verde-leve);
-  --tag-background-hover: var(--ev-verde-campo);
-  --tag-color: var(--ev-verde-forte);
-  --tag-radius: 2px;
+  --tag-background: var(--caderno-leve);
+  --tag-background-hover: var(--caderno-campo);
+  --tag-color: var(--caderno-forte);
+  --tag-radius: 999px;
   --tag-weight: 600;
-  --callout-radius: 0;
-  --callout-padding: 0.85rem 1rem 0.9rem;
-  --callout-title-weight: 800;
+  --callout-radius: 12px;
+  --callout-padding: 0.9rem 1.1rem 1rem;
+  --callout-title-weight: 700;
 }
 
 /* ---------- 2. Cadernos (pasta de topo → cor) ----------
    Novo caderno? Copie um bloco e troque o caminho. A pasta ganha o quadrado da cor
-   na barra lateral; as notas dentro dela, o campo de cor e os números das seções. */
+   na barra lateral; as notas dentro dela, a faixa no topo, os números das seções e os destaques. */
 body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="estudos/Programação"],
 body.theme-light .workspace-leaf-content[data-erpg-caminho^="estudos/Programação"] {
-  --caderno: var(--ev-verde); --caderno-campo: var(--ev-verde-campo); --caderno-leve: var(--ev-verde-leve);
+  --caderno: var(--ev-indigo); --caderno-forte: var(--ev-indigo-forte); --caderno-campo: var(--ev-indigo-campo); --caderno-leve: var(--ev-indigo-leve);
 }
 body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="estudos/Inglês"],
 body.theme-light .workspace-leaf-content[data-erpg-caminho^="estudos/Inglês"] {
-  --caderno: var(--ev-madeira); --caderno-campo: var(--ev-madeira-campo); --caderno-leve: var(--ev-madeira-leve);
+  --caderno: var(--ev-coral); --caderno-forte: var(--ev-coral-forte); --caderno-campo: var(--ev-coral-campo); --caderno-leve: var(--ev-coral-leve);
 }
 body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="estudos/Diário"],
 body.theme-light .workspace-leaf-content[data-erpg-caminho^="estudos/Diário"] {
-  --caderno: var(--ev-ocre); --caderno-campo: var(--ev-ocre-campo); --caderno-leve: var(--ev-ocre-leve);
+  --caderno: var(--ev-ambar); --caderno-forte: var(--ev-ambar-forte); --caderno-campo: var(--ev-ambar-campo); --caderno-leve: var(--ev-ambar-leve);
 }
 body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="estudos/Templates"],
 body.theme-light .workspace-leaf-content[data-erpg-caminho^="estudos/Templates"] {
-  --caderno: var(--ev-tinta-2); --caderno-campo: var(--ev-linho-3); --caderno-leve: var(--ev-linho-2);
+  --caderno: var(--ev-ardosia); --caderno-forte: var(--ev-ardosia-forte); --caderno-campo: var(--ev-ardosia-campo); --caderno-leve: var(--ev-ardosia-leve);
 }
 /* Só a pasta do caderno (não as subpastas) leva o quadrado e o nome em negrito */
 body.theme-light .nav-folder-title:is(
@@ -199,11 +201,10 @@ body.theme-light .nav-folder-title:is(
   [data-path="estudos/Diário"],
   [data-path="estudos/Templates"]
 ) {
-  --ev-quadrado: 12px;
+  --ev-quadrado: 11px;
   margin-top: 0.35rem;
   color: var(--ev-tinta);
   font-weight: 800;
-  letter-spacing: -0.005em;
 }
 
 /* ---------- 3. Interface ---------- */
@@ -212,50 +213,40 @@ body.theme-light ::selection { background: var(--text-selection); }
 
 /* Barra lateral: árvore de arquivos */
 body.theme-light .nav-files-container { padding-top: 0.6rem; }
-body.theme-light :is(.nav-folder-title, .nav-file-title) { border-radius: 2px; font-size: 14px; }
-body.theme-light .nav-folder-title-content { display: inline-flex; align-items: center; gap: 0.6rem; }
+body.theme-light :is(.nav-folder-title, .nav-file-title) { border-radius: 7px; font-size: 14px; }
+body.theme-light .nav-folder-title-content { display: inline-flex; align-items: center; gap: 0.55rem; }
 body.theme-light .nav-folder-title-content::before {
   content: "";
   flex: 0 0 auto;
   width: var(--ev-quadrado, 0);
   height: var(--ev-quadrado, 0);
-  margin-right: calc(var(--ev-quadrado, 0px) * -0.15);
+  border-radius: 3px;
   background: var(--caderno);
 }
 body.theme-light .nav-file-title.is-active,
 body.theme-light .nav-folder-title.is-active {
-  background: var(--ev-folha);
-  color: var(--ev-tinta);
+  background: var(--caderno-leve);
+  color: var(--caderno-forte);
   font-weight: 700;
-}
-body.theme-light .nav-file-title.is-active .nav-file-title-content::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin: 0 0.45rem 0.12em 0;
-  background: var(--caderno);
 }
 body.theme-light .nav-file-tag { background: none; color: var(--ev-apagado); font-weight: 700; }
 
-/* Abas: a ativa fica no linho da nota, com um fio de tinta embaixo */
+/* Abas: a ativa ganha um traço colorido */
 body.theme-light .workspace-tab-header-container { border-bottom: 1px solid var(--ev-fio); }
 body.theme-light .workspace-tab-header { font-weight: 600; }
-body.theme-light .workspace-tab-header.is-active { box-shadow: inset 0 -2px 0 var(--ev-tinta); }
+body.theme-light .workspace-tab-header.is-active { box-shadow: inset 0 -3px 0 var(--ev-indigo); }
 
 /* Menus, janelas, paleta de comandos */
-body.theme-light :is(.menu, .modal, .prompt, .suggestion-container, .popover) { border: 1px solid var(--ev-fio-2); background: var(--ev-folha); }
-body.theme-light .modal-title { font-weight: 800; letter-spacing: -0.015em; }
-body.theme-light :is(.suggestion-item, .menu-item).is-selected { background: var(--ev-verde-leve); }
+body.theme-light :is(.menu, .modal, .prompt, .suggestion-container, .popover) { border: 1px solid var(--ev-fio); background: var(--ev-folha); border-radius: 12px; }
+body.theme-light .modal-title { font-weight: 800; }
+body.theme-light :is(.suggestion-item, .menu-item).is-selected { background: var(--ev-indigo-leve); }
 body.theme-light button.mod-cta { font-weight: 700; }
 body.theme-light .status-bar { border-top: 1px solid var(--ev-fio); font-variant-numeric: tabular-nums; }
 
 /* ---------- 4. A nota ---------- */
-/* Campo de cor do caderno colado no alto da aba (fica parado enquanto você rola) */
 body.theme-light .workspace-leaf-content[data-type="markdown"] .view-content { position: relative; container: nota / inline-size; }
 
-/* Texto na largura da aba: sem coluna estreita no meio e sem coluna presa à esquerda.
-   Margem igual dos dois lados, que cresce com a aba (5% dela), entre 1.25rem e 4rem. */
+/* Texto na largura da aba, com margem igual dos dois lados (5% da aba, entre 1.25rem e 4rem) */
 body.theme-light .workspace-leaf-content[data-type="markdown"] {
   --ev-margem: clamp(1.25rem, 5cqi, 4rem);
 }
@@ -266,6 +257,7 @@ body.theme-light .workspace-leaf-content[data-type="markdown"] :is(.markdown-pre
 body.theme-light .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller) {
   padding-inline: var(--ev-margem);
 }
+/* Faixa colorida do caderno no alto da aba (fica parada enquanto você rola) */
 body.theme-light .workspace-leaf-content[data-type="markdown"] .view-content::before {
   content: "";
   position: absolute;
@@ -273,154 +265,218 @@ body.theme-light .workspace-leaf-content[data-type="markdown"] .view-content::be
   top: 0;
   right: 0;
   left: 0;
-  height: 8px;
-  background: var(--caderno-campo);
-  box-shadow: 0 2px 0 var(--caderno);
+  height: 5px;
+  background: linear-gradient(90deg, var(--caderno), var(--caderno-campo));
   pointer-events: none;
 }
 
-/* Título: grotesca 900, grande, alinhado à esquerda. Se a nota já começa com "# Título",
-   o título do arquivo (inline title) some, pra não aparecer duas vezes. */
-body.theme-light :is(.inline-title, .markdown-rendered h1, .HyperMD-header-1) { letter-spacing: -0.035em; text-wrap: balance; }
-body.theme-light .markdown-rendered h1 { margin: 0.35em 0 0.45em; }
+/* Título. Se a nota já começa com "# Título", o título do arquivo some, pra não aparecer duas vezes. */
+body.theme-light :is(.inline-title, .markdown-rendered h1, .HyperMD-header-1) { letter-spacing: -0.03em; text-wrap: balance; }
+body.theme-light .markdown-rendered h1 { margin: 0.5em 0 0.4em; }
 body.theme-light .markdown-preview-sizer:has(> .el-h1) .inline-title,
 body.theme-light .cm-sizer:has(.HyperMD-header-1) > .inline-title { display: none; }
-body.theme-light .inline-title { margin-top: 0.35em; }
+body.theme-light .inline-title { margin-top: 0.5em; }
 
-/* Seções (h2): fio de 2px em tinta em cima; o número do plugin antes do título */
+/* Seções (h2): número do plugin num selo colorido + traço do caderno embaixo */
 body.theme-light :is(.markdown-rendered h2, .HyperMD-header-2) { letter-spacing: -0.02em; text-wrap: balance; }
 body.theme-light .markdown-rendered h2 {
   position: relative;
-  margin-top: 2.4em;
-  margin-bottom: 0.6em;
-  padding-top: 0.55em;
-  border-top: 2px solid var(--ev-tinta);
+  margin-top: 2.3em;
+  margin-bottom: 0.7em;
+  padding-bottom: 0.35em;
+  border-bottom: 2px solid var(--ev-fio);
 }
-/* No Live Preview o fio vem de um fundo (borda em linha do editor atrapalha a medição do CodeMirror) */
+body.theme-light .markdown-rendered h2::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 3.5rem;
+  height: 2px;
+  background: var(--caderno);
+}
+/* No Live Preview o traço vem de um fundo (borda em linha do editor atrapalha a medição do CodeMirror) */
 body.theme-light .cm-line.HyperMD-header-2 {
-  padding-top: 1.5em !important;
-  background: linear-gradient(var(--ev-tinta), var(--ev-tinta)) left 0.9em / 100% 2px no-repeat;
+  padding-top: 1.2em !important;
+  padding-bottom: 0.3em !important;
+  background:
+    linear-gradient(var(--caderno), var(--caderno)) left bottom / 3.5rem 2px no-repeat,
+    linear-gradient(var(--ev-fio), var(--ev-fio)) left bottom / 100% 2px no-repeat;
 }
 body.theme-light .markdown-rendered h2[data-erpg-n]::before {
   content: attr(data-erpg-n);
   display: inline-block;
-  min-width: 1.6em;
-  margin-right: 0.45em;
-  color: var(--caderno);
-  font-weight: 900;
+  margin-right: 0.55em;
+  padding: 0.12em 0.42em;
+  border-radius: 8px;
+  background: var(--caderno);
+  color: var(--ev-folha);
+  font-size: 0.72em;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
+  vertical-align: 0.14em;
 }
-body.theme-light .markdown-rendered h3 { margin-top: 1.9em; margin-bottom: 0.45em; }
-body.theme-light :is(.markdown-rendered :is(h4, h5, h6), .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) { letter-spacing: 0.08em; text-transform: uppercase; }
+body.theme-light .markdown-rendered h3 { margin-top: 1.8em; margin-bottom: 0.45em; }
+body.theme-light :is(.markdown-rendered :is(h4, h5, h6), .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) { letter-spacing: 0.06em; text-transform: uppercase; }
 
-/* Texto corrido */
-body.theme-light :is(.markdown-rendered, .cm-content) strong { font-weight: 600; }
-body.theme-light .markdown-rendered a:not(.tag) { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-body.theme-light .markdown-rendered a.internal-link { text-decoration-color: var(--ev-verde-campo); }
+/* Texto corrido: negrito com marca-texto suave na cor do caderno, pra os termos-chave saltarem */
+body.theme-light .markdown-rendered strong {
+  font-weight: 700;
+  background: linear-gradient(transparent 62%, var(--caderno-leve) 62%);
+  padding: 0 0.06em;
+}
+body.theme-light .cm-content .cm-strong { font-weight: 700; }
+body.theme-light .markdown-rendered :is(h1, h2, h3, h4, th, .callout-title) strong { background: none; padding: 0; }
+body.theme-light .markdown-rendered em { color: var(--ev-tinta-2); }
+body.theme-light .markdown-rendered a:not(.tag) { text-decoration-thickness: 1.5px; text-underline-offset: 3px; font-weight: 600; }
+body.theme-light .markdown-rendered a.internal-link { text-decoration-color: var(--caderno-campo); }
 body.theme-light .markdown-rendered a.internal-link:hover { text-decoration-color: currentColor; }
-body.theme-light :is(.markdown-rendered mark, .cm-highlight) { padding: 0 0.12em; color: var(--ev-tinta); }
+body.theme-light :is(.markdown-rendered mark, .cm-highlight) { padding: 0.05em 0.2em; border-radius: 4px; color: var(--ev-tinta); }
 
-/* Listas: marcador quadrado na cor do caderno */
+/* Listas: marcador na cor do caderno */
 body.theme-light .markdown-rendered ul > li:not(.task-list-item)::marker { color: var(--caderno); }
-body.theme-light .list-bullet::after { width: 5px; height: 5px; border-radius: 0; background-color: var(--caderno); }
+body.theme-light .markdown-rendered ol > li::marker { color: var(--caderno); font-family: var(--ev-ui); font-weight: 800; }
+body.theme-light .list-bullet::after { width: 6px; height: 6px; background-color: var(--caderno); }
 body.theme-light :is(.markdown-rendered li.is-checked, .HyperMD-task-line[data-task="x"]) { text-decoration-thickness: 1.5px; }
 
-/* Linha horizontal: fio curto de tinta, como na grade */
-body.theme-light .markdown-rendered hr { width: 3rem; margin: 2.2rem 0; border-top-width: 2px; }
+/* Linha horizontal: traço curto e arredondado */
+body.theme-light .markdown-rendered hr { width: 4rem; margin: 2.2rem 0; border: 0; height: 3px; border-radius: 3px; background: var(--caderno-campo); }
 
-/* Código */
-body.theme-light :is(.markdown-rendered :not(pre) > code, .cm-inline-code) { padding: 0.1em 0.35em; color: var(--ev-madeira); }
+/* Código inline: rosa, pra não se confundir com link nem negrito */
+body.theme-light .markdown-rendered :not(pre) > code,
+body.theme-light .cm-s-obsidian span.cm-inline-code {
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+  background: var(--ev-rosa-leve);
+  color: var(--ev-rosa);
+  font-size: 0.86em;
+}
+
+/* Bloco de código: painel escuro */
 body.theme-light .markdown-rendered pre {
-  padding: 1rem 1.15rem;
-  border-top: 3px solid var(--caderno-campo);
-  border-radius: 0;
+  padding: 1.05rem 1.2rem;
+  border-radius: 12px;
   font-size: 13.5px;
   line-height: 1.65;
+  box-shadow: var(--shadow-s);
 }
-body.theme-light .HyperMD-codeblock { font-size: 13.5px; }
+body.theme-light .markdown-rendered pre code { color: var(--code-normal); }
+body.theme-light .HyperMD-codeblock { font-size: 13.5px; color: var(--code-normal); }
 body.theme-light .markdown-rendered pre .token.comment,
 body.theme-light .cm-comment { font-style: italic; }
-body.theme-light .copy-code-button { font-family: var(--ev-ui); font-weight: 600; }
+body.theme-light .copy-code-button { font-family: var(--ev-ui); font-weight: 600; color: #a6adc8; background: transparent; }
+body.theme-light .copy-code-button:hover { color: #ffffff; }
 
-/* Tabelas: cabeçalho em versal com fio de 2px, linhas finas, nada de grade */
-body.theme-light .markdown-rendered table { border-collapse: collapse; font-size: 0.92em; }
-body.theme-light .markdown-rendered :is(th, td) { padding: 0.5em 0.9em 0.5em 0; border: 0; border-bottom: 1px solid var(--ev-fio); }
+/* Tabelas: cartão arredondado, cabeçalho na cor do caderno, linhas zebradas */
+body.theme-light .markdown-rendered table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ev-fio);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.93em;
+  background: var(--ev-folha);
+}
+body.theme-light .markdown-rendered :is(th, td) { padding: 0.55em 0.95em; border: 0; border-bottom: 1px solid var(--ev-fio); }
+body.theme-light .markdown-rendered tr:last-child td { border-bottom: 0; }
+body.theme-light .markdown-rendered tbody tr:nth-child(even) td { background: var(--ev-papel); }
 body.theme-light .markdown-rendered th {
-  border-bottom: 2px solid var(--ev-tinta);
+  background: var(--caderno-leve);
+  color: var(--caderno-forte);
   font-family: var(--ev-ui);
-  font-size: 0.78em;
+  font-size: 0.82em;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-align: left;
   text-transform: uppercase;
 }
 
 /* Citação */
-body.theme-light .markdown-rendered blockquote { padding: 0.1rem 0 0.1rem 1.1rem; font-style: italic; }
+body.theme-light .markdown-rendered blockquote { padding: 0.5rem 1rem; border-radius: 0 10px 10px 0; background: var(--ev-papel-2); }
 
 /* Tags */
-body.theme-light :is(.markdown-rendered a.tag, .cm-hashtag) { border: 0; font-family: var(--ev-ui); font-size: 0.8em; }
-
-/* Callouts: folha com fio de 2px na cor do tipo em cima e rótulo em versal */
-body.theme-light .callout[data-callout] { --callout-color: 79, 110, 62; }
-body.theme-light .callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"], [data-callout="important"]) { --callout-color: 122, 86, 56; }
-body.theme-light .callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) { --callout-color: 64, 90, 50; }
-body.theme-light .callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) { --callout-color: 138, 100, 32; }
-body.theme-light .callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"], [data-callout="danger"], [data-callout="error"], [data-callout="bug"]) { --callout-color: 162, 65, 43; }
-body.theme-light .callout:is([data-callout="example"], [data-callout="quote"], [data-callout="cite"]) { --callout-color: 95, 86, 77; }
-body.theme-light .callout {
-  border: 1px solid var(--ev-fio);
-  border-top: 2px solid rgb(var(--callout-color));
-  background: var(--ev-folha);
-  mix-blend-mode: normal;
-}
-/* Callout dentro de callout (a resposta dentro da pergunta) vira uma seção com fio, não caixa dentro de caixa */
-body.theme-light .callout .callout {
-  margin: 0.8rem 0 0;
-  padding-inline: 0;
-  padding-bottom: 0;
-  border: 0;
-  border-top: 2px solid rgb(var(--callout-color));
-  background: none;
-}
-body.theme-light .callout-title { gap: 0.5rem; color: rgb(var(--callout-color)); }
-body.theme-light .callout-title-inner {
-  font-family: var(--ev-ui);
-  font-size: 0.78em;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-/* Pergunta: o texto da pergunta vem no título; ali ele se lê como frase, não como rótulo */
-body.theme-light .callout:is([data-callout="question"], [data-callout="faq"], [data-callout="help"]) > .callout-title .callout-title-inner {
-  color: var(--ev-tinta);
-  font-size: 0.98em;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  text-transform: none;
-}
-body.theme-light .callout-icon .svg-icon { width: 15px; height: 15px; }
-body.theme-light .callout-content { font-size: 0.97em; }
+body.theme-light :is(.markdown-rendered a.tag, .cm-hashtag) { border: 0; font-family: var(--ev-ui); font-size: 0.8em; padding-inline: 0.7em; }
 
 /* Notas embutidas */
-body.theme-light .markdown-embed { padding-left: 1rem; }
+body.theme-light .markdown-embed { padding-left: 1rem; border-left: 3px solid var(--caderno-campo); }
 
 /* ---------- 5. Faixa de meta da nota (o plugin põe embaixo do título, no modo leitura) ---------- */
 body.theme-light .erpg-meta-nota {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 1.1rem;
-  margin: -0.2em 0 1.6em;
-  padding-bottom: 0.8em;
-  border-bottom: 1px solid var(--ev-fio);
+  gap: 0.45rem;
+  margin: 0 0 1.6em;
   color: var(--ev-tinta-2);
   font-family: var(--ev-ui);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-body.theme-light .erpg-meta-nota .erpg-imp { padding: 0.15em 0.55em; font-weight: 800; }
-body.theme-light .erpg-imp.is-alta { background: var(--ev-verde); color: var(--ev-folha); }
-body.theme-light .erpg-imp.is-media { background: var(--ev-ocre-leve); color: var(--ev-ocre); }
-body.theme-light .erpg-imp.is-baixa { background: var(--ev-linho-2); color: var(--ev-tinta-2); }
+body.theme-light .erpg-meta-nota > span { padding: 0.28em 0.75em; border-radius: 999px; background: var(--ev-papel-2); }
+body.theme-light .erpg-meta-nota .erpg-imp { text-transform: uppercase; letter-spacing: 0.05em; }
+body.theme-light .erpg-meta-nota .erpg-imp.is-alta { background: var(--ev-vermelho); color: var(--ev-folha); }
+body.theme-light .erpg-meta-nota .erpg-imp.is-media { background: var(--ev-ambar-campo); color: var(--ev-ambar-forte); }
+body.theme-light .erpg-meta-nota .erpg-imp.is-baixa { background: var(--ev-papel-3); color: var(--ev-tinta-2); }
+
+/* ---------- 6. Quadros (callouts): cada tipo com a sua cor ----------
+   --callout-color é a cor do tipo (em r, g, b); o fundo é a mesma cor bem clarinha. */
+body.theme-light .callout[data-callout] { --callout-color: 100, 116, 139; --ev-fundo: #f6f7f9; }
+body.theme-light .callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) { --callout-color: 79, 70, 229; --ev-fundo: #f2f2ff; }
+body.theme-light .callout:is([data-callout="info"], [data-callout="note"]) { --callout-color: 28, 126, 214; --ev-fundo: #eef6fd; }
+body.theme-light .callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) { --callout-color: 124, 58, 237; --ev-fundo: #f7f3ff; }
+body.theme-light .callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) { --callout-color: 22, 140, 64; --ev-fundo: #effbf3; }
+body.theme-light .callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) { --callout-color: 220, 38, 38; --ev-fundo: #fff3f2; }
+body.theme-light .callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"], [data-callout="danger"], [data-callout="error"], [data-callout="bug"]) { --callout-color: 190, 18, 60; --ev-fundo: #fff1f4; }
+body.theme-light .callout[data-callout="todo"] { --callout-color: 13, 148, 136; --ev-fundo: #ecfaf8; }
+body.theme-light .callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) { --callout-color: 217, 119, 6; --ev-fundo: #fff8e8; }
+body.theme-light .callout:is([data-callout="example"], [data-callout="quote"], [data-callout="cite"]) { --callout-color: 100, 116, 139; --ev-fundo: #f6f7f9; }
+
+body.theme-light .callout {
+  border: 1px solid rgba(var(--callout-color), 0.18);
+  border-left: 4px solid rgb(var(--callout-color));
+  background: var(--ev-fundo);
+  mix-blend-mode: normal;
+}
+body.theme-light .callout-title { gap: 0.5rem; color: rgb(var(--callout-color)); }
+body.theme-light .callout-title-inner {
+  font-family: var(--ev-ui);
+  font-size: 0.8em;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+body.theme-light .callout-icon .svg-icon { width: 16px; height: 16px; }
+body.theme-light .callout-content { font-size: 0.97em; }
+
+/* Pergunta (Me teste): o texto da pergunta vem no título, então ele se lê como frase */
+body.theme-light .callout:is([data-callout="question"], [data-callout="faq"], [data-callout="help"]) > .callout-title .callout-title-inner {
+  color: var(--ev-tinta);
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+body.theme-light .callout[data-callout="question"] { margin-block: 0.7rem; }
+
+/* Quadro dentro de quadro (a resposta dentro da pergunta) vira um cartão branco com a cor dele */
+body.theme-light .callout .callout {
+  margin: 0.8rem 0 0.1rem;
+  border: 1px solid rgba(var(--callout-color), 0.2);
+  border-left: 4px solid rgb(var(--callout-color));
+  background: var(--ev-folha);
+}
+
+/* Alternativas de múltipla escolha: cada uma num cartãozinho */
+body.theme-light .callout[data-callout="question"] > .callout-content > ul { padding-left: 0; list-style: none; }
+body.theme-light .callout[data-callout="question"] > .callout-content > ul > li {
+  margin: 0.3rem 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  border-radius: 8px;
+  background: var(--ev-folha);
+}
+body.theme-light .callout[data-callout="question"] > .callout-content > ul > li::marker { content: ""; }
+
+/* Código sem ligaduras: "=>" e "!==" aparecem como você digita, não como um símbolo só */
+body.theme-light :is(code, pre, .cm-inline-code, .HyperMD-codeblock, .cm-s-obsidian .HyperMD-codeblock span) { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

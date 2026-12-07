@@ -61,13 +61,13 @@ pedidos.splice(2, 0, "x"); // no meio: todos DEPOIS da posição 2 andam, O(n)
 
 O fim é barato porque está livre. O começo e o meio são caros porque os outros precisam se mover. E procurar um **valor** (não uma posição) obriga a olhar um por um:
 
-| Operação | Custo | Por quê |
-|---|---|---|
-| `arr[i]`, `arr[i] = x` | O(1) | conta de endereço |
-| `push`, `pop` | O(1) | mexe só no fim |
-| `unshift`, `shift` | O(n) | move todos |
-| `splice` no meio | O(n) | move os que vêm depois |
-| `includes`, `indexOf`, `find` | O(n) | olha um por um ([[Busca Linear]]) |
+| Operação                      | Custo | Por quê                           |
+| ----------------------------- | ----- | --------------------------------- |
+| `arr[i]`, `arr[i] = x`        | O(1)  | conta de endereço                 |
+| `push`, `pop`                 | O(1)  | mexe só no fim                    |
+| `unshift`, `shift`            | O(n)  | move todos                        |
+| `splice` no meio              | O(n)  | move os que vêm depois            |
+| `includes`, `indexOf`, `find` | O(n)  | olha um por um ([[Busca Linear]]) |
 
 > [!warning] Erro comum
 > Consumir uma lista grande com `while (pedidos.length) { const p = pedidos.shift(); ... }`. Com mil itens ninguém percebe. Com cem mil, cada `shift` move o que sobrou, e o laço inteiro vira bilhões de movimentos: no Node 24, esvaziar 300 mil itens assim leva perto de 10 segundos. Se a ordem não importa, use `pop`. Se importa, use um índice de início, como mostra a nota de [[Filas]].
