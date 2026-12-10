@@ -4,3 +4,7 @@ graphify-out/cache/
 
 # Dependências e builds (cada projeto em .sistema também tem o seu .gitignore)
 node_modules/
+
+
+# Configuração do Obsidian (o backup.ps1 guarda uma cópia limpa, sem senhas, em Configs/obsidian)
+.obsidian/

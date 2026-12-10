@@ -139,7 +139,7 @@ E um conselho de método: **não escreva o padrão inteiro de uma vez**. Comece 
 **Desafio (35 min).** Escreva um contador de perguntas pro seu vault, em `praticas/regex/contar.ts`. Ele recebe uma pasta, lê todos os `.md` dela (subpastas incluídas) e mostra uma tabela com cada nota, quantas perguntas do Me teste ela tem (linhas que começam com `> [!question]-` ou `> [!question]+`) e o valor da propriedade `tempo:`. Ordene da que tem mais perguntas pra que tem menos e, no fim, liste as notas com menos de 3 perguntas.
 
 ```bash
-npx tsx contar.ts "/c/Users/voce/Documents/Obsidian Vault/estudos/Programação"
+npx tsx contar.ts "/c/Users/voce/Documents/Vaults/Estudos/Programação"
 ```
 
 > [!todo] Pronto quando

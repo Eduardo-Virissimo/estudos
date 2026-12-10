@@ -212,9 +212,9 @@ var IMPORTANCIAS = ["alta", "media", "baixa"];
 // src/settings.ts
 var DEFAULT_SETTINGS = {
   abrirAoIniciar: true,
-  pastaDiario: "estudos/Di\xE1rio",
-  templateDiario: "estudos/Templates/Di\xE1rio.md",
-  pastasIgnoradas: ["estudos/Templates"],
+  pastaDiario: "Di\xE1rio",
+  templateDiario: "Templates/Di\xE1rio.md",
+  pastasIgnoradas: ["Templates"],
   intervalos: [0, 1, 3, 7, 14, 30, 60],
   novasPorDia: 10,
   semanasNoCalendario: 30,

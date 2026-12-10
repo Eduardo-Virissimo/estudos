@@ -39,7 +39,7 @@ Dentro de `obsidian/`:
 Rode sempre que instalar/configurar um plugin, mudar tema ou mexer em CSS:
 
 ```powershell
-cd "$HOME\Documents\Obsidian Vault\estudos\Configs"
+cd "$HOME\Documents\Vaults\Estudos\Configs"
 powershell -ExecutionPolicy Bypass -File .\backup.ps1
 ```
 
@@ -53,28 +53,28 @@ Depois o plugin **Git** faz o commit e envia pro GitHub junto com as notas (ou `
 ## ♻️ Restaurar (PC novo ou deu problema)
 
 1. **Instale** o [Obsidian](https://obsidian.md/download) e o [Git](https://git-scm.com/download/win).
-2. **Baixe o vault**: crie a pasta `Obsidian Vault` e, dentro dela, clone o repositório:
+2. **Baixe o vault**: clone o repositório na pasta `Vaults`, com o nome `Estudos`:
    ```powershell
-   mkdir "$HOME\Documents\Obsidian Vault"
-   cd "$HOME\Documents\Obsidian Vault"
-   git clone https://github.com/Eduardo-Virissimo/estudos.git
+   mkdir "$HOME\Documents\Vaults" -Force
+   cd "$HOME\Documents\Vaults"
+   git clone https://github.com/Eduardo-Virissimo/estudos.git Estudos
    ```
 3. **Com o Obsidian fechado**, rode:
    ```powershell
-   cd "$HOME\Documents\Obsidian Vault\estudos\Configs"
+   cd "$HOME\Documents\Vaults\Estudos\Configs"
    powershell -ExecutionPolicy Bypass -File .\restaurar.ps1
    ```
-4. Abra o Obsidian → **Open folder as vault** → escolha `Obsidian Vault` (a pasta **de cima**, não a `estudos`).
+4. Abra o Obsidian → **Open folder as vault** → escolha a pasta `Estudos`.
 5. Clique em **Trust author and enable plugins**.
 6. Instale os plugins da loja listados em [[Extensões]] (cada um tem o link) e configure do seu jeito. Em **Aparência**, instale o tema.
 7. Reinicie o Obsidian uma vez e reconfigure senhas/tokens (ex.: autenticação do Git, veja abaixo).
 
-> [!info] Por que a pasta de cima?
-> O vault é `Obsidian Vault/`, e o repositório de estudos fica em `Obsidian Vault/estudos/`. As pastas do plugin Estudos RPG (diário, templates) são configuradas a partir dessa raiz (`estudos/...`).
+> [!info] O vault é o próprio repositório
+> A pasta `Estudos` é ao mesmo tempo o vault do Obsidian e o repositório. O `.obsidian` fica dentro dela, mas no `.gitignore`: o que vai pro GitHub é só a cópia limpa (sem senhas) que o `backup.ps1` grava em `Configs/obsidian`.
 
 ### Restaurar sem o script (manual)
 
-Feche o Obsidian, copie a pasta `Configs/obsidian` para `Obsidian Vault/.obsidian` (renomeando), abra o Obsidian e habilite os plugins. Restaurar com o Obsidian **aberto** não funciona: ele sobrescreve as configs ao fechar.
+Feche o Obsidian, copie a pasta `Configs/obsidian` para `Estudos/.obsidian` (renomeando), abra o Obsidian e habilite os plugins. Restaurar com o Obsidian **aberto** não funciona: ele sobrescreve as configs ao fechar.
 
 ---
 
@@ -91,7 +91,7 @@ git push   # abre o navegador para logar uma vez
 
 ## 🧩 A Ficha do herói (plugin Estudos RPG)
 
-O painel de estudos é o plugin **`estudos-rpg`**, feito por mim. O código-fonte fica no repositório (`estudos/.sistema/estudos-rpg/`) e a versão compilada fica em `obsidian/plugins/estudos-rpg/` deste backup.
+O painel de estudos é o plugin **`estudos-rpg`**, feito por mim. O código-fonte fica no repositório (`.sistema/estudos-rpg/`) e a versão compilada fica em `obsidian/plugins/estudos-rpg/` deste backup.
 
 - **Num PC novo, não precisa compilar nada:** o `restaurar.ps1` já coloca o plugin pronto.
 - **Para mexer no código:** instale o [Node.js](https://nodejs.org) (versão 22+) e siga o `README.md` do plugin (`npm install` e `npm run build`).

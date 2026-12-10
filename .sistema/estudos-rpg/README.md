@@ -71,14 +71,14 @@ Escreva uma função em `src/ui/sections.ts` e chame em `FichaView.desenhar()` (
 Precisa de **Node.js 22+**.
 
 ```powershell
-cd "estudos/.sistema/estudos-rpg"
+cd ".sistema/estudos-rpg"
 npm install        # uma vez
 npm run dev        # recompila e instala a cada mudança (recarregue o plugin no Obsidian)
 npm run build      # typecheck + testes + build + instala em .obsidian/plugins/estudos-rpg
 npm test           # só os testes
 ```
 
-O build instala direto em `<vault>/.obsidian/plugins/estudos-rpg` **e** no backup do repositório (`estudos/Configs/obsidian/plugins/estudos-rpg`), então a versão compilada sempre vai pro Git. Vault em outro lugar? `$env:OBSIDIAN_VAULT = "C:\caminho\do\vault"` antes do build.
+O build instala direto em `<vault>/.obsidian/plugins/estudos-rpg` **e** no backup do repositório (`Configs/obsidian/plugins/estudos-rpg`), então a versão compilada sempre vai pro Git. Vault em outro lugar? `$env:OBSIDIAN_VAULT = "C:\caminho\do\vault"` antes do build.
 
 Depois de recompilar: `Ctrl+P` → *Reload app without saving* (ou desligue e ligue o plugin).
 

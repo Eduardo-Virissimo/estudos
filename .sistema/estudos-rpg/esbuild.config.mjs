@@ -10,16 +10,16 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const watch = process.argv.includes("--watch");
 
-// Este projeto fica em <vault>/estudos/.sistema/estudos-rpg. O vault é 3 pastas acima.
+// Este projeto fica em <vault>/.sistema/estudos-rpg. O vault é 2 pastas acima.
 // E se o vault estiver em outro lugar? Defina a variável OBSIDIAN_VAULT com o caminho dele.
-const vault = process.env.OBSIDIAN_VAULT ?? path.resolve(here, "..", "..", "..");
+const vault = process.env.OBSIDIAN_VAULT ?? path.resolve(here, "..", "..");
 const pluginDir = path.join(vault, ".obsidian", "plugins", "estudos-rpg");
 if (!existsSync(path.join(vault, ".obsidian"))) {
   console.error(`Não achei ${path.join(vault, ".obsidian")}. Defina OBSIDIAN_VAULT=<pasta do vault>.`);
   process.exit(1);
 }
 
-// Cópia no backup do repositório (estudos/Configs/obsidian/...), para restaurar num PC novo
+// Cópia no backup do repositório (Configs/obsidian/...), para restaurar num PC novo
 // sem precisar compilar. Fica dentro do repo, então vai pro Git junto com o código.
 const backupDir = path.resolve(here, "..", "..", "Configs", "obsidian", "plugins", "estudos-rpg");
 

@@ -5,10 +5,10 @@
   "alwaysUpdateLinks": true,
   "propertiesInDocument": "hidden",
   "userIgnoreFilters": [
-    "estudos/Configs/",
-    "estudos/graphify-out/",
-    "estudos/README.md",
-    "estudos/DESIGN.md",
-    "estudos/PRODUCT.md"
+    "Configs/",
+    "graphify-out/",
+    "README.md",
+    "DESIGN.md",
+    "PRODUCT.md"
   ]
 }

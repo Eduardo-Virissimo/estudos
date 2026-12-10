@@ -178,28 +178,28 @@ body.theme-light {
 /* ---------- 2. Cadernos (pasta de topo → cor) ----------
    Novo caderno? Copie um bloco e troque o caminho. A pasta ganha o quadrado da cor
    na barra lateral; as notas dentro dela, a faixa no topo, os números das seções e os destaques. */
-body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="estudos/Programação"],
-body.theme-light .workspace-leaf-content[data-erpg-caminho^="estudos/Programação"] {
+body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="Programação"],
+body.theme-light .workspace-leaf-content[data-erpg-caminho^="Programação"] {
   --caderno: var(--ev-indigo); --caderno-forte: var(--ev-indigo-forte); --caderno-campo: var(--ev-indigo-campo); --caderno-leve: var(--ev-indigo-leve);
 }
-body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="estudos/Inglês"],
-body.theme-light .workspace-leaf-content[data-erpg-caminho^="estudos/Inglês"] {
+body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="Inglês"],
+body.theme-light .workspace-leaf-content[data-erpg-caminho^="Inglês"] {
   --caderno: var(--ev-coral); --caderno-forte: var(--ev-coral-forte); --caderno-campo: var(--ev-coral-campo); --caderno-leve: var(--ev-coral-leve);
 }
-body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="estudos/Diário"],
-body.theme-light .workspace-leaf-content[data-erpg-caminho^="estudos/Diário"] {
+body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="Diário"],
+body.theme-light .workspace-leaf-content[data-erpg-caminho^="Diário"] {
   --caderno: var(--ev-ambar); --caderno-forte: var(--ev-ambar-forte); --caderno-campo: var(--ev-ambar-campo); --caderno-leve: var(--ev-ambar-leve);
 }
-body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="estudos/Templates"],
-body.theme-light .workspace-leaf-content[data-erpg-caminho^="estudos/Templates"] {
+body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="Templates"],
+body.theme-light .workspace-leaf-content[data-erpg-caminho^="Templates"] {
   --caderno: var(--ev-ardosia); --caderno-forte: var(--ev-ardosia-forte); --caderno-campo: var(--ev-ardosia-campo); --caderno-leve: var(--ev-ardosia-leve);
 }
 /* Só a pasta do caderno (não as subpastas) leva o quadrado e o nome em negrito */
 body.theme-light .nav-folder-title:is(
-  [data-path="estudos/Programação"],
-  [data-path="estudos/Inglês"],
-  [data-path="estudos/Diário"],
-  [data-path="estudos/Templates"]
+  [data-path="Programação"],
+  [data-path="Inglês"],
+  [data-path="Diário"],
+  [data-path="Templates"]
 ) {
   --ev-quadrado: 11px;
   margin-top: 0.35rem;

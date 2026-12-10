@@ -13,7 +13,7 @@
 #   - Senhas/tokens nos data.json sao APAGADOS na copia.
 # =====================================================================
 param(
-    [string]$Vault = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+    [string]$Vault = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 )
 $ErrorActionPreference = "Stop"
 

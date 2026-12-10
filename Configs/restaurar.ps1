@@ -10,7 +10,7 @@
 #    plugins") e reiniciar uma vez.
 # =====================================================================
 param(
-    [string]$Vault = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+    [string]$Vault = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 )
 $ErrorActionPreference = "Stop"
 

@@ -1,9 +1,9 @@
 {
   "abrirAoIniciar": true,
-  "pastaDiario": "estudos/Diário",
-  "templateDiario": "estudos/Templates/Diário.md",
+  "pastaDiario": "Diário",
+  "templateDiario": "Templates/Diário.md",
   "pastasIgnoradas": [
-    "estudos/Templates"
+    "Templates"
   ],
   "intervalos": [
     0,

@@ -38,9 +38,9 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   abrirAoIniciar: true,
-  pastaDiario: "estudos/Diário",
-  templateDiario: "estudos/Templates/Diário.md",
-  pastasIgnoradas: ["estudos/Templates"],
+  pastaDiario: "Diário",
+  templateDiario: "Templates/Diário.md",
+  pastasIgnoradas: ["Templates"],
   intervalos: [0, 1, 3, 7, 14, 30, 60],
   novasPorDia: 10,
   semanasNoCalendario: 30,

@@ -1,6 +1,6 @@
 # Brief: auditar e melhorar notas que já existem (2026-12-05)
 
-Pasta base: `C:\Users\eduar\Documents\Obsidian Vault\estudos` (todos os caminhos partem dela).
+Pasta base: `C:\Users\eduar\Documents\Vaults\Estudos` (todos os caminhos partem dela).
 As notas foram reescritas num modelo fixo em 2026-12-01 e passam no validador. O trabalho agora é de **editor técnico**: deixar cada nota correta, completa no que importa e ligada ao resto do vault, **sem reescrever o que já está bom**.
 
 ## Leia antes

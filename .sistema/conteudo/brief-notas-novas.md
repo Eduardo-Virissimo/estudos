@@ -1,6 +1,6 @@
 # Brief: escrever notas novas do vault (2026-12-05)
 
-Você vai escrever notas que ainda não existem. Pasta base: `C:\Users\eduar\Documents\Obsidian Vault\estudos` (todos os caminhos abaixo partem dela).
+Você vai escrever notas que ainda não existem. Pasta base: `C:\Users\eduar\Documents\Vaults\Estudos` (todos os caminhos abaixo partem dela).
 
 ## Leia antes de escrever (nesta ordem)
 
