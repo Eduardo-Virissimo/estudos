@@ -30,10 +30,13 @@ export class Writer {
     return ok;
   }
 
+  /** Grava propriedades na nota. Valor `undefined` apaga a propriedade. */
   async propriedades(caminho: string, patch: Record<string, unknown>): Promise<void> {
     const f = this.arquivo(caminho);
     if (!f) return;
-    await this.app.fileManager.processFrontMatter(f, (fm: Record<string, unknown>) => Object.assign(fm, patch));
+    await this.app.fileManager.processFrontMatter(f, (fm: Record<string, unknown>) => {
+      for (const [k, v] of Object.entries(patch)) if (v === undefined) delete fm[k]; else fm[k] = v;
+    });
   }
 
   /** Soma minutos estudados no diário de `data` (cria o diário se preciso). Devolve o total do dia. */
@@ -61,7 +64,7 @@ export class Writer {
     // E se o template não existir? Usa um modelo mínimo em vez de quebrar.
     const corpo = tpl instanceof TFile
       ? (await this.app.vault.read(tpl)).replace(/\{\{date(?::[^}]*)?\}\}/g, data)
-      : `---\nminutos: 0\n---\n\n# 📜 ${data}\n\n**O que estudei:**\n- \n`;
+      : `---\nminutos: 0\n---\n\n# ${data}\n\n**O que estudei:**\n- \n`;
     return this.app.vault.create(caminho, corpo);
   }
 

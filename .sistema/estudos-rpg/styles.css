@@ -1,816 +1,387 @@
 /* =====================================================================
-   Estudos RPG · visual "caderno colorido"
-   O mesmo mundo do snippet das notas (Configs/obsidian/snippets/estudos-visual.css):
-   papel claro, tinta azul-escura, e cada coisa com a sua cor, sempre a mesma:
-     Próximos passos → âmbar     Revisar → violeta (a cor do Me teste)
-     Atividade       → verde     Trilhas → índigo
-     botões, XP e nível → índigo · acerto → verde · erro → vermelho
-     conquistas: comum cinza, rara azul, épica violeta, lendária dourada
-   Cartões arredondados com sombra leve; Plus Jakarta Sans na interface, Source Sans 3 nas respostas.
+   Painel de Estudos
 
-   Layout de TELA ÚNICA: a ficha ocupa a altura da aba, sem rolagem.
-     [ faixa do topo ]
-     [ Próximos + Atividade | Revisar | Trilhas ]
-   Listas longas rolam DENTRO do painel (.erpg-rola), nunca a página.
-   Tudo escopado em .erpg-host / .erpg-modal: não vaza para o resto do Obsidian.
-   Pra mudar uma cor, mexa só no primeiro bloco.
+   Quase preto, branco quebrado e LEDs. A cor quase não aparece: o que está
+   feito fica ACESO, o que falta fica APAGADO. Só acerto e erro têm cor.
+
+     faixa do topo   → o XP: acesa até onde você chegou no nível
+     espectro        → uma barra por semana, cheia na meta
+     barras          → fileiras de LED
+     itálico serifado→ só o título do nível
+     mono            → só números
+
+   Tela única, sem rolar a página: listas longas rolam dentro do painel (.erpg-rola).
+   Tudo escopado em .erpg-host / .erpg-modal. Pra mudar uma cor, mexa no primeiro bloco.
    ===================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap");
 
+/* ---------- 1. Paleta ---------- */
 .erpg-host,
 .modal.erpg-modal {
-  /* Papel e tinta */
-  --linho: #fcfbf8;   /* fundo de itens dentro dos cartões */
-  --linho-2: #f4f2ee; /* fundo da aba, trilhos de barra, hover */
-  --folha: #ffffff;   /* cartões */
-  --tinta: #1d2433;
-  --tinta-2: #4b5468;
-  --apagado: #7a8194;
-  --fio: #e6e3dc;
-  --fio-2: #d4d0c6;
+  --fundo: #050507;
+  --painel: #0b0b0e;
+  --ficha: #15151a;
+  --ficha-alta: #1c1c22;
+  --borda: #26262c;
+  --fio: #1d1d22;
+  --linha: #2a2a31;
+  --forte: #4a4a52;
+  --texto: #f4f4f1;
+  --texto-2: #a9a9a3;
+  --texto-3: #8b8b84;
+  --sobre-texto: #0b0b0e;
+  --led-apagado: #1a1a1f;
+  --led-1: #4a4a50;
+  --led-2: #9a9a98;
+  --certo: #8fd3a0;
+  --certo-fundo: #101a13;
+  --errado: #f0948b;
+  --errado-fundo: #1f1211;
 
-  /* Cores (forte, campo, leve) */
-  --primaria: #4f46e5;  --primaria-forte: #3730a3; --primaria-campo: #c7c4fb; --primaria-medio: #8b85f0; --primaria-leve: #eef0ff;
-  --violeta: #7c3aed;   --violeta-forte: #5b21b6;  --violeta-campo: #ddd0fb;  --violeta-leve: #f5f0ff;
-  --ok: #16a34a;        --ok-forte: #15803d;       --ok-campo: #a7e3b9;       --ok-medio: #4cc274;       --ok-leve: #eafaf0;
-  --ambar: #d97706;     --ambar-forte: #8f5a06;    --ambar-campo: #fbd98a;    --ambar-leve: #fff6e0;
-  --azul: #1c7ed6;      --azul-leve: #e7f3fd;
-  --erro: #dc2626;      --erro-leve: #fdecec;
-
-  /* Raridade das conquistas */
-  --comum: var(--tinta-2);
-  --raro: var(--azul);
-  --epico: var(--violeta);
-  --lendario: var(--ambar);
-
-  --fonte-ui: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --fonte-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --fonte-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
-
-  --sombra: 0 1px 2px rgba(29, 36, 51, 0.05), 0 4px 14px rgba(29, 36, 51, 0.06);
-  --gap: 1.1rem;
-  --fio-forte: 2px solid var(--tinta);
+  --fonte: "Geist", "Segoe UI", system-ui, sans-serif;
+  --fonte-mono: "Geist Mono", Consolas, ui-monospace, monospace;
+  --fonte-titulo: "Instrument Serif", Georgia, serif;
+  --suave: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.erpg-host[data-erpg-tema="claro"],
+.modal.erpg-modal[data-erpg-tema="claro"] {
+  --fundo: #e6e6e3;
+  --painel: #f6f6f4;
+  --ficha: #ffffff;
+  --ficha-alta: #ecece9;
+  --borda: #d0d0cb;
+  --fio: #dededa;
+  --linha: #cfcfca;
+  --forte: #8d8d88;
+  --texto: #0b0b0b;
+  --texto-2: #4c4c49;
+  --texto-3: #686864;
+  --sobre-texto: #f6f6f4;
+  --led-apagado: #dcdcd8;
+  --led-1: #a5a5a0;
+  --led-2: #5e5e5b;
+  --certo: #17693a;
+  --certo-fundo: #e4f1e8;
+  --errado: #a82a20;
+  --errado-fundo: #f8e7e5;
 }
 
+/* ---------- 2. Base ---------- */
 .erpg-host {
   padding: 0 !important;
   overflow: hidden;
-  /* Campo de 10px na cor do caderno colado no alto, como no topo das notas */
-  background: linear-gradient(var(--primaria-campo), var(--primaria-campo)) top / 100% 8px no-repeat, var(--linho-2);
-  color: var(--tinta);
-  font-family: var(--fonte-ui);
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
   font-size: 14px;
   line-height: 1.45;
-  font-feature-settings: "tnum" 0;
 }
+.view-content.erpg-host { container: erpg / size; }
+.erpg-host *, .erpg-host *::before, .erpg-host *::after { box-sizing: border-box; }
+.erpg-host ::selection { background: var(--texto); color: var(--sobre-texto); }
+/* O Obsidian dá a todo <button> altura fixa, sombra e texto sem quebra */
+.erpg-host button { height: auto; margin: 0; box-shadow: none; font-family: inherit; font-weight: inherit; white-space: normal; cursor: pointer; }
+.erpg-host :is(button, input):focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; box-shadow: none; }
+.erpg-host .erpg-rola :is(button, input):focus-visible { outline-offset: -2px; }
+.erpg-host :is(p, ul, ol) { margin: 0; }
+.erpg-host strong { color: var(--texto); font-weight: 600; }
+.erpg-host code { padding: 0.08em 0.35em; border: 1px solid var(--linha); border-radius: 4px; background: var(--ficha); color: var(--texto); font-family: var(--fonte-mono); font-size: 0.88em; font-variant-ligatures: none; }
+.erpg-carregando { padding: 4rem; color: var(--texto-2); text-align: center; }
 
-.erpg-host *,
-.erpg-host *::before,
-.erpg-host *::after { box-sizing: border-box; }
-.erpg-host ::selection { background: var(--primaria-campo); color: var(--tinta); }
-
-/* O Obsidian dá a todo <button> altura fixa, sombra e texto sem quebra. Aqui a altura segue o conteúdo. */
-.erpg-host button { height: auto; white-space: normal; font-weight: inherit; box-shadow: none; }
-
-.erpg-carregando {
-  padding: 4rem;
-  color: var(--tinta-2);
-  font-family: var(--fonte-ui);
-  font-size: 18px;
-  font-weight: 700;
-  text-align: center;
-}
-
-/* ---------- Estrutura de tela única ---------- */
 .erpg {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: 1rem;
+  gap: 6px;
   width: 100%;
-  max-width: 1680px;
+  max-width: 1760px;
   height: 100%;
   margin: 0 auto;
-  padding: 1.4rem 1.4rem 1.2rem;
+  padding: 10px;
 }
-
-/* Revisar (a tarefa do dia) e Trilhas ganham mais largura que Próximos passos */
-.erpg-grade-principal {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
-  gap: 1rem;
-  min-height: 0;
-}
-
-.erpg-col { display: flex; flex-direction: column; gap: 1rem; min-height: 0; }
+.erpg-grade-principal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: 6px; min-height: 0; }
+.erpg-col { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .erpg-col > .erpg-painel { flex: 1 1 0; }
 .erpg-col > .is-cronica { flex: 0 0 auto; }
 
-.erpg-rola {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--fio-2) transparent;
-}
-.erpg-rola::-webkit-scrollbar { width: 6px; }
-.erpg-rola::-webkit-scrollbar-thumb { background: var(--fio-2); }
+.erpg-rola { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--linha) transparent; }
 
-/* ---------- Ícones (Lucide, traço) ---------- */
 .erpg-ico { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
-.erpg-ico svg { width: 16px; height: 16px; stroke-width: 2; }
+.erpg-ico svg { width: 16px; height: 16px; stroke-width: 1.7; }
 
-/* ---------- Painel: cartão branco, faixa de 4px na cor dele no alto ----------
-   Cada painel tem a sua cor e ela pinta o ícone, as barras e o que está "feito" lá dentro. */
-.erpg-painel {
-  --acento: var(--primaria);
-  --acento-campo: var(--primaria-campo);
-  --acento-leve: var(--primaria-leve);
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  padding: 0 1.1rem 1rem;
-  border: 1px solid var(--fio);
-  border-top: 4px solid var(--acento);
-  background: var(--folha);
+/* ---------- 3. Topo ---------- */
+.erpg-ficha,
+.erpg-painel { border: 1px solid var(--borda); border-radius: 8px; background: var(--painel); }
+.erpg-ficha {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 1rem 2.5rem;
+  padding: 74px 1.5rem 1.25rem;
   overflow: hidden;
 }
-.erpg-painel.is-proximos { --acento: var(--ambar); --acento-campo: var(--ambar-campo); --acento-leve: var(--ambar-leve); }
-.erpg-painel.is-revisao { --acento: var(--violeta); --acento-campo: var(--violeta-campo); --acento-leve: var(--violeta-leve); }
-.erpg-painel.is-cronica { --acento: var(--ok); --acento-campo: var(--ok-campo); --acento-leve: var(--ok-leve); }
-.erpg-painel.is-mapa { --acento: var(--primaria); --acento-campo: var(--primaria-campo); --acento-leve: var(--primaria-leve); }
-
-.erpg-painel-cab {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 -1.1rem 0.9rem;
-  padding: 0.8rem 1.1rem 0.75rem;
-  border-bottom: 1px solid var(--fio);
-}
-.erpg-selo { color: var(--acento); }
-.erpg-selo svg { width: 18px; height: 18px; stroke-width: 2.25; }
-.erpg-painel-tt { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 0.75rem; min-width: 0; }
-.erpg-host .erpg-painel-tt h2 {
-  margin: 0;
-  color: var(--tinta);
-  font-family: var(--fonte-ui);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.1;
-}
-.erpg-painel-sub { color: var(--tinta-2); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.erpg-painel-corpo { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.7rem; min-height: 0; }
-
-/* ---------- Faixa do topo ---------- */
-/* Cartão branco. Três zonas, da esquerda pra direita:
-     [bloco colorido do nível] [título · barra de XP · números numa linha] [sessão · conquistas]
-   (o bloco do meio vira "display: contents" pra cada parte cair na sua célula da grade). */
-.erpg-ficha {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-rows: auto auto auto;
-  align-items: center;
-  gap: 0.55rem 1.5rem;
-  padding: 1rem 1.2rem;
-  border: 1px solid var(--fio);
-  background: var(--folha);
-}
-.erpg-brasao-moldura { grid-column: 1; grid-row: 1 / -1; align-self: stretch; }
-.erpg-ficha-id { display: contents; }
-.erpg-titulo-linha { grid-column: 2; grid-row: 1; }
-.erpg-xp { grid-column: 2; grid-row: 2; }
-.erpg-atributos { grid-column: 2 / -1; grid-row: 3; }
-.erpg-ficha-acao { grid-column: 3; grid-row: 1; justify-self: end; }
-.erpg-host .erpg-medalhas { grid-column: 3; grid-row: 2; justify-self: end; }
-.erpg.is-entrada .erpg-ficha { animation: erpg-entrar 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-/* Nível: bloco colorido, número branco grande */
-.erpg-brasao {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 96px;
-  height: 100%;
-  min-height: 96px;
-  background: var(--primaria);
-  color: var(--folha);
-}
-.erpg-brasao-rot { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
-.erpg-brasao-num { margin-top: 0.1rem; font-size: 52px; font-weight: 900; letter-spacing: -0.04em; line-height: 0.9; font-variant-numeric: tabular-nums; }
-
-.erpg-titulo-linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; min-width: 0; }
+.erpg-faixa { position: absolute; top: 0; left: 0; width: 100%; height: 70px; }
+.erpg-ficha-id { min-width: 0; }
 .erpg-host .erpg-titulo {
   margin: 0;
   overflow: hidden;
-  color: var(--tinta);
-  font-family: var(--fonte-ui);
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  color: var(--texto);
+  font-family: var(--fonte-titulo);
+  font-size: 46px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.erpg-titulo-prox { color: var(--tinta-2); font-size: 13px; }
+.erpg-titulo-nivel { color: var(--texto-2); }
+.erpg-xp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.9rem; color: var(--texto-3); }
+.erpg-xp .erpg-num { color: var(--texto); }
 
-/* XP: barra comprida com o número na ponta e quanto falta ao lado */
-.erpg-xp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.2rem 0.75rem; max-width: 760px; }
-.erpg-xp-cab { display: contents; }
-.erpg-xp-rot { grid-column: 1; grid-row: 1; color: var(--primaria); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; }
-.erpg-xp .erpg-barra.is-xp { grid-column: 2; grid-row: 1; }
-.erpg-xp-num { grid-column: 3; grid-row: 1; color: var(--tinta); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.erpg-xp-falta { grid-column: 2 / -1; grid-row: 2; color: var(--tinta-2); font-size: 12px; }
+.erpg-atributos { display: flex; gap: 1.6rem; }
+.erpg-atributo { display: flex; flex-direction: column; }
+.erpg-atributo-val { color: var(--texto); font-family: var(--fonte-mono); font-size: 20px; line-height: 1.2; }
+.erpg-atributo-rot { color: var(--texto-3); font-size: 12.5px; white-space: nowrap; }
+.erpg-atributo.is-zero .erpg-atributo-val { color: var(--forte); }
 
-/* Atributos: uma linha só, ícone colorido + número + rótulo */
-.erpg-atributos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.4rem; margin-top: 0.15rem; }
-.erpg-atributo {
-  --cor: var(--tinta-2);
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding-bottom: 0.15rem;
-}
-.erpg-atributo.is-chama { --cor: var(--ambar); }
-.erpg-atributo.is-meta { --cor: var(--violeta); }
-.erpg-atributo.is-ok { --cor: var(--ok); }
-.erpg-atributo.is-escrito { --cor: var(--violeta); }
-.erpg-atributo.is-praticado { --cor: var(--ok); }
-.erpg-atributo.is-projeto { --cor: var(--ambar); }
-.erpg-host .erpg-atributo-ico { color: var(--cor); }
-.erpg-host .erpg-atributo-ico svg { width: 16px; height: 16px; }
-.erpg-atributo-txt { display: flex; align-items: baseline; gap: 0.3rem; }
-.erpg-atributo-val { color: var(--tinta); font-size: 15px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-.erpg-atributo-rot { color: var(--tinta-2); font-size: 12.5px; line-height: 1.1; white-space: nowrap; }
-.erpg-atributo.is-zero .erpg-atributo-ico { color: var(--fio-2); }
-.erpg-atributo.is-zero .erpg-atributo-val { color: var(--apagado); }
-.erpg-atributo .erpg-barra.is-meta { position: absolute; right: 0; bottom: -2px; left: 22px; height: 2px; background: var(--linho-2); }
-.erpg-atributo .erpg-barra.is-meta .erpg-barra-fill { background: var(--cor); }
+.erpg-ficha-lado { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; min-width: 236px; }
+.erpg-ficha-acao { display: flex; gap: 6px; }
+.erpg-ficha-acao .erpg-btn.is-primario { flex: 1 1 auto; }
+.erpg-timer { font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; }
 
-/* Conquistas: a próxima a sair, num quadrado que enche de baixo pra cima (--p) */
-.erpg-host .erpg-medalhas {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  height: auto;
-  margin: 0;
-  padding: 0.4rem 0.55rem;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  transition: background-color 0.15s ease-out;
-}
-.erpg-host .erpg-medalhas:hover { background: var(--linho-2); }
-.erpg-medalhas .erpg-rotulo { line-height: 1; }
-.erpg-medalhas-info { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; text-align: left; }
-.erpg-medalhas .erpg-linha { gap: 0.5rem; }
-.erpg-medalhas .erpg-barra { flex: 0 0 60px; }
-.erpg-medalhas-nome { overflow: hidden; color: var(--tinta); font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+/* A próxima conquista: quadradinho que acende de baixo pra cima (--p) */
+.erpg-host .erpg-medalhas { display: flex; align-items: center; gap: 0.7rem; padding: 0.35rem; border: 0; border-radius: 6px; background: none; color: inherit; text-align: left; }
+.erpg-host .erpg-medalhas:hover { background: var(--ficha); }
 .erpg-medalha {
-  --cor: var(--comum);
-  --leve: var(--linho-2);
   display: grid;
+  flex: 0 0 auto;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1.5px solid var(--cor);
-  background: linear-gradient(to top, var(--leve) var(--p, 0%), transparent var(--p, 0%));
-  color: var(--cor);
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--linha);
+  border-radius: 4px;
+  background: linear-gradient(to top, var(--linha) var(--p, 0%), var(--ficha) var(--p, 0%));
+  color: var(--texto-2);
 }
-.erpg-medalha.is-raro { --cor: var(--raro); --leve: var(--azul-leve); }
-.erpg-medalha.is-epico { --cor: var(--epico); --leve: var(--violeta-leve); }
-.erpg-medalha.is-lendario { --cor: var(--lendario); --leve: var(--ambar-leve); }
-.erpg-medalha.is-ok { background: var(--cor); color: var(--folha); }
+.erpg-medalha.is-ok { border-color: var(--texto); background: var(--texto); color: var(--sobre-texto); }
+.erpg-medalhas-info { flex: 1 1 auto; min-width: 0; }
+.erpg-medalhas-nome { overflow: hidden; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.erpg-medalhas .erpg-linha { gap: 0.6rem; }
+.erpg-medalhas .erpg-barra { flex: 1 1 40px; min-width: 40px; }
 
-.erpg-ficha-acao { display: flex; align-items: center; gap: 0.4rem; }
-.erpg-timer { min-width: 3.4em; font-variant-numeric: tabular-nums; text-align: right; }
-/* Sessão rodando: um ponto que respira no botão (estado, não enfeite) */
-.erpg-ficha-acao.is-rodando .erpg-btn.is-primario::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ambar-campo);
-  animation: erpg-respira 1.6s ease-in-out infinite;
-}
+/* ---------- 4. Painéis ---------- */
+.erpg-painel { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 1.1rem 1.25rem 1.25rem; overflow: hidden; }
+.erpg-painel-cab { display: flex; flex: 0 0 auto; align-items: center; gap: 0.65rem; margin-bottom: 0.95rem; }
+.erpg-selo svg { width: 19px; height: 19px; }
+.erpg-painel-tt { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 0.75rem; min-width: 0; }
+.erpg-host .erpg-painel-tt h2 { margin: 0; color: var(--texto); font-family: var(--fonte); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+.erpg-painel-sub { color: var(--texto-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.erpg-painel-corpo { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.75rem; min-height: 0; }
 
-.erpg-rotulo { color: var(--tinta-2); font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-
-/* ---------- Barras: chapadas, sem blocos ---------- */
+/* ---------- 5. Peças ---------- */
+/* Barra: uma fileira de LEDs de 5px com 2px de respiro */
 .erpg-barra {
   position: relative;
   flex: 1 1 auto;
-  height: 6px;
-  overflow: hidden;
-  background: var(--linho-2);
+  height: 5px;
+  background: var(--led-apagado);
+  mask-image: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 7px);
 }
-.erpg-barra-fill { height: 100%; background: var(--acento, var(--primaria)); transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.erpg-barra.is-xp { flex: 0 0 auto; height: 10px; }
-.erpg-barra.is-xp .erpg-barra-fill { background: var(--primaria); }
+.erpg-barra-fill { height: 100%; background: var(--texto); }
 
-/* ---------- Botões ---------- */
 .erpg-host .erpg-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  min-height: 36px;
-  margin: 0;
-  padding: 0 0.95rem;
-  border: 0;
-  border-radius: 8px;
-  background: var(--primaria);
-  color: var(--folha);
-  font-family: var(--fonte-ui);
+  gap: 0.5rem;
+  min-height: 38px;
+  padding: 0 1rem;
+  border: 1px solid var(--texto);
+  border-radius: 6px;
+  background: var(--texto);
+  color: var(--sobre-texto);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out;
 }
-.erpg-host .erpg-btn:hover { background: var(--primaria-forte); }
+.erpg-host .erpg-btn:hover { border-color: var(--led-2); background: var(--led-2); }
 .erpg-host .erpg-btn:active { transform: translateY(1px); }
 .erpg-host .erpg-btn:disabled { opacity: 0.5; cursor: progress; }
-.erpg-host .erpg-btn.is-secundario { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tinta); color: var(--tinta); }
-.erpg-host .erpg-btn.is-secundario:hover { background: var(--linho-2); }
-.erpg-host .erpg-btn.is-discreto { background: transparent; color: var(--tinta-2); }
-.erpg-host .erpg-btn.is-discreto:hover { background: var(--linho-2); color: var(--tinta); }
-.erpg-host .erpg-btn.is-sm { min-height: 30px; padding: 0 0.65rem; font-size: 13px; }
-.erpg-host .erpg-btn.is-icone { padding-right: 0.5rem; padding-left: 0.5rem; }
+.erpg-host .erpg-btn.is-secundario { border-color: var(--linha); background: var(--ficha); color: var(--texto); font-weight: 500; }
+.erpg-host .erpg-btn.is-secundario:hover { border-color: var(--forte); background: var(--ficha-alta); }
+.erpg-host .erpg-btn.is-discreto { border-color: transparent; background: transparent; color: var(--texto-2); font-weight: 500; }
+.erpg-host .erpg-btn.is-discreto:hover { background: var(--ficha); color: var(--texto); }
+.erpg-host .erpg-btn.is-sm { min-height: 32px; padding: 0 0.7rem; font-size: 13px; }
+.erpg-host .erpg-btn.is-icone { min-width: 38px; padding: 0 0.55rem; }
+.erpg-host .erpg-btn.is-sm.is-icone { min-width: 32px; }
+.erpg-tecla { padding: 0 0.3rem; border: 1px solid currentColor; border-radius: 3px; font-family: var(--fonte-mono); font-size: 10.5px; font-weight: 400; line-height: 1.5; opacity: 0.65; }
 
-.erpg-host :is(button, input):focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
-.erpg-host .erpg-rola :is(button, input):focus-visible { outline-offset: -2px; }
-
-.erpg-acoes { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-/* Tecla de atalho dentro do botão (Espaço, →, 1, 2) */
-.erpg-tecla { padding: 0 0.3rem; border: 1px solid currentColor; border-radius: 8px; font-family: var(--fonte-mono); font-size: 10.5px; line-height: 1.5; opacity: 0.7; }
-.erpg-veredito-nav { display: flex; gap: 0.2rem; margin-left: auto; }
-
-/* ---------- Textos ---------- */
-.erpg-texto, .erpg-host .erpg-painel p { margin: 0; color: var(--tinta-2); }
-.erpg-dica { color: var(--apagado); font-size: 12.5px; }
-.erpg-meta { color: var(--tinta-2); font-size: 12.5px; }
-.erpg-meta.is-ouro { color: var(--violeta); font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; }
-.erpg-num { color: var(--tinta-2); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.erpg-num.is-ouro { color: var(--primaria); }
-.erpg-linha { display: flex; flex: 0 0 auto; align-items: center; gap: 0.7rem; }
-
-.erpg-vazio p { margin: 0; }
-.erpg-vazio p:first-child { color: var(--tinta); font-weight: 600; }
+.erpg-acoes { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 6px; }
+.erpg-linha { display: flex; flex: 0 0 auto; align-items: center; gap: 0.75rem; }
+.erpg-num { color: var(--texto-2); font-family: var(--fonte-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.erpg-num.is-ouro { color: var(--texto); }
+.erpg-meta { color: var(--texto-3); font-size: 12.5px; }
+.erpg-dica { color: var(--texto-3); font-size: 13px; }
+.erpg-rotulo { color: var(--texto-2); font-size: 13px; font-weight: 500; }
+.erpg-vazio p:first-child { color: var(--texto); font-weight: 500; }
 .erpg-vazio p + p { margin-top: 0.3rem; }
+.erpg-host .erpg-origem { align-self: flex-start; flex: 0 0 auto; padding: 0; border: 0; border-radius: 2px; background: none; color: var(--texto); font-size: 15px; font-weight: 600; text-align: left; }
+.erpg-host .erpg-origem:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.erpg-ornamento { flex: 0 0 auto; height: 1px; background: var(--fio); }
-.erpg-ornamento > * { display: none; }
-
-/* Markdown renderizado dentro da ficha */
-.erpg-host :is(.erpg-painel, .erpg-modal-lista) :is(p, ul, ol) { margin: 0; }
-.erpg-host code { padding: 0.05em 0.35em; border-radius: 8px; background: var(--linho-2); color: var(--violeta); font-family: var(--fonte-mono); font-size: 0.86em; }
-.erpg-host strong { color: var(--tinta); }
-
-/* ---------- Próximos passos ---------- */
-.erpg-proximos { display: flex; flex-direction: column; gap: 1rem; }
+/* ---------- 6. Próximos passos ---------- */
+.erpg-proximos { display: flex; flex-direction: column; gap: 0.85rem; }
 .erpg-proximo { display: flex; flex-direction: column; gap: 0.5rem; }
-.erpg-proximo + .erpg-proximo { padding-top: 1rem; border-top: 1px solid var(--fio); }
-.erpg-proximo .erpg-origem { flex: 0 0 auto; }
+.erpg-proximo + .erpg-proximo { padding-top: 0.85rem; border-top: 1px solid var(--fio); }
 
-/* ---------- Trilhas: abas como texto sublinhado ---------- */
-.erpg-abas { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 0 1.1rem; border-bottom: 1px solid var(--fio); }
-.erpg-host .erpg-aba {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  margin: 0 0 -1px;
-  padding: 0.35rem 0 0.5rem;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: var(--tinta-2);
-  font-family: var(--fonte-ui);
-  font-size: 14.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.erpg-host .erpg-aba:hover { color: var(--tinta); border-bottom-color: var(--fio-2); }
-.erpg-host .erpg-aba.is-ativa { color: var(--tinta); border-bottom-color: var(--acento); }
-.erpg-aba .erpg-num { font-size: 12px; }
-.is-mapa .erpg-acoes { flex-wrap: nowrap; }
-.is-mapa .erpg-acoes .erpg-busca { flex: 1 1 auto; }
+.erpg-topicos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 6px; }
+.erpg-topico { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: start; padding-right: 0.8rem; border: 1px solid var(--linha); border-radius: 6px; background: var(--ficha); transition: border-color 0.15s ease-out; }
+.erpg-topico:hover { border-color: var(--forte); }
+.erpg-host .erpg-topico-corpo { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-width: 0; min-height: 42px; padding: 0.6rem 0; border: 0; border-radius: 2px; background: none; color: var(--texto); text-align: left; }
+.erpg-topico-nome { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.erpg-host .erpg-topico-corpo:hover .erpg-topico-nome { text-decoration: underline; text-underline-offset: 3px; }
+.erpg-topico-desc { display: -webkit-box; overflow: hidden; color: var(--texto-2); font-size: 13px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.is-proximos .erpg-topico-desc { -webkit-line-clamp: 1; }
+.erpg-topico.is-feito { background: none; }
+.erpg-topico.is-feito .erpg-topico-nome { color: var(--texto-3); font-weight: 500; }
+.erpg-topico-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; margin-top: 0.3rem; color: var(--texto-3); font-size: 12.5px; }
+.erpg-tempo { display: inline-flex; align-items: center; gap: 0.3rem; }
+.erpg-tempo svg { width: 13px; height: 13px; }
+.erpg-selo-novo { margin-left: 0.5rem; padding: 0 0.35rem; border: 1px dashed var(--forte); border-radius: 3px; color: var(--texto-2); font-size: 11.5px; font-weight: 400; }
+/* Importância: três LEDs, acesos conforme o peso */
+.erpg-imp { display: inline-flex; align-items: center; gap: 0.4rem; }
+.erpg-imp::before { content: ""; width: 19px; height: 5px; background: linear-gradient(90deg, var(--texto) var(--peso, 33%), var(--forte) var(--peso, 33%)); mask-image: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 7px); }
+.erpg-imp.is-media { --peso: 66%; }
+.erpg-imp.is-alta { --peso: 100%; color: var(--texto); }
 
-/* ---------- Caixa de marcar ---------- */
-.erpg-host .erpg-check {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: transparent;
-  cursor: pointer;
-}
-.erpg-host .erpg-check .erpg-ico { width: 20px; height: 20px; border: 1.5px solid var(--tinta-2); border-radius: 8px; background: var(--folha); transition: background-color 0.15s ease-out, border-color 0.15s ease-out; }
-.erpg-host .erpg-check .erpg-ico svg { width: 14px; height: 14px; stroke-width: 3; }
-.erpg-host .erpg-check:hover .erpg-ico { border-color: var(--ok); }
-.erpg-host .is-feito > .erpg-check { color: var(--folha); }
-.erpg-host .is-feito > .erpg-check .erpg-ico { border-color: var(--ok); background: var(--ok); }
+.erpg-host .erpg-check { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; background: none; color: transparent; }
+.erpg-check .erpg-ico { width: 18px; height: 18px; border: 1.5px solid var(--forte); border-radius: 4px; transition: background-color 0.15s ease-out, border-color 0.15s ease-out; }
+.erpg-check .erpg-ico svg { width: 12px; height: 12px; stroke-width: 3; }
+.erpg-host .erpg-check:hover .erpg-ico { border-color: var(--texto); }
+.erpg-host .is-feito > .erpg-check { color: var(--sobre-texto); }
+.is-feito > .erpg-check .erpg-ico { border-color: var(--texto); background: var(--texto); }
 
-/* ---------- Revisão: cartão da pergunta ---------- */
-.erpg-host .erpg-origem {
-  flex: 0 0 auto;
-  align-self: flex-start;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--tinta);
-  font-family: var(--fonte-ui);
-  font-size: 15.5px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-align: left;
-  cursor: pointer;
-}
-.erpg-host .erpg-origem:hover { color: var(--primaria); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.erpg-pergunta { color: var(--tinta); font-size: 16.5px; font-weight: 600; line-height: 1.4; }
-/* Quando a resposta passa da altura, uma sombra no pé do cartão avisa que tem mais pra rolar
-   (a "tampa" rola junto com o texto e cobre a sombra quando chega no fim). */
-.erpg-cartao {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.1rem 0 0.9rem;
-  border: 0;
+/* ---------- 7. Atividade: o espectro ---------- */
+.is-cronica .erpg-painel-corpo { gap: 0.4rem; }
+.erpg-espectro { --seg: 6px; display: flex; gap: 3px; height: calc(var(--seg) * 10); }
+.erpg-coluna {
+  flex: 1 1 0;
+  min-width: 2px;
+  height: 100%;
   background:
-    linear-gradient(var(--folha), var(--folha)) bottom / 100% 28px no-repeat local,
-    linear-gradient(to top, rgba(42, 37, 32, 0.24), rgba(42, 37, 32, 0)) bottom / 100% 26px no-repeat scroll,
-    var(--folha);
+    linear-gradient(to top, transparent calc(var(--n) * var(--seg)), var(--led-apagado) 0),
+    linear-gradient(to top, var(--led-1), var(--led-2) 55%, var(--texto));
+  mask-image: repeating-linear-gradient(to top, transparent 0 2px, #000 2px var(--seg));
 }
-.erpg-veredito { margin-top: auto; }
-.erpg-resposta { margin-top: 0.3rem; padding: 0.75rem 0.9rem; background: var(--linho-2); color: var(--tinta); font-family: var(--fonte-texto); font-size: 15px; line-height: 1.6; animation: erpg-revelar 0.18s ease-out; }
-.erpg-resposta:has(.erpg-veredito-alt.is-certa) { background: var(--ok-leve); }
-.erpg-resposta:has(.erpg-veredito-alt.is-errada) { background: var(--erro-leve); }
-.is-revisao .erpg-ornamento { display: none; }
-.is-revisao .erpg-veredito { padding-top: 0.7rem; border-top: 1px solid var(--fio); }
+.erpg-coluna:hover { filter: brightness(1.5); }
+.erpg-eixo { display: flex; justify-content: space-between; padding-top: 0.3rem; border-top: 1px solid var(--linha); color: var(--texto-3); font-family: var(--fonte-mono); font-size: 11.5px; }
+.erpg-semana { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 0.5rem; }
+.erpg-dia { display: flex; align-items: center; gap: 0.4rem; color: var(--texto-3); font-size: 12.5px; }
+.erpg-dia.is-hoje { color: var(--texto); font-weight: 600; }
+.erpg-led { width: 8px; height: 8px; border-radius: 1.5px; background: var(--linha); }
+.erpg-dia.is-n1 .erpg-led { background: var(--led-1); }
+.erpg-dia.is-n2 .erpg-led { background: var(--led-2); }
+.erpg-dia.is-n3 .erpg-led { background: var(--texto); }
 
-/* ---------- Revisar: múltipla escolha ---------- */
-/* Todas as alternativas à vista; depois de responder, a certa e a escolhida avançam e as outras recuam. */
-.erpg-alternativas { display: flex; flex-direction: column; gap: 6px; }
-.erpg-host .erpg-alt {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  width: 100%;
-  min-height: 40px;
-  height: auto;
-  margin: 0;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--fio);
-  border-radius: 8px;
-  background: var(--linho);
-  color: var(--tinta);
-  font: inherit;
-  text-align: left;
-  white-space: normal;
-  cursor: pointer;
-  transition: border-color 0.15s ease-out, background-color 0.15s ease-out, opacity 0.15s ease-out;
-}
-.erpg-host .erpg-alt:hover:not(:disabled) { border-color: var(--tinta-2); background: var(--folha); }
-.erpg-host .erpg-alt:focus-visible { outline: 2px solid var(--primaria); outline-offset: 1px; }
-/* Respondida: as outras alternativas recuam pra tinta apagada (continuam legíveis, sem transparência) */
-.erpg-host .erpg-alt:disabled { cursor: default; border-color: var(--linho-2); color: var(--apagado); }
-.erpg-host .erpg-alt:disabled .erpg-alt-letra { border-color: var(--fio-2); color: var(--apagado); }
-.erpg-host .erpg-alt.is-certa { border-color: var(--ok); background: var(--ok-leve); color: var(--tinta); }
-.erpg-host .erpg-alt.is-errada { border-color: var(--erro); background: var(--erro-leve); color: var(--tinta); }
-.erpg-alt-letra {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 1.5px solid var(--tinta-2);
-  color: var(--tinta);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1;
-}
-.erpg-host .erpg-alt.is-certa .erpg-alt-letra { border-color: var(--ok); background: var(--ok); color: var(--folha); }
-.erpg-host .erpg-alt.is-errada .erpg-alt-letra { border-color: var(--erro); background: var(--erro); color: var(--folha); }
-.erpg-alt-texto { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.erpg-alt-texto p, .erpg-resposta p { margin: 0; }
-.erpg-veredito-alt { margin-bottom: 0.35rem; font-family: var(--fonte-ui); font-size: 15px; font-weight: 800; line-height: 1.2; }
-.erpg-veredito-alt.is-certa { color: var(--ok); }
-.erpg-veredito-alt.is-errada { color: var(--erro); }
-
-/* ---------- Revisar: fila ---------- */
+/* ---------- 8. Revisar ---------- */
 .erpg-revisoes { display: flex; flex-direction: column; }
-.erpg-host .erpg-revisao {
-  position: relative;
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.1rem;
-  width: 100%;
-  height: auto;
-  margin: 0;
-  padding: 0.55rem 0.5rem 0.6rem 1.35rem;
-  border: 0;
-  border-bottom: 1px solid var(--fio);
-  border-radius: 0;
-  background: none;
-  color: inherit;
-  font-family: var(--fonte-ui);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.15s ease-out;
-}
-.erpg-host .erpg-revisao::before {
-  content: "";
-  position: absolute;
-  top: 0.95rem;
-  left: 0.4rem;
-  width: 7px;
-  height: 7px;
-  background: var(--acento);
-}
-.erpg-host .erpg-revisao:is(:hover, :focus-visible) { background: var(--linho-2); }
-.erpg-host .erpg-revisao:is(:hover, :focus-visible) .erpg-revisao-nome { color: var(--primaria); }
-.erpg-revisao-nome { overflow: hidden; color: var(--tinta); font-size: 14.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.erpg-revisao .erpg-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.erpg-revisoes-fim { padding: 0.55rem 0.2rem 0.1rem; }
+.erpg-host .erpg-revisao { display: flex; flex: 0 0 auto; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.62rem 0.35rem; border: 0; border-bottom: 1px solid var(--fio); border-radius: 0; background: none; color: inherit; text-align: left; }
+.erpg-host .erpg-revisao:hover { background: var(--ficha); }
+.erpg-revisao-nome { overflow: hidden; color: var(--texto); font-size: 14.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.erpg-revisao .erpg-meta { flex: 0 0 auto; }
+.erpg-revisoes-fim { padding: 0.7rem 0.35rem 0; }
 
-/* ---------- Atividade: calendário ---------- */
-/* Os quadrados crescem até 18px pra ocupar a largura do cartão; com semanas demais, encolhem. */
-.erpg-grade {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(7, auto);
-  grid-template-columns: repeat(var(--semanas), minmax(0, 18px));
-  justify-content: start;
-  gap: 3px;
-  padding: 3px; /* espaço para o contorno do "hoje" não ser cortado */
-  overflow: hidden;
-}
-.erpg-dia { display: block; aspect-ratio: 1; border-radius: 8px; }
-.erpg-dia.is-n0 { background: var(--linho-2); }
-.erpg-dia.is-n1 { background: var(--ok-campo); }
-.erpg-dia.is-n2 { background: var(--ok-medio); }
-.erpg-dia.is-n3 { background: var(--ok); }
-.erpg-dia.is-nx { background: transparent; box-shadow: inset 0 0 0 1px var(--linho-2); }
-.erpg-dia.is-hoje { outline: 2px solid var(--tinta); outline-offset: 1px; }
+.erpg-cartao { display: flex; flex-direction: column; gap: 0.8rem; padding-bottom: 0.5rem; }
+.erpg-pergunta { font-size: 18px; font-weight: 500; line-height: 1.45; text-wrap: pretty; }
+.erpg-alternativas { display: flex; flex-direction: column; gap: 6px; }
+.erpg-host .erpg-alt { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--linha); border-radius: 6px; background: var(--ficha); color: var(--texto); font-size: 14.5px; text-align: left; transition: border-color 0.15s ease-out, background-color 0.15s ease-out; }
+.erpg-host .erpg-alt:hover:not(:disabled) { border-color: var(--texto-3); background: var(--ficha-alta); }
+.erpg-alt-letra { display: grid; flex: 0 0 auto; place-items: center; width: 24px; height: 24px; border: 1px solid var(--forte); border-radius: 4px; font-family: var(--fonte-mono); font-size: 12.5px; }
+.erpg-alt-texto { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.erpg-host .erpg-alt:disabled { opacity: 1; border-color: var(--fio); background: none; color: var(--texto-3); cursor: default; }
+.erpg-host .erpg-alt.is-certa { border-color: var(--certo); background: var(--certo-fundo); color: var(--texto); }
+.erpg-host .erpg-alt.is-errada { border-color: var(--errado); background: var(--errado-fundo); color: var(--texto); }
+.erpg-alt.is-certa .erpg-alt-letra { border-color: var(--certo); background: var(--certo); color: var(--sobre-texto); }
+.erpg-alt.is-errada .erpg-alt-letra { border-color: var(--errado); background: var(--errado); color: var(--sobre-texto); }
+.erpg-resposta { padding: 0.85rem 1rem; border: 1px solid var(--linha); border-radius: 6px; background: var(--ficha); color: var(--texto); font-size: 15px; line-height: 1.6; animation: erpg-revelar 0.18s ease-out; }
+.erpg-veredito-alt { margin-bottom: 0.25rem; font-weight: 600; }
+.erpg-veredito-alt.is-certa { color: var(--certo); }
+.erpg-veredito-alt.is-errada { color: var(--errado); }
+.erpg-veredito { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid var(--fio); }
+.erpg-veredito-nav { display: flex; margin-left: auto; }
 
-/* ---------- Trilhas (mapa compacto) ---------- */
-.erpg-host .erpg-busca {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 0.5rem;
-  width: 100%;
-  min-height: 36px;
-  margin: 0;
-  padding: 0 0.75rem;
-  border: 1.5px solid var(--fio);
-  border-radius: 8px;
-  background: var(--linho);
-  color: var(--tinta-2);
-  font-family: var(--fonte-ui);
-  font-size: 13.5px;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s ease-out;
-}
-.erpg-host .erpg-busca:hover,
-.erpg-host .erpg-busca:focus-within { border-color: var(--primaria); color: var(--tinta); }
-.erpg-host .erpg-busca input {
-  width: 100%;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--tinta);
-  font-family: var(--fonte-ui);
-  font-size: 15px;
-}
-.erpg-host .erpg-busca input::placeholder { color: var(--apagado); }
-.erpg-host .erpg-busca input:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+/* ---------- 9. Trilhas ---------- */
+.erpg-abas { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 0 1.3rem; border-bottom: 1px solid var(--linha); }
+.erpg-host .erpg-aba { display: inline-flex; align-items: baseline; gap: 0.45rem; margin-bottom: -1px; padding: 0.3rem 0 0.6rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--texto-2); font-size: 14.5px; font-weight: 500; }
+.erpg-host .erpg-aba:hover { color: var(--texto); }
+.erpg-host .erpg-aba.is-ativa { border-bottom-color: var(--texto); color: var(--texto); }
+.erpg-aba .erpg-num { color: var(--texto-3); font-size: 11.5px; }
+.is-mapa .erpg-acoes { flex-wrap: nowrap; }
+.erpg-host .erpg-busca { display: flex; flex: 1 1 auto; align-items: center; gap: 0.6rem; width: 100%; min-height: 34px; padding: 0 0.75rem; border: 1px solid var(--linha); border-radius: 6px; background: var(--ficha); color: var(--texto-3); font-size: 14px; text-align: left; }
+.erpg-host .erpg-busca:is(:hover, :focus-within) { border-color: var(--texto-3); }
+.erpg-host .erpg-busca input { width: 100%; height: 42px; padding: 0; border: 0; outline: none; background: transparent; box-shadow: none; color: var(--texto); font-family: inherit; font-size: 15px; }
+.erpg-host .erpg-busca input::placeholder { color: var(--texto-3); }
 
-.is-mapa .erpg-rola > .erpg-rotulo { margin: 0.2rem 0 0.5rem; }
-.is-mapa .erpg-rola > .erpg-rotulo:not(:first-child) { margin-top: 1.1rem; }
-
-/* Regiões: estudada fica cheia (campo sálvia), o resto fica só no contorno */
-.erpg-regioes { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 6px; padding-right: 2px; }
-.erpg-host .erpg-regiao {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  margin: 0;
-  padding: 0.5rem 0.65rem 0.55rem;
-  border: 1.5px solid var(--fio);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--tinta);
-  font-family: var(--fonte-ui);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
-}
-.erpg-host .erpg-regiao:hover { border-color: var(--tinta-2); background: var(--folha); }
-.erpg-host .erpg-regiao.is-destaque { border-color: var(--violeta); }
-.erpg-host .erpg-regiao.is-conquistada { border-color: var(--acento-campo, var(--primaria-campo)); background: var(--acento-campo, var(--primaria-campo)); }
-.erpg-regiao-nome { min-width: 0; overflow: hidden; font-size: 13px; font-weight: 600; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
-.erpg-regiao.is-conquistada .erpg-num { color: var(--tinta); }
-.erpg-regiao .erpg-barra { grid-column: 1 / -1; height: 4px; }
-.erpg-regiao .erpg-barra-fill { background: var(--acento, var(--primaria)); }
+.is-mapa .erpg-rola > .erpg-rotulo { margin: 0 0 0.5rem; }
+.is-mapa .erpg-rola > .erpg-rotulo:not(:first-child) { margin-top: 1.2rem; }
+.erpg-regioes { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 6px; }
+.erpg-regioes + .erpg-regioes { margin-top: 6px; }
+.erpg-host .erpg-regiao { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.45rem 0.5rem; min-height: 50px; padding: 0.55rem 0.7rem; border: 1px solid var(--linha); border-radius: 6px; background: var(--ficha); color: var(--texto); text-align: left; transition: border-color 0.15s ease-out; }
+.erpg-host .erpg-regiao:hover { border-color: var(--texto-3); }
+.erpg-regiao-nome { overflow: hidden; font-size: 13.5px; font-weight: 500; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.erpg-regiao .erpg-barra { grid-column: 1 / -1; }
+.erpg-host .erpg-regiao.is-conquistada { border-color: var(--texto); background: var(--texto); color: var(--sobre-texto); }
+.erpg-regiao.is-conquistada .erpg-num { color: inherit; }
 .erpg-regiao.is-conquistada .erpg-barra { display: none; }
 
-/* ---------- Cards de tópico ---------- */
-.erpg-topicos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 6px; }
-.erpg-topico {
-  display: grid;
-  flex: 0 0 auto;
-  grid-template-columns: 40px minmax(0, 1fr);
-  align-items: start;
-  padding: 0.15rem 0.75rem 0.3rem 0;
-  border: 1px solid var(--fio);
-  background: var(--linho);
-  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
-}
-.erpg-topico:hover { border-color: var(--fio-2); }
-.erpg-host .erpg-topico-corpo {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.15rem;
-  min-width: 0;
-  min-height: 40px;
-  margin: 0;
-  padding: 0.55rem 0;
-  border: 0;
-  background: none;
-  color: var(--tinta);
-  font-family: var(--fonte-ui);
-  text-align: left;
-  cursor: pointer;
-}
-.erpg-topico-nome { font-size: 14.5px; font-weight: 700; line-height: 1.25; }
-.erpg-host .erpg-topico-corpo:hover .erpg-topico-nome { color: var(--primaria); }
-/* Feito é marca, não cor: o nome leva um risco */
-.erpg-topico.is-feito .erpg-topico-nome { color: var(--apagado); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-.erpg-topico-desc { display: -webkit-box; overflow: hidden; color: var(--tinta-2); font-size: 12.5px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.erpg-selo-novo { margin-left: 0.45rem; padding: 0 0.35rem; border: 1px dashed var(--fio-2); color: var(--tinta-2); font-size: 11px; font-weight: 600; }
-.erpg-nivel { margin-top: 0.4rem; padding: 0.05rem 0.45rem; font-size: 11.5px; font-weight: 700; }
-.erpg-nivel.is-escrito { box-shadow: inset 0 0 0 1px var(--fio-2); color: var(--tinta-2); }
-.erpg-nivel.is-praticado { background: var(--ok-leve); color: var(--ok-forte); }
-.erpg-nivel.is-projeto { background: var(--violeta-leve); color: var(--violeta); }
-.erpg-topico-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 0.4rem; }
-.erpg-topico-pe .erpg-nivel { margin-top: 0; }
-.erpg-tempo { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--tinta-2); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.erpg-tempo .erpg-ico svg { width: 13px; height: 13px; }
-.erpg-tempo.is-rever { color: var(--apagado); }
-
-/* ---------- Janela de conquistas ---------- */
-.erpg-conquistas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 8px; }
-.erpg-conquista {
-  --cor: var(--comum);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--fio);
-  background: var(--folha);
-}
-.erpg-conquista.is-raro { --cor: var(--raro); }
-.erpg-conquista.is-epico { --cor: var(--epico); }
-.erpg-conquista.is-lendario { --cor: var(--lendario); }
-.erpg-conquista.is-ok { border-top: 3px solid var(--cor); }
-.erpg-conquista .erpg-medalha { width: 52px; height: 52px; }
-.erpg-conquista .erpg-medalha svg { width: 24px; height: 24px; }
-.erpg-conquista:not(.is-ok) .erpg-medalha svg { opacity: 0.7; }
-.erpg-conquista .erpg-barra-fill { background: var(--cor); }
+/* ---------- 10. Janelas ---------- */
+.modal.erpg-modal { width: min(980px, 92vw); border: 1px solid var(--borda); border-radius: 10px; background: var(--painel); color: var(--texto); }
+.modal.erpg-modal .modal-title { color: var(--texto); font-family: var(--fonte); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.modal.erpg-modal .modal-close-button { color: var(--texto-2); }
+.modal.erpg-modal .modal-content.erpg-host { display: flex; flex-direction: column; gap: 0.9rem; background: none; overflow: visible; }
+.erpg-modal-lista { max-height: 64vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--linha) transparent; }
+.erpg-conquistas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 6px; }
+.erpg-conquista { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.9rem; padding: 0.85rem; border: 1px solid var(--linha); border-radius: 6px; background: var(--ficha); }
+.erpg-conquista .erpg-medalha { width: 46px; height: 46px; }
+.erpg-conquista .erpg-medalha svg { width: 21px; height: 21px; }
 .erpg-conquista-info { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
 .erpg-conquista-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
-.erpg-conquista-nome { color: var(--tinta); font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
-.erpg-conquista .erpg-meta.is-ouro { color: var(--cor); text-transform: uppercase; letter-spacing: 0.08em; }
+.erpg-conquista-nome { font-size: 15px; font-weight: 600; }
+.erpg-conquista-topo .erpg-meta { font-family: var(--fonte-mono); font-size: 11.5px; }
 
-/* ---------- Janelas (modal) ---------- */
-.modal.erpg-modal {
-  width: min(960px, 92vw);
-  border: 2px solid var(--tinta);
-  border-radius: 8px;
-  background: var(--linho);
-  color: var(--tinta);
-}
-.modal.erpg-modal .modal-title { color: var(--tinta); font-family: var(--fonte-ui); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-.modal.erpg-modal .modal-content.erpg-host { display: flex; flex-direction: column; gap: 0.9rem; background: none; overflow: visible; }
-.erpg-modal-lista { max-height: 64vh; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--fio-2) transparent; }
-
-/* ---------- Barra de status ---------- */
 .erpg-status { cursor: pointer; }
 
-/* ---------- Movimento: só pra mostrar estado ---------- */
-@keyframes erpg-entrar { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes erpg-revelar { from { opacity: 0; } to { opacity: 1; } }
-@keyframes erpg-respira { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
+/* ---------- 11. Movimento e tamanho ---------- */
+@keyframes erpg-revelar { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .erpg-host *,
-  .erpg-host *::before,
-  .erpg-host *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .erpg-host *, .erpg-host *::before, .erpg-host *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
 
-/* ---------- Tamanho: a ficha reage ao tamanho da ABA, não da janela ----------
-   (com a barra lateral aberta ou a aba dividida, a janela larga não quer dizer aba larga).
-   Só a aba da ficha é contêiner; a janela de conquistas (.modal-content.erpg-host) não. */
-.view-content.erpg-host { container: erpg / size; }
-
-/* E se a aba for baixa? Corta o que é secundário antes do essencial */
+/* O painel reage ao tamanho da ABA, não da janela (barra lateral aberta, tela dividida) */
+@container erpg (max-width: 1240px) {
+  .erpg-ficha { grid-template-columns: minmax(0, 1fr) auto; }
+  .erpg-atributos { grid-row: 2; }
+  .erpg-ficha-lado { grid-row: 1 / span 2; grid-column: 2; }
+}
 @container erpg (max-height: 820px) {
+  .erpg-ficha { padding: 52px 1.5rem 0.9rem; }
+  .erpg-faixa { height: 49px; }
+  .erpg-host .erpg-titulo { font-size: 38px; }
   .is-proximos .erpg-topico-desc { display: none; }
-  .erpg-regioes { grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr)); }
-  .erpg-host .erpg-regiao { min-height: 38px; padding: 0.35rem 0.5rem; }
 }
-
-/* E se a aba for pequena ou baixa? Empilha e deixa a ficha rolar */
+/* Aba estreita ou baixa demais: empilha e a página rola */
 @container erpg (max-width: 980px) or (max-height: 600px) {
   .erpg { height: auto; grid-template-rows: auto auto; }
   .erpg-grade-principal { grid-template-columns: minmax(0, 1fr); }
   .erpg-col > .erpg-painel { flex: 0 0 auto; }
   .erpg-rola { overflow: visible; }
-  .erpg-ficha { grid-template-columns: auto minmax(0, 1fr); }
-  .erpg-brasao-moldura { grid-row: 1 / span 2; }
-  .erpg-atributos { grid-column: 1 / -1; grid-row: 3; }
-  .erpg-host .erpg-medalhas { grid-column: 1 / -1; grid-row: 4; justify-self: start; max-width: 100%; }
-  .erpg-ficha-acao { grid-column: 1 / -1; grid-row: 5; justify-self: stretch; }
-  .erpg-ficha-acao .erpg-btn.is-primario { flex: 1; }
 }
-/* Empilhada, a ficha passa da altura da aba e rola; larga, ela cabe e a rolagem nem aparece.
-   (Um contêiner não pode mudar o próprio estilo por @container, por isso fica sempre "auto".) */
 .view-content.erpg-host { overflow-y: auto; }
-
-/* ---------- Importância do tópico (alta / média / baixa) ---------- */
-.erpg-imp { padding: 0.05rem 0.45rem; font-size: 11.5px; font-weight: 800; letter-spacing: 0.02em; }
-.erpg-imp.is-alta { background: var(--erro); color: var(--folha); }
-.erpg-imp.is-media { background: var(--ambar-campo); color: var(--ambar-forte); }
-.erpg-imp.is-baixa { background: var(--linho-2); color: var(--tinta-2); }
-
-
-/* ---------- Caderno colorido: cartões, nível e XP ---------- */
-.erpg-host {
-  background: linear-gradient(90deg, var(--primaria), var(--violeta), var(--ambar)) top / 100% 5px no-repeat, var(--linho-2);
+@container erpg (max-width: 620px) {
+  .erpg-ficha { grid-template-columns: minmax(0, 1fr); align-items: start; padding-inline: 1.1rem; }
+  .erpg-ficha-lado, .erpg-atributos { grid-row: auto; grid-column: 1; }
+  .erpg-atributos { flex-wrap: wrap; gap: 0.6rem 1.4rem; }
+  .erpg-host .erpg-titulo { font-size: 34px; white-space: normal; }
+  .erpg-semana { grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
 }
-.erpg-painel {
-  border: 1px solid var(--fio);
-  border-top: 0;
-  border-radius: 14px;
-  background: var(--folha);
-  box-shadow: var(--sombra);
-}
-.erpg-painel-cab { padding-top: 1rem; background: linear-gradient(var(--acento), var(--acento)) top / 100% 5px no-repeat, linear-gradient(var(--acento-leve), var(--folha)); }
-.erpg-selo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--acento); color: var(--folha); }
-.erpg-selo svg { width: 17px; height: 17px; }
-.erpg-ficha { border-radius: 16px; box-shadow: var(--sombra); }
-.erpg-brasao { border-radius: 12px; background: linear-gradient(145deg, var(--primaria), var(--violeta)); }
-.erpg-barra { border-radius: 999px; }
-.erpg-barra-fill { border-radius: 999px; }
-.erpg-barra.is-xp .erpg-barra-fill { background: linear-gradient(90deg, var(--primaria), var(--violeta)); }
-.erpg-xp-rot { color: var(--primaria); }
-.erpg-medalha { border-radius: 10px; }
-.erpg-alt-letra { border-radius: 7px; }
-.erpg-topico { border-radius: 10px; }
-.erpg-host .erpg-topico:hover { border-color: var(--acento-campo, var(--fio-2)); background: var(--folha); }
-.erpg-conquista { border-radius: 12px; }
-.erpg-imp { border-radius: 999px; }
-.erpg-nivel { border-radius: 999px; }
-.erpg-dia { border-radius: 4px; }
-.erpg-host .erpg-revisao { border-radius: 8px; }
-.erpg-host .erpg-revisao::before { border-radius: 50%; }
-.erpg-host .erpg-aba.is-ativa { color: var(--acento); }
-.erpg-host .erpg-btn { border-radius: 9px; }
-.erpg-host .erpg-btn.is-primario { box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28); }
-.erpg-host .erpg-btn.is-secundario { box-shadow: inset 0 0 0 1.5px var(--fio-2); }
-.erpg-host .erpg-btn.is-secundario:hover { box-shadow: inset 0 0 0 1.5px var(--primaria); color: var(--primaria); background: var(--primaria-leve); }
-.erpg-pergunta { font-size: 17px; font-weight: 700; }
-.erpg-resposta { border-radius: 10px; border-left: 4px solid var(--violeta); background: var(--violeta-leve); }
-.erpg-resposta:has(.erpg-veredito-alt.is-certa) { border-left-color: var(--ok); }
-.erpg-resposta:has(.erpg-veredito-alt.is-errada) { border-left-color: var(--erro); }
-.erpg-host code { border-radius: 5px; background: #fff0f6; color: #c2255c; }
-.erpg-atributo.is-chama { --cor: #ea580c; }
-.erpg-atributo.is-meta { --cor: var(--primaria); }
-.erpg-atributo.is-escrito { --cor: var(--azul); }
-.erpg-atributo.is-projeto { --cor: var(--violeta); }
-.modal.erpg-modal { border: 1px solid var(--fio); border-radius: 16px; box-shadow: 0 20px 60px rgba(29, 36, 51, 0.2); }
-
-/* Código sem ligaduras: "=>" aparece como você digita */
-.erpg-host :is(code, pre) { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

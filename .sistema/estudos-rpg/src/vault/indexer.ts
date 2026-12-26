@@ -1,12 +1,12 @@
 // Lê o vault e monta o Snapshot. Descobre tudo DINAMICAMENTE pelas propriedades:
-//   tipo: trilha  -> trilha de estudo (vira reino no mapa)
+//   tipo: trilha  -> trilha de estudo (vira aba); ordem, sequencia: livre e foco são opcionais
 //   nivel: ...    -> nota de estudo (entra em revisão, XP e perguntas)
 //   <pastaDiario>/YYYY-MM-DD.md com minutos > 0 -> dia de estudo
 // Criou uma nota nova com essas propriedades? Ela aparece sozinha.
 
 import { type App, TFile, normalizePath } from "obsidian";
 import { parseISO } from "../domain/dates.ts";
-import { lerImportancia, parsePerguntas, parseTrilha, tempoDaNota } from "../domain/parse.ts";
+import { lerImportancia, lerOpcoesTrilha, parsePerguntas, parseTrilha, tempoDaNota } from "../domain/parse.ts";
 import { normalizarCaixa } from "../domain/review.ts";
 import { NIVEIS, type DiaDiario, type Nivel, type NotaEstudo, type Pergunta, type Snapshot, type Trilha } from "../domain/types.ts";
 import type { Settings } from "../settings.ts";
@@ -44,15 +44,22 @@ export class Indexer {
       }
       if (tipo === "trilha") {
         const texto = await this.app.vault.cachedRead(f);
-        trilhas.push({ caminho: f.path, nome: String(fm.nome ?? f.basename), regioes: parseTrilha(texto, (alvo) => this.resolver(alvo, f.path)) });
+        trilhas.push({ caminho: f.path, nome: String(fm.nome ?? f.basename), regioes: parseTrilha(texto, (alvo) => this.resolver(alvo, f.path)), ...lerOpcoesTrilha(fm) });
       }
       const nivel = String(fm.nivel ?? "").toLowerCase().trim() as Nivel;
       if (NIVEIS.includes(nivel)) candidatasEstudo.push({ f, fm, nivel });
     }
 
-    // Área de cada nota = região da trilha que aponta para ela.
-    const areaPorCaminho = new Map<string, string>();
-    for (const t of trilhas) for (const r of t.regioes) for (const tp of r.topicos) if (tp.caminho) areaPorCaminho.set(tp.caminho, r.nome);
+    trilhas.sort((a, b) => a.ordem - b.ordem || a.nome.localeCompare(b.nome, "pt-BR"));
+    // Onde cada nota aparece nas trilhas: a região, se já foi marcada e a posição na ordem.
+    const naTrilha = new Map<string, { area: string; marcada: boolean; posicao: number }>();
+    let posicao = 0;
+    for (const t of trilhas) for (const r of t.regioes) for (const tp of r.topicos) {
+      if (!tp.caminho) continue;
+      const antes = naTrilha.get(tp.caminho);
+      if (antes) antes.marcada ||= tp.feito; // em duas trilhas: marcada em uma já vale
+      else naTrilha.set(tp.caminho, { area: r.nome, marcada: tp.feito, posicao: posicao++ });
+    }
 
     const notas: NotaEstudo[] = [];
     const perguntas: Pergunta[] = [];
@@ -65,14 +72,15 @@ export class Indexer {
         nivel,
         caixa: normalizarCaixa(fm.caixa, s.intervalos),
         revisado: parseISO(fm.revisado),
-        area: areaPorCaminho.get(f.path) ?? null,
+        area: naTrilha.get(f.path)?.area ?? null,
+        marcada: naTrilha.get(f.path)?.marcada ?? null,
+        posicao: naTrilha.get(f.path)?.posicao ?? Number.MAX_SAFE_INTEGER,
         tempo: lido.tempo,
         tempoRever: lido.tempoRever,
         importancia: lerImportancia(fm),
       });
     }
 
-    trilhas.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
     notas.sort((a, b) => a.label.localeCompare(b.label, "pt-BR"));
     return { hoje, trilhas, notas, perguntas, diario };
   }

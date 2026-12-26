@@ -5,7 +5,7 @@
 import { Component, Modal } from "obsidian";
 import type EstudosRPG from "../main.ts";
 import type { Ctx } from "./context.ts";
-import { icone } from "./dom.ts";
+import { icone, vestir } from "./dom.ts";
 import { listaTopicos } from "./sections.ts";
 
 export class TopicosModal extends Modal {
@@ -24,6 +24,8 @@ export class TopicosModal extends Modal {
 
   override onOpen() {
     this.modalEl.addClass("erpg-modal");
+    vestir(this.modalEl, this.plugin.config.aparencia);
+    vestir(this.contentEl, this.plugin.config.aparencia);
     this.contentEl.addClass("erpg-host");
     this.comp.load();
     this.setTitle(this.alvo ? this.alvo.regiao : "Buscar tópico");

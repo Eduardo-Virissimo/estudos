@@ -2,9 +2,10 @@
 
 import { Component, ItemView, Notice, type WorkspaceLeaf } from "obsidian";
 import { aposEsquecer, aposLembrar } from "../domain/review.ts";
-import type { NotaEstudo, Topico } from "../domain/types.ts";
+import type { NotaEstudo, Topico, Trilha } from "../domain/types.ts";
 import type EstudosRPG from "../main.ts";
 import type { Acoes, Ctx, EstadoUI } from "./context.ts";
+import { vestir } from "./dom.ts";
 import * as S from "./sections.ts";
 import { ConquistasModal } from "./conquistasModal.ts";
 import { TopicosModal } from "./topicosModal.ts";
@@ -18,6 +19,7 @@ export class FichaView extends ItemView {
   /** A animação de entrada só roda no primeiro desenho (não a cada clique). */
   private jaDesenhou = false;
   private desinscrever: (() => void) | null = null;
+  private desligarFaixa: (() => void) | null = null;
 
   constructor(leaf: WorkspaceLeaf, private plugin: EstudosRPG) {
     super(leaf);
@@ -31,6 +33,8 @@ export class FichaView extends ItemView {
     this.contentEl.addClass("erpg-host");
     this.desinscrever = this.plugin.aoAtualizar(() => this.desenhar());
     this.desenhar();
+    // Trocou o tema do Obsidian? A aparência "auto" acompanha.
+    this.registerEvent(this.app.workspace.on("css-change", () => this.desenhar()));
     // Cronômetro da sessão: só troca o texto, sem redesenhar a ficha.
     this.registerInterval(window.setInterval(() => S.tique(this.contentEl, this.plugin.sessaoInicio), 1000));
     this.registerDomEvent(document, "keydown", (ev) => this.atalho(ev));
@@ -56,6 +60,7 @@ export class FichaView extends ItemView {
   }
 
   override async onClose() {
+    this.desligarFaixa?.();
     this.desinscrever?.();
   }
 
@@ -71,7 +76,7 @@ export class FichaView extends ItemView {
 
   /**
    * Redesenha a ficha. Layout de tela única:
-   *   [ faixa do topo: nível · XP · status · conquistas · sessão ]
+   *   [ topo: faixa de LEDs (XP), nível, números, sessão, conquistas ]
    *   [ Próximos passos / Atividade | Revisar | Trilhas ]
    * Em telas pequenas o CSS empilha as colunas (aí a página rola).
    */
@@ -81,7 +86,10 @@ export class FichaView extends ItemView {
 
     // Descarrega os renderizadores de Markdown do desenho anterior antes de limpar a tela.
     const comp = this.novoFilho();
+    this.desligarFaixa?.();
+    this.desligarFaixa = null;
     el.empty();
+    vestir(el, this.plugin.config.aparencia);
 
     const ctx = this.criarCtx(comp);
     if (!ctx) {
@@ -89,9 +97,9 @@ export class FichaView extends ItemView {
       return;
     }
 
-    const pagina = el.createDiv({ cls: this.jaDesenhou ? "erpg" : "erpg is-entrada" });
+    const pagina = el.createDiv({ cls: "erpg" });
+    this.desligarFaixa = S.ficha(pagina, ctx, !this.jaDesenhou);
     this.jaDesenhou = true;
-    S.ficha(pagina, ctx);
     const grade = pagina.createDiv({ cls: "erpg-grade-principal" });
     const colA = grade.createDiv({ cls: "erpg-col is-a" });
     S.proximos(colA, ctx);
@@ -140,6 +148,11 @@ export class FichaView extends ItemView {
     revisarNota: (caminho) => {
       Object.assign(this.estado, { revisando: caminho, perguntaIdx: 0, mostrarResposta: false, escolha: null });
       this.desenhar();
+    },
+
+    focar: async (t: Trilha, secao: string | null) => {
+      await this.plugin.writer.propriedades(t.caminho, { foco: secao ?? undefined });
+      await this.plugin.atualizarAgora();
     },
 
     abrirDiario: async () => {

@@ -2,6 +2,12 @@
 // Usam a API do Obsidian (createEl/setIcon), nunca innerHTML com texto de nota.
 
 import { setIcon } from "obsidian";
+import type { Aparencia } from "../settings.ts";
+
+/** Marca o elemento com o tema do painel; o CSS troca a paleta. `auto` segue o tema do Obsidian. */
+export function vestir(el: HTMLElement, aparencia: Aparencia): void {
+  el.dataset.erpgTema = aparencia !== "auto" ? aparencia : document.body.hasClass("theme-dark") ? "escuro" : "claro";
+}
 
 export type Variante = "primario" | "secundario" | "discreto";
 
@@ -69,8 +75,4 @@ export function vazio(parent: HTMLElement, texto: string, dica?: string): void {
   const v = parent.createDiv({ cls: "erpg-vazio" });
   v.createEl("p", { text: texto });
   if (dica) v.createEl("p", { cls: "erpg-dica", text: dica });
-}
-
-export function ornamento(parent: HTMLElement): void {
-  parent.createDiv({ cls: "erpg-ornamento", attr: { "aria-hidden": "true" } }).createSpan({ text: "◆" });
 }

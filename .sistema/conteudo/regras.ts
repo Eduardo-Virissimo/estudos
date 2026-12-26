@@ -1,4 +1,4 @@
-// Regras do modelo de nota (ver .sistema/specs/2026-11-30-conteudo-novo-design.md).
+// Regras do modelo de nota (os modelos ficam em Templates/).
 // Funções puras: recebem o texto da nota e devolvem a lista de problemas (vazia = nota ok).
 // O CLI que lê os arquivos do vault fica em validar.ts.
 
@@ -11,11 +11,13 @@ export interface Contexto {
   topicosDoRoadmap: Set<string>;
 }
 
-const TIPOS = ["nota", "projeto", "trilha", "metodo"];
+const TIPOS = ["nota", "projeto", "etapa", "trilha", "metodo"];
 const IMPORTANCIAS = ["alta", "media", "baixa"];
 const EMOJI = /[\p{Extended_Pictographic}\p{Regional_Indicator}]/u; // bandeiras são 2 letras regionais
 /** Seções fixas depois do conteúdo, na ordem. `null` = opcional. */
 const CAUDA_NOTA: [string, boolean][] = [["Resumo", true], ["Pratique", true], ["Me teste", true], ["Consulta rápida", false], ["Conexões", true]];
+/** Etapa de um app da Oficina: conteúdo e, no fim, como saber que deu certo. */
+const CAUDA_ETAPA: [string, boolean][] = [["Confira", true], ["Me teste", true], ["Conexões", true]];
 const SECOES_PROJETO = ["O que você vai construir", "Requisitos", "Etapas", "Pronto quando", "Conexões"];
 
 /** Frontmatter simples (chave: valor e listas com "  - item"). */
@@ -70,10 +72,10 @@ export function validarNota(caminho: string, texto: string, ctx: Contexto): stri
   const h2 = linhas.filter((l) => /^## /.test(l.texto)).map((l) => ({ n: l.n, nome: l.texto.slice(3).trim() }));
   for (const h of h2) if (/^\d+\./.test(h.nome)) erros.push(`título numerado na linha ${h.n} ("${h.nome}"); o plugin numera sozinho`);
 
-  if (tipo === "nota" || tipo === "metodo") erros.push(...estruturaDeNota(linhas, h2, tipo));
-  if (tipo === "nota" && /(^|[\\/])Programação[\\/]/.test(caminho)) erros.push(...ondeFazer(linhas));
+  if (tipo === "nota" || tipo === "metodo" || tipo === "etapa") erros.push(...estruturaDeNota(linhas, h2, tipo));
+  if (tipo === "nota" && /(^|[\\/])(Programação|Linguagens)[\\/]/.test(caminho)) erros.push(...ondeFazer(linhas));
   if (tipo === "projeto") for (const s of SECOES_PROJETO) if (!h2.some((h) => h.nome === s)) erros.push(`seção "## ${s}" ausente (projeto)`);
-  if (tipo === "nota" || tipo === "metodo") erros.push(...meTeste(corpo.join("\n")));
+  if (tipo === "nota" || tipo === "metodo" || tipo === "etapa") erros.push(...meTeste(corpo.join("\n")));
 
   // Links
   for (const { texto: l } of linhas) {
@@ -103,25 +105,26 @@ function estruturaDeNota(linhas: { n: number; texto: string }[], h2: { n: number
   const ao = linhas.find((l) => l.texto.trim() === "**Ao final, você consegue:**");
   if (!ao) erros.push('linha "**Ao final, você consegue:**" ausente');
 
-  const cauda = CAUDA_NOTA.map(([nome, obrig]) => [nome === "Pratique" && tipo === "metodo" ? "Como aplicar esta semana" : nome, obrig] as const);
-  const iResumo = h2.findIndex((h) => h.nome === "Resumo");
-  if (iResumo < 0) return [...erros, 'seção "## Resumo" ausente'];
-  if (iResumo < 2) erros.push(`poucas seções de conteúdo antes do Resumo (${iResumo}); o mínimo é 2`);
+  const cauda = tipo === "etapa" ? CAUDA_ETAPA : CAUDA_NOTA.map(([nome, obrig]) => [nome === "Pratique" && tipo === "metodo" ? "Como aplicar esta semana" : nome, obrig] as const);
+  const primeira = cauda[0]![0]; // "Resumo" nas notas, "Confira" nas etapas
+  const iResumo = h2.findIndex((h) => h.nome === primeira);
+  if (iResumo < 0) return [...erros, `seção "## ${primeira}" ausente`];
+  if (iResumo < 2) erros.push(`poucas seções de conteúdo antes de ${primeira} (${iResumo}); o mínimo é 2`);
   if (ao && h2[0] && ao.n > h2[0].n) erros.push('"**Ao final, você consegue:**" deve vir antes da primeira seção');
 
-  // Depois do Resumo: exatamente a cauda, na ordem (as opcionais podem faltar).
+  // Depois dela: exatamente a cauda, na ordem (as opcionais podem faltar).
   const resto = h2.slice(iResumo).map((h) => h.nome);
   let j = 0;
   for (const [nome, obrig] of cauda) {
     if (resto[j] === nome) { j++; continue; }
-    if (obrig) erros.push(`seção "## ${nome}" ausente ou fora de ordem (esperado depois do Resumo: ${cauda.filter(([, o]) => o).map(([n]) => n).join(", ")})`);
+    if (obrig) erros.push(`seção "## ${nome}" ausente ou fora de ordem (esperado: ${cauda.filter(([, o]) => o).map(([n]) => n).join(", ")})`);
   }
-  if (j < resto.length) erros.push(`seções sobrando depois do Resumo: ${resto.slice(j).join(", ")}`);
+  if (j < resto.length) erros.push(`seções sobrando depois de ${primeira}: ${resto.slice(j).join(", ")}`);
   return erros;
 }
 
 /**
- * Em Programação, a primeira linha do Pratique diz onde fazer o desafio (regra no README:
+ * Em Programação e Linguagens, a primeira linha do Pratique diz onde fazer o desafio (regra no README:
  * repositório de estudos em praticas/, laboratório ~/lab, repositório próprio do projeto ou na ferramenta).
  */
 function ondeFazer(linhas: { n: number; texto: string }[]): string[] {

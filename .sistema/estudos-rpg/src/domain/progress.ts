@@ -3,7 +3,7 @@
 
 import type { XPConfig } from "../settings.ts";
 import { addDias, diaDaSemana } from "./dates.ts";
-import type { Snapshot } from "./types.ts";
+import type { Snapshot, Topico, Trilha } from "./types.ts";
 
 export interface PartesXP {
   notas: number;
@@ -88,17 +88,53 @@ export function calcularProgresso(s: Snapshot, xp: XPConfig, titulos: string[]):
 
   return {
     xp: total, partes, nivel: lv.nivel, xpNivel: lv.base, xpProximo: lv.proximo,
-    titulo: titulos[Math.min(lv.nivel - 1, titulos.length - 1)] ?? "Aventureiro",
+    titulo: titulos[Math.min(lv.nivel - 1, titulos.length - 1)] ?? "Dev",
     sequencia: sequencia(dias, s.hoje), maiorSequencia: maiorSequencia(dias), estudouHoje: dias.has(s.hoje),
     minutosHoje: s.diario.get(s.hoje)?.minutos ?? 0, minutosSemana,
     contagemNivel, topicosFeitos, topicosTotal,
   };
 }
 
+// ---------- Próximos passos ----------
+
+export interface Passo { regiao: string; topico: Topico }
+
+/**
+ * O que estudar agora numa trilha.
+ *  - Em ordem (Programação, Inglês): o primeiro tópico não feito.
+ *  - Livre (Linguagens, Oficina): o próximo da seção em foco; sem foco, o próximo de cada seção já começada.
+ * Lista vazia numa trilha livre com tópicos pendentes = nada começado: a tela oferece as seções pra escolher.
+ * E se o foco apontar pra uma seção concluída ou renomeada? Ele é ignorado.
+ */
+export function proximosPassos(t: Trilha): Passo[] {
+  const passo = (r: Trilha["regioes"][number]): Passo[] => {
+    const topico = r.topicos.find((x) => !x.feito);
+    return topico ? [{ regiao: r.nome, topico }] : [];
+  };
+  if (!t.livre) return t.regioes.flatMap(passo).slice(0, 1);
+  const foco = t.regioes.find((r) => r.nome === t.foco);
+  const noFoco = foco ? passo(foco) : [];
+  if (noFoco.length) return noFoco;
+  return t.regioes.filter((r) => r.topicos.some((x) => x.feito)).flatMap(passo);
+}
+
+/** Minutos estudados em cada uma das últimas `semanas` semanas (segunda a domingo), da mais antiga pra atual. */
+export function minutosPorSemana(s: Snapshot, semanas: number): { inicio: string; minutos: number }[] {
+  const segunda = addDias(s.hoje, -diaDaSemana(s.hoje));
+  const out = Array.from({ length: semanas }, (_, i) => ({ inicio: addDias(segunda, (i - semanas + 1) * 7), minutos: 0 }));
+  for (const d of s.diario.values()) {
+    if (d.data > s.hoje) continue;
+    const alvo = out.filter((w) => w.inicio <= d.data).at(-1);
+    if (alvo) alvo.minutos += d.minutos;
+  }
+  return out;
+}
+
 // ---------- Conquistas (declarativas: adicionar uma = adicionar uma linha) ----------
 
-/** Raridade, como nos jogos: define a cor do troféu. */
-export type Raridade = "comum" | "raro" | "epico" | "lendario";
+/** O peso da conquista, como numa versão semântica: do ajuste pequeno à versão de longo prazo. */
+export type Raridade = "patch" | "minor" | "major" | "lts";
+export const RARIDADES: readonly Raridade[] = ["patch", "minor", "major", "lts"];
 
 export interface Conquista {
   id: string;
@@ -139,20 +175,25 @@ const melhorRegiao = (s: Snapshot): [number, number] => {
   return melhor;
 };
 
+/** Seções concluídas (de trilhas livres, se `soLivres`). */
+const secoesCompletas = (s: Snapshot, soLivres = false) =>
+  s.trilhas.filter((t) => t.livre || !soLivres).flatMap((t) => t.regioes).filter((r) => r.topicos.length > 0 && r.topicos.every((x) => x.feito)).length;
+
 export const CONQUISTAS: DefConquista[] = [
-  { id: "primeira-sessao", icone: "sprout", nome: "Primeira jornada", desc: "Registre um dia de estudo no diário", raridade: "comum", progresso: (s) => [s.diario.size, 1] },
-  { id: "chama-3", icone: "flame", nome: "Chama acesa", desc: "3 dias seguidos de estudo", raridade: "comum", progresso: (_, p) => [p.maiorSequencia, 3] },
-  { id: "pratica", icone: "hammer", nome: "Mão na forja", desc: "Uma nota no nível praticado", raridade: "comum", progresso: (_, p) => [p.contagemNivel.praticado + p.contagemNivel.projeto, 1] },
-  { id: "chama-7", icone: "flame-kindling", nome: "Fogo eterno", desc: "7 dias seguidos de estudo", raridade: "raro", progresso: (_, p) => [p.maiorSequencia, 7] },
-  { id: "estudioso", icone: "book-open", nome: "Estudioso", desc: "10 dias de estudo no total", raridade: "raro", progresso: (s) => [s.diario.size, 10] },
-  { id: "explorador", icone: "compass", nome: "Explorador", desc: "Avance em 5 regiões do mapa", raridade: "raro", progresso: (s) => [s.trilhas.flatMap((t) => t.regioes).filter((r) => r.topicos.some((x) => x.feito)).length, 5] },
-  { id: "maratona", icone: "clock", nome: "Maratona", desc: "2 horas de estudo num dia só", raridade: "raro", progresso: (s) => [Math.max(0, ...[...s.diario.values()].map((d) => d.minutos)), 120] },
-  { id: "poliglota", icone: "languages", nome: "Duas frentes", desc: "Avance em 2 trilhas diferentes", raridade: "raro", progresso: (s) => [s.trilhas.filter((t) => t.regioes.some((r) => r.topicos.some((x) => x.feito))).length, 2] },
-  { id: "projeto", icone: "castle", nome: "Construtor", desc: "Uma nota usada em projeto", raridade: "epico", progresso: (_, p) => [p.contagemNivel.projeto, 1] },
-  { id: "regiao", icone: "flag", nome: "Conquistador", desc: "Conclua uma região inteira do mapa", raridade: "epico", progresso: (s) => melhorRegiao(s) },
-  { id: "memoria", icone: "brain", nome: "Memória de dragão", desc: "Uma nota na última caixa de revisão", raridade: "epico", progresso: (s, _, x) => [Math.max(0, ...s.notas.map((n) => n.caixa)), x.caixaFinal] },
-  { id: "chama-30", icone: "sun", nome: "Sol invicto", desc: "30 dias seguidos de estudo", raridade: "lendario", progresso: (_, p) => [p.maiorSequencia, 30] },
-  { id: "nivel-8", icone: "crown", nome: "Lenda", desc: "Chegue ao nível 8", raridade: "lendario", progresso: (_, p) => [p.nivel, 8] },
+  { id: "primeira-sessao", icone: "terminal", nome: "Hello, world", desc: "Registre um dia de estudo no diário", raridade: "patch", progresso: (s) => [s.diario.size, 1] },
+  { id: "chama-3", icone: "activity", nome: "Uptime de 3 dias", desc: "3 dias seguidos de estudo", raridade: "patch", progresso: (_, p) => [p.maiorSequencia, 3] },
+  { id: "pratica", icone: "git-commit-horizontal", nome: "Primeiro commit", desc: "Uma nota no nível praticado", raridade: "patch", progresso: (_, p) => [p.contagemNivel.praticado + p.contagemNivel.projeto, 1] },
+  { id: "chama-7", icone: "server", nome: "Uptime de 7 dias", desc: "7 dias seguidos de estudo", raridade: "minor", progresso: (_, p) => [p.maiorSequencia, 7] },
+  { id: "estudioso", icone: "scroll-text", nome: "Changelog", desc: "10 dias de estudo no total", raridade: "minor", progresso: (s) => [s.diario.size, 10] },
+  { id: "explorador", icone: "git-branch", nome: "Várias branches", desc: "Avance em 5 seções das trilhas", raridade: "minor", progresso: (s) => [s.trilhas.flatMap((t) => t.regioes).filter((r) => r.topicos.some((x) => x.feito)).length, 5] },
+  { id: "maratona", icone: "timer", nome: "Processo longo", desc: "2 horas de estudo num dia só", raridade: "minor", progresso: (s) => [Math.max(0, ...[...s.diario.values()].map((d) => d.minutos)), 120] },
+  { id: "poliglota", icone: "split", nome: "Em paralelo", desc: "Avance em 2 trilhas diferentes", raridade: "minor", progresso: (s) => [s.trilhas.filter((t) => t.regioes.some((r) => r.topicos.some((x) => x.feito))).length, 2] },
+  { id: "projeto", icone: "rocket", nome: "Em produção", desc: "Uma nota usada em projeto", raridade: "major", progresso: (_, p) => [p.contagemNivel.projeto, 1] },
+  { id: "regiao", icone: "tag", nome: "Release", desc: "Conclua uma seção inteira de uma trilha", raridade: "major", progresso: (s) => melhorRegiao(s) },
+  { id: "memoria", icone: "database", nome: "Cache quente", desc: "Uma nota na última caixa de revisão", raridade: "major", progresso: (s, _, x) => [Math.max(0, ...s.notas.map((n) => n.caixa)), x.caixaFinal] },
+  { id: "livres", icone: "blocks", nome: "Fora da main", desc: "Conclua 2 seções de trilhas livres (linguagem ou app)", raridade: "major", progresso: (s) => [secoesCompletas(s, true), 2] },
+  { id: "chama-30", icone: "infinity", nome: "Uptime de 30 dias", desc: "30 dias seguidos de estudo", raridade: "lts", progresso: (_, p) => [p.maiorSequencia, 30] },
+  { id: "nivel-8", icone: "radio-tower", nome: "No ar", desc: "Chegue ao nível 8", raridade: "lts", progresso: (_, p) => [p.nivel, 8] },
 ];
 
 export function avaliarConquistas(s: Snapshot, p: Progresso, x: ExtrasConquista): Conquista[] {

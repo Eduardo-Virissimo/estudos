@@ -3,7 +3,7 @@
 import type { App, Component } from "obsidian";
 import type { Conquista, Progresso } from "../domain/progress.ts";
 import type { InfoRevisao } from "../domain/review.ts";
-import type { NotaEstudo, Snapshot, Topico } from "../domain/types.ts";
+import type { NotaEstudo, Snapshot, Topico, Trilha } from "../domain/types.ts";
 import type { Settings } from "../settings.ts";
 
 /** Estado da tela (some ao fechar a aba; nada aqui precisa persistir). */
@@ -27,6 +27,8 @@ export interface Acoes {
   revisar(nota: NotaEstudo, lembrou: boolean, proxima: string | null): Promise<void>;
   /** Entra no modo de revisão de uma nota (null volta para a fila). */
   revisarNota(caminho: string | null): void;
+  /** Trilha livre: grava a seção em foco na nota da trilha (null tira o foco). */
+  focar(trilha: Trilha, secao: string | null): Promise<void>;
   abrirDiario(): Promise<void>;
   iniciarSessao(): Promise<void>;
   encerrarSessao(): Promise<void>;

@@ -122,7 +122,7 @@ function calcularProgresso(s, xp, titulos) {
     nivel: lv.nivel,
     xpNivel: lv.base,
     xpProximo: lv.proximo,
-    titulo: titulos[Math.min(lv.nivel - 1, titulos.length - 1)] ?? "Aventureiro",
+    titulo: titulos[Math.min(lv.nivel - 1, titulos.length - 1)] ?? "Dev",
     sequencia: sequencia(dias, s.hoje),
     maiorSequencia: maiorSequencia(dias),
     estudouHoje: dias.has(s.hoje),
@@ -133,6 +133,28 @@ function calcularProgresso(s, xp, titulos) {
     topicosTotal
   };
 }
+function proximosPassos(t) {
+  const passo = (r) => {
+    const topico2 = r.topicos.find((x) => !x.feito);
+    return topico2 ? [{ regiao: r.nome, topico: topico2 }] : [];
+  };
+  if (!t.livre) return t.regioes.flatMap(passo).slice(0, 1);
+  const foco = t.regioes.find((r) => r.nome === t.foco);
+  const noFoco = foco ? passo(foco) : [];
+  if (noFoco.length) return noFoco;
+  return t.regioes.filter((r) => r.topicos.some((x) => x.feito)).flatMap(passo);
+}
+function minutosPorSemana(s, semanas) {
+  const segunda = addDias(s.hoje, -diaDaSemana(s.hoje));
+  const out = Array.from({ length: semanas }, (_, i) => ({ inicio: addDias(segunda, (i - semanas + 1) * 7), minutos: 0 }));
+  for (const d of s.diario.values()) {
+    if (d.data > s.hoje) continue;
+    const alvo = out.filter((w) => w.inicio <= d.data).at(-1);
+    if (alvo) alvo.minutos += d.minutos;
+  }
+  return out;
+}
+var RARIDADES = ["patch", "minor", "major", "lts"];
 var melhorRegiao = (s) => {
   let melhor = [0, 1];
   for (const t of s.trilhas) for (const r of t.regioes) {
@@ -142,20 +164,22 @@ var melhorRegiao = (s) => {
   }
   return melhor;
 };
+var secoesCompletas = (s, soLivres = false) => s.trilhas.filter((t) => t.livre || !soLivres).flatMap((t) => t.regioes).filter((r) => r.topicos.length > 0 && r.topicos.every((x) => x.feito)).length;
 var CONQUISTAS = [
-  { id: "primeira-sessao", icone: "sprout", nome: "Primeira jornada", desc: "Registre um dia de estudo no di\xE1rio", raridade: "comum", progresso: (s) => [s.diario.size, 1] },
-  { id: "chama-3", icone: "flame", nome: "Chama acesa", desc: "3 dias seguidos de estudo", raridade: "comum", progresso: (_, p) => [p.maiorSequencia, 3] },
-  { id: "pratica", icone: "hammer", nome: "M\xE3o na forja", desc: "Uma nota no n\xEDvel praticado", raridade: "comum", progresso: (_, p) => [p.contagemNivel.praticado + p.contagemNivel.projeto, 1] },
-  { id: "chama-7", icone: "flame-kindling", nome: "Fogo eterno", desc: "7 dias seguidos de estudo", raridade: "raro", progresso: (_, p) => [p.maiorSequencia, 7] },
-  { id: "estudioso", icone: "book-open", nome: "Estudioso", desc: "10 dias de estudo no total", raridade: "raro", progresso: (s) => [s.diario.size, 10] },
-  { id: "explorador", icone: "compass", nome: "Explorador", desc: "Avance em 5 regi\xF5es do mapa", raridade: "raro", progresso: (s) => [s.trilhas.flatMap((t) => t.regioes).filter((r) => r.topicos.some((x) => x.feito)).length, 5] },
-  { id: "maratona", icone: "clock", nome: "Maratona", desc: "2 horas de estudo num dia s\xF3", raridade: "raro", progresso: (s) => [Math.max(0, ...[...s.diario.values()].map((d) => d.minutos)), 120] },
-  { id: "poliglota", icone: "languages", nome: "Duas frentes", desc: "Avance em 2 trilhas diferentes", raridade: "raro", progresso: (s) => [s.trilhas.filter((t) => t.regioes.some((r) => r.topicos.some((x) => x.feito))).length, 2] },
-  { id: "projeto", icone: "castle", nome: "Construtor", desc: "Uma nota usada em projeto", raridade: "epico", progresso: (_, p) => [p.contagemNivel.projeto, 1] },
-  { id: "regiao", icone: "flag", nome: "Conquistador", desc: "Conclua uma regi\xE3o inteira do mapa", raridade: "epico", progresso: (s) => melhorRegiao(s) },
-  { id: "memoria", icone: "brain", nome: "Mem\xF3ria de drag\xE3o", desc: "Uma nota na \xFAltima caixa de revis\xE3o", raridade: "epico", progresso: (s, _, x) => [Math.max(0, ...s.notas.map((n) => n.caixa)), x.caixaFinal] },
-  { id: "chama-30", icone: "sun", nome: "Sol invicto", desc: "30 dias seguidos de estudo", raridade: "lendario", progresso: (_, p) => [p.maiorSequencia, 30] },
-  { id: "nivel-8", icone: "crown", nome: "Lenda", desc: "Chegue ao n\xEDvel 8", raridade: "lendario", progresso: (_, p) => [p.nivel, 8] }
+  { id: "primeira-sessao", icone: "terminal", nome: "Hello, world", desc: "Registre um dia de estudo no di\xE1rio", raridade: "patch", progresso: (s) => [s.diario.size, 1] },
+  { id: "chama-3", icone: "activity", nome: "Uptime de 3 dias", desc: "3 dias seguidos de estudo", raridade: "patch", progresso: (_, p) => [p.maiorSequencia, 3] },
+  { id: "pratica", icone: "git-commit-horizontal", nome: "Primeiro commit", desc: "Uma nota no n\xEDvel praticado", raridade: "patch", progresso: (_, p) => [p.contagemNivel.praticado + p.contagemNivel.projeto, 1] },
+  { id: "chama-7", icone: "server", nome: "Uptime de 7 dias", desc: "7 dias seguidos de estudo", raridade: "minor", progresso: (_, p) => [p.maiorSequencia, 7] },
+  { id: "estudioso", icone: "scroll-text", nome: "Changelog", desc: "10 dias de estudo no total", raridade: "minor", progresso: (s) => [s.diario.size, 10] },
+  { id: "explorador", icone: "git-branch", nome: "V\xE1rias branches", desc: "Avance em 5 se\xE7\xF5es das trilhas", raridade: "minor", progresso: (s) => [s.trilhas.flatMap((t) => t.regioes).filter((r) => r.topicos.some((x) => x.feito)).length, 5] },
+  { id: "maratona", icone: "timer", nome: "Processo longo", desc: "2 horas de estudo num dia s\xF3", raridade: "minor", progresso: (s) => [Math.max(0, ...[...s.diario.values()].map((d) => d.minutos)), 120] },
+  { id: "poliglota", icone: "split", nome: "Em paralelo", desc: "Avance em 2 trilhas diferentes", raridade: "minor", progresso: (s) => [s.trilhas.filter((t) => t.regioes.some((r) => r.topicos.some((x) => x.feito))).length, 2] },
+  { id: "projeto", icone: "rocket", nome: "Em produ\xE7\xE3o", desc: "Uma nota usada em projeto", raridade: "major", progresso: (_, p) => [p.contagemNivel.projeto, 1] },
+  { id: "regiao", icone: "tag", nome: "Release", desc: "Conclua uma se\xE7\xE3o inteira de uma trilha", raridade: "major", progresso: (s) => melhorRegiao(s) },
+  { id: "memoria", icone: "database", nome: "Cache quente", desc: "Uma nota na \xFAltima caixa de revis\xE3o", raridade: "major", progresso: (s, _, x) => [Math.max(0, ...s.notas.map((n) => n.caixa)), x.caixaFinal] },
+  { id: "livres", icone: "blocks", nome: "Fora da main", desc: "Conclua 2 se\xE7\xF5es de trilhas livres (linguagem ou app)", raridade: "major", progresso: (s) => [secoesCompletas(s, true), 2] },
+  { id: "chama-30", icone: "infinity", nome: "Uptime de 30 dias", desc: "30 dias seguidos de estudo", raridade: "lts", progresso: (_, p) => [p.maiorSequencia, 30] },
+  { id: "nivel-8", icone: "radio-tower", nome: "No ar", desc: "Chegue ao n\xEDvel 8", raridade: "lts", progresso: (_, p) => [p.nivel, 8] }
 ];
 function avaliarConquistas(s, p, x) {
   return CONQUISTAS.map(({ progresso, ...c }) => {
@@ -202,7 +226,10 @@ function filaDoDia(fila, novasPorDia, novasFeitasHoje) {
   return { hoje, adiadas };
 }
 function ordenarFila(itens) {
-  return [...itens].sort((a, b) => (a.proxima ?? "") < (b.proxima ?? "") ? -1 : (a.proxima ?? "") > (b.proxima ?? "") ? 1 : 0);
+  return [...itens].sort((a, b) => (a.proxima ?? "") < (b.proxima ?? "") ? -1 : (a.proxima ?? "") > (b.proxima ?? "") ? 1 : a.n.posicao - b.n.posicao);
+}
+function jaEstudada(n) {
+  return !!n.revisado || n.nivel !== "escrito" || n.marcada !== false;
 }
 
 // src/domain/types.ts
@@ -210,19 +237,24 @@ var NIVEIS = ["escrito", "praticado", "projeto"];
 var IMPORTANCIAS = ["alta", "media", "baixa"];
 
 // src/settings.ts
+var APARENCIAS = ["escuro", "claro", "auto"];
+var TITULOS_ANTIGOS = ["Aprendiz", "Escudeiro", "Cavaleiro", "Cavaleiro do C\xF3digo", "Mago dos Bits", "Arquimago", "Lorde do Terminal", "Lenda do Reino"];
 var DEFAULT_SETTINGS = {
+  aparencia: "escuro",
   abrirAoIniciar: true,
   pastaDiario: "Di\xE1rio",
   templateDiario: "Templates/Di\xE1rio.md",
   pastasIgnoradas: ["Templates"],
   intervalos: [0, 1, 3, 7, 14, 30, 60],
+  soEstudadas: true,
   novasPorDia: 10,
   semanasNoCalendario: 30,
   faixasCalendario: [25, 50],
   metaSemanalMin: 300,
   sessaoMaxMin: 240,
-  xp: { escrito: 20, praticado: 60, projeto: 120, topico: 10, diario: 15, dezMinutos: 5, caixa: 10 },
-  titulos: ["Aprendiz", "Escudeiro", "Cavaleiro", "Cavaleiro do C\xF3digo", "Mago dos Bits", "Arquimago", "Lorde do Terminal", "Lenda do Reino"]
+  // Nota só escrita vale 0: o nível mede estudo, não o tamanho do vault.
+  xp: { escrito: 0, praticado: 60, projeto: 120, topico: 10, diario: 15, dezMinutos: 5, caixa: 10 },
+  titulos: ["hello, world", "primeiro commit", "branch pr\xF3pria", "pull request aberto", "code review", "merge na main", "deploy em produ\xE7\xE3o", "no ar"]
 };
 function mergeSettings(saved) {
   const s = saved && typeof saved === "object" ? saved : {};
@@ -230,19 +262,23 @@ function mergeSettings(saved) {
   const xpSalvo = s.xp && typeof s.xp === "object" ? s.xp : {};
   const xp = { ...d.xp };
   for (const k of Object.keys(xp)) if (typeof xpSalvo[k] === "number") xp[k] = xpSalvo[k];
+  if (s.aparencia === void 0 && xpSalvo.escrito === 20) xp.escrito = d.xp.escrito;
+  const titulos = listaDe(s.titulos, (x) => typeof x === "string" && x.trim() !== "", d.titulos, 1);
   return {
+    aparencia: APARENCIAS.includes(s.aparencia) ? s.aparencia : d.aparencia,
     abrirAoIniciar: typeof s.abrirAoIniciar === "boolean" ? s.abrirAoIniciar : d.abrirAoIniciar,
     pastaDiario: typeof s.pastaDiario === "string" && s.pastaDiario.trim() ? s.pastaDiario : d.pastaDiario,
     templateDiario: typeof s.templateDiario === "string" ? s.templateDiario : d.templateDiario,
     pastasIgnoradas: Array.isArray(s.pastasIgnoradas) ? s.pastasIgnoradas.filter((x) => typeof x === "string") : d.pastasIgnoradas,
     intervalos: listaDe(s.intervalos, (x) => typeof x === "number" && x >= 0, d.intervalos, 2),
+    soEstudadas: typeof s.soEstudadas === "boolean" ? s.soEstudadas : d.soEstudadas,
     novasPorDia: typeof s.novasPorDia === "number" && s.novasPorDia >= 0 ? Math.floor(s.novasPorDia) : d.novasPorDia,
     semanasNoCalendario: typeof s.semanasNoCalendario === "number" ? s.semanasNoCalendario : d.semanasNoCalendario,
     faixasCalendario: listaDe(s.faixasCalendario, (x) => typeof x === "number" && x > 0, d.faixasCalendario, 1).sort((a, b) => a - b),
     metaSemanalMin: typeof s.metaSemanalMin === "number" && s.metaSemanalMin >= 0 ? s.metaSemanalMin : d.metaSemanalMin,
     sessaoMaxMin: typeof s.sessaoMaxMin === "number" && s.sessaoMaxMin >= 1 ? s.sessaoMaxMin : d.sessaoMaxMin,
     xp,
-    titulos: listaDe(s.titulos, (x) => typeof x === "string" && x.trim() !== "", d.titulos, 1)
+    titulos: titulos.join("|") === TITULOS_ANTIGOS.join("|") ? [...d.titulos] : titulos
   };
 }
 function listaDe(v, valido, padrao, minimo) {
@@ -337,6 +373,11 @@ function parseTrilha(texto, resolver) {
     regiao.topicos.push(topico2);
   });
   return regioes.filter((r) => r.topicos.length > 0);
+}
+function lerOpcoesTrilha(fm) {
+  const ordem = typeof fm.ordem === "number" && Number.isFinite(fm.ordem) ? fm.ordem : Number.MAX_SAFE_INTEGER;
+  const foco = typeof fm.foco === "string" ? fm.foco.trim() : "";
+  return { ordem, livre: String(fm.sequencia ?? "").toLowerCase().trim() === "livre", foco: foco || null };
 }
 var ALTERNATIVA = /^-\s+([a-z])\)\s+(.*)$/;
 var juntar = (linhas) => linhas.join(" ").replace(/\s+/g, " ").trim();
@@ -455,6 +496,14 @@ var AbaConfig = class extends import_obsidian2.PluginSettingTab {
       s.abrirAoIniciar = v;
       await salvar();
     }));
+    const nomes = { escuro: "Escuro", claro: "Claro", auto: "Igual ao Obsidian" };
+    new import_obsidian2.Setting(el).setName("Apar\xEAncia do painel").setDesc("S\xF3 o painel muda; as notas seguem o tema do Obsidian.").addDropdown((d) => {
+      for (const a of APARENCIAS) d.addOption(a, nomes[a]);
+      d.setValue(s.aparencia).onChange(async (v) => {
+        s.aparencia = v;
+        await salvar();
+      });
+    });
     new import_obsidian2.Setting(el).setName("Pasta do di\xE1rio").setDesc("Onde ficam as notas YYYY-MM-DD.md.").addText((t) => t.setPlaceholder(DEFAULT_SETTINGS.pastaDiario).setValue(s.pastaDiario).onChange(async (v) => {
       s.pastaDiario = v.trim() || DEFAULT_SETTINGS.pastaDiario;
       await salvar();
@@ -467,7 +516,7 @@ var AbaConfig = class extends import_obsidian2.PluginSettingTab {
       s.pastasIgnoradas = v.split("\n").map((x) => x.trim()).filter(Boolean);
       await salvar();
     }));
-    new import_obsidian2.Setting(el).setName("Revis\xE3o e calend\xE1rio").setHeading();
+    new import_obsidian2.Setting(el).setName("Revis\xE3o e atividade").setHeading();
     new import_obsidian2.Setting(el).setName("Intervalos de revis\xE3o (dias)").setDesc("Um n\xFAmero por caixa, separados por v\xEDrgula. O primeiro \xE9 a caixa 0 (ignorado).").addText((t) => t.setValue(s.intervalos.join(", ")).onChange(async (v) => {
       const nums = v.split(",").map((x) => Number(x.trim())).filter((n) => Number.isFinite(n) && n >= 0);
       if (nums.length >= 2) {
@@ -475,15 +524,19 @@ var AbaConfig = class extends import_obsidian2.PluginSettingTab {
         await salvar();
       }
     }));
+    new import_obsidian2.Setting(el).setName("Revisar s\xF3 o que j\xE1 estudei").setDesc("Uma nota entra na revis\xE3o quando o t\xF3pico dela \xE9 marcado na trilha. Desligado, todas entram.").addToggle((t) => t.setValue(s.soEstudadas).onChange(async (v) => {
+      s.soEstudadas = v;
+      await salvar();
+    }));
     this.numero(el, "Notas novas por dia na revis\xE3o (0 = sem limite)", s.novasPorDia, 0, 500, async (n) => {
       s.novasPorDia = n;
       await salvar();
     });
-    this.numero(el, "Semanas no calend\xE1rio de atividade", s.semanasNoCalendario, 4, 52, async (n) => {
+    this.numero(el, "Semanas no gr\xE1fico de atividade", s.semanasNoCalendario, 4, 52, async (n) => {
       s.semanasNoCalendario = n;
       await salvar();
     });
-    new import_obsidian2.Setting(el).setName("Faixas de cor do calend\xE1rio (minutos)").setDesc("Separadas por v\xEDrgula. Ex.: 25, 50 \u2192 menos de 25, menos de 50, 50 ou mais.").addText((t) => t.setValue(s.faixasCalendario.join(", ")).onChange(async (v) => {
+    new import_obsidian2.Setting(el).setName("Faixas de brilho dos dias (minutos)").setDesc("Separadas por v\xEDrgula. Ex.: 25, 50 \u2192 menos de 25, menos de 50, 50 ou mais.").addText((t) => t.setValue(s.faixasCalendario.join(", ")).onChange(async (v) => {
       const nums = v.split(",").map((x) => Number(x.trim())).filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
       if (nums.length) {
         s.faixasCalendario = nums;
@@ -544,11 +597,11 @@ var AbaConfig = class extends import_obsidian2.PluginSettingTab {
 // src/ui/view.ts
 var import_obsidian7 = require("obsidian");
 
-// src/ui/sections.ts
-var import_obsidian4 = require("obsidian");
-
 // src/ui/dom.ts
 var import_obsidian3 = require("obsidian");
+function vestir(el, aparencia) {
+  el.dataset.erpgTema = aparencia !== "auto" ? aparencia : document.body.hasClass("theme-dark") ? "escuro" : "claro";
+}
 var TECLAS = {
   espaco: { rotulo: "Espa\xE7o", aria: "Space" },
   seta: { rotulo: "\u2192", aria: "ArrowRight" },
@@ -604,14 +657,97 @@ function vazio(parent, texto, dica) {
   v.createEl("p", { text: texto });
   if (dica) v.createEl("p", { cls: "erpg-dica", text: dica });
 }
-function ornamento(parent) {
-  parent.createDiv({ cls: "erpg-ornamento", attr: { "aria-hidden": "true" } }).createSpan({ text: "\u25C6" });
+
+// src/ui/sections.ts
+var import_obsidian4 = require("obsidian");
+
+// src/ui/faixa.ts
+var CELULA = 7;
+var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+var hash = (n) => {
+  const s = Math.sin(n * 127.1) * 43758.5453;
+  return s - Math.floor(s);
+};
+var ruido = (x) => {
+  const i = Math.floor(x), k = (1 - Math.cos((x - i) * Math.PI)) / 2;
+  return hash(i) * (1 - k) + hash(i + 1) * k;
+};
+function ruido2(x, y) {
+  const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
+  const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  const h = (a, b) => hash(a * 57.3 + b * 113.1);
+  return (h(i, j) * (1 - u) + h(i + 1, j) * u) * (1 - v) + (h(i, j + 1) * (1 - u) + h(i + 1, j + 1) * u) * v;
+}
+function quadro(c, fracao, t) {
+  const { clientWidth: w, clientHeight: h } = c;
+  const g = c.getContext("2d");
+  if (!g || !w || !h) return;
+  const dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+  }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  const css = getComputedStyle(c);
+  const aceso = css.getPropertyValue("--texto").trim(), apagado = css.getPropertyValue("--led-apagado").trim();
+  const colunas = Math.ceil(w / CELULA), linhas = Math.floor(h / CELULA);
+  const limite = fracao * colunas;
+  for (let x = 0; x < colunas; x++) {
+    const ligado = x < limite;
+    const onda = 0.42 + 0.14 * Math.sin(x * 0.045 + t * 0.35) + 0.12 * ruido(x * 0.11 + t * 0.25) + 0.09 * ruido(x * 0.37 - t * 0.6);
+    const semente = hash(x * 3.7);
+    const pingo = semente > 0.8 ? Math.max(0, Math.sin(t * (0.35 + semente * 0.5) + x)) * 0.45 : 0;
+    const fundo = Math.min(1, onda + pingo) * linhas;
+    for (let y = 0; y < fundo; y++) {
+      const v = 1 - (y / fundo) ** 2.2;
+      const densidade = v * (0.5 + 0.75 * ruido2(x * 0.09 + t * 0.12, y * 0.17 - t * 0.08));
+      if (densidade * 1.15 < BAYER[(y & 3) << 2 | x & 3]) continue;
+      const ponta = pingo > 0.12 && v < 0.22;
+      const tam = Math.min(6, Math.max(2, Math.round(1.75 + 4.1 * densidade)));
+      const brilho = ruido2(x * 0.045 - t * 0.07, y * 0.07 + 40);
+      g.fillStyle = ligado ? aceso : apagado;
+      g.globalAlpha = !ligado ? 1 : ponta ? 1 : Math.min(1, 0.22 + 0.78 * Math.max(0, v * 0.45 + brilho * 0.75 - 0.12) ** 1.2);
+      g.fillRect(x * CELULA + (CELULA - tam) / 2, y * CELULA + (CELULA - tam) / 2, tam, tam);
+    }
+  }
+  g.globalAlpha = 1;
+}
+function ligarFaixa(c, fracao, opcoes) {
+  const parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const t0 = 7.3;
+  let atual = opcoes.entrada && !parado ? 0 : fracao;
+  let tempo = t0, raf = 0;
+  const desenhar = () => quadro(c, atual, tempo);
+  const obs = new ResizeObserver(desenhar);
+  obs.observe(c);
+  if (atual !== fracao) {
+    const inicio = performance.now();
+    const passo = (agora) => {
+      const k = Math.min(1, (agora - inicio) / 900);
+      atual = fracao * (1 - (1 - k) ** 3);
+      desenhar();
+      if (k < 1) raf = requestAnimationFrame(passo);
+    };
+    raf = requestAnimationFrame(passo);
+  }
+  const relogio2 = opcoes.viva && !parado ? window.setInterval(() => {
+    if (c.offsetParent) {
+      tempo = t0 + performance.now() / 1e3;
+      desenhar();
+    }
+  }, 125) : 0;
+  return () => {
+    obs.disconnect();
+    cancelAnimationFrame(raf);
+    window.clearInterval(relogio2);
+  };
 }
 
 // src/ui/sections.ts
 var NOME_NIVEL = { escrito: "escrito", praticado: "praticado", projeto: "em projeto" };
 var NOME_IMPORTANCIA2 = { alta: "alta", media: "m\xE9dia", baixa: "baixa" };
-var RARIDADE = { comum: "Comum", raro: "Raro", epico: "\xC9pico", lendario: "Lend\xE1rio" };
+var RARIDADE = { patch: "patch", minor: "minor", major: "major", lts: "LTS" };
 function md(ctx, el, texto, origem) {
   void import_obsidian4.MarkdownRenderer.render(ctx.app, texto, el, origem, ctx.comp);
 }
@@ -628,46 +764,45 @@ function tique(root, inicio) {
     if (el.textContent !== txt) el.textContent = txt;
   });
 }
-function ficha(root, ctx) {
+function ficha(root, ctx, entrada) {
   const { prog, settings } = ctx;
   const sec = root.createEl("header", { cls: "erpg-ficha" });
-  const moldura = sec.createDiv({ cls: "erpg-brasao-moldura" });
-  const brasao = moldura.createDiv({ cls: "erpg-brasao", attr: { "aria-label": `N\xEDvel ${prog.nivel}` } });
-  brasao.createSpan({ cls: "erpg-brasao-rot", text: "Nv" });
-  brasao.createSpan({ cls: "erpg-brasao-num", text: String(prog.nivel) });
-  const id = sec.createDiv({ cls: "erpg-ficha-id" });
-  const nome = id.createDiv({ cls: "erpg-titulo-linha" });
-  nome.createEl("h1", { cls: "erpg-titulo", text: prog.titulo });
-  const proxTitulo = settings.titulos[Math.min(prog.nivel, settings.titulos.length - 1)];
-  if (proxTitulo && proxTitulo !== prog.titulo) nome.createSpan({ cls: "erpg-titulo-prox", text: `pr\xF3ximo: ${proxTitulo}` });
   const p = prog.partes;
-  const origemXP = `De onde vem o XP \u2014 notas ${p.notas} \xB7 t\xF3picos ${p.topicos} \xB7 dias ${p.diario} \xB7 tempo ${p.estudo} \xB7 revis\xF5es ${p.revisao}`;
-  const xp = id.createDiv({ cls: "erpg-xp", attr: { title: origemXP } });
-  const xpCab = xp.createDiv({ cls: "erpg-xp-cab" });
-  xpCab.createSpan({ cls: "erpg-xp-rot", text: "XP" });
-  xpCab.createSpan({ cls: "erpg-xp-num", text: `${prog.xp} / ${prog.xpProximo}` });
-  barra(xp, (prog.xp - prog.xpNivel) / (prog.xpProximo - prog.xpNivel), "erpg-barra is-xp", "Experi\xEAncia at\xE9 o pr\xF3ximo n\xEDvel");
-  xp.createDiv({ cls: "erpg-xp-falta", text: `faltam ${Math.max(0, prog.xpProximo - prog.xp)} XP para o n\xEDvel ${prog.nivel + 1}` });
-  const st = id.createDiv({ cls: "erpg-atributos" });
-  const atributo = (ic, valor, rot, cor, zero, dica = `${valor} ${rot}`) => {
-    const a = st.createDiv({ cls: `erpg-atributo is-${cor}${zero ? " is-zero" : ""}`, attr: { title: dica } });
-    icone(a, ic, "erpg-ico erpg-atributo-ico");
-    const t = a.createDiv({ cls: "erpg-atributo-txt" });
-    t.createSpan({ cls: "erpg-atributo-val", text: String(valor) });
-    t.createSpan({ cls: "erpg-atributo-rot", text: rot });
-    return a;
+  const fracao = Math.max(0, Math.min(1, (prog.xp - prog.xpNivel) / (prog.xpProximo - prog.xpNivel)));
+  const faixa = sec.createEl("canvas", {
+    cls: "erpg-faixa",
+    attr: {
+      role: "progressbar",
+      "aria-label": "Experi\xEAncia at\xE9 o pr\xF3ximo n\xEDvel",
+      "aria-valuemin": "0",
+      "aria-valuemax": "100",
+      "aria-valuenow": String(Math.round(fracao * 100)),
+      title: `De onde vem o XP: notas ${p.notas}, t\xF3picos ${p.topicos}, dias ${p.diario}, tempo ${p.estudo}, revis\xF5es ${p.revisao}`
+    }
+  });
+  const id = sec.createDiv({ cls: "erpg-ficha-id" });
+  const nome = id.createEl("h1", { cls: "erpg-titulo" });
+  nome.createSpan({ cls: "erpg-titulo-nivel", text: `N\xEDvel ${prog.nivel}, ` });
+  nome.appendText(prog.titulo);
+  const proxTitulo = settings.titulos[Math.min(prog.nivel, settings.titulos.length - 1)];
+  const destino = proxTitulo && proxTitulo !== prog.titulo ? proxTitulo : `o n\xEDvel ${prog.nivel + 1}`;
+  const xp = id.createEl("p", { cls: "erpg-xp" });
+  xp.createSpan({ cls: "erpg-num", text: `${prog.xp} / ${prog.xpProximo} XP` });
+  xp.createSpan({ text: `faltam ${Math.max(0, prog.xpProximo - prog.xp)} para ${destino}` });
+  const st = sec.createDiv({ cls: "erpg-atributos" });
+  const atributo = (valor, rot, zero, dica = `${valor} ${rot}`) => {
+    const a = st.createDiv({ cls: `erpg-atributo${zero ? " is-zero" : ""}`, attr: { title: dica } });
+    a.createSpan({ cls: "erpg-atributo-val", text: String(valor) });
+    a.createSpan({ cls: "erpg-atributo-rot", text: rot });
   };
-  atributo("flame", prog.sequencia, prog.sequencia === 1 ? "dia seguido" : "dias seguidos", "chama", !prog.sequencia, `Sequ\xEAncia atual: ${prog.sequencia} \xB7 recorde: ${prog.maiorSequencia}`);
-  if (settings.metaSemanalMin > 0) {
-    const ok = prog.minutosSemana >= settings.metaSemanalMin;
-    const a = atributo("clock", `${prog.minutosSemana}/${settings.metaSemanalMin}`, "min na semana", ok ? "ok" : "meta", !prog.minutosSemana, `Meta semanal: ${prog.minutosSemana} de ${settings.metaSemanalMin} min \xB7 hoje ${prog.minutosHoje} min`);
-    barra(a, prog.minutosSemana / settings.metaSemanalMin, "erpg-barra is-meta", "Meta semanal de minutos");
-  }
-  atributo("pen-line", prog.contagemNivel.escrito, "escritas", "escrito", !prog.contagemNivel.escrito);
-  atributo("hammer", prog.contagemNivel.praticado, "praticadas", "praticado", !prog.contagemNivel.praticado);
-  atributo("folder-kanban", prog.contagemNivel.projeto, "em projeto", "projeto", !prog.contagemNivel.projeto);
-  medalhas(sec, ctx);
-  sessao(sec.createDiv({ cls: "erpg-ficha-acao" }), ctx);
+  atributo(prog.sequencia, prog.sequencia === 1 ? "dia seguido" : "dias seguidos", !prog.sequencia, `Sequ\xEAncia atual: ${prog.sequencia}. Recorde: ${prog.maiorSequencia}`);
+  atributo(prog.contagemNivel.escrito, "escritas", !prog.contagemNivel.escrito);
+  atributo(prog.contagemNivel.praticado, "praticadas", !prog.contagemNivel.praticado);
+  atributo(prog.contagemNivel.projeto, "em projeto", !prog.contagemNivel.projeto);
+  const lado = sec.createDiv({ cls: "erpg-ficha-lado" });
+  sessao(lado.createDiv({ cls: "erpg-ficha-acao" }), ctx);
+  medalhas(lado, ctx);
+  return ligarFaixa(faixa, fracao, { entrada, viva: ctx.acoes.sessaoInicio() !== null });
 }
 function sessao(acao, ctx) {
   const inicio = ctx.acoes.sessaoInicio();
@@ -686,9 +821,9 @@ function sessao(acao, ctx) {
   botao(acao, "", () => ctx.acoes.abrirDiario(), { icone: "book-open", variante: "secundario", pequeno: true, titulo: "Abrir o di\xE1rio de hoje" });
 }
 function descConquista(c) {
-  return `${c.nome} \xB7 ${RARIDADE[c.raridade]}
+  return `${c.nome} (${RARIDADE[c.raridade]})
 ${c.desc}
-${c.ok ? "\u2713 Conquistado" : `Progresso: ${c.atual}/${c.meta}`}`;
+${c.ok ? "Conquistada" : `Progresso: ${c.atual} de ${c.meta}`}`;
 }
 function medalhas(parent, ctx) {
   const total = ctx.conquistas.length;
@@ -697,9 +832,9 @@ function medalhas(parent, ctx) {
   const rotulo2 = `Conquistas: ${ok} de ${total}${prox ? `. Pr\xF3xima: ${prox.nome}, ${prox.atual} de ${prox.meta}` : ""}. Abrir a lista.`;
   const box = parent.createEl("button", { cls: "erpg-medalhas", attr: { "aria-label": rotulo2, title: prox ? descConquista(prox) : "Todas as conquistas!" } });
   box.addEventListener("click", () => ctx.acoes.abrirConquistas());
-  const m = box.createDiv({ cls: `erpg-medalha is-${prox?.raridade ?? "lendario"}${prox ? "" : " is-ok"}` });
+  const m = box.createDiv({ cls: `erpg-medalha is-${prox?.raridade ?? "lts"}${prox ? "" : " is-ok"}` });
   m.style.setProperty("--p", `${prox ? Math.round(prox.atual / prox.meta * 100) : 100}%`);
-  icone(m, prox?.icone ?? "crown");
+  icone(m, prox?.icone ?? "radio-tower");
   const info = box.createDiv({ cls: "erpg-medalhas-info" });
   if (prox) {
     const linha = info.createDiv({ cls: "erpg-linha" });
@@ -710,13 +845,11 @@ function medalhas(parent, ctx) {
   info.createDiv({ cls: "erpg-meta", text: `${ok} de ${total} conquistas` });
 }
 function proximaConquista(cs) {
-  const ordem = ["comum", "raro", "epico", "lendario"];
-  return cs.filter((c) => !c.ok).sort((a, b) => b.atual / b.meta - a.atual / a.meta || ordem.indexOf(a.raridade) - ordem.indexOf(b.raridade))[0];
+  return cs.filter((c) => !c.ok).sort((a, b) => b.atual / b.meta - a.atual / a.meta || RARIDADES.indexOf(a.raridade) - RARIDADES.indexOf(b.raridade))[0];
 }
 function listaConquistas(parent, ctx) {
-  const ordem = ["comum", "raro", "epico", "lendario"];
   const grade = parent.createDiv({ cls: "erpg-conquistas" });
-  for (const r of ordem) {
+  for (const r of RARIDADES) {
     for (const c of ctx.conquistas.filter((x) => x.raridade === r)) {
       const card = grade.createDiv({ cls: `erpg-conquista is-${c.raridade}${c.ok ? " is-ok" : ""}` });
       const m = card.createDiv({ cls: `erpg-medalha is-${c.raridade}${c.ok ? " is-ok" : ""}` });
@@ -729,7 +862,7 @@ function listaConquistas(parent, ctx) {
       info.createDiv({ cls: "erpg-meta", text: c.desc });
       const linha = info.createDiv({ cls: "erpg-linha" });
       barra(linha, c.atual / c.meta, "erpg-barra", `Progresso de ${c.nome}`);
-      linha.createSpan({ cls: `erpg-num${c.ok ? " is-ouro" : ""}`, text: c.ok ? "\u2713" : `${c.atual}/${c.meta}` });
+      linha.createSpan({ cls: `erpg-num${c.ok ? " is-ouro" : ""}`, text: c.ok ? "feito" : `${c.atual}/${c.meta}` });
     }
   }
 }
@@ -753,17 +886,30 @@ function proximos(root, ctx) {
     });
     barra(cab, todos.length ? feitos / todos.length : 0, "erpg-barra", `Progresso em ${t.nome}`);
     cab.createSpan({ cls: "erpg-num", text: `${feitos}/${todos.length}` });
-    const prox = proximoTopico(t);
-    if (prox) topico(bloco, ctx, t.caminho, prox.topico, prox.regiao);
-    else vazio(bloco, "Trilha completa! \u{1F3C6}");
+    const passos = proximosPassos(t);
+    for (const x of passos) topico(bloco, ctx, t.caminho, x.topico, x.regiao);
+    if (todos.length && feitos === todos.length) vazio(bloco, "Trilha completa.");
+    else if (t.livre) escolherSecao(bloco, ctx, t, passos.length > 0);
   }
 }
-function proximoTopico(t) {
-  for (const r of t.regioes) {
-    const tp = r.topicos.find((x) => !x.feito);
-    if (tp) return { regiao: r.nome, topico: tp };
+function escolherSecao(parent, ctx, t, comecou) {
+  const pendentes = t.regioes.filter((r) => r.topicos.some((x) => !x.feito));
+  const foco = pendentes.find((r) => r.nome === t.foco);
+  if (foco) {
+    if (pendentes.length > 1) botao(parent.createDiv({ cls: "erpg-acoes" }), "Trocar o foco", () => ctx.acoes.focar(t, null), { icone: "shuffle", variante: "discreto", pequeno: true });
+    return;
   }
-  return null;
+  const rotulo2 = comecou ? `${t.nome}: focar em uma se\xE7\xE3o s\xF3` : `${t.nome}, sem ordem obrigat\xF3ria: escolha por onde come\xE7ar`;
+  const filas = /* @__PURE__ */ new Map();
+  const filaDe = (grupo) => {
+    const pronta = filas.get(grupo);
+    if (pronta) return pronta;
+    if (grupo) parent.createDiv({ cls: "erpg-rotulo", text: grupo });
+    const nova = parent.createDiv({ cls: "erpg-acoes", attr: { role: "group", "aria-label": grupo ? `${rotulo2}. ${grupo}` : rotulo2 } });
+    filas.set(grupo, nova);
+    return nova;
+  };
+  for (const r of pendentes) botao(filaDe(r.nivelTitulo === 2 ? r.grupo : ""), r.nome, () => ctx.acoes.focar(t, r.nome), { variante: "secundario", pequeno: true, titulo: r.desc || `Focar em ${r.nome}` });
 }
 function dicaCaixa(caixa, intervalos) {
   return `Caixa ${caixa} da revis\xE3o espa\xE7ada: quanto maior a caixa, mais longe a pr\xF3xima revis\xE3o (esta volta a cada ${intervalos[caixa] ?? "?"} dia(s)).`;
@@ -810,7 +956,11 @@ function revisao(root, ctx) {
       vazio(corpo, "Revis\xF5es de hoje feitas!", `Mais ${adiadas} ${adiadas === 1 ? "nota nova entra" : "notas novas entram"} nos pr\xF3ximos dias (${settings.novasPorDia} por dia, em Configura\xE7\xF5es).`);
       return;
     }
-    const prox = snap.notas.map((n) => infoRevisao(n, snap.hoje, settings.intervalos).proxima).filter((x) => !!x).sort()[0];
+    if (settings.soEstudadas && !snap.notas.some(jaEstudada)) {
+      vazio(corpo, "Nada para revisar ainda.", "Estude um t\xF3pico e marque em Pr\xF3ximos passos: as perguntas dele aparecem aqui.");
+      return;
+    }
+    const prox = snap.notas.filter((n) => n.revisado).map((n) => infoRevisao(n, snap.hoje, settings.intervalos).proxima).filter((x) => !!x).sort()[0];
     vazio(corpo, "Nada para revisar hoje.", prox ? `Pr\xF3xima revis\xE3o ${relativo(prox, snap.hoje)}.` : void 0);
     return;
   }
@@ -854,7 +1004,6 @@ function revisao(root, ctx) {
       vazio(v, "Essa nota n\xE3o tem perguntas.", "Abra, releia e diga se lembrou. Para se testar aqui, adicione na nota callouts \u201C> [!question]- Pergunta\u201D com a resposta embaixo.");
       botao(corpo.createDiv({ cls: "erpg-acoes" }), "Abrir nota", (ev) => ctx.acoes.abrirNota(n.caminho, ev.ctrlKey || ev.metaKey), { icone: "external-link", pequeno: true, variante: "secundario" });
     }
-    ornamento(corpo);
     const caixaSeLembrar = aposLembrar({ caixa: n.caixa, revisado: n.revisado }, settings.intervalos);
     const dias = settings.intervalos[caixaSeLembrar] ?? "?";
     const fim = corpo.createDiv({ cls: "erpg-acoes erpg-veredito" });
@@ -883,23 +1032,35 @@ function revisao(root, ctx) {
   }
   if (adiadas) lista.createDiv({ cls: "erpg-dica erpg-revisoes-fim", text: `+${adiadas} ${adiadas === 1 ? "nota nova entra" : "notas novas entram"} nos pr\xF3ximos dias (${settings.novasPorDia} por dia).` });
 }
+var SEGMENTOS = 10;
+var DIAS = ["seg", "ter", "qua", "qui", "sex", "s\xE1b", "dom"];
 function cronica(root, ctx) {
-  const { snap, settings } = ctx;
-  const semanas = Math.max(4, Math.min(52, settings.semanasNoCalendario));
-  const corpo = painel(root, "calendar-days", "Atividade", `${snap.diario.size} ${snap.diario.size === 1 ? "dia" : "dias"} de estudo`, "is-cronica");
-  const inicio = addDias(snap.hoje, -diaDaSemana(snap.hoje) - (semanas - 1) * 7);
-  const grade = corpo.createDiv({ cls: "erpg-grade", attr: { style: `--semanas:${semanas}` } });
-  for (let k = 0; k < semanas * 7; k++) {
-    const dia = addDias(inicio, k);
-    const futuro = diffDias(snap.hoje, dia) > 0;
-    const d = snap.diario.get(dia);
-    const lv = !d ? 0 : Math.min(3, 1 + settings.faixasCalendario.filter((f) => d.minutos >= f).length);
-    grade.createSpan({
-      cls: `erpg-dia is-n${futuro ? "x" : lv}${dia === snap.hoje ? " is-hoje" : ""}`,
-      attr: { title: `${dia}${d ? ` \xB7 ${d.minutos} min` : ""}` }
-    });
-  }
+  const { snap, prog, settings } = ctx;
+  const semanas = minutosPorSemana(snap, Math.max(4, Math.min(52, settings.semanasNoCalendario)));
+  const meta = settings.metaSemanalMin;
+  const corpo = painel(root, "audio-lines", "Atividade", meta > 0 ? `${prog.minutosSemana} de ${meta} min na semana` : `${prog.minutosSemana} min na semana`, "is-cronica");
+  const teto = Math.max(meta, 60, ...semanas.map((w) => w.minutos));
+  const espectro = corpo.createDiv({ cls: "erpg-espectro", attr: { role: "img", "aria-label": `Minutos por semana nas \xFAltimas ${semanas.length} semanas` } });
+  semanas.forEach((w, i) => {
+    const acesos = w.minutos ? Math.max(1, Math.round(w.minutos / teto * SEGMENTOS)) : 0;
+    const col = espectro.createDiv({ cls: `erpg-coluna${i === semanas.length - 1 ? " is-atual" : ""}`, attr: { title: `Semana de ${dataCurta(w.inicio)}: ${w.minutos} min` } });
+    col.style.setProperty("--n", String(acesos));
+  });
+  const eixo = corpo.createDiv({ cls: "erpg-eixo", attr: { "aria-hidden": "true" } });
+  eixo.createSpan({ text: dataCurta(semanas[0].inicio) });
+  eixo.createSpan({ text: "esta semana" });
+  const segunda = addDias(snap.hoje, -diaDaSemana(snap.hoje));
+  const semana = corpo.createDiv({ cls: "erpg-semana" });
+  DIAS.forEach((nome, k) => {
+    const dia = addDias(segunda, k);
+    const min = snap.diario.get(dia)?.minutos ?? 0;
+    const lv = min ? Math.min(3, 1 + settings.faixasCalendario.filter((f) => min >= f).length) : 0;
+    const d = semana.createDiv({ cls: `erpg-dia is-n${lv}${dia === snap.hoje ? " is-hoje" : ""}`, attr: { title: `${dataCurta(dia)}: ${min} min` } });
+    d.createSpan({ cls: "erpg-led" });
+    d.createSpan({ text: nome });
+  });
 }
+var dataCurta = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 function mapa(root, ctx) {
   const { snap, estado } = ctx;
   const ativa = snap.trilhas.find((t) => t.caminho === estado.trilha) ?? snap.trilhas[0];
@@ -963,14 +1124,14 @@ function topico(parent, ctx, trilha, tp, contexto) {
   const corpo = card.createEl("button", { cls: "erpg-topico-corpo", attr: { "aria-label": tp.caminho ? `Abrir ${tp.label}` : `Criar a nota ${tp.label}` } });
   const nome = corpo.createDiv({ cls: "erpg-topico-nome", text: tp.label });
   if (!tp.caminho) nome.createSpan({ cls: "erpg-selo-novo", text: "sem nota" });
-  if (contexto) corpo.createDiv({ cls: "erpg-meta is-ouro", text: contexto });
   if (tp.desc) corpo.createDiv({ cls: "erpg-topico-desc", text: tp.desc });
   const nota = tp.caminho ? ctx.snap.notas.find((n) => n.caminho === tp.caminho) : void 0;
   if (nota) {
     const pe = corpo.createDiv({ cls: "erpg-topico-pe" });
+    if (contexto) pe.createSpan({ text: contexto });
     const imp = nota.importancia ?? tp.importancia;
     if (imp) pe.createSpan({ cls: `erpg-imp is-${imp}`, text: NOME_IMPORTANCIA2[imp], attr: { title: `Import\xE2ncia ${NOME_IMPORTANCIA2[imp]} pra primeira vaga` } });
-    pe.createSpan({ cls: `erpg-nivel is-${nota.nivel}`, text: NOME_NIVEL[nota.nivel] });
+    if (nota.nivel !== "escrito") pe.createSpan({ text: NOME_NIVEL[nota.nivel] });
     const tempo = (cls, ic, texto, dica) => {
       const t = pe.createSpan({ cls, attr: { title: dica } });
       icone(t, ic);
@@ -979,7 +1140,9 @@ function topico(parent, ctx, trilha, tp, contexto) {
     if (nota.tempo) tempo("erpg-tempo", "timer", nota.tempo, `Estudar ${nota.label} do zero: ${nota.tempo}`);
     if (nota.tempoRever) tempo("erpg-tempo is-rever", "repeat", `rever ${nota.tempoRever}`, `J\xE1 estudou ${nota.label}? Pra rever: ${nota.tempoRever}`);
   } else if (tp.importancia) {
-    corpo.createDiv({ cls: "erpg-topico-pe" }).createSpan({ cls: `erpg-imp is-${tp.importancia}`, text: NOME_IMPORTANCIA2[tp.importancia] });
+    const pe = corpo.createDiv({ cls: "erpg-topico-pe" });
+    if (contexto) pe.createSpan({ text: contexto });
+    pe.createSpan({ cls: `erpg-imp is-${tp.importancia}`, text: NOME_IMPORTANCIA2[tp.importancia] });
   }
   corpo.addEventListener("click", (ev) => ctx.acoes.abrirNota(tp.caminho ?? tp.alvo, ev.ctrlKey || ev.metaKey));
 }
@@ -1017,6 +1180,8 @@ var ConquistasModal = class extends import_obsidian5.Modal {
   desinscrever = null;
   onOpen() {
     this.modalEl.addClass("erpg-modal");
+    vestir(this.modalEl, this.plugin.config.aparencia);
+    vestir(this.contentEl, this.plugin.config.aparencia);
     this.contentEl.addClass("erpg-host");
     this.desinscrever = this.plugin.aoAtualizar(() => this.desenhar());
     this.desenhar();
@@ -1034,7 +1199,7 @@ var ConquistasModal = class extends import_obsidian5.Modal {
     const ctx = this.criarCtx(this.comp);
     if (!ctx) return;
     const ok = ctx.conquistas.filter((c) => c.ok).length;
-    this.setTitle(`Conquistas \xB7 ${ok}/${ctx.conquistas.length}`);
+    this.setTitle(`Conquistas: ${ok} de ${ctx.conquistas.length}`);
     listaConquistas(this.contentEl.createDiv({ cls: "erpg-modal-lista" }), ctx);
   }
 };
@@ -1057,6 +1222,8 @@ var TopicosModal = class extends import_obsidian6.Modal {
   desinscrever = null;
   onOpen() {
     this.modalEl.addClass("erpg-modal");
+    vestir(this.modalEl, this.plugin.config.aparencia);
+    vestir(this.contentEl, this.plugin.config.aparencia);
     this.contentEl.addClass("erpg-host");
     this.comp.load();
     this.setTitle(this.alvo ? this.alvo.regiao : "Buscar t\xF3pico");
@@ -1101,6 +1268,7 @@ var FichaView = class _FichaView extends import_obsidian7.ItemView {
   /** A animação de entrada só roda no primeiro desenho (não a cada clique). */
   jaDesenhou = false;
   desinscrever = null;
+  desligarFaixa = null;
   getViewType() {
     return VIEW_FICHA;
   }
@@ -1114,6 +1282,7 @@ var FichaView = class _FichaView extends import_obsidian7.ItemView {
     this.contentEl.addClass("erpg-host");
     this.desinscrever = this.plugin.aoAtualizar(() => this.desenhar());
     this.desenhar();
+    this.registerEvent(this.app.workspace.on("css-change", () => this.desenhar()));
     this.registerInterval(window.setInterval(() => tique(this.contentEl, this.plugin.sessaoInicio), 1e3));
     this.registerDomEvent(document, "keydown", (ev) => this.atalho(ev));
   }
@@ -1136,6 +1305,7 @@ var FichaView = class _FichaView extends import_obsidian7.ItemView {
     botao2.click();
   }
   async onClose() {
+    this.desligarFaixa?.();
     this.desinscrever?.();
   }
   /** Monta o contexto que as seções usam (null enquanto o vault não foi lido). */
@@ -1156,7 +1326,7 @@ var FichaView = class _FichaView extends import_obsidian7.ItemView {
   };
   /**
    * Redesenha a ficha. Layout de tela única:
-   *   [ faixa do topo: nível · XP · status · conquistas · sessão ]
+   *   [ topo: faixa de LEDs (XP), nível, números, sessão, conquistas ]
    *   [ Próximos passos / Atividade | Revisar | Trilhas ]
    * Em telas pequenas o CSS empilha as colunas (aí a página rola).
    */
@@ -1164,15 +1334,18 @@ var FichaView = class _FichaView extends import_obsidian7.ItemView {
     const el = this.contentEl;
     const rolagem = el.scrollTop;
     const comp = this.novoFilho();
+    this.desligarFaixa?.();
+    this.desligarFaixa = null;
     el.empty();
+    vestir(el, this.plugin.config.aparencia);
     const ctx = this.criarCtx(comp);
     if (!ctx) {
       el.createDiv({ cls: "erpg-carregando", text: "Carregando\u2026" });
       return;
     }
-    const pagina = el.createDiv({ cls: this.jaDesenhou ? "erpg" : "erpg is-entrada" });
+    const pagina = el.createDiv({ cls: "erpg" });
+    this.desligarFaixa = ficha(pagina, ctx, !this.jaDesenhou);
     this.jaDesenhou = true;
-    ficha(pagina, ctx);
     const grade = pagina.createDiv({ cls: "erpg-grade-principal" });
     const colA = grade.createDiv({ cls: "erpg-col is-a" });
     proximos(colA, ctx);
@@ -1214,6 +1387,10 @@ var FichaView = class _FichaView extends import_obsidian7.ItemView {
     revisarNota: (caminho) => {
       Object.assign(this.estado, { revisando: caminho, perguntaIdx: 0, mostrarResposta: false, escolha: null });
       this.desenhar();
+    },
+    focar: async (t, secao) => {
+      await this.plugin.writer.propriedades(t.caminho, { foco: secao ?? void 0 });
+      await this.plugin.atualizarAgora();
     },
     abrirDiario: async () => {
       await this.plugin.abrirNoCentro(await this.plugin.writer.diario(this.plugin.hoje()));
@@ -1259,13 +1436,20 @@ var Indexer = class {
       }
       if (tipo === "trilha") {
         const texto = await this.app.vault.cachedRead(f);
-        trilhas.push({ caminho: f.path, nome: String(fm.nome ?? f.basename), regioes: parseTrilha(texto, (alvo) => this.resolver(alvo, f.path)) });
+        trilhas.push({ caminho: f.path, nome: String(fm.nome ?? f.basename), regioes: parseTrilha(texto, (alvo) => this.resolver(alvo, f.path)), ...lerOpcoesTrilha(fm) });
       }
       const nivel = String(fm.nivel ?? "").toLowerCase().trim();
       if (NIVEIS.includes(nivel)) candidatasEstudo.push({ f, fm, nivel });
     }
-    const areaPorCaminho = /* @__PURE__ */ new Map();
-    for (const t of trilhas) for (const r of t.regioes) for (const tp of r.topicos) if (tp.caminho) areaPorCaminho.set(tp.caminho, r.nome);
+    trilhas.sort((a, b) => a.ordem - b.ordem || a.nome.localeCompare(b.nome, "pt-BR"));
+    const naTrilha = /* @__PURE__ */ new Map();
+    let posicao = 0;
+    for (const t of trilhas) for (const r of t.regioes) for (const tp of r.topicos) {
+      if (!tp.caminho) continue;
+      const antes = naTrilha.get(tp.caminho);
+      if (antes) antes.marcada ||= tp.feito;
+      else naTrilha.set(tp.caminho, { area: r.nome, marcada: tp.feito, posicao: posicao++ });
+    }
     const notas = [];
     const perguntas = [];
     for (const { f, fm, nivel } of candidatasEstudo) {
@@ -1277,13 +1461,14 @@ var Indexer = class {
         nivel,
         caixa: normalizarCaixa(fm.caixa, s.intervalos),
         revisado: parseISO(fm.revisado),
-        area: areaPorCaminho.get(f.path) ?? null,
+        area: naTrilha.get(f.path)?.area ?? null,
+        marcada: naTrilha.get(f.path)?.marcada ?? null,
+        posicao: naTrilha.get(f.path)?.posicao ?? Number.MAX_SAFE_INTEGER,
         tempo: lido.tempo,
         tempoRever: lido.tempoRever,
         importancia: lerImportancia(fm)
       });
     }
-    trilhas.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
     notas.sort((a, b) => a.label.localeCompare(b.label, "pt-BR"));
     return { hoje, trilhas, notas, perguntas, diario };
   }
@@ -1359,10 +1544,14 @@ var Writer = class {
     if (!ok) new import_obsidian9.Notice("A nota mudou desde a \xFAltima leitura. Tente de novo.");
     return ok;
   }
+  /** Grava propriedades na nota. Valor `undefined` apaga a propriedade. */
   async propriedades(caminho, patch) {
     const f = this.arquivo(caminho);
     if (!f) return;
-    await this.app.fileManager.processFrontMatter(f, (fm) => Object.assign(fm, patch));
+    await this.app.fileManager.processFrontMatter(f, (fm) => {
+      for (const [k, v] of Object.entries(patch)) if (v === void 0) delete fm[k];
+      else fm[k] = v;
+    });
   }
   /** Soma minutos estudados no diário de `data` (cria o diário se preciso). Devolve o total do dia. */
   async somarMinutos(data, minutos) {
@@ -1388,7 +1577,7 @@ var Writer = class {
 minutos: 0
 ---
 
-# \u{1F4DC} ${data}
+# ${data}
 
 **O que estudei:**
 - 
@@ -1489,7 +1678,7 @@ var EstudosRPG = class extends import_obsidian10.Plugin {
           this.ouvintes.forEach((fn) => fn());
         } catch (e) {
           console.error("[estudos-rpg] falha ao ler o vault", e);
-          new import_obsidian10.Notice("Estudos RPG: erro ao ler o vault. Veja o console (Ctrl+Shift+I).");
+          new import_obsidian10.Notice("Painel de Estudos: erro ao ler o vault. Veja o console (Ctrl+Shift+I).");
         }
       } while (this.pendente);
     })().finally(() => {
@@ -1504,17 +1693,17 @@ var EstudosRPG = class extends import_obsidian10.Plugin {
     if (delta > 0) {
       const nomes = { notas: "nota", topicos: "t\xF3pico", diario: "dia de estudo", estudo: "tempo de estudo", revisao: "revis\xE3o" };
       const fontes = Object.keys(nomes).filter((k) => depois.prog.partes[k] > antes.prog.partes[k]).map((k) => nomes[k]);
-      new import_obsidian10.Notice(`\u2726 +${delta} XP${fontes.length ? ` \xB7 ${fontes.join(", ")}` : ""}`, 3e3);
+      new import_obsidian10.Notice(`+${delta} XP${fontes.length ? ` (${fontes.join(", ")})` : ""}`, 3e3);
     }
-    if (depois.prog.nivel > antes.prog.nivel) new import_obsidian10.Notice(`\u269C Subiu de n\xEDvel! N\xEDvel ${depois.prog.nivel} \xB7 ${depois.prog.titulo}`, 6e3);
+    if (depois.prog.nivel > antes.prog.nivel) new import_obsidian10.Notice(`N\xEDvel ${depois.prog.nivel}: ${depois.prog.titulo}`, 6e3);
     const tinha = new Set(antes.conquistas.filter((c) => c.ok).map((c) => c.id));
-    for (const c of depois.conquistas) if (c.ok && !tinha.has(c.id)) new import_obsidian10.Notice(`\u{1F3C6} Trof\xE9u conquistado: ${c.nome}`, 6e3);
+    for (const c of depois.conquistas) if (c.ok && !tinha.has(c.id)) new import_obsidian10.Notice(`Conquista: ${c.nome}`, 6e3);
   }
   atualizarStatus() {
     if (!this.statusEl || !this.dados) return;
     const p = this.dados.prog;
-    const sessao2 = this.sessaoInicio ? ` \xB7 \u23F1 ${this.minutosSessao()} min` : "";
-    this.statusEl.setText(`\u269C Nv ${p.nivel} \xB7 ${p.xp}/${p.xpProximo} XP${p.sequencia ? ` \xB7 \u{1F525}${p.sequencia}` : ""}${sessao2}`);
+    const sessao2 = this.sessaoInicio ? ` \xB7 sess\xE3o ${this.minutosSessao()} min` : "";
+    this.statusEl.setText(`n\xEDvel ${p.nivel} \xB7 ${p.xp}/${p.xpProximo} XP${p.sequencia ? ` \xB7 ${p.sequencia}d` : ""}${sessao2}`);
     this.statusEl.setAttr("aria-label", "Abrir o painel de estudo");
   }
   /**
@@ -1560,7 +1749,7 @@ var EstudosRPG = class extends import_obsidian10.Plugin {
   filaHoje() {
     const d = this.dados;
     if (!d) return { hoje: [], adiadas: 0 };
-    const vencidas = ordenarFila(d.snap.notas.map((n) => ({ n, ...infoRevisao(n, d.snap.hoje, this.config.intervalos) })).filter((x) => x.vencida));
+    const vencidas = ordenarFila(d.snap.notas.filter((n) => !this.config.soEstudadas || jaEstudada(n)).map((n) => ({ n, ...infoRevisao(n, d.snap.hoje, this.config.intervalos) })).filter((x) => x.vencida));
     return filaDoDia(vencidas, this.config.novasPorDia, this.novasFeitasHoje());
   }
   // ------------------------------------------------------------ sessão de estudo (cronômetro)
@@ -1595,7 +1784,7 @@ var EstudosRPG = class extends import_obsidian10.Plugin {
         min = this.config.sessaoMaxMin;
       }
       const total = await this.writer.somarMinutos(toISO(new Date(inicio)), min);
-      new import_obsidian10.Notice(`\u23F1 +${min} min de estudo (${total} min no dia)`, 4e3);
+      new import_obsidian10.Notice(`+${min} min de estudo (${total} min no dia)`, 4e3);
     }
     await this.atualizarAgora();
   }

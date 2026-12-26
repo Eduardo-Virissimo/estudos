@@ -1,5 +1,5 @@
 // Valida as notas do vault contra o modelo novo.
-//   node .sistema/conteudo/validar.ts                  -> Programação/ e Inglês/
+//   node .sistema/conteudo/validar.ts                  -> as quatro áreas de estudo
 //   node .sistema/conteudo/validar.ts <pasta|arquivo>  -> só esses (caminhos a partir da pasta "estudos")
 // Imprime "caminho: problema" por linha e sai com código 1 se achar algum problema.
 // E se rodar de outra pasta? Os caminhos são resolvidos a partir da pasta "estudos" (dois níveis acima deste arquivo).
@@ -31,7 +31,7 @@ for (const p of todas) {
   for (const m of texto.matchAll(/\[\[([^\]|#]+)/g)) topicosDoRoadmap.add((m[1] ?? "").trim().split("/").pop()!);
 }
 
-const alvos = process.argv.slice(2).length ? process.argv.slice(2) : ["Programação", "Inglês"];
+const alvos = process.argv.slice(2).length ? process.argv.slice(2) : ["Programação", "Inglês", "Linguagens", "Oficina"];
 const arquivos = alvos.flatMap((a) => {
   const p = path.resolve(raiz, a);
   return statSync(p).isDirectory() ? arquivosMd(p) : [p];

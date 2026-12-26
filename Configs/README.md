@@ -23,7 +23,7 @@ Dentro de `obsidian/`:
 | Caminho | Conteúdo |
 |---|---|
 | `plugins/estudos-rpg/` | **Plugin feito por mim, completo** (não existe na loja: só dá pra recuperar daqui!) |
-| `snippets/` | Meus CSS: cores das pastas, cursor... |
+| `snippets/` | Meus CSS: visual das notas, cursor... |
 | `appearance.json` | Tema e snippets ativos (o tema em si é reinstalado pela loja) |
 | `community-plugins.json` | Quais plugins da comunidade estão ligados |
 | `core-plugins.json` | Quais plugins nativos estão ligados |
@@ -89,12 +89,12 @@ git push   # abre o navegador para logar uma vez
 
 ---
 
-## 🧩 A Ficha do herói (plugin Estudos RPG)
+## 🧩 O painel (plugin Painel de Estudos)
 
-O painel de estudos é o plugin **`estudos-rpg`**, feito por mim. O código-fonte fica no repositório (`.sistema/estudos-rpg/`) e a versão compilada fica em `obsidian/plugins/estudos-rpg/` deste backup.
+O painel é um plugin feito por mim. O id continua sendo **`estudos-rpg`**, o nome antigo, pra não perder as configurações de quem já usava. O código-fonte fica no repositório (`.sistema/estudos-rpg/`) e a versão compilada fica em `obsidian/plugins/estudos-rpg/` deste backup.
 
 - **Num PC novo, não precisa compilar nada:** o `restaurar.ps1` já coloca o plugin pronto.
 - **Para mexer no código:** instale o [Node.js](https://nodejs.org) (versão 22+) e siga o `README.md` do plugin (`npm install` e `npm run build`).
-- Não depende de Dataview nem de snippet CSS. As fontes (Jersey 15 e Figtree) vêm do Google Fonts; sem internet, usa a fonte do sistema.
+- Não depende de Dataview nem de snippet CSS. As fontes (Geist, Geist Mono e Instrument Serif) vêm do Google Fonts; sem internet, usa a fonte do sistema.
 - **Mexer no visual do plugin:** edite o `styles.css` do código-fonte (`.sistema/estudos-rpg/`), não o instalado. O build copia o de lá por cima dos outros dois.
-- O snippet `estudos-rpg-notas.css` leva o mesmo visual (paleta e fontes) para as notas `.md`. É opcional: desligado, as notas usam o tema normal.
+- As notas e o resto do Obsidian têm o mesmo visual do painel, escuro, pelo snippet `estudos-visual.css`. Prefere claro? *Configurações → Aparência → Tema base*: o snippet tem as duas versões. Desligado, o Obsidian volta ao visual normal.

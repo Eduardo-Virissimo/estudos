@@ -1,4 +1,4 @@
-// Ponto de entrada do plugin "Estudos RPG".
+// Ponto de entrada do plugin "Painel de Estudos".
 //
 // Fluxo:  vault muda → Indexer monta um Snapshot → progresso/conquistas são calculados
 //         → a Ficha (e a barra de status) redesenham. Nada fica "salvo à parte":
@@ -7,7 +7,7 @@
 import { MarkdownView, Notice, Plugin, TFile, debounce } from "obsidian";
 import { hojeISO, toISO } from "./domain/dates.ts";
 import { avaliarConquistas, calcularProgresso, type Conquista, type Progresso } from "./domain/progress.ts";
-import { aposEsquecer, aposLembrar, caixaMax, filaDoDia, infoRevisao, normalizarCaixa, ordenarFila } from "./domain/review.ts";
+import { aposEsquecer, aposLembrar, caixaMax, filaDoDia, infoRevisao, jaEstudada, normalizarCaixa, ordenarFila } from "./domain/review.ts";
 import { NIVEIS, type Nivel, type Snapshot } from "./domain/types.ts";
 import { mergeSettings, type Settings } from "./settings.ts";
 import { ligarVisualDasNotas } from "./ui/notas.ts";
@@ -109,7 +109,7 @@ export default class EstudosRPG extends Plugin {
           this.ouvintes.forEach((fn) => fn());
         } catch (e) {
           console.error("[estudos-rpg] falha ao ler o vault", e);
-          new Notice("Estudos RPG: erro ao ler o vault. Veja o console (Ctrl+Shift+I).");
+          new Notice("Painel de Estudos: erro ao ler o vault. Veja o console (Ctrl+Shift+I).");
         }
       } while (this.pendente);
     })().finally(() => { this.atualizando = null; });
@@ -124,18 +124,18 @@ export default class EstudosRPG extends Plugin {
       // De onde veio: as partes que cresceram (ex.: "+10 XP · tópico").
       const nomes: Record<keyof Dados["prog"]["partes"], string> = { notas: "nota", topicos: "tópico", diario: "dia de estudo", estudo: "tempo de estudo", revisao: "revisão" };
       const fontes = (Object.keys(nomes) as (keyof typeof nomes)[]).filter((k) => depois.prog.partes[k] > antes.prog.partes[k]).map((k) => nomes[k]);
-      new Notice(`✦ +${delta} XP${fontes.length ? ` · ${fontes.join(", ")}` : ""}`, 3000);
+      new Notice(`+${delta} XP${fontes.length ? ` (${fontes.join(", ")})` : ""}`, 3000);
     }
-    if (depois.prog.nivel > antes.prog.nivel) new Notice(`⚜ Subiu de nível! Nível ${depois.prog.nivel} · ${depois.prog.titulo}`, 6000);
+    if (depois.prog.nivel > antes.prog.nivel) new Notice(`Nível ${depois.prog.nivel}: ${depois.prog.titulo}`, 6000);
     const tinha = new Set(antes.conquistas.filter((c) => c.ok).map((c) => c.id));
-    for (const c of depois.conquistas) if (c.ok && !tinha.has(c.id)) new Notice(`🏆 Troféu conquistado: ${c.nome}`, 6000);
+    for (const c of depois.conquistas) if (c.ok && !tinha.has(c.id)) new Notice(`Conquista: ${c.nome}`, 6000);
   }
 
   private atualizarStatus() {
     if (!this.statusEl || !this.dados) return;
     const p = this.dados.prog;
-    const sessao = this.sessaoInicio ? ` · ⏱ ${this.minutosSessao()} min` : "";
-    this.statusEl.setText(`⚜ Nv ${p.nivel} · ${p.xp}/${p.xpProximo} XP${p.sequencia ? ` · 🔥${p.sequencia}` : ""}${sessao}`);
+    const sessao = this.sessaoInicio ? ` · sessão ${this.minutosSessao()} min` : "";
+    this.statusEl.setText(`nível ${p.nivel} · ${p.xp}/${p.xpProximo} XP${p.sequencia ? ` · ${p.sequencia}d` : ""}${sessao}`);
     this.statusEl.setAttr("aria-label", "Abrir o painel de estudo");
   }
 
@@ -190,7 +190,7 @@ export default class EstudosRPG extends Plugin {
   filaHoje() {
     const d = this.dados;
     if (!d) return { hoje: [], adiadas: 0 };
-    const vencidas = ordenarFila(d.snap.notas.map((n) => ({ n, ...infoRevisao(n, d.snap.hoje, this.config.intervalos) })).filter((x) => x.vencida));
+    const vencidas = ordenarFila(d.snap.notas.filter((n) => !this.config.soEstudadas || jaEstudada(n)).map((n) => ({ n, ...infoRevisao(n, d.snap.hoje, this.config.intervalos) })).filter((x) => x.vencida));
     return filaDoDia(vencidas, this.config.novasPorDia, this.novasFeitasHoje());
   }
 
@@ -228,7 +228,7 @@ export default class EstudosRPG extends Plugin {
         min = this.config.sessaoMaxMin;
       }
       const total = await this.writer.somarMinutos(toISO(new Date(inicio)), min);
-      new Notice(`⏱ +${min} min de estudo (${total} min no dia)`, 4000);
+      new Notice(`+${min} min de estudo (${total} min no dia)`, 4000);
     }
     await this.atualizarAgora();
   }

@@ -4,6 +4,7 @@
 import { Component, Modal } from "obsidian";
 import type EstudosRPG from "../main.ts";
 import type { Ctx } from "./context.ts";
+import { vestir } from "./dom.ts";
 import { listaConquistas } from "./sections.ts";
 
 export class ConquistasModal extends Modal {
@@ -16,6 +17,8 @@ export class ConquistasModal extends Modal {
 
   override onOpen() {
     this.modalEl.addClass("erpg-modal");
+    vestir(this.modalEl, this.plugin.config.aparencia);
+    vestir(this.contentEl, this.plugin.config.aparencia);
     this.contentEl.addClass("erpg-host");
     this.desinscrever = this.plugin.aoAtualizar(() => this.desenhar());
     this.desenhar();
@@ -35,7 +38,7 @@ export class ConquistasModal extends Modal {
     const ctx = this.criarCtx(this.comp);
     if (!ctx) return;
     const ok = ctx.conquistas.filter((c) => c.ok).length;
-    this.setTitle(`Conquistas · ${ok}/${ctx.conquistas.length}`);
+    this.setTitle(`Conquistas: ${ok} de ${ctx.conquistas.length}`);
     listaConquistas(this.contentEl.createDiv({ cls: "erpg-modal-lista" }), ctx);
   }
 }

@@ -15,7 +15,7 @@ import hljs from "highlight.js";
 
 // ---------- configuração ----------
 
-/** Cada pasta publicada vira uma "coleção" com cor própria (faixa do topo, números, fichas). */
+/** Cada pasta publicada vira uma "coleção". O destaque é o branco do site.css; "cor" (#rrggbb) troca o de uma pasta. */
 type PastaConfig = string | { pasta: string; cor?: string };
 type Config = { titulo: string; pastas: PastaConfig[] };
 
@@ -28,26 +28,24 @@ const VAULT = path.resolve(arg("--vault") ?? path.join(aqui, "..", ".."));
 const SAIDA = path.resolve(arg("--out") ?? path.join(aqui, "dist"));
 const config: Config = JSON.parse(readFileSync(path.join(aqui, "site.config.json"), "utf8"));
 
-/** Cores de reserva (estilo coleções de livro de bolso) pra pasta sem "cor" no config. */
-const CORES_RESERVA = ["#1f5c99", "#0f7a55", "#b5501a", "#7a3b8f", "#a8283f", "#2f6f73"];
 const COR_VALIDA = /^#[0-9a-f]{6}$/i;
-const colecoes = config.pastas.map((c, i) => {
+const colecoes = config.pastas.map((c) => {
   const pasta = typeof c === "string" ? c : c.pasta;
   const pedida = typeof c === "string" ? undefined : c.cor;
-  if (pedida && !COR_VALIDA.test(pedida)) console.warn(`⚠️  Cor "${pedida}" de "${pasta}" não é #rrggbb, usando a de reserva.`);
-  return { pasta, cor: pedida && COR_VALIDA.test(pedida) ? pedida : CORES_RESERVA[i % CORES_RESERVA.length] };
+  if (pedida && !COR_VALIDA.test(pedida)) console.warn(`⚠️  Cor "${pedida}" de "${pasta}" não é #rrggbb, usando o branco padrão.`);
+  return { pasta, cor: pedida && COR_VALIDA.test(pedida) ? pedida : undefined }; // sem cor: o branco do site.css
 });
 
 /** Fontes hospedadas no próprio site (nada de Google Fonts): [pacote npm, arquivo]. */
 const FONTES: [string, string][] = [
-  ["@fontsource-variable/source-serif-4", "source-serif-4-latin-opsz-normal.woff2"],
-  ["@fontsource-variable/source-serif-4", "source-serif-4-latin-ext-opsz-normal.woff2"],
-  ["@fontsource-variable/source-serif-4", "source-serif-4-latin-opsz-italic.woff2"],
-  ["@fontsource-variable/source-serif-4", "source-serif-4-latin-ext-opsz-italic.woff2"],
-  ["@fontsource-variable/source-sans-3", "source-sans-3-latin-wght-normal.woff2"],
-  ["@fontsource-variable/source-sans-3", "source-sans-3-latin-ext-wght-normal.woff2"],
-  ["@fontsource-variable/jetbrains-mono", "jetbrains-mono-latin-wght-normal.woff2"],
-  ["@fontsource-variable/jetbrains-mono", "jetbrains-mono-latin-ext-wght-normal.woff2"],
+  ["@fontsource-variable/geist", "geist-latin-wght-normal.woff2"],
+  ["@fontsource-variable/geist", "geist-latin-ext-wght-normal.woff2"],
+  ["@fontsource-variable/geist", "geist-latin-wght-italic.woff2"],
+  ["@fontsource-variable/geist", "geist-latin-ext-wght-italic.woff2"],
+  ["@fontsource/instrument-serif", "instrument-serif-latin-400-italic.woff2"],
+  ["@fontsource/instrument-serif", "instrument-serif-latin-ext-400-italic.woff2"],
+  ["@fontsource-variable/geist-mono", "geist-mono-latin-wght-normal.woff2"],
+  ["@fontsource-variable/geist-mono", "geist-mono-latin-ext-wght-normal.woff2"],
 ];
 
 /** Só scripts e estilos do próprio site; HTML solto numa nota não consegue rodar JavaScript. */
@@ -510,7 +508,7 @@ const icone = {
   buscar: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
 
-/** Coleção (pasta de topo) de uma nota: dá a cor da faixa e o nome no topo. */
+/** Coleção (pasta de topo) de uma nota: dá o nome no topo. */
 const colecaoDe = (p?: Pagina) => (p ? colecoes.find((c) => p.rel.split("/")[0] === c.pasta) : undefined);
 const serieDe = (pasta: string) => slugSegmento(pasta);
 
@@ -524,11 +522,11 @@ function moldura(o: { saida: string; titulo: string; classe: string; corpo: stri
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="only light">
-<meta name="theme-color" content="${colecao?.cor ?? "#1b1b1b"}">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050507">
 <title>${escapar(o.titulo)}</title>
-<link rel="preload" href="${raiz}assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${raiz}assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${raiz}assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${raiz}assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${raiz}assets/site.css">
 <link rel="stylesheet" href="${raiz}assets/colecoes.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📓</text></svg>">
@@ -658,7 +656,7 @@ ${indice}
 function paginaInicial() {
   const saida = "index.html";
   const trilhas = paginas.filter((p) => p.campos.tipo === "trilha").sort((a, b) => naturalmente(a.nome, b.nome));
-  // Cada caderno publicado vira uma "lombada" na cor da coleção, com as notas dele embaixo.
+  // Cada caderno publicado vira uma "lombada", com as notas dele embaixo.
   const capas = colecoes
     .filter((c) => arvore.pastas.has(c.pasta))
     .map((c) => {
@@ -731,10 +729,10 @@ gravar(
   ]),
 );
 gravar(".nojekyll", "");
-// Cor de cada coleção num arquivo próprio (a CSP não deixa estilo inline).
+// Cor (quando a pasta tem) e tamanho de cada coleção num arquivo próprio (a CSP não deixa estilo inline).
 gravar(
   "assets/colecoes.css",
-  colecoes.map((c) => `[data-serie="${serieDe(c.pasta)}"] { --serie: ${c.cor}; }`).join("\n") + "\n" + estanteCss(),
+  colecoes.filter((c) => c.cor).map((c) => `[data-serie="${serieDe(c.pasta)}"] { --serie: ${c.cor}; }`).join("\n") + "\n" + estanteCss(),
 );
 
 /** Tamanho de cada livro da estante: grossura e altura crescem com o número de notas (devagar, pra coleção pequena não sumir). */

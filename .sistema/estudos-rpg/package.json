@@ -1,8 +1,8 @@
 {
   "name": "estudos-rpg",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Plugin do Obsidian que transforma o vault de estudos numa ficha de RPG (XP, missões, revisão espaçada).",
+  "description": "Painel de estudo do vault: trilhas, revisão espaçada, sessões e progresso calculados das próprias notas.",
   "type": "module",
   "scripts": {
     "dev": "node esbuild.config.mjs --watch",

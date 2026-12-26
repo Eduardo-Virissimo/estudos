@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { addDias, diaDaSemana, diffDias, parseISO, relativo } from "../src/domain/dates.ts";
-import { parsePerguntas, parseTempo, parseTempoRever, parseTrilha, alternarCheckbox, limparTitulo, numeroSecao, lerImportancia, tempoDaNota } from "../src/domain/parse.ts";
-import { CONQUISTAS, calcularProgresso, maiorSequencia, nivelPara, sequencia, avaliarConquistas } from "../src/domain/progress.ts";
-import { aposEsquecer, aposLembrar, filaDoDia, infoRevisao, normalizarCaixa } from "../src/domain/review.ts";
-import type { Snapshot } from "../src/domain/types.ts";
+import { parsePerguntas, parseTempo, parseTempoRever, parseTrilha, lerOpcoesTrilha, alternarCheckbox, limparTitulo, numeroSecao, lerImportancia, tempoDaNota } from "../src/domain/parse.ts";
+import { CONQUISTAS, RARIDADES, minutosPorSemana, proximosPassos, calcularProgresso, maiorSequencia, nivelPara, sequencia, avaliarConquistas } from "../src/domain/progress.ts";
+import { aposEsquecer, aposLembrar, filaDoDia, infoRevisao, jaEstudada, normalizarCaixa, ordenarFila } from "../src/domain/review.ts";
+import type { Snapshot, Trilha } from "../src/domain/types.ts";
 import { DEFAULT_SETTINGS, mergeSettings } from "../src/settings.ts";
 
 const INT = [0, 1, 3, 7, 14, 30, 60];
@@ -117,6 +117,18 @@ describe("revisão", () => {
     assert.deepEqual(filaDoDia(fila, 2, 5), { hoje: [velha], adiadas: 4 }, "limite estourado não fica negativo");
     assert.deepEqual(filaDoDia(fila, 0, 9), { hoje: fila, adiadas: 0 }, "0 = sem limite");
   });
+  it("só entra na revisão o que já foi estudado", () => {
+    const n = { revisado: null, nivel: "escrito", marcada: false } as const;
+    assert.equal(jaEstudada(n), false, "escrita e desmarcada: espera");
+    assert.equal(jaEstudada({ ...n, marcada: true }), true);
+    assert.equal(jaEstudada({ ...n, marcada: null }), true, "fora das trilhas: não há o que marcar");
+    assert.equal(jaEstudada({ ...n, nivel: "praticado" }), true);
+    assert.equal(jaEstudada({ ...n, revisado: "2026-11-01" }), true);
+  });
+  it("novas entram na ordem das trilhas, antes das atrasadas", () => {
+    const x = (posicao: number, proxima: string | null) => ({ caixa: 0, revisado: null, vencida: true, proxima, n: { posicao } });
+    assert.deepEqual(ordenarFila([x(9, "2026-11-02"), x(5, null), x(2, null), x(1, "2026-11-01")]).map((i) => i.n.posicao), [2, 5, 1, 9]);
+  });
   it("caixa inválida vira 0 e caixa enorme é limitada", () => {
     assert.equal(normalizarCaixa("abc", INT), 0);
     assert.equal(normalizarCaixa(99, INT), 6);
@@ -140,7 +152,7 @@ describe("progresso", () => {
     const vazio: Snapshot = { hoje: "2026-11-11", trilhas: [], notas: [], perguntas: [], diario: new Map() };
     const p = calcularProgresso(vazio, DEFAULT_SETTINGS.xp, DEFAULT_SETTINGS.titulos);
     assert.equal(p.xp, 0);
-    assert.equal(p.titulo, "Aprendiz");
+    assert.equal(p.titulo, DEFAULT_SETTINGS.titulos[0]);
     assert.ok(avaliarConquistas(vazio, p, { caixaFinal: 6 }).every((c) => !c.ok));
   });
   it("maior sequência da história", () => {
@@ -170,7 +182,7 @@ describe("conquistas", () => {
   it("ids únicos e raridade válida em todas", () => {
     const ids = CONQUISTAS.map((c) => c.id);
     assert.equal(new Set(ids).size, ids.length);
-    for (const c of CONQUISTAS) assert.ok(["comum", "raro", "epico", "lendario"].includes(c.raridade), c.id);
+    for (const c of CONQUISTAS) assert.ok(RARIDADES.includes(c.raridade), c.id);
   });
 });
 
@@ -280,5 +292,48 @@ describe("numeração em notas de projeto", () => {
     assert.equal(numeroSecao(t, 30), "03");
     assert.equal(numeroSecao(t, 40), null);
     assert.equal(numeroSecao(t, 50), null);
+  });
+});
+
+describe("trilha livre", () => {
+  const texto = ["# Python", "- [x] [[Base]]", "- [ ] [[Coleções]]", "# Go", "- [ ] [[Slices]]", "# Java", "- [x] [[Records]]", "- [ ] [[Streams]]"].join("\n");
+  const trilha = (o: Partial<Trilha> = {}): Trilha => ({ caminho: "L.md", nome: "Linguagens", regioes: parseTrilha(texto, () => null), ordem: 1, livre: true, foco: null, ...o });
+  const nomes = (t: Trilha) => proximosPassos(t).map((p) => p.topico.label);
+
+  it("em ordem: só o primeiro tópico não feito", () => assert.deepEqual(nomes(trilha({ livre: false })), ["Coleções"]));
+  it("livre sem foco: o próximo de cada seção já começada", () => assert.deepEqual(nomes(trilha()), ["Coleções", "Streams"]));
+  it("livre com foco: só a seção escolhida", () => assert.deepEqual(nomes(trilha({ foco: "Go" })), ["Slices"]));
+  it("foco que não existe mais é ignorado", () => assert.deepEqual(nomes(trilha({ foco: "Rust" })), ["Coleções", "Streams"]));
+  it("nada começado: lista vazia (a tela oferece as seções)", () => {
+    assert.deepEqual(nomes(trilha({ regioes: parseTrilha(texto.replaceAll("[x]", "[ ]"), () => null) })), []);
+  });
+  it("lê as propriedades e ignora valor estranho", () => {
+    assert.deepEqual(lerOpcoesTrilha({ ordem: 3, sequencia: "Livre", foco: " Go " }), { ordem: 3, livre: true, foco: "Go" });
+    assert.deepEqual(lerOpcoesTrilha({ ordem: "x", foco: null }), { ordem: Number.MAX_SAFE_INTEGER, livre: false, foco: null });
+  });
+});
+
+describe("minutos por semana", () => {
+  it("soma de segunda a domingo e ignora dias futuros ou antigos demais", () => {
+    const dia = (data: string, minutos: number) => [data, { data, caminho: "", minutos }] as const;
+    const s: Snapshot = { hoje: "2026-11-11", trilhas: [], notas: [], perguntas: [], diario: new Map([dia("2026-11-09", 10), dia("2026-11-11", 5), dia("2026-11-08", 30), dia("2026-11-12", 99), dia("2026-01-01", 99)]) };
+    assert.deepEqual(minutosPorSemana(s, 2), [{ inicio: "2026-11-02", minutos: 30 }, { inicio: "2026-11-09", minutos: 15 }]);
+  });
+});
+
+describe("troca de tema", () => {
+  const antigos = ["Aprendiz", "Escudeiro", "Cavaleiro", "Cavaleiro do Código", "Mago dos Bits", "Arquimago", "Lorde do Terminal", "Lenda do Reino"];
+  it("títulos antigos nunca editados viram os novos; editados ficam", () => {
+    assert.deepEqual(mergeSettings({ titulos: antigos }).titulos, DEFAULT_SETTINGS.titulos);
+    assert.deepEqual(mergeSettings({ titulos: ["Meu título", ...antigos.slice(1)] }).titulos[0], "Meu título");
+  });
+  it("XP por nota escrita: padrão antigo vira 0; valor editado ou já migrado fica", () => {
+    assert.equal(mergeSettings({ xp: { escrito: 20 } }).xp.escrito, 0);
+    assert.equal(mergeSettings({ xp: { escrito: 35 } }).xp.escrito, 35);
+    assert.equal(mergeSettings({ aparencia: "escuro", xp: { escrito: 20 } }).xp.escrito, 20);
+  });
+  it("aparência inválida volta pro padrão", () => {
+    assert.equal(mergeSettings({ aparencia: "roxo" }).aparencia, "escuro");
+    assert.equal(mergeSettings({ aparencia: "auto" }).aparencia, "auto");
   });
 });

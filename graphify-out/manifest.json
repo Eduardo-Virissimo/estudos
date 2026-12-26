@@ -1,27 +1,27 @@
 {
   ".github/workflows/site.yml": {
-    "mtime": 1795067228.458465,
-    "seen": 1795068105.1488566,
-    "ast_hash": "cfb9c18dcba9559e47cbe2345547333b",
-    "semantic_hash": "cfb9c18dcba9559e47cbe2345547333b"
+    "mtime": 1795071293.1036277,
+    "seen": 1798250772.6911523,
+    "ast_hash": "f3d19be3bc57a7b3874562e0be9efe7f",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/esbuild.config.mjs": {
-    "mtime": 1794859249.1508732,
-    "seen": 1795068105.1488616,
-    "ast_hash": "6d2b3cb468413d70876d4657ff2ae21f",
-    "semantic_hash": "6d2b3cb468413d70876d4657ff2ae21f"
+    "mtime": 1796930703.4505377,
+    "seen": 1798250772.6911843,
+    "ast_hash": "35327dbe0402eade634556a12e9491e3",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/manifest.json": {
-    "mtime": 1794451471.1879842,
-    "seen": 1795068105.1488638,
-    "ast_hash": "234911947bca0e4e594f8a3d00fb3d9e",
-    "semantic_hash": "234911947bca0e4e594f8a3d00fb3d9e"
+    "mtime": 1798242908.4787004,
+    "seen": 1798250772.6911862,
+    "ast_hash": "0769976afa53c9971b06a508e50901c3",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/package.json": {
-    "mtime": 1794859152.5632718,
-    "seen": 1795068105.148865,
-    "ast_hash": "a85ee413669bdd38a0fa64e82da08322",
-    "semantic_hash": "a85ee413669bdd38a0fa64e82da08322"
+    "mtime": 1798242908.479875,
+    "seen": 1798250772.6911876,
+    "ast_hash": "9e66790ce8f161266ea896e69fe5401a",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/domain/dates.ts": {
     "mtime": 1794504253.6774867,
@@ -30,130 +30,100 @@
     "semantic_hash": "58e8ef8f6938cb13e2cc2eeabb74ee2a"
   },
   ".sistema/estudos-rpg/src/domain/parse.ts": {
-    "mtime": 1794966822.39424,
-    "seen": 1795068105.1488671,
-    "ast_hash": "29d9843358cbba118350b438d4b28277",
-    "semantic_hash": "29d9843358cbba118350b438d4b28277"
+    "mtime": 1798242840.3154266,
+    "seen": 1798250772.6911926,
+    "ast_hash": "5721ec119e693f47acdf5610c070f0a6",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/domain/progress.ts": {
-    "mtime": 1794859249.0088873,
-    "seen": 1795068105.148868,
-    "ast_hash": "db714a1c28390ce161884d4300cb8b83",
-    "semantic_hash": "db714a1c28390ce161884d4300cb8b83"
+    "mtime": 1798242991.2701538,
+    "seen": 1798250772.6911943,
+    "ast_hash": "d18caf15b601add80d8feb3f4bd2657e",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/domain/review.ts": {
-    "mtime": 1794864866.0557525,
-    "seen": 1795068105.1488688,
-    "ast_hash": "fada5c7d04ae3a8f4a6fe377fc7ca36e",
-    "semantic_hash": "fada5c7d04ae3a8f4a6fe377fc7ca36e"
+    "mtime": 1798243157.8086216,
+    "seen": 1798250772.691196,
+    "ast_hash": "80472b9ac0d1a156c7b7ffd6e44e81b0",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/domain/types.ts": {
-    "mtime": 1794966839.223498,
-    "seen": 1795068105.1488695,
-    "ast_hash": "210e7f7af0fba07b4d3fefa9e4598c91",
-    "semantic_hash": "210e7f7af0fba07b4d3fefa9e4598c91"
+    "mtime": 1798243157.8000944,
+    "seen": 1798250772.6911976,
+    "ast_hash": "572e9f4d1bd3c0393f708c7c69086d45",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/main.ts": {
-    "mtime": 1794864895.5829816,
-    "seen": 1795068105.1488707,
-    "ast_hash": "fc67182dd9d016beae4c86af95fd4e74",
-    "semantic_hash": "fc67182dd9d016beae4c86af95fd4e74"
+    "mtime": 1798243157.8171816,
+    "seen": 1798250772.6911993,
+    "ast_hash": "7ccda683c98ea32576db6b63e2967406",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/settings.ts": {
-    "mtime": 1794864878.7652354,
-    "seen": 1795068105.1488714,
-    "ast_hash": "90f090a54f3da06eb44f3574e1304147",
-    "semantic_hash": "90f090a54f3da06eb44f3574e1304147"
+    "mtime": 1798243157.8116214,
+    "seen": 1798250772.6912005,
+    "ast_hash": "4a3a164ba4b470a69f9b944d12bce662",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/ui/conquistasModal.ts": {
-    "mtime": 1794504421.825515,
-    "seen": 1795068105.1488724,
-    "ast_hash": "436b25af21046a9578f0497b2ed15332",
-    "semantic_hash": "436b25af21046a9578f0497b2ed15332"
+    "mtime": 1798242908.4606004,
+    "seen": 1798250772.6912017,
+    "ast_hash": "82fffdb8b1f8164851e9f34916769d6d",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/ui/context.ts": {
-    "mtime": 1794966839.2265253,
-    "seen": 1795068105.1488733,
-    "ast_hash": "0e46e206ebfc96b4ce62b25c374879ed",
-    "semantic_hash": "0e46e206ebfc96b4ce62b25c374879ed"
+    "mtime": 1798242908.4445283,
+    "seen": 1798250772.6912029,
+    "ast_hash": "10bcf995c4426c3c73920e03117d7dbb",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/ui/dom.ts": {
-    "mtime": 1794966839.2336185,
-    "seen": 1795068105.148874,
-    "ast_hash": "c3817e2edcc7dff6f4787a5e5bd23396",
-    "semantic_hash": "c3817e2edcc7dff6f4787a5e5bd23396"
-  },
-  ".sistema/estudos-rpg/src/ui/nitidez.ts": {
-    "mtime": 1794859413.9036336,
-    "seen": 1795068105.148875,
-    "ast_hash": "e68c4c4205f40bf5da95931287a5b624",
-    "semantic_hash": "e68c4c4205f40bf5da95931287a5b624"
-  },
-  ".sistema/estudos-rpg/src/ui/pixel.ts": {
-    "mtime": 1794859247.847473,
-    "seen": 1795068105.1488757,
-    "ast_hash": "7ba28e6fc2d8392a347976edb1166e52",
-    "semantic_hash": "7ba28e6fc2d8392a347976edb1166e52"
+    "mtime": 1798242908.4535792,
+    "seen": 1798250772.6912045,
+    "ast_hash": "afdb4fa3bfb0e32c0b77e22c9e97933e",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/ui/sections.ts": {
-    "mtime": 1794966869.4627259,
-    "seen": 1795068105.1488764,
-    "ast_hash": "b178106274e5a3c9b4c5beac4d9bd28a",
-    "semantic_hash": "b178106274e5a3c9b4c5beac4d9bd28a"
+    "mtime": 1798251355.7603986,
+    "seen": 1798251385.33084,
+    "ast_hash": "13432f7ac8ec0a4ec21e5f2b1720545b",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/ui/settingsTab.ts": {
-    "mtime": 1794864878.76824,
-    "seen": 1795068105.1488774,
-    "ast_hash": "a3c7d2a7853cc318496e6f0bba872e65",
-    "semantic_hash": "a3c7d2a7853cc318496e6f0bba872e65"
-  },
-  ".sistema/estudos-rpg/src/ui/svg.d.ts": {
-    "mtime": 1794854515.8763356,
-    "seen": 1795068105.1488786,
-    "ast_hash": "fa5ee6fcd802d8bea457012db45339a2",
-    "semantic_hash": "fa5ee6fcd802d8bea457012db45339a2"
-  },
-  ".sistema/estudos-rpg/src/ui/svgPath.ts": {
-    "mtime": 1794859121.6430268,
-    "seen": 1795068105.1488793,
-    "ast_hash": "d02be5e3fe6c5eb79935a2c81e663f0b",
-    "semantic_hash": "d02be5e3fe6c5eb79935a2c81e663f0b"
+    "mtime": 1798243157.8146224,
+    "seen": 1798250772.6912098,
+    "ast_hash": "412dbd9368a26dd408807cf96494a04e",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/ui/topicosModal.ts": {
-    "mtime": 1794452194.026454,
-    "seen": 1795068105.1488798,
-    "ast_hash": "c7d60818dcf76727d23295b4b358eef8",
-    "semantic_hash": "c7d60818dcf76727d23295b4b358eef8"
+    "mtime": 1798242908.4585965,
+    "seen": 1798250772.6912115,
+    "ast_hash": "95900e3f96c1d53545b73178cebba9d4",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/ui/view.ts": {
-    "mtime": 1794966839.2381253,
-    "seen": 1795068105.148881,
-    "ast_hash": "813bffb841eb9a6d3a4c756c45535437",
-    "semantic_hash": "813bffb841eb9a6d3a4c756c45535437"
+    "mtime": 1798242908.4465287,
+    "seen": 1798250772.691213,
+    "ast_hash": "b3518978aa05a04862cceeca7cbadbf7",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/vault/indexer.ts": {
-    "mtime": 1794505189.5445817,
-    "seen": 1795068105.148882,
-    "ast_hash": "d71fa76fd7568b6100d6479aabb0bb2a",
-    "semantic_hash": "d71fa76fd7568b6100d6479aabb0bb2a"
+    "mtime": 1798243157.8036022,
+    "seen": 1798250772.691214,
+    "ast_hash": "475b148d1eaf67034cd39f7d16b6b1ec",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/src/vault/writer.ts": {
-    "mtime": 1794504284.9156234,
-    "seen": 1795068105.1488829,
-    "ast_hash": "e07c93f581ebfef39f9ed1286ae80ef6",
-    "semantic_hash": "e07c93f581ebfef39f9ed1286ae80ef6"
+    "mtime": 1798242840.319057,
+    "seen": 1798250772.6912155,
+    "ast_hash": "9bb23376f703ab73db673fcb40929147",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/test/domain.test.ts": {
-    "mtime": 1794966803.3026721,
-    "seen": 1795068105.1488838,
-    "ast_hash": "472d9b5114f2837a33c0e5658397db8c",
-    "semantic_hash": "472d9b5114f2837a33c0e5658397db8c"
-  },
-  ".sistema/estudos-rpg/test/icones.test.ts": {
-    "mtime": 1794859414.483971,
-    "seen": 1795068105.1488845,
-    "ast_hash": "93ce4eae4719dbb05231ecb4553a1fe8",
-    "semantic_hash": "93ce4eae4719dbb05231ecb4553a1fe8"
+    "mtime": 1798243157.827344,
+    "seen": 1798250772.6912167,
+    "ast_hash": "56750b5eb2f832dbb5bddf9b2a3268da",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/tsconfig.json": {
     "mtime": 1794449964.0570776,
@@ -162,62 +132,62 @@
     "semantic_hash": "0a227199c6f754cf644793ef050dc364"
   },
   ".sistema/site/assets/site.js": {
-    "mtime": 1795067228.558099,
-    "seen": 1795068105.148886,
-    "ast_hash": "154b7965b17f16833573ca863f0bd2b5",
-    "semantic_hash": "154b7965b17f16833573ca863f0bd2b5"
+    "mtime": 1795461180.1517675,
+    "seen": 1798250772.6912205,
+    "ast_hash": "e50a83725677dd4159611d340412c27d",
+    "semantic_hash": ""
   },
   ".sistema/site/build.ts": {
-    "mtime": 1795067228.5620987,
-    "seen": 1795068105.1488867,
-    "ast_hash": "f5a7e2b0e8b264136743df45cde7ca42",
-    "semantic_hash": "f5a7e2b0e8b264136743df45cde7ca42"
+    "mtime": 1798250638.2913914,
+    "seen": 1798250772.6912222,
+    "ast_hash": "04c60e3e50a7d70a0be76a0851fd2bbe",
+    "semantic_hash": ""
   },
   ".sistema/site/deploy.yml": {
-    "mtime": 1795067228.566108,
-    "seen": 1795068105.1488879,
+    "mtime": 1795071246.9246404,
+    "seen": 1798250772.6912236,
     "ast_hash": "f3d19be3bc57a7b3874562e0be9efe7f",
     "semantic_hash": "f3d19be3bc57a7b3874562e0be9efe7f"
   },
   ".sistema/site/package.json": {
-    "mtime": 1795067228.5711162,
-    "seen": 1795068105.1488883,
-    "ast_hash": "d8b20ee740eb0314a1aac8b20bf5b017",
-    "semantic_hash": "d8b20ee740eb0314a1aac8b20bf5b017"
+    "mtime": 1798250450.9380069,
+    "seen": 1798250772.6912248,
+    "ast_hash": "a8063606ad5cf26f1b58381878536a68",
+    "semantic_hash": ""
   },
   ".sistema/site/site.config.json": {
-    "mtime": 1795067228.5731194,
-    "seen": 1795068105.148889,
-    "ast_hash": "ffb0d38784e6688136d5d908f37282da",
-    "semantic_hash": "ffb0d38784e6688136d5d908f37282da"
+    "mtime": 1798250416.960877,
+    "seen": 1798250772.691227,
+    "ast_hash": "053ed767e1d3fb86a5d9b729d5a80c19",
+    "semantic_hash": ""
   },
   "Configs/backup.ps1": {
-    "mtime": 1794451868.012412,
-    "seen": 1795068105.14889,
-    "ast_hash": "039bb12b399ace335ee61c49c38f4c4c",
-    "semantic_hash": "039bb12b399ace335ee61c49c38f4c4c"
+    "mtime": 1796930703.455673,
+    "seen": 1798250772.6912282,
+    "ast_hash": "95db399d450e243820738f1dedea5b20",
+    "semantic_hash": ""
   },
   "Configs/obsidian/app.json": {
-    "mtime": 1794599129.2173564,
-    "seen": 1795068105.148891,
-    "ast_hash": "0817faba3104f22d1348c977307ec9f5",
-    "semantic_hash": "0817faba3104f22d1348c977307ec9f5"
+    "mtime": 1796930703.4197066,
+    "seen": 1798250772.691229,
+    "ast_hash": "2ea61ad7f061d55ae9b944ed0eb2f75a",
+    "semantic_hash": ""
   },
   "Configs/obsidian/appearance.json": {
-    "mtime": 1794599245.1554837,
-    "seen": 1795068105.1488917,
-    "ast_hash": "0e60844a3ac0855a4a8b5e728020ac25",
-    "semantic_hash": "0e60844a3ac0855a4a8b5e728020ac25"
+    "mtime": 1798250355.4795015,
+    "seen": 1798250772.6912305,
+    "ast_hash": "c12fea337a64e7d3f41fbcf7e4f2a88f",
+    "semantic_hash": ""
   },
   "Configs/obsidian/community-plugins.json": {
-    "mtime": 1794599129.5183222,
-    "seen": 1795068105.1488924,
+    "mtime": 1796091799.3043745,
+    "seen": 1798250772.6912315,
     "ast_hash": "1ceec8245a7291eaa55b0f33cb47a98e",
     "semantic_hash": "1ceec8245a7291eaa55b0f33cb47a98e"
   },
   "Configs/obsidian/core-plugins.json": {
-    "mtime": 1794599128.7459872,
-    "seen": 1795068105.1488934,
+    "mtime": 1796091798.543736,
+    "seen": 1798250772.6912324,
     "ast_hash": "7c877bea49eaeabb100563bd157b9051",
     "semantic_hash": "7c877bea49eaeabb100563bd157b9051"
   },
@@ -234,52 +204,40 @@
     "semantic_hash": "63b29c9934b138b87dd56c5e0b0b14db"
   },
   "Configs/obsidian/plugins/estudos-rpg/main.js": {
-    "mtime": 1794967150.2103245,
-    "seen": 1795068105.148896,
-    "ast_hash": "723acbdf7ad24d6c9cbaf3d888220538",
-    "semantic_hash": "723acbdf7ad24d6c9cbaf3d888220538"
+    "mtime": 1798251358.938147,
+    "seen": 1798251385.3308685,
+    "ast_hash": "06205467a792acf91feffedb0977acf4",
+    "semantic_hash": ""
   },
   "Configs/obsidian/plugins/estudos-rpg/manifest.json": {
-    "mtime": 1794451471.1879842,
-    "seen": 1795068105.1488967,
-    "ast_hash": "234911947bca0e4e594f8a3d00fb3d9e",
-    "semantic_hash": "234911947bca0e4e594f8a3d00fb3d9e"
+    "mtime": 1798242908.4787004,
+    "seen": 1798250772.6912394,
+    "ast_hash": "0769976afa53c9971b06a508e50901c3",
+    "semantic_hash": ""
   },
   "Configs/restaurar.ps1": {
-    "mtime": 1794451725.8752925,
-    "seen": 1795068105.1488976,
-    "ast_hash": "ff43595985f4908ca926ef0153efd18b",
-    "semantic_hash": "ff43595985f4908ca926ef0153efd18b"
+    "mtime": 1796930703.5002613,
+    "seen": 1798250772.691241,
+    "ast_hash": "0b1b9db4ce189db36cd820e71a50da41",
+    "semantic_hash": ""
   },
   ".sistema/estudos-rpg/README.md": {
-    "mtime": 1794967147.9002225,
-    "seen": 1795068105.1488984,
-    "ast_hash": "4f02aa8dfa6ef577b66a53cd0bfa463f",
-    "semantic_hash": "4f02aa8dfa6ef577b66a53cd0bfa463f"
-  },
-  ".sistema/specs/2026-11-17-template-notas-design.md": {
-    "mtime": 1794968379.612745,
-    "seen": 1795068105.1488996,
-    "ast_hash": "a2e71ee126639411cd3ecea92709c8a5",
-    "semantic_hash": "a2e71ee126639411cd3ecea92709c8a5"
-  },
-  ".sistema/specs/2026-11-17-template-notas-plano.md": {
-    "mtime": 1794968446.239975,
-    "seen": 1795068105.1489005,
-    "ast_hash": "998ea212a5cf8791a99a8f7fdd65eb4e",
-    "semantic_hash": "998ea212a5cf8791a99a8f7fdd65eb4e"
+    "mtime": 1798250638.2883925,
+    "seen": 1798250772.691247,
+    "ast_hash": "287cebcaeb49a1706a1496365f29ea4f",
+    "semantic_hash": ""
   },
   "Configs/Extens\u00f5es.md": {
-    "mtime": 1794599247.8252287,
-    "seen": 1795068105.1489031,
-    "ast_hash": "826142994114ea08e513559259139216",
-    "semantic_hash": "826142994114ea08e513559259139216"
+    "mtime": 1798244656.3431542,
+    "seen": 1798250772.6912513,
+    "ast_hash": "444e2e7427752f8762725b8adeb6bdb3",
+    "semantic_hash": ""
   },
   "Configs/README.md": {
-    "mtime": 1794599438.6900835,
-    "seen": 1795068105.1489046,
-    "ast_hash": "69c8098c9e41a176926b9877db418508",
-    "semantic_hash": "69c8098c9e41a176926b9877db418508"
+    "mtime": 1798250638.2838817,
+    "seen": 1798250772.6912532,
+    "ast_hash": "e4d82a2059fc1b53e16e850a789b3412",
+    "semantic_hash": ""
   },
   "Di\u00e1rio/2026-11-19.md": {
     "mtime": 1795062492.493789,
@@ -288,802 +246,742 @@
     "semantic_hash": "e857cffdb140fce4e28c5f3d32c571f3"
   },
   "Ingl\u00eas/00 - M\u00e9todo/Como Aprender Ingl\u00eas.md": {
-    "mtime": 1795015908.977348,
-    "seen": 1795068105.1489084,
-    "ast_hash": "d6ad4d7823c749ade7ab92c3e5af4d72",
-    "semantic_hash": "d6ad4d7823c749ade7ab92c3e5af4d72"
+    "mtime": 1796571590.3196204,
+    "seen": 1798250772.6912603,
+    "ast_hash": "bf905039f1d4280419a340d60e35896f",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/00 - M\u00e9todo/Diagn\u00f3stico de N\u00edvel.md": {
-    "mtime": 1795015937.3139796,
-    "seen": 1795068105.1489098,
-    "ast_hash": "88205494f9ab4cc6c522337631e1da5b",
-    "semantic_hash": "88205494f9ab4cc6c522337631e1da5b"
+    "mtime": 1796571590.3266413,
+    "seen": 1798250772.6912618,
+    "ast_hash": "7da1eefe139763acb55e5299267e1c5b",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/00 - M\u00e9todo/Rotina de Estudo de Ingl\u00eas.md": {
-    "mtime": 1795015966.71476,
-    "seen": 1795068105.1489115,
-    "ast_hash": "50f11e09b9d5977861a02c6af5572404",
-    "semantic_hash": "50f11e09b9d5977861a02c6af5572404"
+    "mtime": 1796571590.3341591,
+    "seen": 1798250772.6912632,
+    "ast_hash": "c7116c86c6a5a1c6e11b82e3a707999e",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/01 - T\u00e9cnicas/Input Compreens\u00edvel.md": {
-    "mtime": 1795016003.7526894,
-    "seen": 1795068105.148913,
-    "ast_hash": "b5ca22edc3857471cf7326eb3b987857",
-    "semantic_hash": "b5ca22edc3857471cf7326eb3b987857"
+    "mtime": 1796571590.341678,
+    "seen": 1798250772.6912646,
+    "ast_hash": "ae2cb3fbd2b130d70382c0974ddda0c7",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/01 - T\u00e9cnicas/Leitura Extensiva.md": {
-    "mtime": 1795016036.6761155,
-    "seen": 1795068105.1489143,
-    "ast_hash": "640821e1549f4d7df07c31cf570b6f40",
-    "semantic_hash": "640821e1549f4d7df07c31cf570b6f40"
+    "mtime": 1796571590.3456926,
+    "seen": 1798250772.6912658,
+    "ast_hash": "bf8e47b2036e9fc037571ff2a2037bb4",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/01 - T\u00e9cnicas/Output com Corre\u00e7\u00e3o.md": {
-    "mtime": 1795016073.6190681,
-    "seen": 1795068105.1489162,
-    "ast_hash": "caeffe6e36512396317919656f048c9c",
-    "semantic_hash": "caeffe6e36512396317919656f048c9c"
+    "mtime": 1796571590.3507018,
+    "seen": 1798250772.6912673,
+    "ast_hash": "39c943b57842e436bd79a76ec9dac023",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/01 - T\u00e9cnicas/Sentence Mining.md": {
-    "mtime": 1795016105.0438263,
-    "seen": 1795068105.1489174,
-    "ast_hash": "5061bbe6932e21a204004306c2e37baf",
-    "semantic_hash": "5061bbe6932e21a204004306c2e37baf"
+    "mtime": 1796571590.355711,
+    "seen": 1798250772.6912687,
+    "ast_hash": "09c78b8c590286ba3c91b595213bb813",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/01 - T\u00e9cnicas/Shadowing.md": {
-    "mtime": 1795016138.249096,
-    "seen": 1795068105.148919,
-    "ast_hash": "85a780c7e29bf52754bdaf05a8f2d51e",
-    "semantic_hash": "85a780c7e29bf52754bdaf05a8f2d51e"
+    "mtime": 1796063564.80607,
+    "seen": 1798250772.6912699,
+    "ast_hash": "3aa8072246f595c4290e5143d21a9812",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Artigos (a, an, the).md": {
-    "mtime": 1795016183.766061,
-    "seen": 1795068105.1489205,
-    "ast_hash": "35f8faec3addc949699388b9f2d8f2f8",
-    "semantic_hash": "35f8faec3addc949699388b9f2d8f2f8"
+    "mtime": 1796063339.9179149,
+    "seen": 1798250772.691271,
+    "ast_hash": "87185fadaf65e2c9449c9cda1ce9d2b1",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Falsos Cognatos.md": {
-    "mtime": 1795016225.3313577,
-    "seen": 1795068105.1489222,
-    "ast_hash": "9661e64496322fb4566c017d046c1361",
-    "semantic_hash": "9661e64496322fb4566c017d046c1361"
+    "mtime": 1796063604.9649434,
+    "seen": 1798250772.6912723,
+    "ast_hash": "018640358dffca4770285a8d5946a73a",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Futuro com Will e Going To.md": {
-    "mtime": 1795016263.3501287,
-    "seen": 1795068105.1489239,
-    "ast_hash": "535f162eeb65ed2e95b303afbe1320c6",
-    "semantic_hash": "535f162eeb65ed2e95b303afbe1320c6"
+    "mtime": 1796063652.6598547,
+    "seen": 1798250772.6912737,
+    "ast_hash": "3dcf6d2b2efd092123cd2517e8054791",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Imperativo.md": {
-    "mtime": 1795016299.3894298,
-    "seen": 1795068105.148925,
-    "ast_hash": "77a620eb8c6798a873d4c55b49fff79d",
-    "semantic_hash": "77a620eb8c6798a873d4c55b49fff79d"
+    "mtime": 1796063697.342227,
+    "seen": 1798250772.6912751,
+    "ast_hash": "c53f25f94f706cc2780fcdd1ecc802df",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/N\u00fameros, Datas e Horas.md": {
-    "mtime": 1795016343.893786,
-    "seen": 1795068105.148927,
-    "ast_hash": "3c6364fcd20c8b521b78d3124ef13329",
-    "semantic_hash": "3c6364fcd20c8b521b78d3124ef13329"
+    "mtime": 1796063755.301421,
+    "seen": 1798250772.6912763,
+    "ast_hash": "b653b2e0b46d85fec39aecc9daf47dc3",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Palavras de Alta Frequ\u00eancia.md": {
-    "mtime": 1795016387.6414623,
-    "seen": 1795068105.1489289,
-    "ast_hash": "f1c21bff5339c63fb398e0b4f584d921",
-    "semantic_hash": "f1c21bff5339c63fb398e0b4f584d921"
+    "mtime": 1796075539.3535993,
+    "seen": 1798250772.6912782,
+    "ast_hash": "658afa80589a6d43520e2f34febbe7f7",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Pares M\u00ednimos.md": {
-    "mtime": 1795016430.5259728,
-    "seen": 1795068105.1489303,
-    "ast_hash": "087a2d7691c432024703f8fc43d9de77",
-    "semantic_hash": "087a2d7691c432024703f8fc43d9de77"
+    "mtime": 1796075574.8238888,
+    "seen": 1798250772.69128,
+    "ast_hash": "5a1dc9fab16cb93f5a4ba047b4cfdafe",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Passado Simples.md": {
-    "mtime": 1795016473.3727944,
-    "seen": 1795068105.148932,
-    "ast_hash": "648603b11e792e79bb1d0611cb7f30d6",
-    "semantic_hash": "648603b11e792e79bb1d0611cb7f30d6"
+    "mtime": 1796063592.6244867,
+    "seen": 1798250772.6912808,
+    "ast_hash": "93905dba18459a408f1526d2975f4d74",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Pedir Ajuda e Esclarecimento.md": {
-    "mtime": 1795016514.76098,
-    "seen": 1795068105.148934,
-    "ast_hash": "3d25079d2f9896915901cac6cee29553",
-    "semantic_hash": "3d25079d2f9896915901cac6cee29553"
+    "mtime": 1796571583.3256595,
+    "seen": 1798250772.6912827,
+    "ast_hash": "d797fffba913aa7713bbfd19b35bcea1",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Perguntas e Negativas.md": {
-    "mtime": 1795016558.079692,
-    "seen": 1795068105.1489353,
-    "ast_hash": "72d2d560fa5b11c6bcd419ce03e638c6",
-    "semantic_hash": "72d2d560fa5b11c6bcd419ce03e638c6"
+    "mtime": 1796075493.7459168,
+    "seen": 1798250772.691284,
+    "ast_hash": "31326042e3aeaf7c398fc9d2f2ae08e4",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Plural e Cont\u00e1veis \u00d7 Incont\u00e1veis.md": {
-    "mtime": 1795016601.420446,
-    "seen": 1795068105.1489372,
-    "ast_hash": "85b017aef3fd712072df1c84fc6175d3",
-    "semantic_hash": "85b017aef3fd712072df1c84fc6175d3"
+    "mtime": 1796075560.654278,
+    "seen": 1798250772.6912856,
+    "ast_hash": "b0d4fa64216f234ccb5f0105808633b1",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Present Continuous.md": {
-    "mtime": 1795016640.2597647,
-    "seen": 1795068105.1489394,
-    "ast_hash": "43860d26ee750e7b225725e729e152db",
-    "semantic_hash": "43860d26ee750e7b225725e729e152db"
+    "mtime": 1796063719.2977734,
+    "seen": 1798250772.6912873,
+    "ast_hash": "d11da53f28c3074edf2294e0bc582f58",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Presente Simples.md": {
-    "mtime": 1795016681.6903393,
-    "seen": 1795068105.148941,
-    "ast_hash": "1a8b42d61260f0365ed107b095bfaf83",
-    "semantic_hash": "1a8b42d61260f0365ed107b095bfaf83"
+    "mtime": 1796063637.275979,
+    "seen": 1798250772.6912897,
+    "ast_hash": "f196062a597eb7c3e316a7774cf5b01a",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Pronomes e Possessivos.md": {
-    "mtime": 1795016724.0765872,
-    "seen": 1795068105.148943,
-    "ast_hash": "584faaef58b3d056e5b81c10cac6a212",
-    "semantic_hash": "584faaef58b3d056e5b81c10cac6a212"
+    "mtime": 1796063677.5421245,
+    "seen": 1798250772.6912916,
+    "ast_hash": "77b938f912cdfee4b82307664a421d90",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Se Apresentar.md": {
-    "mtime": 1795016767.837626,
-    "seen": 1795068105.1489444,
-    "ast_hash": "f512557302ad4cbf97fd055a05ba8f80",
-    "semantic_hash": "f512557302ad4cbf97fd055a05ba8f80"
+    "mtime": 1796063666.5007823,
+    "seen": 1798250772.691294,
+    "ast_hash": "0fd8ac5c13fcc7e46f5e61b77d60f0fc",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Sons do Ingl\u00eas e IPA.md": {
-    "mtime": 1795016819.5998423,
-    "seen": 1795068105.1489465,
-    "ast_hash": "43166e9aa7c7ce065b4c18e58f3e827a",
-    "semantic_hash": "43166e9aa7c7ce065b4c18e58f3e827a"
+    "mtime": 1796063715.329614,
+    "seen": 1798250772.6912963,
+    "ast_hash": "9307968900ac76d143f16e153d15d61b",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/There Is e There Are.md": {
-    "mtime": 1795016854.5974252,
-    "seen": 1795068105.1489482,
-    "ast_hash": "bdd5c184ffb17eb56d94cc0ee2ca6c54",
-    "semantic_hash": "bdd5c184ffb17eb56d94cc0ee2ca6c54"
+    "mtime": 1796063623.8491197,
+    "seen": 1798250772.691299,
+    "ast_hash": "5c1ca1aed636fb59e5871da48238e7d9",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Verbo To Be.md": {
-    "mtime": 1795016898.6634016,
-    "seen": 1795068105.1489499,
-    "ast_hash": "7c7cac5824956d006cb746c297db3ad4",
-    "semantic_hash": "7c7cac5824956d006cb746c297db3ad4"
+    "mtime": 1796063587.3071976,
+    "seen": 1798250772.6913013,
+    "ast_hash": "de5b55a457c7d26e9740f5ffab129d8a",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/02 - Base (A1-A2)/Word Stress.md": {
-    "mtime": 1795016944.7320652,
-    "seen": 1795068105.1489513,
-    "ast_hash": "a9ce5c4d5ac61071afe3a1370db00351",
-    "semantic_hash": "a9ce5c4d5ac61071afe3a1370db00351"
+    "mtime": 1796075494.0098422,
+    "seen": 1798250772.691304,
+    "ast_hash": "c94774e0523fde76d737c209249d2c7d",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/05 - Ingl\u00eas para Programa\u00e7\u00e3o/Ingl\u00eas em Commits, Issues e PRs.md": {
-    "mtime": 1795016987.248216,
-    "seen": 1795068105.1489532,
-    "ast_hash": "8689fb583a9c65ee540f6baa52c7792e",
-    "semantic_hash": "8689fb583a9c65ee540f6baa52c7792e"
+    "mtime": 1796075590.71426,
+    "seen": 1798250772.6913428,
+    "ast_hash": "e90a81e6051f7af2a0f135b788df91ce",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/05 - Ingl\u00eas para Programa\u00e7\u00e3o/Ler Documenta\u00e7\u00e3o.md": {
-    "mtime": 1795017023.0202696,
-    "seen": 1795068105.148955,
-    "ast_hash": "60baf9c9a92987d209ec56ee52e95003",
-    "semantic_hash": "60baf9c9a92987d209ec56ee52e95003"
+    "mtime": 1796075538.9519358,
+    "seen": 1798250772.6913486,
+    "ast_hash": "0cbd351ff6033fc8e4058c043b646af4",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/05 - Ingl\u00eas para Programa\u00e7\u00e3o/Siglas T\u00e9cnicas.md": {
-    "mtime": 1795017059.2916467,
-    "seen": 1795068105.148957,
-    "ast_hash": "c109b5f309fb13dbbec6e729bd2a6bfe",
-    "semantic_hash": "c109b5f309fb13dbbec6e729bd2a6bfe"
+    "mtime": 1796509388.0761995,
+    "seen": 1798250772.6913507,
+    "ast_hash": "b2c36ea10ca4edd6f93ae2f7fc9e4685",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/05 - Ingl\u00eas para Programa\u00e7\u00e3o/Vocabul\u00e1rio T\u00e9cnico.md": {
-    "mtime": 1795017101.140915,
-    "seen": 1795068105.148959,
-    "ast_hash": "b32444317136c3c6a466c3389476d3c4",
-    "semantic_hash": "b32444317136c3c6a466c3389476d3c4"
+    "mtime": 1796063608.134447,
+    "seen": 1798250772.691353,
+    "ast_hash": "cc234918bdda6c84fe2e9b321294592e",
+    "semantic_hash": ""
   },
   "Ingl\u00eas/Ingl\u00eas.md": {
-    "mtime": 1794779768.2033334,
-    "seen": 1795068105.1489604,
-    "ast_hash": "fa5acae2b912ffbba5e3d32044272de4",
-    "semantic_hash": "fa5acae2b912ffbba5e3d32044272de4"
-  },
-  "Programa\u00e7\u00e3o/00 - Roadmap \ud83d\uddfa\ufe0f/Roadmap.md": {
-    "mtime": 1795049260.030174,
-    "seen": 1795068105.1489618,
-    "ast_hash": "d553bc8b3da3bb36bbdb714b6b28422a",
-    "semantic_hash": "d553bc8b3da3bb36bbdb714b6b28422a"
+    "mtime": 1798243042.9146497,
+    "seen": 1798250772.6913555,
+    "ast_hash": "8878603c0f19cbe87e903ba8cfe651e2",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/Bash/Bash.md": {
-    "mtime": 1795013637.200922,
-    "seen": 1795068105.148963,
-    "ast_hash": "e75a02c27e50ebbccc094ba64b392004",
-    "semantic_hash": "e75a02c27e50ebbccc094ba64b392004"
+    "mtime": 1796571590.218918,
+    "seen": 1798250772.6914494,
+    "ast_hash": "4b8b01d441811ffdf69418ec481a3a44",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/DevTools/DevTools.md": {
-    "mtime": 1795013796.5466197,
-    "seen": 1795068105.1489642,
-    "ast_hash": "f216cafc4e868a233495bbc7aa538d32",
-    "semantic_hash": "f216cafc4e868a233495bbc7aa538d32"
+    "mtime": 1796524119.9901705,
+    "seen": 1798250772.6914506,
+    "ast_hash": "9f52de9410f483b8372450fb02c75606",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/Formatter/Formatter.md": {
-    "mtime": 1795013834.9313834,
-    "seen": 1795068105.1489651,
-    "ast_hash": "301fa4e8eed4b8d9d5b209642daa7466",
-    "semantic_hash": "301fa4e8eed4b8d9d5b209642daa7466"
+    "mtime": 1796571583.1319983,
+    "seen": 1798250772.6914525,
+    "ast_hash": "4fe5fa4ae14261811fd5b7fe10ca6bf3",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/Gerenciador de Pacotes/Gerenciador de Pacotes.md": {
-    "mtime": 1795013881.6024268,
-    "seen": 1795068105.1489663,
-    "ast_hash": "e4a96166c224bd26eb48608c58c36ca8",
-    "semantic_hash": "e4a96166c224bd26eb48608c58c36ca8"
+    "mtime": 1796524120.0057292,
+    "seen": 1798250772.691454,
+    "ast_hash": "313ee13da78dac3ee3c65321859c6354",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/Insomnia/Insomnia.md": {
-    "mtime": 1795013916.0999513,
-    "seen": 1795068105.1489675,
-    "ast_hash": "5a27413e54a0cc121d4ba0c689f198d0",
-    "semantic_hash": "5a27413e54a0cc121d4ba0c689f198d0"
+    "mtime": 1796571583.1540306,
+    "seen": 1798250772.6914551,
+    "ast_hash": "6858e95a9a2dd228cfe414f8c61afd40",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/Linter/Linter.md": {
-    "mtime": 1795013951.1839402,
-    "seen": 1795068105.1489692,
-    "ast_hash": "3dfecc1e801ac4e9764473a83c21a8ae",
-    "semantic_hash": "3dfecc1e801ac4e9764473a83c21a8ae"
+    "mtime": 1796524120.0167625,
+    "seen": 1798250772.691457,
+    "ast_hash": "1fdb355bf2351d4e59db9dd3dc3ead16",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/Postman/Postman.md": {
-    "mtime": 1795013991.4607584,
-    "seen": 1795068105.1489706,
-    "ast_hash": "17c86fe3db1f5f84809728956cbcf2bb",
-    "semantic_hash": "17c86fe3db1f5f84809728956cbcf2bb"
+    "mtime": 1796571590.2279518,
+    "seen": 1798250772.6914597,
+    "ast_hash": "882b0db89f35773d92c91425d84152e4",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/PowerShell/PowerShell.md": {
-    "mtime": 1795014031.2645423,
-    "seen": 1795068105.1489716,
-    "ast_hash": "e58d4fb88bef5518a85127c31f1ca711",
-    "semantic_hash": "e58d4fb88bef5518a85127c31f1ca711"
+    "mtime": 1796524120.0318158,
+    "seen": 1798250772.691461,
+    "ast_hash": "e0089c82c1b4e4b68af4833d88b08823",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/Regex/Regex.md": {
-    "mtime": 1795014074.6143413,
-    "seen": 1795068105.1489725,
-    "ast_hash": "53a8c244c085764c0a3feb56ab637641",
-    "semantic_hash": "53a8c244c085764c0a3feb56ab637641"
+    "mtime": 1796930703.5250542,
+    "seen": 1798250772.6914625,
+    "ast_hash": "46f71043278b904509c71755647299c6",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/SSH/SSH.md": {
-    "mtime": 1795014118.5848594,
-    "seen": 1795068105.1489758,
-    "ast_hash": "d8ce4d7301d5e701dc4de527bc5e20c8",
-    "semantic_hash": "d8ce4d7301d5e701dc4de527bc5e20c8"
+    "mtime": 1796571583.1395142,
+    "seen": 1798250772.691464,
+    "ast_hash": "5b3a24659cef092c835311ae00c9c731",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/Terminal/Terminal.md": {
-    "mtime": 1795014165.1098616,
-    "seen": 1795068105.1489768,
-    "ast_hash": "2d2d4409bd6d72aa73a754a2a366fcaa",
-    "semantic_hash": "2d2d4409bd6d72aa73a754a2a366fcaa"
+    "mtime": 1796618991.780454,
+    "seen": 1798250772.6914654,
+    "ast_hash": "a1736a7303f69289b14d4cff6973d920",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/01 - Ferramentas/VsCode/VS Code.md": {
-    "mtime": 1795014206.624129,
-    "seen": 1795068105.148978,
-    "ast_hash": "0371fcc729e7811944e3e81c432d9c24",
-    "semantic_hash": "0371fcc729e7811944e3e81c432d9c24"
+    "mtime": 1796524120.0614138,
+    "seen": 1798250772.691467,
+    "ast_hash": "907e32c181c40ab2bb2adeea3c933838",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Entrada e Sa\u00edda/Entrada e Sa\u00edda.md": {
-    "mtime": 1795014245.2972322,
-    "seen": 1795068105.148979,
-    "ast_hash": "e000c7234f1d5d1e81f58f158684ad74",
-    "semantic_hash": "e000c7234f1d5d1e81f58f158684ad74"
+    "mtime": 1796524120.066954,
+    "seen": 1798250772.6914682,
+    "ast_hash": "f52fcd9f3d67903004f28ffd0dc087da",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Escopo/Escopo.md": {
-    "mtime": 1795014281.3991292,
-    "seen": 1795068105.14898,
-    "ast_hash": "636312d4689f86f7f0952e0532755f78",
-    "semantic_hash": "636312d4689f86f7f0952e0532755f78"
+    "mtime": 1796524120.0719545,
+    "seen": 1798250772.6914697,
+    "ast_hash": "cbed63546e0df97c3c93dfa9294709a5",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Estruturas Condicionais/Estruturas Condicionais.md": {
-    "mtime": 1795014319.145322,
-    "seen": 1795068105.148981,
-    "ast_hash": "735a78fa10d0c3290a157eb250c49e39",
-    "semantic_hash": "735a78fa10d0c3290a157eb250c49e39"
+    "mtime": 1796524120.0784955,
+    "seen": 1798250772.6914709,
+    "ast_hash": "b4a45ad1c46c73d11f943d2762bbbdc7",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Estruturas de Repeti\u00e7\u00e3o/Estruturas de Repeti\u00e7\u00e3o.md": {
-    "mtime": 1795014355.4862144,
-    "seen": 1795068105.148982,
-    "ast_hash": "25c945639dcd2bb93d5ddeecc440d653",
-    "semantic_hash": "25c945639dcd2bb93d5ddeecc440d653"
+    "mtime": 1796524120.0860085,
+    "seen": 1798250772.6914723,
+    "ast_hash": "eb7dd79b64079c9bf6f18a158fd66f89",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Fun\u00e7\u00f5es/Fun\u00e7\u00f5es.md": {
-    "mtime": 1795014406.6363287,
-    "seen": 1795068105.1489828,
-    "ast_hash": "ed19ca8bb2ac580c8cf4401b6cdf3360",
-    "semantic_hash": "ed19ca8bb2ac580c8cf4401b6cdf3360"
+    "mtime": 1796524120.0954492,
+    "seen": 1798250772.6914737,
+    "ast_hash": "dce88f4a30c1a0060f6fceadc223a84c",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Ler Mensagens de Erro/Ler Mensagens de Erro.md": {
-    "mtime": 1795014447.3742871,
-    "seen": 1795068105.1489837,
-    "ast_hash": "4dc288222ce89d703f57d3572f47af27",
-    "semantic_hash": "4dc288222ce89d703f57d3572f47af27"
+    "mtime": 1796524120.1034064,
+    "seen": 1798250772.6914752,
+    "ast_hash": "982004485a8c2a8eac0e6f233c3f999a",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/L\u00f3gica de Programa\u00e7\u00e3o/L\u00f3gica de Programa\u00e7\u00e3o.md": {
-    "mtime": 1795014484.8047035,
-    "seen": 1795068105.148985,
-    "ast_hash": "1971bde817d2f2dc6dbcd9aca55c5f4e",
-    "semantic_hash": "1971bde817d2f2dc6dbcd9aca55c5f4e"
+    "mtime": 1796524120.111933,
+    "seen": 1798250772.691476,
+    "ast_hash": "cc79ace2b9e34d4d84dee436706dec28",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Modulariza\u00e7\u00e3o/Modulariza\u00e7\u00e3o.md": {
-    "mtime": 1795014518.096068,
-    "seen": 1795068105.1489859,
-    "ast_hash": "fe8806020589745c86f9dee42f4d78b5",
-    "semantic_hash": "fe8806020589745c86f9dee42f4d78b5"
+    "mtime": 1796524120.1174557,
+    "seen": 1798250772.6914778,
+    "ast_hash": "9ceec753714ab35fd73705362d34e351",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Nomes e Coment\u00e1rios/Nomes e Coment\u00e1rios.md": {
-    "mtime": 1795014557.7636454,
-    "seen": 1795068105.1489868,
-    "ast_hash": "31afaf938e24f9c24db606397e666279",
-    "semantic_hash": "31afaf938e24f9c24db606397e666279"
+    "mtime": 1796524120.123475,
+    "seen": 1798250772.6914794,
+    "ast_hash": "bc38bfc226035a220c2068e803cb53cc",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Operadores e Express\u00f5es/Operadores e Express\u00f5es.md": {
-    "mtime": 1795014597.0747287,
-    "seen": 1795068105.148988,
-    "ast_hash": "0f3fe3e93083d6ae83ada8bf5bff4171",
-    "semantic_hash": "0f3fe3e93083d6ae83ada8bf5bff4171"
+    "mtime": 1796524120.131508,
+    "seen": 1798250772.6914809,
+    "ast_hash": "09781a661d2c2361b17ead3c73440110",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Paradigmas de Programa\u00e7\u00e3o/Paradigmas de Programa\u00e7\u00e3o.md": {
-    "mtime": 1795014630.085166,
-    "seen": 1795068105.148989,
-    "ast_hash": "aa9079af059f5b1815525ec48159d3cb",
-    "semantic_hash": "aa9079af059f5b1815525ec48159d3cb"
+    "mtime": 1796524120.1365237,
+    "seen": 1798250772.6914835,
+    "ast_hash": "99611f342d958b17d7b8d5dff0031885",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Recurs\u00e3o/Recurs\u00e3o.md": {
-    "mtime": 1795014666.646415,
-    "seen": 1795068105.14899,
-    "ast_hash": "f5b92e92e59f018a743e7b85093834f6",
-    "semantic_hash": "f5b92e92e59f018a743e7b85093834f6"
+    "mtime": 1796524120.143543,
+    "seen": 1798250772.6914854,
+    "ast_hash": "25141288bb40b74ac2d443c5b97367e1",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/02 - Fundamentos/Vari\u00e1veis e Tipos de Dados/Vari\u00e1veis e Tipos de Dados.md": {
-    "mtime": 1795014706.7653713,
-    "seen": 1795068105.1489909,
-    "ast_hash": "9559f4a3a2e6cc6720157b958c2c2411",
-    "semantic_hash": "9559f4a3a2e6cc6720157b958c2c2411"
+    "mtime": 1796524120.1495502,
+    "seen": 1798250772.6914876,
+    "ast_hash": "26d223d4b77c1c659d51068bc3a715bf",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Async e Await/Async e Await.md": {
-    "mtime": 1795014748.8025234,
-    "seen": 1795068105.148992,
-    "ast_hash": "0cbc2f9276c696d2d4190706c1bff8b9",
-    "semantic_hash": "0cbc2f9276c696d2d4190706c1bff8b9"
+    "mtime": 1796524120.1560774,
+    "seen": 1798250772.6914897,
+    "ast_hash": "660d72a038d2332ba8ce8826f996c28d",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Classes no TypeScript/Classes no TypeScript.md": {
-    "mtime": 1795014792.4791732,
-    "seen": 1795068105.148993,
-    "ast_hash": "d5e551f60cfc3bdafc553cff14467bab",
-    "semantic_hash": "d5e551f60cfc3bdafc553cff14467bab"
+    "mtime": 1796524120.1651092,
+    "seen": 1798250772.6914918,
+    "ast_hash": "80e5ad9f3a440565ba5e9c8b1ee96843",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Configurando um Projeto TypeScript/Configurando um Projeto TypeScript.md": {
-    "mtime": 1795014831.118291,
-    "seen": 1795068105.148994,
-    "ast_hash": "827063b7d55fa573e9c4e7f231020f09",
-    "semantic_hash": "827063b7d55fa573e9c4e7f231020f09"
+    "mtime": 1796524141.4676092,
+    "seen": 1798250772.6914945,
+    "ast_hash": "1a01af9816636b12e328b21f1b8d4069",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Datas e Fusos Hor\u00e1rios/Datas e Fusos Hor\u00e1rios.md": {
-    "mtime": 1795014873.5275116,
-    "seen": 1795068105.1489952,
-    "ast_hash": "a739775d7b27cb8f9b5ea46d57d4f20c",
-    "semantic_hash": "a739775d7b27cb8f9b5ea46d57d4f20c"
+    "mtime": 1796524120.180667,
+    "seen": 1798250772.6914961,
+    "ast_hash": "8dcba6a3c813fb892badc837ee432a04",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Generics/Generics.md": {
-    "mtime": 1795014913.4698024,
-    "seen": 1795068105.148996,
-    "ast_hash": "8febbeb13890c2fc32b5b15c4dd4b634",
-    "semantic_hash": "8febbeb13890c2fc32b5b15c4dd4b634"
+    "mtime": 1796524120.1876845,
+    "seen": 1798250772.6914978,
+    "ast_hash": "3551623031c8cad7299782e2584cdcd4",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Interfaces e Type Aliases/Interfaces e Type Aliases.md": {
-    "mtime": 1795014953.8626142,
-    "seen": 1795068105.1489973,
-    "ast_hash": "2d963ee1a1fa3ccf956269b38c748213",
-    "semantic_hash": "2d963ee1a1fa3ccf956269b38c748213"
+    "mtime": 1796524120.1942134,
+    "seen": 1798250772.6914995,
+    "ast_hash": "d4ae115bc668d9adcdfdab9769ad6553",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/JavaScript e TypeScript/JavaScript e TypeScript.md": {
-    "mtime": 1795014990.3232508,
-    "seen": 1795068105.1489987,
-    "ast_hash": "e783ad6a65305278bf453a8a471f8fd8",
-    "semantic_hash": "e783ad6a65305278bf453a8a471f8fd8"
+    "mtime": 1796524120.200237,
+    "seen": 1798250772.691501,
+    "ast_hash": "befedfbe19ab93a355a9332930189fc6",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Ler e Escrever Arquivos/Ler e Escrever Arquivos.md": {
-    "mtime": 1795015035.07919,
-    "seen": 1795068105.1489997,
-    "ast_hash": "2f2298e2ddf409dcb09f78cdb2932bfd",
-    "semantic_hash": "2f2298e2ddf409dcb09f78cdb2932bfd"
+    "mtime": 1796524120.2072768,
+    "seen": 1798250772.6915023,
+    "ast_hash": "0ff94f444d9404b7756530640dc4c0c2",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Map e Set no JavaScript/Map e Set no JavaScript.md": {
-    "mtime": 1795015073.5227702,
-    "seen": 1795068105.1490011,
-    "ast_hash": "cd60e51781fbac989019aa8769d564ce",
-    "semantic_hash": "cd60e51781fbac989019aa8769d564ce"
+    "mtime": 1796524120.214796,
+    "seen": 1798250772.6915038,
+    "ast_hash": "1a0344627596dc8f01f553212cd1452b",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/M\u00f3dulos ES (import e export)/M\u00f3dulos ES (import e export).md": {
-    "mtime": 1795015112.1473455,
-    "seen": 1795068105.1490023,
-    "ast_hash": "052029fde8ee20aae8b36ab763732eb5",
-    "semantic_hash": "052029fde8ee20aae8b36ab763732eb5"
+    "mtime": 1796524120.220811,
+    "seen": 1798250772.6915057,
+    "ast_hash": "3e25f64de796e94c44ce245e4e4117b6",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Node.js/Node.js.md": {
-    "mtime": 1795015151.65632,
-    "seen": 1795068105.1490033,
-    "ast_hash": "1afcec451fbbc0e917770930ecf47a69",
-    "semantic_hash": "1afcec451fbbc0e917770930ecf47a69"
+    "mtime": 1796524120.2333565,
+    "seen": 1798250772.6915069,
+    "ast_hash": "1046645b87b9e91321f0395d61476083",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Objetos e Arrays no JavaScript/Objetos e Arrays no JavaScript.md": {
-    "mtime": 1795015197.7451687,
-    "seen": 1795068105.1490042,
-    "ast_hash": "404a518159e794f8f0a8437b3dc05522",
-    "semantic_hash": "404a518159e794f8f0a8437b3dc05522"
+    "mtime": 1796524120.245917,
+    "seen": 1798250772.6915088,
+    "ast_hash": "28bb64d60d4d54619215bf8bc19e16a4",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Promises/Promises.md": {
-    "mtime": 1795015237.805371,
-    "seen": 1795068105.1490054,
-    "ast_hash": "2229201ba17285bb2ed5b95cd0ed40c3",
-    "semantic_hash": "2229201ba17285bb2ed5b95cd0ed40c3"
+    "mtime": 1796524120.2509336,
+    "seen": 1798250772.6915102,
+    "ast_hash": "fd2c1c559def2e8d5db036871ce101dd",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Tipos B\u00e1sicos do TypeScript/Tipos B\u00e1sicos do TypeScript.md": {
-    "mtime": 1795015277.4728453,
-    "seen": 1795068105.1490064,
-    "ast_hash": "767605bd3d89bbca823332385784e1e3",
-    "semantic_hash": "767605bd3d89bbca823332385784e1e3"
+    "mtime": 1796524120.2564607,
+    "seen": 1798250772.6915116,
+    "ast_hash": "4c4e47f8c037abcea06cfa1f9823d8fb",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Union Types e Narrowing/Union Types e Narrowing.md": {
-    "mtime": 1795015321.212254,
-    "seen": 1795068105.1490073,
-    "ast_hash": "32e1f1b85b43f749d1946ec7b3dc14b7",
-    "semantic_hash": "32e1f1b85b43f749d1946ec7b3dc14b7"
+    "mtime": 1796524120.2651694,
+    "seen": 1798250772.691513,
+    "ast_hash": "ff4a11c45ffd41db25e7d0fcdaab5623",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/Utility Types/Utility Types.md": {
-    "mtime": 1795015361.4319148,
-    "seen": 1795068105.1490083,
-    "ast_hash": "fff1f83d9dadeae8b3a87739da18351e",
-    "semantic_hash": "fff1f83d9dadeae8b3a87739da18351e"
+    "mtime": 1796571583.168573,
+    "seen": 1798250772.6915143,
+    "ast_hash": "e2c0cc4e952418b7a1cd1081c37354a7",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/03 - TypeScript/null e undefined/null e undefined.md": {
-    "mtime": 1795015400.912817,
-    "seen": 1795068105.1490095,
-    "ast_hash": "2c1b06a20e2e7ff558d6b843a89c319c",
-    "semantic_hash": "2c1b06a20e2e7ff558d6b843a89c319c"
+    "mtime": 1796524120.2394006,
+    "seen": 1798250772.6915157,
+    "ast_hash": "248567280b6025cbe4dd2209cd5ffb4c",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Branches, Merge e Conflitos/Branches, Merge e Conflitos.md": {
-    "mtime": 1795015445.501136,
-    "seen": 1795068105.1490104,
-    "ast_hash": "90b004fd2c3425bb29bb9e3bc8e897ab",
-    "semantic_hash": "90b004fd2c3425bb29bb9e3bc8e897ab"
+    "mtime": 1796524120.2806995,
+    "seen": 1798250772.691517,
+    "ast_hash": "11706394754be6a4c1fe139aa17d32a4",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Conventional Commits/Conventional Commits.md": {
-    "mtime": 1795015484.249118,
-    "seen": 1795068105.1490116,
-    "ast_hash": "1b10f991975dc5eef02db033e925e029",
-    "semantic_hash": "1b10f991975dc5eef02db033e925e029"
+    "mtime": 1796524120.2867172,
+    "seen": 1798250772.6915188,
+    "ast_hash": "a1bef32e9bf56b793fc79eba57e03fb0",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Desfazendo Mudan\u00e7as (Reset e Revert)/Desfazendo Mudan\u00e7as (Reset e Revert).md": {
-    "mtime": 1795015528.1927807,
-    "seen": 1795068105.149013,
-    "ast_hash": "60d25a9a780d290c5da4edbb0c428d74",
-    "semantic_hash": "60d25a9a780d290c5da4edbb0c428d74"
+    "mtime": 1796524120.2962668,
+    "seen": 1798250772.691521,
+    "ast_hash": "95cb0b62d7fb06726790b1288dc303d4",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Git B\u00e1sico/Git B\u00e1sico.md": {
-    "mtime": 1795015572.9621797,
-    "seen": 1795068105.149014,
-    "ast_hash": "a0ca115b50c2f6d84205483fdf86a283",
-    "semantic_hash": "a0ca115b50c2f6d84205483fdf86a283"
+    "mtime": 1796524120.305282,
+    "seen": 1798250772.691523,
+    "ast_hash": "85330cf178a21cd2d3f00c10f90b571d",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Git Flow/Git Flow.md": {
-    "mtime": 1795015614.0587158,
-    "seen": 1795068105.149015,
-    "ast_hash": "8899ffa3f0736b2a4cd4064260f57e33",
-    "semantic_hash": "8899ffa3f0736b2a4cd4064260f57e33"
+    "mtime": 1796524120.3143096,
+    "seen": 1798250772.6915255,
+    "ast_hash": "6f7802678bee05908587c9c2972085c9",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Git Hooks/Git Hooks.md": {
-    "mtime": 1795015655.3334694,
-    "seen": 1795068105.1490161,
-    "ast_hash": "31e422c4a2d7c9b0c75dcb3ba6463b16",
-    "semantic_hash": "31e422c4a2d7c9b0c75dcb3ba6463b16"
+    "mtime": 1796571583.1841023,
+    "seen": 1798250772.6915274,
+    "ast_hash": "2906ccd767959b2db79473ccf677f26e",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/GitHub e Pull Requests/GitHub e Pull Requests.md": {
-    "mtime": 1795015697.3325207,
-    "seen": 1795068105.149017,
-    "ast_hash": "6cc08d08716e3a5b989786cd4ba5b26e",
-    "semantic_hash": "6cc08d08716e3a5b989786cd4ba5b26e"
+    "mtime": 1796524142.3312445,
+    "seen": 1798250772.69153,
+    "ast_hash": "314f67a659fc10e9f6c5c2ad46c3c8f8",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Rebase e Cherry Pick/Rebase e Cherry Pick.md": {
-    "mtime": 1795015739.0101707,
-    "seen": 1795068105.149018,
-    "ast_hash": "174f38a2de30f261600427527ccc38a1",
-    "semantic_hash": "174f38a2de30f261600427527ccc38a1"
+    "mtime": 1796524120.332348,
+    "seen": 1798250772.6915321,
+    "ast_hash": "8e9db443959e289fa6556c89173ef73a",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Stash/Stash.md": {
-    "mtime": 1795015772.6717608,
-    "seen": 1795068105.1490188,
-    "ast_hash": "5a0ef17f2360d31b9b22a747a7cbe063",
-    "semantic_hash": "5a0ef17f2360d31b9b22a747a7cbe063"
+    "mtime": 1796524120.3378716,
+    "seen": 1798250772.691534,
+    "ast_hash": "aa6b6a77de2ed4e0733b0a87f89209de",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/04 - Git/Tags e Versionamento Sem\u00e2ntico/Tags e Versionamento Sem\u00e2ntico.md": {
-    "mtime": 1795015814.342388,
-    "seen": 1795068105.14902,
-    "ast_hash": "1b4547989c6843a65232e43512ddff3b",
-    "semantic_hash": "1b4547989c6843a65232e43512ddff3b"
+    "mtime": 1796524120.344881,
+    "seen": 1798250772.6915367,
+    "ast_hash": "f55513db41128d58195f311a945b1e26",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Arrays/Arrays.md": {
-    "mtime": 1795047684.1140108,
-    "seen": 1795068105.149021,
-    "ast_hash": "b1aa533699e67e2e696c954d7d323863",
-    "semantic_hash": "b1aa533699e67e2e696c954d7d323863"
+    "mtime": 1796578968.6146705,
+    "seen": 1798250772.6915393,
+    "ast_hash": "b5c4a1913c4db8d3e4099969b6abb6e2",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Deque/Deque.md": {
-    "mtime": 1795047985.3606079,
-    "seen": 1795068105.1490216,
-    "ast_hash": "7f2ac158e1fc38e9f208579f88a835cf",
-    "semantic_hash": "7f2ac158e1fc38e9f208579f88a835cf"
+    "mtime": 1796524120.3619504,
+    "seen": 1798250772.6915412,
+    "ast_hash": "b24023d028f59b69a07bd17410e9ada4",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Filas/Filas.md": {
-    "mtime": 1795047904.1142468,
-    "seen": 1795068105.1490228,
-    "ast_hash": "417ef6d222e8d121c3eeae03dc004886",
-    "semantic_hash": "417ef6d222e8d121c3eeae03dc004886"
+    "mtime": 1796524120.3689713,
+    "seen": 1798250772.6915436,
+    "ast_hash": "94c71ac1657f846dcb034d13c0fa2643",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Grafos/Grafos.md": {
-    "mtime": 1795048344.7664564,
-    "seen": 1795068105.149024,
-    "ast_hash": "3320644194ac2b531c903360eb4f0cfd",
-    "semantic_hash": "3320644194ac2b531c903360eb4f0cfd"
+    "mtime": 1796571583.2181995,
+    "seen": 1798250772.691546,
+    "ast_hash": "75bba6884f8fb5a9da920dc24c7b9db3",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Hash Table/Hash Table.md": {
-    "mtime": 1795049266.2699468,
-    "seen": 1795068105.1490257,
-    "ast_hash": "ea63319895e723837e66c4ee7257b945",
-    "semantic_hash": "ea63319895e723837e66c4ee7257b945"
+    "mtime": 1796524120.3835275,
+    "seen": 1798250772.691548,
+    "ast_hash": "5008ff74bd33796866ca25c4d2db1383",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Heap (Estrutura de Dados)/Heap (Estrutura de Dados).md": {
-    "mtime": 1795048261.7573082,
-    "seen": 1795068105.1490276,
-    "ast_hash": "0dcb15a198ce1d5a0e4c8b9afb90ca3d",
-    "semantic_hash": "0dcb15a198ce1d5a0e4c8b9afb90ca3d"
+    "mtime": 1796524120.3905413,
+    "seen": 1798250772.6915503,
+    "ast_hash": "4d1cb8f3cc1b2a9aad5ea816c22f6e31",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Listas Ligadas/Listas Ligadas.md": {
-    "mtime": 1795047902.840617,
-    "seen": 1795068105.1490295,
-    "ast_hash": "656537e45a312e864be5b0a219ac23fb",
-    "semantic_hash": "656537e45a312e864be5b0a219ac23fb"
+    "mtime": 1796524120.398065,
+    "seen": 1798250772.6915529,
+    "ast_hash": "aded270ca99c9ad574805286b36e848e",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Matrizes/Matrizes.md": {
-    "mtime": 1795047765.0968177,
-    "seen": 1795068105.1490316,
-    "ast_hash": "1475e1d4e688a15018779da04fa15216",
-    "semantic_hash": "1475e1d4e688a15018779da04fa15216"
+    "mtime": 1796524120.405239,
+    "seen": 1798250772.6915548,
+    "ast_hash": "80ebcb9909c14fd2ea1656a902f16dd3",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Pilhas/Pilhas.md": {
-    "mtime": 1795047903.5365417,
-    "seen": 1795068105.1490333,
-    "ast_hash": "3e9b2aad318852f4e93f70921c6ee967",
-    "semantic_hash": "3e9b2aad318852f4e93f70921c6ee967"
+    "mtime": 1796524120.4127524,
+    "seen": 1798250772.6915572,
+    "ast_hash": "8f686678682f3a3e7cbccd48c6a7fbd4",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Set/Set.md": {
-    "mtime": 1795047986.0965304,
-    "seen": 1795068105.1490347,
-    "ast_hash": "7862a0d988b5fe113e4f5e44c8e23272",
-    "semantic_hash": "7862a0d988b5fe113e4f5e44c8e23272"
+    "mtime": 1796524120.4202855,
+    "seen": 1798250772.691559,
+    "ast_hash": "7e801fe05a33c876e66a57acb367c683",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Strings/Strings.md": {
-    "mtime": 1795047765.6034741,
-    "seen": 1795068105.1490362,
-    "ast_hash": "e5746548d99cdc17baa1f8686580f719",
-    "semantic_hash": "e5746548d99cdc17baa1f8686580f719"
+    "mtime": 1796524120.4283085,
+    "seen": 1798250772.6915612,
+    "ast_hash": "e22dd09641a9f22b9a25b28412e4e6ee",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Trie/Trie.md": {
-    "mtime": 1795048262.0953271,
-    "seen": 1795068105.149038,
-    "ast_hash": "a7fa5d997851b882d2e57a2c05802d86",
-    "semantic_hash": "a7fa5d997851b882d2e57a2c05802d86"
+    "mtime": 1796571583.208184,
+    "seen": 1798250772.6915634,
+    "ast_hash": "63ebc52e2f7a76d3882ec330c8db51a6",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/Union-Find (Disjoint Set)/Union-Find (Disjoint Set).md": {
-    "mtime": 1795048262.5703673,
-    "seen": 1795068105.14904,
-    "ast_hash": "5d56fe2dd5b5f4b274c8a186531fbdba",
-    "semantic_hash": "5d56fe2dd5b5f4b274c8a186531fbdba"
+    "mtime": 1796524120.4459772,
+    "seen": 1798250772.6915658,
+    "ast_hash": "acab4eb3132eee48521722980592297a",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/\u00c1rvore Bin\u00e1ria de Busca (BST)/\u00c1rvore Bin\u00e1ria de Busca (BST).md": {
-    "mtime": 1795048148.919199,
-    "seen": 1795068105.1490417,
-    "ast_hash": "5b870fe8b5b7a3beffe530fd4c7da5a9",
-    "semantic_hash": "5b870fe8b5b7a3beffe530fd4c7da5a9"
+    "mtime": 1796571590.2459774,
+    "seen": 1798250772.6915681,
+    "ast_hash": "3e2a90dbbf4952b33863dfef23fe794e",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/\u00c1rvore Bin\u00e1ria/\u00c1rvore Bin\u00e1ria.md": {
-    "mtime": 1795048148.5947328,
-    "seen": 1795068105.1490428,
-    "ast_hash": "f3051ef809a8559d00b54e259765c5d2",
-    "semantic_hash": "f3051ef809a8559d00b54e259765c5d2"
+    "mtime": 1796524120.4524999,
+    "seen": 1798250772.6915703,
+    "ast_hash": "17fdd8ce3fd5a56928f422d3ae8de363",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/05 - Estruturas de Dados/\u00c1rvores Balanceadas (AVL e Rubro-Negra)/\u00c1rvores Balanceadas (AVL e Rubro-Negra).md": {
-    "mtime": 1795048149.3565133,
-    "seen": 1795068105.1490443,
-    "ast_hash": "ca06901057131b4ab60ff1e13a89f669",
-    "semantic_hash": "ca06901057131b4ab60ff1e13a89f669"
+    "mtime": 1796524120.470572,
+    "seen": 1798250772.6915731,
+    "ast_hash": "e2cc7d02b4293ddd573c8c6d9a6af1ee",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/BFS (Busca em Largura)/BFS (Busca em Largura).md": {
-    "mtime": 1795048615.6207054,
-    "seen": 1795068105.1490455,
-    "ast_hash": "6bda8d7196a3511e6121efd6cd18d6ac",
-    "semantic_hash": "6bda8d7196a3511e6121efd6cd18d6ac"
+    "mtime": 1796524120.4931335,
+    "seen": 1798250772.6915758,
+    "ast_hash": "fe7e1069853307a48172e96a68fda071",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Backtracking/Backtracking.md": {
-    "mtime": 1795048843.9079585,
-    "seen": 1795068105.1490462,
-    "ast_hash": "1b7db07a496f8f30f1daf501b2c80d12",
-    "semantic_hash": "1b7db07a496f8f30f1daf501b2c80d12"
+    "mtime": 1796524120.4780948,
+    "seen": 1798250772.6915781,
+    "ast_hash": "af96dcd6ef9752a5dec43e04d69320b4",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Bellman-Ford e Floyd-Warshall/Bellman-Ford e Floyd-Warshall.md": {
-    "mtime": 1795048726.751457,
-    "seen": 1795068105.1490476,
-    "ast_hash": "e1939bde7c1415c0ce97e29c7e49d7cc",
-    "semantic_hash": "e1939bde7c1415c0ce97e29c7e49d7cc"
+    "mtime": 1796524120.4851148,
+    "seen": 1798250772.6915805,
+    "ast_hash": "0c3af290c3ffbdb507c7107a4326d63b",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Busca Bin\u00e1ria/Busca Bin\u00e1ria.md": {
-    "mtime": 1795048345.640588,
-    "seen": 1795068105.1490486,
-    "ast_hash": "abaeaacac527aea23a20bb9b42f6fcd1",
-    "semantic_hash": "abaeaacac527aea23a20bb9b42f6fcd1"
+    "mtime": 1796524120.4995258,
+    "seen": 1798250772.691583,
+    "ast_hash": "44dda85aae4f380d3d5d52ff94a0ea6c",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Busca Linear/Busca Linear.md": {
-    "mtime": 1795048345.1254995,
-    "seen": 1795068105.1490495,
-    "ast_hash": "ae9bece8a6f7f9f348c920eba7b0896f",
-    "semantic_hash": "ae9bece8a6f7f9f348c920eba7b0896f"
+    "mtime": 1796524120.507565,
+    "seen": 1798250772.6915848,
+    "ast_hash": "20a3f053ec248dc5904b6157826c0b27",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/DFS (Busca em Profundidade)/DFS (Busca em Profundidade).md": {
-    "mtime": 1795048615.0975924,
-    "seen": 1795068105.1490507,
-    "ast_hash": "c0dc9334d664fd53852a4f494ac525d0",
-    "semantic_hash": "c0dc9334d664fd53852a4f494ac525d0"
+    "mtime": 1796524120.5139554,
+    "seen": 1798250772.691587,
+    "ast_hash": "a8052685697367d37124df40cfe31e12",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Dijkstra/Dijkstra.md": {
-    "mtime": 1795048726.2181747,
-    "seen": 1795068105.1490517,
-    "ast_hash": "c920eb868fceccabd913733acee8caf2",
-    "semantic_hash": "c920eb868fceccabd913733acee8caf2"
+    "mtime": 1796524120.5194771,
+    "seen": 1798250772.6915886,
+    "ast_hash": "14eef3abf6202ed738a0dee2e27534c8",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Divide and Conquer/Divide and Conquer.md": {
-    "mtime": 1795049192.9702988,
-    "seen": 1795068105.149053,
-    "ast_hash": "d1d56893c6f7be94c59b0fc39d99f404",
-    "semantic_hash": "d1d56893c6f7be94c59b0fc39d99f404"
+    "mtime": 1796524120.5270092,
+    "seen": 1798250772.691591,
+    "ast_hash": "d7f52b0eeea4112c12e9e24c02d5fce3",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Greedy/Greedy.md": {
-    "mtime": 1795048995.6087523,
-    "seen": 1795068105.149054,
-    "ast_hash": "06e9248a4398507b1a38e141dedfd49d",
-    "semantic_hash": "06e9248a4398507b1a38e141dedfd49d"
+    "mtime": 1796524120.5320294,
+    "seen": 1798250772.6915932,
+    "ast_hash": "3fdd25e09db0de62c89991ccf43e9eb3",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Heap Sort/Heap Sort.md": {
-    "mtime": 1795048530.7837007,
-    "seen": 1795068105.1490552,
-    "ast_hash": "8caca020778c7b3cb329c228d8b6195a",
-    "semantic_hash": "8caca020778c7b3cb329c228d8b6195a"
+    "mtime": 1796524120.5400474,
+    "seen": 1798250772.6915958,
+    "ast_hash": "bd0ed28684789df32d1e90fbe6c3405e",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Manipula\u00e7\u00e3o de Bits/Manipula\u00e7\u00e3o de Bits.md": {
-    "mtime": 1795049014.332826,
-    "seen": 1795068105.1490562,
-    "ast_hash": "30a113c67fd23f0b0a0c5fd30126b765",
-    "semantic_hash": "30a113c67fd23f0b0a0c5fd30126b765"
+    "mtime": 1796524120.5490713,
+    "seen": 1798250772.691598,
+    "ast_hash": "c16ba42bf84bc459a9510c6617bd8d56",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Merge Sort/Merge Sort.md": {
-    "mtime": 1795048530.4090726,
-    "seen": 1795068105.1490574,
-    "ast_hash": "51a6b0e17635289165498538a003ad64",
-    "semantic_hash": "51a6b0e17635289165498538a003ad64"
+    "mtime": 1796524120.5545845,
+    "seen": 1798250772.6916003,
+    "ast_hash": "7f1ea339b7f4db27de113ef206660dec",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Ordena\u00e7\u00f5es Simples (Bubble, Selection, Insertion)/Ordena\u00e7\u00f5es Simples (Bubble, Selection, Insertion).md": {
-    "mtime": 1795048458.8145163,
-    "seen": 1795068105.1490588,
-    "ast_hash": "b79026b95d5066ab018b92a7a739a502",
-    "semantic_hash": "b79026b95d5066ab018b92a7a739a502"
+    "mtime": 1796524120.567634,
+    "seen": 1798250772.6916032,
+    "ast_hash": "2abfc73c792db66e467adfa802f03b11",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Ordena\u00e7\u00f5es sem Compara\u00e7\u00e3o (Counting, Radix)/Ordena\u00e7\u00f5es sem Compara\u00e7\u00e3o (Counting, Radix).md": {
-    "mtime": 1795048531.3069966,
-    "seen": 1795068105.1490602,
-    "ast_hash": "25de62d2f99f1211fcb4549df3699695",
-    "semantic_hash": "25de62d2f99f1211fcb4549df3699695"
+    "mtime": 1796524120.5610933,
+    "seen": 1798250772.691606,
+    "ast_hash": "4f6a35fd59852ad1c7f67a7ca4dd70f3",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Programa\u00e7\u00e3o Din\u00e2mica/Programa\u00e7\u00e3o Din\u00e2mica.md": {
-    "mtime": 1795048844.394955,
-    "seen": 1795068105.1490614,
-    "ast_hash": "766c696a8b1f7b41f3fc09812b1ca4a5",
-    "semantic_hash": "766c696a8b1f7b41f3fc09812b1ca4a5"
+    "mtime": 1796524120.5751536,
+    "seen": 1798250772.691608,
+    "ast_hash": "da8a4f6d7a059a8c20b1c8ac320f5cfc",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Quick Sort/Quick Sort.md": {
-    "mtime": 1795048459.841545,
-    "seen": 1795068105.1490624,
-    "ast_hash": "020beb27113ad8d0d8e811793dfbdc22",
-    "semantic_hash": "020beb27113ad8d0d8e811793dfbdc22"
+    "mtime": 1796524120.5821633,
+    "seen": 1798250772.6916106,
+    "ast_hash": "fb9e4278145bb88e76b6e73c741c4ca7",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Sliding Window/Sliding Window.md": {
-    "mtime": 1795048996.0849352,
-    "seen": 1795068105.1490633,
-    "ast_hash": "e8d08e9ec5790fb0b10b2fee218eda0c",
-    "semantic_hash": "e8d08e9ec5790fb0b10b2fee218eda0c"
+    "mtime": 1796524120.5891664,
+    "seen": 1798250772.6916132,
+    "ast_hash": "d74f7ca9d33458b4f74c0e335350b3f9",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/Two Pointers/Two Pointers.md": {
-    "mtime": 1795049014.0298212,
-    "seen": 1795068105.1490643,
-    "ast_hash": "1596084337616cb8b1dd2abb973bfa6d",
-    "semantic_hash": "1596084337616cb8b1dd2abb973bfa6d"
+    "mtime": 1796524120.5952075,
+    "seen": 1798250772.6916156,
+    "ast_hash": "52c8aab0680977af8b17fa862af1b9f0",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/06 - Algoritmos/\u00c1rvore Geradora M\u00ednima (Kruskal e Prim)/\u00c1rvore Geradora M\u00ednima (Kruskal e Prim).md": {
-    "mtime": 1795048727.3127701,
-    "seen": 1795068105.1490657,
-    "ast_hash": "7cf1a0f0930cf131a833ebc28aedcb8a",
-    "semantic_hash": "7cf1a0f0930cf131a833ebc28aedcb8a"
+    "mtime": 1796524120.6022165,
+    "seen": 1798250772.691618,
+    "ast_hash": "4f1caf14e209cacf0e3bf680446c286f",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/07 - Complexidade/Big O/Big O.md": {
-    "mtime": 1795049126.9231133,
-    "seen": 1795068105.1490667,
-    "ast_hash": "365a1d770a1a2a8b3ec6a565ed4fc358",
-    "semantic_hash": "365a1d770a1a2a8b3ec6a565ed4fc358"
+    "mtime": 1796524120.612236,
+    "seen": 1798250772.6916203,
+    "ast_hash": "fb9e10438465125705a3d69606d2cc5e",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/07 - Complexidade/Complexidade Amortizada/Complexidade Amortizada.md": {
-    "mtime": 1795049138.424997,
-    "seen": 1795068105.1490679,
-    "ast_hash": "1fb60e149b8224396e4c5ec65f0bf880",
-    "semantic_hash": "1fb60e149b8224396e4c5ec65f0bf880"
+    "mtime": 1796524120.6212966,
+    "seen": 1798250772.691623,
+    "ast_hash": "3f4c600ccbafde3ff34798ed3dea3704",
+    "semantic_hash": ""
   },
   "Programa\u00e7\u00e3o/07 - Complexidade/Trade-offs Tempo x Espa\u00e7o/Trade-offs Tempo x Espa\u00e7o.md": {
-    "mtime": 1795049127.8213563,
-    "seen": 1795068105.1490688,
-    "ast_hash": "690ad684cda1d99549a77fbe0dea7137",
-    "semantic_hash": "690ad684cda1d99549a77fbe0dea7137"
-  },
-  "Programa\u00e7\u00e3o/25 - DevOps/Docker/Docker.md": {
-    "mtime": 1795015874.708554,
-    "seen": 1795068105.1490793,
-    "ast_hash": "bde10a79223c5ce3de081090b55eb42b",
-    "semantic_hash": "bde10a79223c5ce3de081090b55eb42b"
-  },
-  "Programa\u00e7\u00e3o/Ideias de Projetos/Desenvolvimento de Aplicativo para Gerenciamento de Conte\u00fado em Televis\u00f5es.md": {
-    "mtime": 1793683547.1747086,
-    "seen": 1795068105.1490805,
-    "ast_hash": "1a2d69063c4e77599dfb49242f4bd85a",
-    "semantic_hash": "1a2d69063c4e77599dfb49242f4bd85a"
-  },
-  "Programa\u00e7\u00e3o/Ideias de Projetos/Desenvolvimento de Aplicativo para Leitura e Aprendizado Interativo.md": {
-    "mtime": 1793236725.3583376,
-    "seen": 1795068105.149082,
-    "ast_hash": "19a9ae0dda88eb735e07a5621d62f732",
-    "semantic_hash": "19a9ae0dda88eb735e07a5621d62f732"
-  },
-  "Programa\u00e7\u00e3o/Ideias de Projetos/Estruturas de Dados do Zero.md": {
-    "mtime": 1795047764.758077,
-    "seen": 1795068105.1490831,
-    "ast_hash": "4ce9b2b38c4d7be760ca8acead573753",
-    "semantic_hash": "4ce9b2b38c4d7be760ca8acead573753"
-  },
-  "Programa\u00e7\u00e3o/Ideias de Projetos/Gerenciador de Tarefas no Terminal.md": {
-    "mtime": 1795017111.0260224,
-    "seen": 1795068105.149084,
-    "ast_hash": "a02b193f0d915f9a23e63d5dbc9aaa10",
-    "semantic_hash": "a02b193f0d915f9a23e63d5dbc9aaa10"
-  },
-  "Programa\u00e7\u00e3o/Ideias de Projetos/Plataforma SaaS para Cria\u00e7\u00e3o de RPGs Personalizados.md": {
-    "mtime": 1793684923.0889046,
-    "seen": 1795068105.1490855,
-    "ast_hash": "c441de86b3fe9e9cb8bb2a3af592132f",
-    "semantic_hash": "c441de86b3fe9e9cb8bb2a3af592132f"
-  },
-  "Programa\u00e7\u00e3o/Ideias de Projetos/Plataforma de An\u00e1lise de Vulnerabilidades de Seguran\u00e7a para Websites.md": {
-    "mtime": 1793684929.72613,
-    "seen": 1795068105.1490865,
-    "ast_hash": "e39ed77ea07fc2cfd384d0bfcc922ff6",
-    "semantic_hash": "e39ed77ea07fc2cfd384d0bfcc922ff6"
-  },
-  "Programa\u00e7\u00e3o/Ideias de Projetos/Plataforma de Matchmaking para Duos em Jogos.md": {
-    "mtime": 1794505746.6701248,
-    "seen": 1795068105.1490877,
-    "ast_hash": "2e64a02dec3190ec450b475621d74497",
-    "semantic_hash": "2e64a02dec3190ec450b475621d74497"
-  },
-  "Programa\u00e7\u00e3o/Ideias de Projetos/Site de Roadmap para o Vault de Estudos.md": {
-    "mtime": 1793684919.1238067,
-    "seen": 1795068105.149089,
-    "ast_hash": "55025d571af0707c75169f39c465b5ad",
-    "semantic_hash": "55025d571af0707c75169f39c465b5ad"
+    "mtime": 1796571583.2337267,
+    "seen": 1798250772.6916254,
+    "ast_hash": "a0cf3bbf611f50512b0f561dbf0c7284",
+    "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795060523.0060477,
-    "seen": 1795068105.1490903,
-    "ast_hash": "49b987d694a303203a4ed0db6ce8af77",
-    "semantic_hash": "49b987d694a303203a4ed0db6ce8af77"
+    "mtime": 1798251263.872548,
+    "seen": 1798251307.6294897,
+    "ast_hash": "6c6cc605b2d338d6bc6e445ae49695ac",
+    "semantic_hash": ""
   },
   "Templates/Di\u00e1rio.md": {
     "mtime": 1794504281.9963856,
@@ -1092,9 +990,2001 @@
     "semantic_hash": "082816a2728a2ef6f9d67a84cb2f3c1b"
   },
   "Templates/Template.md": {
-    "mtime": 1795013736.118826,
-    "seen": 1795068105.1490922,
-    "ast_hash": "765f4af4545fc6d3fe4c5ea87df606d4",
-    "semantic_hash": "765f4af4545fc6d3fe4c5ea87df606d4"
+    "mtime": 1798244617.7780697,
+    "seen": 1798250772.6920605,
+    "ast_hash": "038d1cdac94620bb7b504a00c7a91980",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/conferir-proximo.ts": {
+    "mtime": 1798251263.9167626,
+    "seen": 1798251307.6287527,
+    "ast_hash": "c381be5862b5bc469cdeb7f8b0b66922",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/gerar-manifesto.ts": {
+    "mtime": 1798244617.7982123,
+    "seen": 1798250772.6911633,
+    "ast_hash": "1c9680dae0043c0299353743782777c3",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/manifesto.json": {
+    "mtime": 1796509469.4868543,
+    "seen": 1798250772.691166,
+    "ast_hash": "3885ebc7310a591132003b44fcba7242",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/mapa-topicos.json": {
+    "mtime": 1796509366.062543,
+    "seen": 1798250772.6911688,
+    "ast_hash": "f4b1c29ea974ee595da6c80affe50a7c",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/migrar-trilhas.ts": {
+    "mtime": 1796094152.3505917,
+    "seen": 1798250772.6911712,
+    "ast_hash": "8fe491f84db80cc48d7bbc85fa4d1021",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/regras.test.ts": {
+    "mtime": 1796524167.164827,
+    "seen": 1798250772.6911762,
+    "ast_hash": "d1e619f0dc96c4500a574567bfc45940",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/regras.ts": {
+    "mtime": 1798244617.7806633,
+    "seen": 1798250772.6911771,
+    "ast_hash": "2fbc64297a32bf22faf9b7349f9594d2",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/remapear-links.ts": {
+    "mtime": 1796509387.8194947,
+    "seen": 1798250772.691179,
+    "ast_hash": "d9e7e91dad47e2f4f75405e86ea09455",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/trilha.test.ts": {
+    "mtime": 1796094176.4707265,
+    "seen": 1798250772.69118,
+    "ast_hash": "cf939b9c164a621bd25400b7ee4980b1",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/trilha.ts": {
+    "mtime": 1796094193.1033506,
+    "seen": 1798250772.691181,
+    "ast_hash": "ba8988e137f5b00d533b0ef99ab36248",
+    "semantic_hash": ""
+  },
+  ".sistema/conteudo/validar.ts": {
+    "mtime": 1798244487.0340703,
+    "seen": 1798250772.6911821,
+    "ast_hash": "d794148dcf8bf4ee36477f51d868b718",
+    "semantic_hash": ""
+  },
+  ".sistema/estudos-rpg/src/ui/faixa.ts": {
+    "mtime": 1798242908.304164,
+    "seen": 1798250772.691206,
+    "ast_hash": "ce3c0a33215056d76662cf0fbbe8f405",
+    "semantic_hash": ""
+  },
+  ".sistema/estudos-rpg/src/ui/notas.ts": {
+    "mtime": 1796062859.2513525,
+    "seen": 1798250772.691207,
+    "ast_hash": "87abebf6fca9dbdf0e94aa5ec58bb40a",
+    "semantic_hash": ""
+  },
+  ".sistema/site/preview.ts": {
+    "mtime": 1795110070.7323537,
+    "seen": 1798250772.6912255,
+    "ast_hash": "222a2fd5062db82096a1dc3207e24399",
+    "semantic_hash": ""
+  },
+  "Configs/obsidian/plugins/estudos-rpg/data.json": {
+    "mtime": 1796930703.4222157,
+    "seen": 1798250772.6912365,
+    "ast_hash": "39e515d3555523223e723810245ddd14",
+    "semantic_hash": ""
+  },
+  "praticas/package.json": {
+    "mtime": 1796523971.323864,
+    "seen": 1798250772.691243,
+    "ast_hash": "12c6c15b2a20443e1dd70ad6e75c9adc",
+    "semantic_hash": ""
+  },
+  "praticas/tsconfig.json": {
+    "mtime": 1796523971.8007672,
+    "seen": 1798250772.6912453,
+    "ast_hash": "735df96dc3dc000955adbd6043aa153a",
+    "semantic_hash": ""
+  },
+  "Di\u00e1rio/2026-11-27.md": {
+    "mtime": 1795761115.6250727,
+    "seen": 1798250772.6912582,
+    "ast_hash": "d09aa171c950bdf773e6f0b718ef4ae3",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Comparativos e Superlativos.md": {
+    "mtime": 1796571158.7616775,
+    "seen": 1798250772.691307,
+    "ast_hash": "a1774f63198384ab9b2c00382ca0109f",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Condicionais.md": {
+    "mtime": 1796571149.9866078,
+    "seen": 1798250772.691309,
+    "ast_hash": "a0fa5ba9ab06cca4178e980c2180063e",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Conversa\u00e7\u00e3o.md": {
+    "mtime": 1796571269.5446167,
+    "seen": 1798250772.6913116,
+    "ast_hash": "2985a7ae412480060dbe8d27fc898100",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Escrever Par\u00e1grafos.md": {
+    "mtime": 1796571270.048654,
+    "seen": 1798250772.6913137,
+    "ast_hash": "8c52c8c297627e6ec47f8e3e7d865cf2",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Listening com Podcasts e S\u00e9ries.md": {
+    "mtime": 1796571268.9612885,
+    "seen": 1798250772.691316,
+    "ast_hash": "bda77dc10f9ecd2a3fde2bbcf991d580",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Modal Verbs.md": {
+    "mtime": 1796571149.3794067,
+    "seen": 1798250772.691318,
+    "ast_hash": "f76c5bf63054f2098c741a4949bde01d",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Phrasal Verbs.md": {
+    "mtime": 1796571050.2707107,
+    "seen": 1798250772.6913202,
+    "ast_hash": "007078e3d959039e5dace24a988204f6",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Preposi\u00e7\u00f5es (in, on, at).md": {
+    "mtime": 1796571055.1437163,
+    "seen": 1798250772.691322,
+    "ast_hash": "8fd570ee77f1fd041b5bab2f96113f00",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/03 - Independente (B1)/Present Perfect.md": {
+    "mtime": 1796571049.8300395,
+    "seen": 1798250772.6913245,
+    "ast_hash": "7d16bf4df5472b23321a2e44e796309a",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/04 - Flu\u00eancia (B2+)/Collocations.md": {
+    "mtime": 1796571362.6659608,
+    "seen": 1798250772.691327,
+    "ast_hash": "7c647f89d71928fced087d1b3c0835dc",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/04 - Flu\u00eancia (B2+)/Connected Speech.md": {
+    "mtime": 1796571363.071805,
+    "seen": 1798250772.6913292,
+    "ast_hash": "9a243d822a20a0a7e9b1614922089e2f",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/04 - Flu\u00eancia (B2+)/Idioms Comuns.md": {
+    "mtime": 1796571363.4308681,
+    "seen": 1798250772.6913314,
+    "ast_hash": "e08344e03133757c4ae0e8bcf242b88d",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/04 - Flu\u00eancia (B2+)/Registro Formal e Informal.md": {
+    "mtime": 1796571458.984849,
+    "seen": 1798250772.6913335,
+    "ast_hash": "8316403c934833230e701505af5a8f70",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/04 - Flu\u00eancia (B2+)/Reported Speech.md": {
+    "mtime": 1796571458.5350063,
+    "seen": 1798250772.6913357,
+    "ast_hash": "6599bf260ea4e4748e91a509b622eb25",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/04 - Flu\u00eancia (B2+)/Voz Passiva.md": {
+    "mtime": 1796571457.7742486,
+    "seen": 1798250772.6913378,
+    "ast_hash": "9f9964933f6224d45fef402a82d5ea67",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/05 - Ingl\u00eas para Programa\u00e7\u00e3o/Entrevista T\u00e9cnica em Ingl\u00eas.md": {
+    "mtime": 1796571534.3194103,
+    "seen": 1798250772.69134,
+    "ast_hash": "dc3f980a5dd96f0fd42f34a5dde7a507",
+    "semantic_hash": ""
+  },
+  "Ingl\u00eas/05 - Ingl\u00eas para Programa\u00e7\u00e3o/Ingl\u00eas em Reuni\u00f5es e Daily.md": {
+    "mtime": 1796571533.738483,
+    "seen": 1798250772.6913455,
+    "ast_hash": "7d8dcbf086408c9687fc4c5ea11a8b4a",
+    "semantic_hash": ""
+  },
+  "Linguagens/C/C para Quem Sabe TypeScript/C para Quem Sabe TypeScript.md": {
+    "mtime": 1798243042.8308766,
+    "seen": 1798250772.6913576,
+    "ast_hash": "9609fd6442ca5a71ddfc87bcbbdc331c",
+    "semantic_hash": ""
+  },
+  "Linguagens/C/Depurando C com gdb e Valgrind/Depurando C com gdb e Valgrind.md": {
+    "mtime": 1798243042.8348987,
+    "seen": 1798250772.6913598,
+    "ast_hash": "595196a090cc528453b8d7331e28f7c2",
+    "semantic_hash": ""
+  },
+  "Linguagens/C/Ponteiros/Ponteiros.md": {
+    "mtime": 1798243042.839898,
+    "seen": 1798250772.6913621,
+    "ast_hash": "7512f342fc544b00c07d9988972d6ac4",
+    "semantic_hash": ""
+  },
+  "Linguagens/C/malloc e free/malloc e free.md": {
+    "mtime": 1798243042.8378985,
+    "seen": 1798250772.6913638,
+    "ast_hash": "95eec039cc6b6482240571eba19cbba6",
+    "semantic_hash": ""
+  },
+  "Linguagens/Java/Cole\u00e7\u00f5es e Streams no Java/Cole\u00e7\u00f5es e Streams no Java.md": {
+    "mtime": 1798244518.1766975,
+    "seen": 1798250772.6913664,
+    "ast_hash": "6ff10eac57329783d3a91c5db703fd0f",
+    "semantic_hash": ""
+  },
+  "Linguagens/Java/Exce\u00e7\u00f5es e Optional no Java/Exce\u00e7\u00f5es e Optional no Java.md": {
+    "mtime": 1798244518.1832688,
+    "seen": 1798250772.6913688,
+    "ast_hash": "f97ce383e2253ed00039c3e5e4b5607d",
+    "semantic_hash": ""
+  },
+  "Linguagens/Java/Java para Quem Sabe TypeScript/Java para Quem Sabe TypeScript.md": {
+    "mtime": 1798244518.173699,
+    "seen": 1798250772.6913702,
+    "ast_hash": "c5ed442c797c60ef1f3c620e57c63f5a",
+    "semantic_hash": ""
+  },
+  "Linguagens/Java/Maven e JUnit/Maven e JUnit.md": {
+    "mtime": 1798244518.1878448,
+    "seen": 1798250772.6913717,
+    "ast_hash": "895784042dfea2a57fecf85a373ad288",
+    "semantic_hash": ""
+  },
+  "Linguagens/Java/Records, Enums e Sealed no Java/Records, Enums e Sealed no Java.md": {
+    "mtime": 1798244518.180266,
+    "seen": 1798250772.6913738,
+    "ast_hash": "d8649d70afc0820077593a4f9003d362",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Autentica\u00e7\u00e3o com Laravel Sanctum/Autentica\u00e7\u00e3o com Laravel Sanctum.md": {
+    "mtime": 1798243042.8429146,
+    "seen": 1798250772.6913767,
+    "ast_hash": "2f5b035dde3ab849d66be94a2acd9796",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Blade/Blade.md": {
+    "mtime": 1798243042.845918,
+    "seen": 1798250772.6913786,
+    "ast_hash": "431fd2081f66d72b742f975335533c1a",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Eloquent ORM/Eloquent ORM.md": {
+    "mtime": 1798243042.8515692,
+    "seen": 1798250772.69138,
+    "ast_hash": "d69ca91fc1267e852c63111ebcbdcf3f",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Estrutura de um Projeto Laravel/Estrutura de um Projeto Laravel.md": {
+    "mtime": 1798243042.8536339,
+    "seen": 1798250772.6913817,
+    "ast_hash": "4966b69c81b006b58fa323f7dd9a5c9e",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Filas e Jobs no Laravel/Filas e Jobs no Laravel.md": {
+    "mtime": 1798243042.857634,
+    "seen": 1798250772.6913838,
+    "ast_hash": "8e61ed1ed13ad85ec93264a192afc32f",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Migrations, Seeders e Factories no Laravel/Migrations, Seeders e Factories no Laravel.md": {
+    "mtime": 1798243042.859634,
+    "seen": 1798250772.6913855,
+    "ast_hash": "88b4e7374c70b072dfcfb31fa026a2af",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Rotas e Controllers no Laravel/Rotas e Controllers no Laravel.md": {
+    "mtime": 1798243042.8626342,
+    "seen": 1798250772.6913874,
+    "ast_hash": "b9bc8c2628b7b689c05549ad6ddf574b",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Testes no Laravel/Testes no Laravel.md": {
+    "mtime": 1798243042.8652668,
+    "seen": 1798250772.6913888,
+    "ast_hash": "5c8574c03eeb77d8801669a3f6774b37",
+    "semantic_hash": ""
+  },
+  "Linguagens/Laravel/Valida\u00e7\u00e3o no Laravel/Valida\u00e7\u00e3o no Laravel.md": {
+    "mtime": 1798243042.8672707,
+    "seen": 1798250772.6913915,
+    "ast_hash": "b60b23c70e58289e4865410a510cacf0",
+    "semantic_hash": ""
+  },
+  "Linguagens/Linguagens.md": {
+    "mtime": 1798244487.0229473,
+    "seen": 1798250772.6913931,
+    "ast_hash": "d89e7951813014311ac1d14d272205c3",
+    "semantic_hash": ""
+  },
+  "Linguagens/PHP/Arrays no PHP/Arrays no PHP.md": {
+    "mtime": 1798243042.8702743,
+    "seen": 1798250772.691395,
+    "ast_hash": "a02f0cc85d5bcd40bc567464a63ed3e7",
+    "semantic_hash": ""
+  },
+  "Linguagens/PHP/Composer/Composer.md": {
+    "mtime": 1798243042.8727744,
+    "seen": 1798250772.691397,
+    "ast_hash": "37e982f6038dadd28ece40349a2b6a6e",
+    "semantic_hash": ""
+  },
+  "Linguagens/PHP/Orienta\u00e7\u00e3o a Objetos no PHP/Orienta\u00e7\u00e3o a Objetos no PHP.md": {
+    "mtime": 1798243042.875778,
+    "seen": 1798250772.691399,
+    "ast_hash": "fd0d0c629d3736e1ad6650eef87c9aa1",
+    "semantic_hash": ""
+  },
+  "Linguagens/PHP/PHP para Quem Sabe TypeScript/PHP para Quem Sabe TypeScript.md": {
+    "mtime": 1798243042.8777776,
+    "seen": 1798250772.6914005,
+    "ast_hash": "90cc56abf1758a2cfd5463dd942fbf72",
+    "semantic_hash": ""
+  },
+  "Linguagens/PHP/Recursos do PHP 8/Recursos do PHP 8.md": {
+    "mtime": 1798243042.8797777,
+    "seen": 1798250772.6914022,
+    "ast_hash": "5590c6134e745dc49bdb80172916bdfd",
+    "semantic_hash": ""
+  },
+  "Linguagens/Spring Boot/Primeira API com Spring Boot/Primeira API com Spring Boot.md": {
+    "mtime": 1798244518.2269673,
+    "seen": 1798250772.6914043,
+    "ast_hash": "7ada21d49d80a4357c222a0dd02d2692",
+    "semantic_hash": ""
+  },
+  "Linguagens/Spring Boot/Spring Data JPA/Spring Data JPA.md": {
+    "mtime": 1798244518.2330527,
+    "seen": 1798250772.6914058,
+    "ast_hash": "7a1b6c484767f85a309c4ee74a8289bb",
+    "semantic_hash": ""
+  },
+  "Linguagens/Spring Boot/Testes no Spring Boot/Testes no Spring Boot.md": {
+    "mtime": 1798244518.2365642,
+    "seen": 1798250772.6914077,
+    "ast_hash": "b52bdaba3c1cc1787291a06b5bdc7ff4",
+    "semantic_hash": ""
+  },
+  "Oficina/Oficina.md": {
+    "mtime": 1798251355.7674198,
+    "seen": 1798251385.331048,
+    "ast_hash": "123248b2dd48504a82e60d0ad92d7903",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/00 - Roadmap/Roadmap.md": {
+    "mtime": 1798251263.8268592,
+    "seen": 1798251307.6289918,
+    "ast_hash": "7b9caf66213b531bce2caa1334e02140",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/01 - Ferramentas/Markdown/Markdown.md": {
+    "mtime": 1796536297.9553819,
+    "seen": 1798250772.6914582,
+    "ast_hash": "221e9562f62ff5fb24b40ec7c1dc9e45",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/08 - Live Coding/Como Funciona um Live Coding/Como Funciona um Live Coding.md": {
+    "mtime": 1796524120.7713084,
+    "seen": 1798250772.691628,
+    "ast_hash": "4d303f91c9fea567a5b5713868dcee68",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/08 - Live Coding/Quando Voc\u00ea Trava no Live Coding/Quando Voc\u00ea Trava no Live Coding.md": {
+    "mtime": 1796571583.246758,
+    "seen": 1798250772.6916306,
+    "ast_hash": "3c44f0314cae0c7a23304c402671fe8e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/08 - Live Coding/Reconhecer o Padr\u00e3o do Problema/Reconhecer o Padr\u00e3o do Problema.md": {
+    "mtime": 1796524120.789372,
+    "seen": 1798250772.691633,
+    "ast_hash": "81ac7bb2ee73a013b71f02f3a6238005",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/08 - Live Coding/Roteiro de Live Coding/Roteiro de Live Coding.md": {
+    "mtime": 1796524120.7983942,
+    "seen": 1798250772.6916347,
+    "ast_hash": "1728db17c7787b4e99f7b77fa804f0bd",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/08 - Live Coding/TypeScript para Live Coding/TypeScript para Live Coding.md": {
+    "mtime": 1796524120.8074358,
+    "seen": 1798250772.6916356,
+    "ast_hash": "8b405ad72c93455b8de14fbcd4d93acb",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/09 - Clean Code/Clean Code/Clean Code.md": {
+    "mtime": 1796532583.8756237,
+    "seen": 1798250772.691637,
+    "ast_hash": "adb3f3e30c40ea2f9f3f3ea72c8d9b07",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/09 - Clean Code/Code Smells e Refatora\u00e7\u00e3o/Code Smells e Refatora\u00e7\u00e3o.md": {
+    "mtime": 1796532702.5919106,
+    "seen": 1798250772.6916382,
+    "ast_hash": "79089995f363da60352b850591cd474d",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/09 - Clean Code/DRY, KISS e YAGNI/DRY, KISS e YAGNI.md": {
+    "mtime": 1796532621.9779484,
+    "seen": 1798250772.69164,
+    "ast_hash": "82c30457e69752e17e3dd177fce686ae",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/09 - Clean Code/Ler C\u00f3digo de Outras Pessoas/Ler C\u00f3digo de Outras Pessoas.md": {
+    "mtime": 1796532702.8498826,
+    "seen": 1798250772.6916413,
+    "ast_hash": "bc80c1fd799c7d069c3d35bc313dbde1",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/10 - Debugging/Debugger no VS Code/Debugger no VS Code.md": {
+    "mtime": 1796532784.7779016,
+    "seen": 1798250772.6916423,
+    "ast_hash": "0d3563beba087083e7e4faae5527d624",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/10 - Debugging/Debugging/Debugging.md": {
+    "mtime": 1796532782.5964985,
+    "seen": 1798250772.691644,
+    "ast_hash": "ec30569974790c6e6f3bfc6a431dda36",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/10 - Debugging/Logs/Logs.md": {
+    "mtime": 1796532857.3833427,
+    "seen": 1798250772.6916451,
+    "ast_hash": "451643ec89b1a11ed8614d9db02558f5",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/10 - Debugging/Profiling/Profiling.md": {
+    "mtime": 1796532857.7384915,
+    "seen": 1798250772.6916466,
+    "ast_hash": "9bf9cbdbb5395f98adfeb7aa12b0048e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/11 - Tratamento de Erros/Exce\u00e7\u00f5es e try-catch/Exce\u00e7\u00f5es e try-catch.md": {
+    "mtime": 1796532940.049556,
+    "seen": 1798250772.6916478,
+    "ast_hash": "50e35083625cb247789fad6202ad6025",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/11 - Tratamento de Erros/Retry, Timeout e Fallback/Retry, Timeout e Fallback.md": {
+    "mtime": 1796532982.890163,
+    "seen": 1798250772.691649,
+    "ast_hash": "b84cf1143e94dcd9d1c002914afa1ae4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/11 - Tratamento de Erros/Valida\u00e7\u00e3o com Zod/Valida\u00e7\u00e3o com Zod.md": {
+    "mtime": 1796532940.3919957,
+    "seen": 1798250772.6916497,
+    "ast_hash": "1c68c5b4f47a3304e7a76fe8c7edefda",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/12 - Orienta\u00e7\u00e3o a Objetos/Composi\u00e7\u00e3o e Agrega\u00e7\u00e3o/Composi\u00e7\u00e3o e Agrega\u00e7\u00e3o.md": {
+    "mtime": 1796533160.5610466,
+    "seen": 1798250772.691651,
+    "ast_hash": "3a09cbc319dc263b58caaeb06c2f08d1",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/12 - Orienta\u00e7\u00e3o a Objetos/Encapsulamento/Encapsulamento.md": {
+    "mtime": 1796533086.451697,
+    "seen": 1798250772.6916523,
+    "ast_hash": "42c8515a08ff12d1c0610c82b88f9ca7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/12 - Orienta\u00e7\u00e3o a Objetos/Heran\u00e7a e Polimorfismo/Heran\u00e7a e Polimorfismo.md": {
+    "mtime": 1796533094.5369194,
+    "seen": 1798250772.6916537,
+    "ast_hash": "9f6b8c9b98784e0b63eddb3876802c9e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/12 - Orienta\u00e7\u00e3o a Objetos/Interfaces e Classes Abstratas/Interfaces e Classes Abstratas.md": {
+    "mtime": 1796533160.2478144,
+    "seen": 1798250772.6916552,
+    "ast_hash": "f614afe5297f89da950732c50f13b668",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/12 - Orienta\u00e7\u00e3o a Objetos/Orienta\u00e7\u00e3o a Objetos/Orienta\u00e7\u00e3o a Objetos.md": {
+    "mtime": 1796533086.0724115,
+    "seen": 1798250772.691656,
+    "ast_hash": "715967fe5f2c209b8221e0bc06d7f9f1",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/13 - Testes/Mocks e Stubs/Mocks e Stubs.md": {
+    "mtime": 1796533322.689,
+    "seen": 1798250772.6916578,
+    "ast_hash": "2fbedd4819901f6c23517e16516bb586",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/13 - Testes/TDD (Test Driven Development)/TDD (Test Driven Development).md": {
+    "mtime": 1796533323.0349064,
+    "seen": 1798250772.691659,
+    "ast_hash": "3ef1d5839d5ee1b7d66a8bb0473b76f7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/13 - Testes/Testes Automatizados/Testes Automatizados.md": {
+    "mtime": 1796533238.6330392,
+    "seen": 1798250772.6916604,
+    "ast_hash": "95f5410105089a38f563f3a392bd5d71",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/13 - Testes/Vitest/Vitest.md": {
+    "mtime": 1796533238.98361,
+    "seen": 1798250772.6916614,
+    "ast_hash": "e6ec47a7a1445719e5a3bf3103fe6cc7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/14 - Design de Software/Dependency Injection/Dependency Injection.md": {
+    "mtime": 1796533425.137509,
+    "seen": 1798250772.6916625,
+    "ast_hash": "9bd43294f7c518fcd9ab3f8e69e563a8",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/14 - Design de Software/Padr\u00f5es Comportamentais (Strategy, Observer e Command)/Padr\u00f5es Comportamentais (Strategy, Observer e Command).md": {
+    "mtime": 1796533535.6816087,
+    "seen": 1798250772.6916645,
+    "ast_hash": "aaf8934629bdc0f6142c4568e9d1d110",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/14 - Design de Software/Padr\u00f5es Criacionais (Factory, Builder e Singleton)/Padr\u00f5es Criacionais (Factory, Builder e Singleton).md": {
+    "mtime": 1796533492.3526626,
+    "seen": 1798250772.691666,
+    "ast_hash": "89c89d7a6620fcfbd196a82792dcd661",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/14 - Design de Software/Padr\u00f5es Estruturais (Adapter, Facade e Decorator)/Padr\u00f5es Estruturais (Adapter, Facade e Decorator).md": {
+    "mtime": 1796533492.740905,
+    "seen": 1798250772.6916673,
+    "ast_hash": "7e26618332287df4d7eb222625d30044",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/14 - Design de Software/Repository/Repository.md": {
+    "mtime": 1796533536.0198178,
+    "seen": 1798250772.6916685,
+    "ast_hash": "2cd14c36d5de9af2f32ed66717e30d6a",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/14 - Design de Software/SOLID/SOLID.md": {
+    "mtime": 1796533424.7494388,
+    "seen": 1798250772.69167,
+    "ast_hash": "6a52257a79d2f81d96d410d455eb4f6e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/15 - HTTP e APIs/CORS/CORS.md": {
+    "mtime": 1796533728.0404181,
+    "seen": 1798250772.6916714,
+    "ast_hash": "602a78133af634f9e56c1fbc07bcb0e8",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/15 - HTTP e APIs/GraphQL e gRPC/GraphQL e gRPC.md": {
+    "mtime": 1796577292.3244514,
+    "seen": 1798250772.6916726,
+    "ast_hash": "069369f654e8799cf9cbfb0fb08ce2ad",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/15 - HTTP e APIs/HTTP/HTTP.md": {
+    "mtime": 1796533666.6659005,
+    "seen": 1798250772.6916735,
+    "ast_hash": "02edd7a5cb04dd839b6832c4e6216932",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/15 - HTTP e APIs/REST/REST.md": {
+    "mtime": 1796533659.7988834,
+    "seen": 1798250772.6916747,
+    "ast_hash": "9944d701f84363d2dd00e26146255d87",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/15 - HTTP e APIs/Rate Limiting/Rate Limiting.md": {
+    "mtime": 1796533830.392137,
+    "seen": 1798250772.691676,
+    "ast_hash": "02717df218c3f81743d85690eedb2a0b",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/15 - HTTP e APIs/Status Codes/Status Codes.md": {
+    "mtime": 1796533666.6744916,
+    "seen": 1798250772.691677,
+    "ast_hash": "a8907063f71fbd5bce9f1299509390a7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/15 - HTTP e APIs/WebSockets e SSE/WebSockets e SSE.md": {
+    "mtime": 1796533830.0452754,
+    "seen": 1798250772.6916792,
+    "ast_hash": "1a8b4c4875c3af30fae7090f7215dbd0",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/15 - HTTP e APIs/Webhooks/Webhooks.md": {
+    "mtime": 1796533733.63705,
+    "seen": 1798250772.6916814,
+    "ast_hash": "5dad35f92d122956e4d6e6bdf3aba996",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/16 - Formatos de Dados/CSV/CSV.md": {
+    "mtime": 1796533923.3623078,
+    "seen": 1798250772.6916833,
+    "ast_hash": "ada3334f5a240803b2d9ae296b69cc0b",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/16 - Formatos de Dados/JSON/JSON.md": {
+    "mtime": 1796524120.817958,
+    "seen": 1798250772.6916854,
+    "ast_hash": "1f5c260909af35fd7b75afa4741219a0",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/16 - Formatos de Dados/XML, BSON e Protocol Buffers/XML, BSON e Protocol Buffers.md": {
+    "mtime": 1796577292.328959,
+    "seen": 1798250772.6916873,
+    "ast_hash": "59c26e330aff74028e9561140dacb433",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/16 - Formatos de Dados/YAML/YAML.md": {
+    "mtime": 1796533933.3726337,
+    "seen": 1798250772.69169,
+    "ast_hash": "c954879d6ffbaf069825d5228a2ea59f",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Acessibilidade (a11y)/Acessibilidade (a11y).md": {
+    "mtime": 1796534269.3155785,
+    "seen": 1798250772.691692,
+    "ast_hash": "5d8241a2c6590a62e924a594de8e1a2c",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/CSS B\u00e1sico/CSS B\u00e1sico.md": {
+    "mtime": 1796534008.9792895,
+    "seen": 1798250772.6916938,
+    "ast_hash": "048596591a6bd2483f0ff38716234d33",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/DOM e Eventos/DOM e Eventos.md": {
+    "mtime": 1796534111.8442502,
+    "seen": 1798250772.6916952,
+    "ast_hash": "44ca3660c01f766bd753be80bfef0afd",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Design Responsivo/Design Responsivo.md": {
+    "mtime": 1796534111.11307,
+    "seen": 1798250772.691697,
+    "ast_hash": "9bec9eb06df67b96ba48a73a1a97a69e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Fetch API/Fetch API.md": {
+    "mtime": 1796534189.966118,
+    "seen": 1798250772.6916978,
+    "ast_hash": "81c9cd28838e3ba8168e5d1285216093",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Flexbox e Grid/Flexbox e Grid.md": {
+    "mtime": 1796524120.8324957,
+    "seen": 1798250772.6916995,
+    "ast_hash": "4fdc5e8d37ba61fe87e0434d3d12f54c",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/HTML Sem\u00e2ntico/HTML Sem\u00e2ntico.md": {
+    "mtime": 1796534008.6145022,
+    "seen": 1798250772.691701,
+    "ast_hash": "c9d1f673a8b90f1151c0fdd33d64ffd1",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Performance Web/Performance Web.md": {
+    "mtime": 1796534333.4233246,
+    "seen": 1798250772.6917021,
+    "ast_hash": "1f92a1f864dd48dfa3c6d4d0dc0ff40a",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Tailwind CSS/Tailwind CSS.md": {
+    "mtime": 1796534189.6695168,
+    "seen": 1798250772.6917033,
+    "ast_hash": "6012711fe78cddba20223c75d95a670f",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Testes E2E com Playwright/Testes E2E com Playwright.md": {
+    "mtime": 1796534333.7522614,
+    "seen": 1798250772.6917045,
+    "ast_hash": "8e8981c8803723ba10ddf83b2fa2fc80",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Vite/Vite.md": {
+    "mtime": 1796534263.6910138,
+    "seen": 1798250772.6917062,
+    "ast_hash": "8b6b7f9abc6ad5225f449d2faaba86c2",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/17 - Front-end/Web Storage/Web Storage.md": {
+    "mtime": 1796534190.2977605,
+    "seen": 1798250772.691707,
+    "ast_hash": "577ad0439178c51745fdacfa1b02af3f",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/Componentes e Props/Componentes e Props.md": {
+    "mtime": 1796534413.6915658,
+    "seen": 1798250772.6917083,
+    "ast_hash": "1a299919ec4c88e66e752dc6510d1e28",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/Estado Global no React/Estado Global no React.md": {
+    "mtime": 1796534523.0708635,
+    "seen": 1798250772.6917105,
+    "ast_hash": "7021956d7d534dd47149dc3ef3df4eba",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/Estado e Hooks/Estado e Hooks.md": {
+    "mtime": 1796534522.3328707,
+    "seen": 1798250772.6917126,
+    "ast_hash": "353bb5ee2d053997723b4cd9d0a064aa",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/Formul\u00e1rios no React/Formul\u00e1rios no React.md": {
+    "mtime": 1796534522.6985278,
+    "seen": 1798250772.691715,
+    "ast_hash": "03063ed2ad9c8408bd4b66051e1904c3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/Next.js/Next.js.md": {
+    "mtime": 1796534663.5479407,
+    "seen": 1798250772.6917174,
+    "ast_hash": "573a0fa09c6a81c7549c89eb9e648fa1",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/React/React.md": {
+    "mtime": 1796534408.8672624,
+    "seen": 1798250772.6917198,
+    "ast_hash": "b237bf6ea1ba5bb94acb011774049b23",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/Roteamento no Front-end/Roteamento no Front-end.md": {
+    "mtime": 1796534593.8410175,
+    "seen": 1798250772.6917222,
+    "ast_hash": "f082db4e3f57a78f162e58ad44c2baf3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/TanStack Query/TanStack Query.md": {
+    "mtime": 1796534593.503496,
+    "seen": 1798250772.6917243,
+    "ast_hash": "7e6a0e721097509b4a1994becf34a95d",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/18 - React/Testing Library/Testing Library.md": {
+    "mtime": 1796534663.2205226,
+    "seen": 1798250772.6917267,
+    "ast_hash": "ecfcb3bba573ee901f258cbe891bee0c",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Documenta\u00e7\u00e3o com OpenAPI/Documenta\u00e7\u00e3o com OpenAPI.md": {
+    "mtime": 1796535015.9292874,
+    "seen": 1798250772.691729,
+    "ast_hash": "aa99acab1eb0dcc3279d8ae5c79e4257",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Middlewares/Middlewares.md": {
+    "mtime": 1796534767.1361632,
+    "seen": 1798250772.6917315,
+    "ast_hash": "f7060336727bbdbaac7d5e0e5ab8c7b7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Organiza\u00e7\u00e3o de Pastas de um Projeto/Organiza\u00e7\u00e3o de Pastas de um Projeto.md": {
+    "mtime": 1796534874.2674627,
+    "seen": 1798250772.6917338,
+    "ast_hash": "34948f10760fdfbeb20c842f05607bab",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Pagina\u00e7\u00e3o e Filtros/Pagina\u00e7\u00e3o e Filtros.md": {
+    "mtime": 1796534948.5908363,
+    "seen": 1798250772.6917357,
+    "ast_hash": "228cc6a7c86bebeee70d300568acbbe5",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Rotas e Controllers/Rotas e Controllers.md": {
+    "mtime": 1796534766.8206446,
+    "seen": 1798250772.6917381,
+    "ast_hash": "5819c644bbdec3bd2e47d2df8968fdea",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Servidor HTTP com Node.js/Servidor HTTP com Node.js.md": {
+    "mtime": 1796534766.48868,
+    "seen": 1798250772.6917405,
+    "ast_hash": "46e6cafcf4d184ab608fb1978b28f7e7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Testes de Integra\u00e7\u00e3o/Testes de Integra\u00e7\u00e3o.md": {
+    "mtime": 1796535015.5558407,
+    "seen": 1798250772.691743,
+    "ast_hash": "59c96def5379c507c68790821939ee90",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Tratamento de Erros na API/Tratamento de Erros na API.md": {
+    "mtime": 1796534874.621459,
+    "seen": 1798250772.6917453,
+    "ast_hash": "8dff5502a909374fb3f8600d5ec2ce96",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Upload de Arquivos/Upload de Arquivos.md": {
+    "mtime": 1796534948.9231696,
+    "seen": 1798250772.6917477,
+    "ast_hash": "993be60e2ed64e15d2c4c915430ffbc8",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/19 - Construindo uma API/Vari\u00e1veis de Ambiente/Vari\u00e1veis de Ambiente.md": {
+    "mtime": 1796534874.9488175,
+    "seen": 1798250772.69175,
+    "ast_hash": "1a4f2856369377ddbb31dca85db4fc8d",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Backup e Restore/Backup e Restore.md": {
+    "mtime": 1796535547.763108,
+    "seen": 1798250772.6917527,
+    "ast_hash": "7751a94f8c2ae86c292d96f28cd2855d",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/CRUD em SQL/CRUD em SQL.md": {
+    "mtime": 1796535126.6226902,
+    "seen": 1798250772.691755,
+    "ast_hash": "2c3ba669f2cf99c29f3175c24ba7996d",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Chaves e Constraints/Chaves e Constraints.md": {
+    "mtime": 1796535126.8664527,
+    "seen": 1798250772.6917572,
+    "ast_hash": "5d1f033ee6ff855ad8821181dbdcc7d4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Connection Pooling/Connection Pooling.md": {
+    "mtime": 1796535635.939055,
+    "seen": 1798250772.6917596,
+    "ast_hash": "d93406f4f199614d3943cc944f334890",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/GROUP BY e HAVING/GROUP BY e HAVING.md": {
+    "mtime": 1796535236.459494,
+    "seen": 1798250772.691762,
+    "ast_hash": "7eab03fd734660fab626e1f071125dc5",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/JOIN/JOIN.md": {
+    "mtime": 1796535228.9986227,
+    "seen": 1798250772.691764,
+    "ast_hash": "8374ceebed38b50959a5d1546d25f0f9",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Migrations e Seeds/Migrations e Seeds.md": {
+    "mtime": 1796535458.2436607,
+    "seen": 1798250772.6917663,
+    "ast_hash": "4985ffa171efe672af56fca1576c6ff2",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Modelagem e Diagrama ER/Modelagem e Diagrama ER.md": {
+    "mtime": 1796535236.501581,
+    "seen": 1798250772.691769,
+    "ast_hash": "34f85c880c7a1532982d970d41ebaa83",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/NoSQL e MongoDB/NoSQL e MongoDB.md": {
+    "mtime": 1796535705.9501193,
+    "seen": 1798250772.691771,
+    "ast_hash": "3715c489d72bedced99d485df9a8b77a",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Normaliza\u00e7\u00e3o/Normaliza\u00e7\u00e3o.md": {
+    "mtime": 1796535340.0291674,
+    "seen": 1798250772.6917732,
+    "ast_hash": "2ad883c4561ccc0295f3929b5520b406",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/ORM e Prisma/ORM e Prisma.md": {
+    "mtime": 1796535457.977465,
+    "seen": 1798250772.6917753,
+    "ast_hash": "f46f1367453b4b1435974d533fe11404",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/PostgreSQL/PostgreSQL.md": {
+    "mtime": 1796535126.3253367,
+    "seen": 1798250772.6917942,
+    "ast_hash": "981a0790f873007063041ec9440e945d",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Problema N+1/Problema N+1.md": {
+    "mtime": 1796535546.8310397,
+    "seen": 1798250772.6917965,
+    "ast_hash": "1d74cb6f27a5e2fe1fb249c0447bcd96",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Redis/Redis.md": {
+    "mtime": 1796535636.919081,
+    "seen": 1798250772.691799,
+    "ast_hash": "39556f1ce64b533d3d5c3a7dcea8d249",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Replica\u00e7\u00e3o, Sharding e CAP/Replica\u00e7\u00e3o, Sharding e CAP.md": {
+    "mtime": 1796535706.3373966,
+    "seen": 1798250772.6918013,
+    "ast_hash": "21203adea022c64a0a90876308fc4b26",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Soft Delete/Soft Delete.md": {
+    "mtime": 1796535547.3003962,
+    "seen": 1798250772.691804,
+    "ast_hash": "fbb6cfd7570317ac3801862d94b10be4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Stored Procedures e Triggers/Stored Procedures e Triggers.md": {
+    "mtime": 1796535636.5031514,
+    "seen": 1798250772.6918066,
+    "ast_hash": "b63edffef91b43d3839831c12d6a8eb9",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Subconsultas, CTEs e Views/Subconsultas, CTEs e Views.md": {
+    "mtime": 1796535339.6697862,
+    "seen": 1798250772.691809,
+    "ast_hash": "8df362dfb3bfc0c9139815e781225878",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/Transa\u00e7\u00f5es e ACID/Transa\u00e7\u00f5es e ACID.md": {
+    "mtime": 1796535457.6880188,
+    "seen": 1798250772.691811,
+    "ast_hash": "f9e4bd2c3d2fc71233f74b474319319f",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/20 - Banco de Dados/\u00cdndices e EXPLAIN/\u00cdndices e EXPLAIN.md": {
+    "mtime": 1796535346.560691,
+    "seen": 1798250772.6918135,
+    "ast_hash": "68a45bc92377b388473a7e9452522206",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/Auditoria de Depend\u00eancias/Auditoria de Depend\u00eancias.md": {
+    "mtime": 1796536017.6832352,
+    "seen": 1798250772.6918154,
+    "ast_hash": "2e19e00d3be51d8a0c4b8d7a6f314bf6",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/CSRF/CSRF.md": {
+    "mtime": 1796535913.2568388,
+    "seen": 1798250772.6918178,
+    "ast_hash": "a74a987859dcccd8e8669795ade06fcf",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/Cabe\u00e7alhos de Seguran\u00e7a/Cabe\u00e7alhos de Seguran\u00e7a.md": {
+    "mtime": 1796535913.5301943,
+    "seen": 1798250772.6918192,
+    "ast_hash": "69cd1f779d3cf36bfed6c1f1f0b12ef8",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/Criptografia/Criptografia.md": {
+    "mtime": 1796536017.0601876,
+    "seen": 1798250772.6918209,
+    "ast_hash": "e1a003efda87e40cab1546dd128b2614",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/Gest\u00e3o de Secrets/Gest\u00e3o de Secrets.md": {
+    "mtime": 1796536017.3608756,
+    "seen": 1798250772.6918225,
+    "ast_hash": "84273b16d6d3b312285fc287355e9283",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/Hash de Senha (bcrypt e Argon2)/Hash de Senha (bcrypt e Argon2).md": {
+    "mtime": 1796535918.6164453,
+    "seen": 1798250772.6918242,
+    "ast_hash": "a88c898b0ee14ff25ab93679d78b7478",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/OWASP Top 10/OWASP Top 10.md": {
+    "mtime": 1796535806.5821958,
+    "seen": 1798250772.6918254,
+    "ast_hash": "b3600220d9f7134fd348676af0751285",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/SQL Injection/SQL Injection.md": {
+    "mtime": 1796535807.0497859,
+    "seen": 1798250772.6918266,
+    "ast_hash": "3a39e568c54d96ee533cdc2f5ea160ac",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/21 - Seguran\u00e7a/XSS e Sanitiza\u00e7\u00e3o/XSS e Sanitiza\u00e7\u00e3o.md": {
+    "mtime": 1796535807.472154,
+    "seen": 1798250772.6918283,
+    "ast_hash": "6c60edc708bd89d5c3713206a085afbc",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/22 - Autentica\u00e7\u00e3o e Autoriza\u00e7\u00e3o/Autentica\u00e7\u00e3o/Autentica\u00e7\u00e3o.md": {
+    "mtime": 1796536129.9276693,
+    "seen": 1798250772.6918294,
+    "ast_hash": "fb6ebaf714b2d6c8baa9559d5260abd5",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/22 - Autentica\u00e7\u00e3o e Autoriza\u00e7\u00e3o/Autoriza\u00e7\u00e3o e RBAC/Autoriza\u00e7\u00e3o e RBAC.md": {
+    "mtime": 1796536245.2545915,
+    "seen": 1798250772.6918309,
+    "ast_hash": "b54dedc6a6906041caa7bf56cdae8b89",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/22 - Autentica\u00e7\u00e3o e Autoriza\u00e7\u00e3o/Cookies e Sessions/Cookies e Sessions.md": {
+    "mtime": 1796536130.2531283,
+    "seen": 1798250772.6918323,
+    "ast_hash": "f7ab217c8df72d6356aea48b447aa289",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/22 - Autentica\u00e7\u00e3o e Autoriza\u00e7\u00e3o/JWT e Refresh Token/JWT e Refresh Token.md": {
+    "mtime": 1796536136.22989,
+    "seen": 1798250772.6918335,
+    "ast_hash": "3309720439f21610ab3472073e6f6102",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/22 - Autentica\u00e7\u00e3o e Autoriza\u00e7\u00e3o/OAuth/OAuth.md": {
+    "mtime": 1796536244.067737,
+    "seen": 1798250772.6918352,
+    "ast_hash": "eecd64553a5823aec81f760686b0b07e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/22 - Autentica\u00e7\u00e3o e Autoriza\u00e7\u00e3o/Recupera\u00e7\u00e3o de Senha/Recupera\u00e7\u00e3o de Senha.md": {
+    "mtime": 1796536251.4968476,
+    "seen": 1798250772.6918364,
+    "ast_hash": "6f4a0eedfb41ab22f7de82efdf3f6e7c",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Ambientes (dev, staging, prod)/Ambientes (dev, staging, prod).md": {
+    "mtime": 1796536521.5697787,
+    "seen": 1798250772.6918383,
+    "ast_hash": "ea1caffc39518983354925644c7aedf4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/CI e CD com GitHub Actions/CI e CD com GitHub Actions.md": {
+    "mtime": 1796536415.3218331,
+    "seen": 1798250772.6918392,
+    "ast_hash": "d33fdfb298149e6aeb7cadef6b669e98",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Cloud Computing/Cloud Computing.md": {
+    "mtime": 1796536621.985313,
+    "seen": 1798250772.691841,
+    "ast_hash": "fec7b2da7665b7b17cd696a70a6fa3fa",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Deploy/Deploy.md": {
+    "mtime": 1796536521.1138253,
+    "seen": 1798250772.6918426,
+    "ast_hash": "ffd03fa3a34e43608d4085759b688622",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Docker Compose/Docker Compose.md": {
+    "mtime": 1796536414.8485422,
+    "seen": 1798250772.691845,
+    "ast_hash": "9ffe02e3d17f37a7df63d4314fe2d217",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Docker/Docker.md": {
+    "mtime": 1796524120.843521,
+    "seen": 1798250772.6918464,
+    "ast_hash": "70a0fcd43c4199d64bf2e105ca329b94",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Dom\u00ednio e DNS na Pr\u00e1tica/Dom\u00ednio e DNS na Pr\u00e1tica.md": {
+    "mtime": 1796536621.1234856,
+    "seen": 1798250772.6918483,
+    "ast_hash": "99c8309116dfafb6b70b8a0044e294eb",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Infraestrutura como C\u00f3digo (IaC)/Infraestrutura como C\u00f3digo (IaC).md": {
+    "mtime": 1796536682.6495016,
+    "seen": 1798250772.6918497,
+    "ast_hash": "e35ed2ce6f3bd56c339af2e7f24245b4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Kubernetes/Kubernetes.md": {
+    "mtime": 1796536682.1981702,
+    "seen": 1798250772.6918516,
+    "ast_hash": "a817932ad24370b4373822186fe08091",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Linux para Servidores/Linux para Servidores.md": {
+    "mtime": 1796536414.29401,
+    "seen": 1798250772.6918533,
+    "ast_hash": "8f76c395368c256f380e028642ef689b",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Nginx e Proxy Reverso/Nginx e Proxy Reverso.md": {
+    "mtime": 1796536621.5633864,
+    "seen": 1798250772.6918552,
+    "ast_hash": "fba88102f072870f38c4a26a0bd673b7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/23 - DevOps/Rollback e Estrat\u00e9gias de Deploy/Rollback e Estrat\u00e9gias de Deploy.md": {
+    "mtime": 1796536522.0084243,
+    "seen": 1798250772.6918573,
+    "ast_hash": "7d7a0a2d5819853dbc04cb4762e4d0e3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/24 - Observabilidade/Observabilidade/Observabilidade.md": {
+    "mtime": 1796536757.7518027,
+    "seen": 1798250772.6918595,
+    "ast_hash": "525d1339001a37cb179b238449ddfed3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/24 - Observabilidade/Rastreamento de Erros/Rastreamento de Erros.md": {
+    "mtime": 1796536758.1832714,
+    "seen": 1798250772.6918614,
+    "ast_hash": "906b1a45b60af78915413b982d7e4fe6",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/25 - Engenharia de Software/Documenta\u00e7\u00e3o/Documenta\u00e7\u00e3o.md": {
+    "mtime": 1796536928.0561938,
+    "seen": 1798250772.691863,
+    "ast_hash": "fc754a6b88ef696413ec3cff43d79afd",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/25 - Engenharia de Software/D\u00e9bito T\u00e9cnico/D\u00e9bito T\u00e9cnico.md": {
+    "mtime": 1796536927.4835532,
+    "seen": 1798250772.6918645,
+    "ast_hash": "e28cead1531254d1796047190b7fd856",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/25 - Engenharia de Software/Estimativas/Estimativas.md": {
+    "mtime": 1796536857.386333,
+    "seen": 1798250772.6918666,
+    "ast_hash": "908f99b4ea700f99b395a49f40afde41",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/25 - Engenharia de Software/Requisitos e User Stories/Requisitos e User Stories.md": {
+    "mtime": 1796536856.0016656,
+    "seen": 1798250772.6918683,
+    "ast_hash": "3482f82eb9dcded7375eb83898e987fb",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/25 - Engenharia de Software/Scrum e Kanban/Scrum e Kanban.md": {
+    "mtime": 1796536856.4296122,
+    "seen": 1798250772.6918702,
+    "ast_hash": "5cb391887ba7e0bb3a9bbb28465729bd",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/26 - Programa\u00e7\u00e3o Funcional/Closures/Closures.md": {
+    "mtime": 1796537033.6188753,
+    "seen": 1798250772.6918716,
+    "ast_hash": "abba4a370186ab1dc17cf70562718fbf",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/26 - Programa\u00e7\u00e3o Funcional/Fun\u00e7\u00f5es Puras e Imutabilidade/Fun\u00e7\u00f5es Puras e Imutabilidade.md": {
+    "mtime": 1796537033.1726193,
+    "seen": 1798250772.691874,
+    "ast_hash": "d457ce0ba9dcbd425ba55b88f1404f20",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/26 - Programa\u00e7\u00e3o Funcional/Higher Order Functions e Currying/Higher Order Functions e Currying.md": {
+    "mtime": 1796537095.1687036,
+    "seen": 1798250772.6918762,
+    "ast_hash": "9b56f7d85971b85289b5c82156d16570",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/26 - Programa\u00e7\u00e3o Funcional/Memoization/Memoization.md": {
+    "mtime": 1796537095.6115263,
+    "seen": 1798250772.6918778,
+    "ast_hash": "5519112fb78c3b25b9a9b9702c4861b8",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/26 - Programa\u00e7\u00e3o Funcional/map, filter e reduce/map, filter e reduce.md": {
+    "mtime": 1796537032.6141095,
+    "seen": 1798250772.69188,
+    "ast_hash": "2424103ea9ec1586ef727180168c92d1",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/27 - Concorr\u00eancia/Concorr\u00eancia e Paralelismo/Concorr\u00eancia e Paralelismo.md": {
+    "mtime": 1796537226.6025212,
+    "seen": 1798250772.691882,
+    "ast_hash": "23fa7f11382139036eeb1d0c8c549131",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/27 - Concorr\u00eancia/Event Loop/Event Loop.md": {
+    "mtime": 1796537226.1436949,
+    "seen": 1798250772.6918838,
+    "ast_hash": "bf0562ad89d7b7f087ccf8a9ac6d2d6b",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/27 - Concorr\u00eancia/Mutex, Sem\u00e1foros e Deadlock/Mutex, Sem\u00e1foros e Deadlock.md": {
+    "mtime": 1796537227.427219,
+    "seen": 1798250772.6918857,
+    "ast_hash": "a382d9145396d76dd4914f9dad890766",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/27 - Concorr\u00eancia/Race Condition/Race Condition.md": {
+    "mtime": 1796537227.0087085,
+    "seen": 1798250772.6918886,
+    "ast_hash": "d3436ebedf1f58001af8868b7097a794",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/28 - Arquitetura de Software/Circuit Breaker/Circuit Breaker.md": {
+    "mtime": 1796537489.2823472,
+    "seen": 1798250772.6918907,
+    "ast_hash": "c1731dd5d2d58a2e2c55f9dc7fb976f7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/28 - Arquitetura de Software/Clean Architecture e Hexagonal/Clean Architecture e Hexagonal.md": {
+    "mtime": 1796537427.5500216,
+    "seen": 1798250772.6918926,
+    "ast_hash": "316f0fcebcd7d3fd32cea1246ba4a1b2",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/28 - Arquitetura de Software/DDD/DDD.md": {
+    "mtime": 1796537489.044516,
+    "seen": 1798250772.6918948,
+    "ast_hash": "24200f72535db5928f358059767099ed",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/28 - Arquitetura de Software/Event Driven e CQRS/Event Driven e CQRS.md": {
+    "mtime": 1796537427.1330357,
+    "seen": 1798250772.691897,
+    "ast_hash": "7119cd9e0f4232e04a843e6f60d67b10",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/28 - Arquitetura de Software/Filas e Background Jobs/Filas e Background Jobs.md": {
+    "mtime": 1796537328.1552138,
+    "seen": 1798250772.6918988,
+    "ast_hash": "7f2503c1831da2778c8f6c575340f748",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/28 - Arquitetura de Software/MVC e Arquitetura em Camadas/MVC e Arquitetura em Camadas.md": {
+    "mtime": 1796537327.4400675,
+    "seen": 1798250772.691901,
+    "ast_hash": "499a71db029b536db90cae225480219a",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/28 - Arquitetura de Software/Mon\u00f3lito e Microsservi\u00e7os/Mon\u00f3lito e Microsservi\u00e7os.md": {
+    "mtime": 1796537327.8097887,
+    "seen": 1798250772.6919026,
+    "ast_hash": "5de3e9b2976b743c9fde98feb353b54e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/28 - Arquitetura de Software/Object Storage/Object Storage.md": {
+    "mtime": 1796537426.7682476,
+    "seen": 1798250772.691905,
+    "ast_hash": "cda8858be8128a4b11f997c9b391431c",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/29 - Conceitos de Sistemas/Acoplamento e Coes\u00e3o/Acoplamento e Coes\u00e3o.md": {
+    "mtime": 1796568342.5064275,
+    "seen": 1798250772.691907,
+    "ast_hash": "67ae41640e5165a201f649f0fb720ff5",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/29 - Conceitos de Sistemas/Cache/Cache.md": {
+    "mtime": 1796568343.9885657,
+    "seen": 1798250772.6919086,
+    "ast_hash": "6c2911d7f0076a637ff89b06c667a1ff",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/29 - Conceitos de Sistemas/Escalabilidade e Disponibilidade/Escalabilidade e Disponibilidade.md": {
+    "mtime": 1796568343.7453022,
+    "seen": 1798250772.691911,
+    "ast_hash": "26dd48e39f97dcbd394fbe9fe5b6fa16",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/29 - Conceitos de Sistemas/Lazy Loading/Lazy Loading.md": {
+    "mtime": 1796568344.218247,
+    "seen": 1798250772.6919127,
+    "ast_hash": "cf2d6760b59476314cacc520b667853e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/30 - Sistemas Operacionais/Garbage Collector/Garbage Collector.md": {
+    "mtime": 1796568524.348578,
+    "seen": 1798250772.6919146,
+    "ast_hash": "fd7c5174df1b648762de071bea627a42",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/30 - Sistemas Operacionais/Mem\u00f3ria Virtual e Pagina\u00e7\u00e3o/Mem\u00f3ria Virtual e Pagina\u00e7\u00e3o.md": {
+    "mtime": 1796568431.2561424,
+    "seen": 1798250772.6919165,
+    "ast_hash": "640c4d7814b75256e5d4b9a22482c9d1",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/30 - Sistemas Operacionais/Sistema de Arquivos e Permiss\u00f5es/Sistema de Arquivos e Permiss\u00f5es.md": {
+    "mtime": 1796568524.6845143,
+    "seen": 1798250772.6919186,
+    "ast_hash": "1d17386936518b7c29166eb606a1ad75",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/30 - Sistemas Operacionais/Sistemas Operacionais/Sistemas Operacionais.md": {
+    "mtime": 1796568430.6928506,
+    "seen": 1798250772.6919208,
+    "ast_hash": "2a7e906f5414b5b6a0b02948c6cbb9b3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/30 - Sistemas Operacionais/Stack e Heap (Mem\u00f3ria)/Stack e Heap (Mem\u00f3ria).md": {
+    "mtime": 1796568431.012084,
+    "seen": 1798250772.6919224,
+    "ast_hash": "a237206b34bcdb650eeee57a2a88e7a4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/30 - Sistemas Operacionais/Virtualiza\u00e7\u00e3o/Virtualiza\u00e7\u00e3o.md": {
+    "mtime": 1796568524.9686856,
+    "seen": 1798250772.6919248,
+    "ast_hash": "b604a8e09077762862a48e61bde98f2d",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/Camadas de Rede (TCP-IP e OSI)/Camadas de Rede (TCP-IP e OSI).md": {
+    "mtime": 1796568617.0528266,
+    "seen": 1798250772.691927,
+    "ast_hash": "fcf8bf83ccea5c56d516a7fed58a2501",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/DNS/DNS.md": {
+    "mtime": 1796568714.6609926,
+    "seen": 1798250772.691929,
+    "ast_hash": "11eded0bb6b0530fbea0ffbc10e612f3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/Endere\u00e7os IP e Sub-redes/Endere\u00e7os IP e Sub-redes.md": {
+    "mtime": 1796568617.5449684,
+    "seen": 1798250772.6919315,
+    "ast_hash": "8026561345c1bf5b87c3411d070d6612",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/Ferramentas de Rede/Ferramentas de Rede.md": {
+    "mtime": 1796568848.7844424,
+    "seen": 1798250772.6919332,
+    "ast_hash": "98df9964136789bcdd1a6f3f0e98c215",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/HTTPS e TLS/HTTPS e TLS.md": {
+    "mtime": 1796568715.2155993,
+    "seen": 1798250772.691935,
+    "ast_hash": "1ec43a4b9a27e4b6dc3d9e246dbd0350",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/Load Balancer e CDN/Load Balancer e CDN.md": {
+    "mtime": 1796568848.3094978,
+    "seen": 1798250772.691937,
+    "ast_hash": "0aa3b7ae44445c092a6535f95112da28",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/NAT, DHCP e Firewall/NAT, DHCP e Firewall.md": {
+    "mtime": 1796568618.006886,
+    "seen": 1798250772.6919386,
+    "ast_hash": "5d52428495e2b749d55dec196f1f0ca4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/O que Acontece ao Digitar uma URL/O que Acontece ao Digitar uma URL.md": {
+    "mtime": 1796568849.1174734,
+    "seen": 1798250772.6919405,
+    "ast_hash": "908853bd5f480742efd6548388ec51cb",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/TCP e UDP/TCP e UDP.md": {
+    "mtime": 1796568714.9568179,
+    "seen": 1798250772.6919425,
+    "ast_hash": "08cf23a74fa3b7d8b537f3ec792883ec",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/31 - Redes/Vers\u00f5es do HTTP/Vers\u00f5es do HTTP.md": {
+    "mtime": 1796568847.7483203,
+    "seen": 1798250772.6919441,
+    "ast_hash": "f0836da1b437750eebc6f3f4c7233e16",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/32 - Fundamentos da Computa\u00e7\u00e3o/Bin\u00e1rio e Hexadecimal/Bin\u00e1rio e Hexadecimal.md": {
+    "mtime": 1796568950.8742912,
+    "seen": 1798250772.691946,
+    "ast_hash": "8e2588def297f7027857be55bcd1be90",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/32 - Fundamentos da Computa\u00e7\u00e3o/Ponto Flutuante/Ponto Flutuante.md": {
+    "mtime": 1796568957.7552838,
+    "seen": 1798250772.6919477,
+    "ast_hash": "9116815b958831f12f641c3b2c585301",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/32 - Fundamentos da Computa\u00e7\u00e3o/Unicode e UTF-8/Unicode e UTF-8.md": {
+    "mtime": 1796568957.696663,
+    "seen": 1798250772.69195,
+    "ast_hash": "075dbeddbce9c64f982aa33b1cfd3a83",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/33 - Arquitetura de Computadores/CPU e Execu\u00e7\u00e3o de Instru\u00e7\u00f5es/CPU e Execu\u00e7\u00e3o de Instru\u00e7\u00f5es.md": {
+    "mtime": 1796569026.7884061,
+    "seen": 1798250772.6919522,
+    "ast_hash": "0174b0c9a5039a99a3c49ad5015d8ed3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/33 - Arquitetura de Computadores/Hierarquia de Mem\u00f3ria/Hierarquia de Mem\u00f3ria.md": {
+    "mtime": 1796569027.1044168,
+    "seen": 1798250772.691954,
+    "ast_hash": "5a0c0a06fef066a91f4f486e0442cc0c",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/34 - Compiladores/Compila\u00e7\u00e3o e Interpreta\u00e7\u00e3o/Compila\u00e7\u00e3o e Interpreta\u00e7\u00e3o.md": {
+    "mtime": 1796569091.7491157,
+    "seen": 1798250772.6919563,
+    "ast_hash": "b0e77cd325738aa937bcb7dae6763116",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/34 - Compiladores/Lexer, Parser e AST/Lexer, Parser e AST.md": {
+    "mtime": 1798243042.8228333,
+    "seen": 1798250772.691958,
+    "ast_hash": "7ef31d89b93d7b14dce89256308f2f52",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Agentes de C\u00f3digo/Agentes de C\u00f3digo.md": {
+    "mtime": 1796569620.6808276,
+    "seen": 1798250772.69196,
+    "ast_hash": "25de47aa61078c3277db5cefa2ee679a",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Agentes em Paralelo e Git Worktrees/Agentes em Paralelo e Git Worktrees.md": {
+    "mtime": 1796569794.0050123,
+    "seen": 1798250772.691962,
+    "ast_hash": "a30edb8a42d01389caf8cbcf25dc3588",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Alucina\u00e7\u00f5es e Limites/Alucina\u00e7\u00f5es e Limites.md": {
+    "mtime": 1796569405.0418675,
+    "seen": 1798250772.6919644,
+    "ast_hash": "f59f11ca9134e9fef25eda765e01ef89",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Assistentes de C\u00f3digo/Assistentes de C\u00f3digo.md": {
+    "mtime": 1796569405.6429021,
+    "seen": 1798250772.6919665,
+    "ast_hash": "9da1dff579fa409b0b3aada88692fa6f",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Context Engineering/Context Engineering.md": {
+    "mtime": 1796569621.014265,
+    "seen": 1798250772.6919684,
+    "ast_hash": "5b60557b76ba2abaad2da7440bd85cc3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Customizando Agentes (Skills, Hooks e Subagentes)/Customizando Agentes (Skills, Hooks e Subagentes).md": {
+    "mtime": 1796569723.1635542,
+    "seen": 1798250772.691971,
+    "ast_hash": "d52783265ff0d805e4c425d135a80ec8",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Depura\u00e7\u00e3o com IA/Depura\u00e7\u00e3o com IA.md": {
+    "mtime": 1796569620.102937,
+    "seen": 1798250772.691973,
+    "ast_hash": "ac3733e6dec8824261398710b528655e",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Escolha de Modelos e Custo/Escolha de Modelos e Custo.md": {
+    "mtime": 1796569722.1333084,
+    "seen": 1798250772.6919749,
+    "ast_hash": "5b150eefaa3928b47458b7ada31e32e5",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/IA no Fluxo do Time/IA no Fluxo do Time.md": {
+    "mtime": 1796569788.5413318,
+    "seen": 1798250772.6919775,
+    "ast_hash": "7aadb12ea7230838a8aca1b3b4235b71",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/LLMs/LLMs.md": {
+    "mtime": 1796569404.445885,
+    "seen": 1798250772.6919794,
+    "ast_hash": "9e38a92490fa80fe9a9959642e244b80",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Planejar Antes de Codar/Planejar Antes de Codar.md": {
+    "mtime": 1796569518.3030918,
+    "seen": 1798250772.6919813,
+    "ast_hash": "17228e5b89d48d67a47454591f1342a3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Prompt Engineering/Prompt Engineering.md": {
+    "mtime": 1796569513.2029977,
+    "seen": 1798250772.691984,
+    "ast_hash": "118266e0579d8045345821bdb863ddd2",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Revis\u00e3o de C\u00f3digo Gerado por IA/Revis\u00e3o de C\u00f3digo Gerado por IA.md": {
+    "mtime": 1796569513.7644389,
+    "seen": 1798250772.691986,
+    "ast_hash": "82d0eb0ae5ae8bdd2084531a2527473d",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/35 - IA no Desenvolvimento/Seguran\u00e7a com Agentes/Seguran\u00e7a com Agentes.md": {
+    "mtime": 1796569721.6286774,
+    "seen": 1798250772.691988,
+    "ast_hash": "6f20fbf6978f6da71de64037e27f9d42",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/API de LLMs/API de LLMs.md": {
+    "mtime": 1796569920.3647752,
+    "seen": 1798250772.69199,
+    "ast_hash": "1cc8e23622751f6b36463e3f515faa34",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Agentes de IA/Agentes de IA.md": {
+    "mtime": 1796570074.637163,
+    "seen": 1798250772.691992,
+    "ast_hash": "79ce9aac82b73e107b6a3c60da5ed6d4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Custo e Lat\u00eancia de LLMs/Custo e Lat\u00eancia de LLMs.md": {
+    "mtime": 1796570246.76633,
+    "seen": 1798250772.6919942,
+    "ast_hash": "6365d574065d3aff1f932b15f4666f4a",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Embeddings e Banco Vetorial/Embeddings e Banco Vetorial.md": {
+    "mtime": 1796570002.3845391,
+    "seen": 1798250772.6919963,
+    "ast_hash": "2d6db0e59e42ae17aecc122de570ac4b",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Evals/Evals.md": {
+    "mtime": 1796570242.486148,
+    "seen": 1798250772.6919987,
+    "ast_hash": "32a61db62647f80fc2f4d10c707748f4",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/MCP (Model Context Protocol)/MCP (Model Context Protocol).md": {
+    "mtime": 1796570170.7031488,
+    "seen": 1798250772.6920009,
+    "ast_hash": "f9669d620da2eb41357abc330ee2a152",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Modelos Locais e Fine-tuning/Modelos Locais e Fine-tuning.md": {
+    "mtime": 1796570341.162226,
+    "seen": 1798250772.6920033,
+    "ast_hash": "6e4f5c9afe1786a0252886ffb84ed018",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Multimodalidade/Multimodalidade.md": {
+    "mtime": 1796570348.7571359,
+    "seen": 1798250772.6920054,
+    "ast_hash": "0f3bd3898d04e2e5a2de3b40f339efbe",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Prompt Injection e Guardrails/Prompt Injection e Guardrails.md": {
+    "mtime": 1796570170.7605133,
+    "seen": 1798250772.6920068,
+    "ast_hash": "52c291f1ad1066bc93b80fec6239b6ec",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/RAG/RAG.md": {
+    "mtime": 1796570074.1312125,
+    "seen": 1798250772.6920087,
+    "ast_hash": "199cc445b6bfb510ea9fe57784303834",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Sa\u00eddas Estruturadas/Sa\u00eddas Estruturadas.md": {
+    "mtime": 1796569911.807499,
+    "seen": 1798250772.6920104,
+    "ast_hash": "3d3072ccb6448c649482aba649aaa21f",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Sistemas Multiagente/Sistemas Multiagente.md": {
+    "mtime": 1796570340.3509095,
+    "seen": 1798250772.6920123,
+    "ast_hash": "407ab534da66756851f21a0099f28b70",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Streaming de Respostas/Streaming de Respostas.md": {
+    "mtime": 1796569911.1813767,
+    "seen": 1798250772.692014,
+    "ast_hash": "740a6317847471db0fa5162ce6436006",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/36 - Construindo com IA/Tool Use (Function Calling)/Tool Use (Function Calling).md": {
+    "mtime": 1796569995.9894845,
+    "seen": 1798250772.6920164,
+    "ast_hash": "824b482c5ed797d1e7a114aa658b0bfc",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/37 - Matem\u00e1tica/Aritm\u00e9tica Modular/Aritm\u00e9tica Modular.md": {
+    "mtime": 1796570438.7879355,
+    "seen": 1798250772.6920185,
+    "ast_hash": "113c41f4916909f4c730c6d9045660ee",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/37 - Matem\u00e1tica/Combinat\u00f3ria/Combinat\u00f3ria.md": {
+    "mtime": 1796570523.819664,
+    "seen": 1798250772.6920204,
+    "ast_hash": "b56e32b3b13ef0c89cd799cdb9ca7f1b",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/37 - Matem\u00e1tica/Logaritmos e Exponenciais/Logaritmos e Exponenciais.md": {
+    "mtime": 1796570438.359185,
+    "seen": 1798250772.6920226,
+    "ast_hash": "bcb166b58d4c38a7f4d15ca9b7ff6dc3",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/37 - Matem\u00e1tica/L\u00f3gica Booleana e Conjuntos/L\u00f3gica Booleana e Conjuntos.md": {
+    "mtime": 1796570437.8398998,
+    "seen": 1798250772.6920245,
+    "ast_hash": "63ec2f1148f3c77c6e55b7b85033b759",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/37 - Matem\u00e1tica/Probabilidade e Estat\u00edstica/Probabilidade e Estat\u00edstica.md": {
+    "mtime": 1796570524.5702634,
+    "seen": 1798250772.6920269,
+    "ast_hash": "5a4d6860048ea95fbf8120545d715add",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/37 - Matem\u00e1tica/\u00c1lgebra Linear/\u00c1lgebra Linear.md": {
+    "mtime": 1796570525.2308252,
+    "seen": 1798250772.6920285,
+    "ast_hash": "a67f85c09fddf761092c319ffa00a747",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/38 - Soft Skills/Code Review/Code Review.md": {
+    "mtime": 1796570745.6096635,
+    "seen": 1798250772.6920302,
+    "ast_hash": "521677761b3f480b276ae9b190933ec1",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/38 - Soft Skills/Como Fazer Boas Perguntas/Como Fazer Boas Perguntas.md": {
+    "mtime": 1796570633.1848931,
+    "seen": 1798250772.6920323,
+    "ast_hash": "662faba6067448660041b5a66b5f8b76",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/38 - Soft Skills/Comunica\u00e7\u00e3o/Comunica\u00e7\u00e3o.md": {
+    "mtime": 1796570632.5155442,
+    "seen": 1798250772.692034,
+    "ast_hash": "e72ec168e53d32f4a8736d73d107a1d7",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/38 - Soft Skills/Escrita T\u00e9cnica/Escrita T\u00e9cnica.md": {
+    "mtime": 1796570639.1676903,
+    "seen": 1798250772.692036,
+    "ast_hash": "abf83493af0795b37c8470b3cd876d57",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/38 - Soft Skills/Feedback e Trabalho em Equipe/Feedback e Trabalho em Equipe.md": {
+    "mtime": 1796570746.1257524,
+    "seen": 1798250772.6920378,
+    "ast_hash": "6daf5abbc5ab620a47181abd594b4eaa",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/38 - Soft Skills/Gest\u00e3o de Tempo/Gest\u00e3o de Tempo.md": {
+    "mtime": 1796570815.7001817,
+    "seen": 1798250772.69204,
+    "ast_hash": "309d98a38aed3f5e586365bfeaf2bae6",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/38 - Soft Skills/Resolu\u00e7\u00e3o de Problemas/Resolu\u00e7\u00e3o de Problemas.md": {
+    "mtime": 1796570746.4801395,
+    "seen": 1798250772.6920419,
+    "ast_hash": "b0771d8c544696128b895451296a7c78",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/38 - Soft Skills/\u00c9tica Profissional/\u00c9tica Profissional.md": {
+    "mtime": 1796570816.2166622,
+    "seen": 1798250772.6920438,
+    "ast_hash": "0921165b3556f43b2d77a6c121472796",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/39 - Carreira/Entrevistas T\u00e9cnicas/Entrevistas T\u00e9cnicas.md": {
+    "mtime": 1796570929.3208618,
+    "seen": 1798250772.692046,
+    "ast_hash": "12f85a21b71342a14eab2d8080a1b764",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/39 - Carreira/Gest\u00e3o de Carreira/Gest\u00e3o de Carreira.md": {
+    "mtime": 1796570929.7741177,
+    "seen": 1798250772.6920478,
+    "ast_hash": "f52a4e09d58457ed031e5df28e68d722",
+    "semantic_hash": ""
+  },
+  "Programa\u00e7\u00e3o/39 - Carreira/Portf\u00f3lio e GitHub/Portf\u00f3lio e GitHub.md": {
+    "mtime": 1796570928.88311,
+    "seen": 1798250772.6920495,
+    "ast_hash": "6329fd871ad6f3529d3173848e1792ce",
+    "semantic_hash": ""
+  },
+  "Templates/Etapa.md": {
+    "mtime": 1798244617.7837658,
+    "seen": 1798250772.6920567,
+    "ast_hash": "6cba874286a2806ab41721d5c8cc7da0",
+    "semantic_hash": ""
+  },
+  "Templates/Projeto.md": {
+    "mtime": 1796063339.7044463,
+    "seen": 1798250772.6920583,
+    "ast_hash": "21f766abf8f8f984e1e10aafa9642901",
+    "semantic_hash": ""
+  },
+  "praticas/README.md": {
+    "mtime": 1796523972.237885,
+    "seen": 1798250772.6920617,
+    "ast_hash": "df9b79d3622db31a57ff7a60924ab8e6",
+    "semantic_hash": ""
+  },
+  "Di\u00e1rio/2026-12-25.md": {
+    "mtime": 1798251165.305253,
+    "seen": 1798251307.6288347,
+    "ast_hash": "3aed2e347214ee15560418fc98973d49",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Campo Minado.md": {
+    "mtime": 1798251263.7171593,
+    "seen": 1798251307.6289377,
+    "ast_hash": "6aef1469922ed45c1047a4cacbf986e8",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Comparador de Textos.md": {
+    "mtime": 1798251263.714161,
+    "seen": 1798251307.628939,
+    "ast_hash": "87c2bc884157a9630c83368a722b2aad",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Encurtador de Links/Encurtador 1 - Regras e Banco.md": {
+    "mtime": 1798244518.1566634,
+    "seen": 1798251307.6289403,
+    "ast_hash": "b3becfca5341928d31bf11b715823b81",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Encurtador de Links/Encurtador 2 - API HTTP.md": {
+    "mtime": 1798244518.1616683,
+    "seen": 1798251307.6289418,
+    "ast_hash": "52a428869f265dfc68a1fd77c3a91eaa",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Encurtador de Links/Encurtador 3 - Testes e Limite de Uso.md": {
+    "mtime": 1798244518.1656682,
+    "seen": 1798251307.628943,
+    "ast_hash": "57eb7019267bc1f360d086788418a147",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Encurtador de Links/Encurtador 4 - Docker e Deploy.md": {
+    "mtime": 1798244518.1701872,
+    "seen": 1798251307.6289444,
+    "ast_hash": "6068902f8f9e6b55a17b229c70e7990f",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Encurtador de Links/Encurtador de Links.md": {
+    "mtime": 1798251263.551779,
+    "seen": 1798251307.6289454,
+    "ast_hash": "af4a0c5c5de994ca6809ac710b0b4730",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Estruturas de Dados do Zero.md": {
+    "mtime": 1798251263.3109748,
+    "seen": 1798251307.6289465,
+    "ast_hash": "57a1c1650d8649a8e04e601e7bd67c36",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Explorador do GitHub.md": {
+    "mtime": 1798251263.7111552,
+    "seen": 1798251307.6289473,
+    "ast_hash": "9a46abfb4ac24c3b2325995f460adcc1",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Extrato Organizado.md": {
+    "mtime": 1798251263.708146,
+    "seen": 1798251307.6289482,
+    "ast_hash": "51a57cd518d51dac687b8c37fe7057ad",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Gerenciador de Tarefas no Terminal.md": {
+    "mtime": 1798251263.3173022,
+    "seen": 1798251307.6289494,
+    "ast_hash": "80d3e790a14a5312ef49e6e25f0f71c4",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Mural de Recados em PHP.md": {
+    "mtime": 1798251263.7191591,
+    "seen": 1798251307.6289506,
+    "ast_hash": "be4ddb20f52564db7dbfc5a89e1d4669",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Quadro Kanban/Kanban 1 - O Estado do Quadro.md": {
+    "mtime": 1798244518.1963503,
+    "seen": 1798251307.6289513,
+    "ast_hash": "3622857b8942decc40278d9acb08b7e2",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Quadro Kanban/Kanban 2 - A Tela.md": {
+    "mtime": 1798244518.2008681,
+    "seen": 1798251307.6289523,
+    "ast_hash": "248c6d098e36b19775fabd6593369a3c",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Quadro Kanban/Kanban 3 - Arrastar, Teclado e Desfazer.md": {
+    "mtime": 1798244518.205906,
+    "seen": 1798251307.6289535,
+    "ast_hash": "c2eb526c6c298efa47ba842f7d5c10fc",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Quadro Kanban/Quadro Kanban.md": {
+    "mtime": 1798251263.6236262,
+    "seen": 1798251307.6289546,
+    "ast_hash": "8b94f0f73f56414e0694f02e12a0976d",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 1/Simulador de Financiamento em Java.md": {
+    "mtime": 1798251263.7211595,
+    "seen": 1798251307.6289558,
+    "ast_hash": "f6106d33c4b8c762431f488da1f681eb",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/API de Tarefas em Laravel.md": {
+    "mtime": 1798251263.353646,
+    "seen": 1798251307.6289573,
+    "ast_hash": "53bc420fd3cbb7b0c8eaf45f4a0d144c",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Agenda de Hor\u00e1rios.md": {
+    "mtime": 1798251263.7245064,
+    "seen": 1798251307.6289587,
+    "ast_hash": "31ff0733cb9969483f06ae49251d8b5e",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/App de Estudos com Markdown e Pomodoro.md": {
+    "mtime": 1798251263.3591504,
+    "seen": 1798251307.6289597,
+    "ast_hash": "429d4f999e4f2c77688faa7e4bf83d8e",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Controle de Estoque.md": {
+    "mtime": 1798251263.7265067,
+    "seen": 1798251307.6289608,
+    "ast_hash": "35acce83ff5916ae5954346ff2fc9cc1",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Divisor de Contas.md": {
+    "mtime": 1798251263.7340798,
+    "seen": 1798251307.6289618,
+    "ast_hash": "45138e35fcd41c7872c64d4ffd056691",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Gerenciador de Tarefas Profissional.md": {
+    "mtime": 1798251263.3666756,
+    "seen": 1798251307.6289628,
+    "ast_hash": "0189ac4452a63e0d7403998da4bca2ec",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Livro de Receitas.md": {
+    "mtime": 1798251263.728506,
+    "seen": 1798251307.6289635,
+    "ast_hash": "57b4a7b6df74df1e932b7eac5e6e9821",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Monitor de Sites/Monitor 1 - Checar um Site.md": {
+    "mtime": 1798244518.2119195,
+    "seen": 1798251307.628965,
+    "ast_hash": "0453a0e17260575a3f1afae619865211",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Monitor de Sites/Monitor 2 - Hist\u00f3rico e Alertas.md": {
+    "mtime": 1798244518.2174227,
+    "seen": 1798251307.6289663,
+    "ast_hash": "51fa8136c0dd44f9aff2322ef32307dd",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Monitor de Sites/Monitor 3 - P\u00e1gina de Status e Deploy.md": {
+    "mtime": 1798244518.2214377,
+    "seen": 1798251307.628968,
+    "ast_hash": "a94c6696ce4b58df932cfcdfdb07efa2",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Monitor de Sites/Monitor de Sites.md": {
+    "mtime": 1798251263.5871732,
+    "seen": 1798251307.6289692,
+    "ast_hash": "70343259bd9ab66396981ec132b08bc6",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Painel dos Munic\u00edpios.md": {
+    "mtime": 1798251263.7360795,
+    "seen": 1798251307.62897,
+    "ast_hash": "ae2fb93cb259375412ce2641f7ba4fa0",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Plataforma de An\u00e1lise de Vulnerabilidades de Seguran\u00e7a para Websites.md": {
+    "mtime": 1798251263.372713,
+    "seen": 1798251307.6289716,
+    "ast_hash": "c453da61a61d9ade307eaa5f55472870",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Site de Roadmap para o Vault de Estudos.md": {
+    "mtime": 1798251263.3782187,
+    "seen": 1798251307.6289728,
+    "ast_hash": "ab565059b23abfe659dc282a03412f62",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 2/Vota\u00e7\u00e3o ao Vivo.md": {
+    "mtime": 1798251263.7320762,
+    "seen": 1798251307.6289737,
+    "ast_hash": "6da81dbf1743e14f3f36beb2dbcaba10",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Carteira Digital.md": {
+    "mtime": 1798251263.74659,
+    "seen": 1798251307.6289747,
+    "ast_hash": "9ab87eb16cee89f5e067215044b3e343",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Central de Chamados.md": {
+    "mtime": 1798251263.7425864,
+    "seen": 1798251307.628976,
+    "ast_hash": "e038be975b81379ee5a2b11f36e8f50d",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Chat em Tempo Real.md": {
+    "mtime": 1798251263.7400808,
+    "seen": 1798251307.628977,
+    "ast_hash": "dab279c5078ad90cac7f254337f821ea",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Corretor de C\u00f3digo.md": {
+    "mtime": 1798251263.7485898,
+    "seen": 1798251307.6289785,
+    "ast_hash": "db1b59058534744a6a8f35da0cc6ee5a",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Desenvolvimento de Aplicativo para Gerenciamento de Conte\u00fado em Televis\u00f5es.md": {
+    "mtime": 1798251263.4150183,
+    "seen": 1798251307.6289802,
+    "ast_hash": "95a8f298a201554edde3d7208aa56b13",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Desenvolvimento de Aplicativo para Leitura e Aprendizado Interativo.md": {
+    "mtime": 1798251263.4210284,
+    "seen": 1798251307.6289816,
+    "ast_hash": "3e7beca4c3f4a5751e87eb6de9ef73a8",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Loja com Pagamento.md": {
+    "mtime": 1798251263.738081,
+    "seen": 1798251307.6289825,
+    "ast_hash": "aa960995614afdd0a79df85e956a8523",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Plataforma SaaS para Cria\u00e7\u00e3o de RPGs Personalizados.md": {
+    "mtime": 1798251263.4260325,
+    "seen": 1798251307.6289837,
+    "ast_hash": "3a835f7737d66a8cc6d7e4e10bec7300",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Plataforma de Matchmaking para Duos em Jogos.md": {
+    "mtime": 1798251263.4326026,
+    "seen": 1798251307.6289847,
+    "ast_hash": "095e663ab98f2d86b6012d99ef58fc63",
+    "semantic_hash": ""
+  },
+  "Oficina/N\u00edvel 3/Quadro Kanban Colaborativo.md": {
+    "mtime": 1798251263.7445893,
+    "seen": 1798251307.628986,
+    "ast_hash": "4b3f891e31f5cbcad2868d73b9dd2061",
+    "semantic_hash": ""
+  },
+  "Oficina/Treinos/Apresentar um Projeto em Ingl\u00eas.md": {
+    "mtime": 1798251263.4702342,
+    "seen": 1798251307.628989,
+    "ast_hash": "009e9007e411daa03382c4fa9377fcfb",
+    "semantic_hash": ""
+  },
+  "Oficina/Treinos/Treino de Live Coding.md": {
+    "mtime": 1798251263.4763765,
+    "seen": 1798251307.62899,
+    "ast_hash": "57af43e887eae076880de62f1257e0ff",
+    "semantic_hash": ""
+  },
+  ".sistema/estudos-rpg/package-lock.json": {
+    "mtime": 1798242908.4823895,
+    "seen": 1798250772.6920633,
+    "ast_hash": "9297c35d21c9f192a10a33ca45aac49b",
+    "semantic_hash": ""
+  },
+  ".sistema/site/package-lock.json": {
+    "mtime": 1798250451.7708993,
+    "seen": 1798250772.6920645,
+    "ast_hash": "b507ef6a5e257b1429f37b227c47891f",
+    "semantic_hash": ""
   }
 }

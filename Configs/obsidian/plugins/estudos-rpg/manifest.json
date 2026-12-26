@@ -1,9 +1,9 @@
 {
   "id": "estudos-rpg",
-  "name": "Estudos RPG",
-  "version": "1.0.0",
+  "name": "Painel de Estudos",
+  "version": "2.0.0",
   "minAppVersion": "1.7.2",
-  "description": "Painel de estudo para o vault de estudos: XP, missões, revisão espaçada, treino misto e mapa das trilhas.",
+  "description": "Painel de estudo do vault: trilhas, revisão espaçada, sessões e progresso calculados das próprias notas.",
   "author": "Vault de estudos",
   "isDesktopOnly": false
 }

@@ -3,15 +3,16 @@
 
 import { MarkdownRenderer } from "obsidian";
 import { addDias, diaDaSemana, diffDias, relativo } from "../domain/dates.ts";
-import type { Conquista } from "../domain/progress.ts";
-import { aposLembrar, infoRevisao } from "../domain/review.ts";
+import { minutosPorSemana, proximosPassos, RARIDADES, type Conquista } from "../domain/progress.ts";
+import { aposLembrar, infoRevisao, jaEstudada } from "../domain/review.ts";
 import type { Topico, Trilha } from "../domain/types.ts";
 import type { Ctx } from "./context.ts";
-import { barra, botao, icone, ornamento, painel, vazio } from "./dom.ts";
+import { barra, botao, icone, painel, vazio } from "./dom.ts";
+import { ligarFaixa } from "./faixa.ts";
 
 const NOME_NIVEL = { escrito: "escrito", praticado: "praticado", projeto: "em projeto" } as const;
 const NOME_IMPORTANCIA = { alta: "alta", media: "média", baixa: "baixa" } as const;
-const RARIDADE = { comum: "Comum", raro: "Raro", epico: "Épico", lendario: "Lendário" } as const;
+const RARIDADE = { patch: "patch", minor: "minor", major: "major", lts: "LTS" } as const;
 
 function md(ctx: Ctx, el: HTMLElement, texto: string, origem: string) {
   void MarkdownRenderer.render(ctx.app, texto, el, origem, ctx.comp);
@@ -32,56 +33,49 @@ export function tique(root: HTMLElement, inicio: number | null) {
   root.querySelectorAll<HTMLElement>("[data-erpg-timer]").forEach((el) => { if (el.textContent !== txt) el.textContent = txt; });
 }
 
-// ---------------------------------------------------------------- Faixa do topo
-export function ficha(root: HTMLElement, ctx: Ctx) {
+// ---------------------------------------------------------------- Topo
+/** Painel do topo: a faixa de LEDs (o XP), o nível, os números da semana e a sessão. Devolve como desligar a faixa. */
+export function ficha(root: HTMLElement, ctx: Ctx, entrada: boolean): () => void {
   const { prog, settings } = ctx;
   const sec = root.createEl("header", { cls: "erpg-ficha" });
 
-  // Brasão: o "retrato" do personagem, com moldura dupla de pixel
-  const moldura = sec.createDiv({ cls: "erpg-brasao-moldura" });
-  const brasao = moldura.createDiv({ cls: "erpg-brasao", attr: { "aria-label": `Nível ${prog.nivel}` } });
-  brasao.createSpan({ cls: "erpg-brasao-rot", text: "Nv" });
-  brasao.createSpan({ cls: "erpg-brasao-num", text: String(prog.nivel) });
+  const p = prog.partes;
+  const fracao = Math.max(0, Math.min(1, (prog.xp - prog.xpNivel) / (prog.xpProximo - prog.xpNivel)));
+  const faixa = sec.createEl("canvas", {
+    cls: "erpg-faixa",
+    attr: {
+      role: "progressbar", "aria-label": "Experiência até o próximo nível", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(Math.round(fracao * 100)),
+      title: `De onde vem o XP: notas ${p.notas}, tópicos ${p.topicos}, dias ${p.diario}, tempo ${p.estudo}, revisões ${p.revisao}`,
+    },
+  });
 
   const id = sec.createDiv({ cls: "erpg-ficha-id" });
-  const nome = id.createDiv({ cls: "erpg-titulo-linha" });
-  nome.createEl("h1", { cls: "erpg-titulo", text: prog.titulo });
-  // E se já estiver no último título? Não mostra "próximo".
+  const nome = id.createEl("h1", { cls: "erpg-titulo" });
+  nome.createSpan({ cls: "erpg-titulo-nivel", text: `Nível ${prog.nivel}, ` });
+  nome.appendText(prog.titulo);
+  // E se já estiver no último título? Diz só quanto falta pro próximo nível.
   const proxTitulo = settings.titulos[Math.min(prog.nivel, settings.titulos.length - 1)];
-  if (proxTitulo && proxTitulo !== prog.titulo) nome.createSpan({ cls: "erpg-titulo-prox", text: `próximo: ${proxTitulo}` });
+  const destino = proxTitulo && proxTitulo !== prog.titulo ? proxTitulo : `o nível ${prog.nivel + 1}`;
+  const xp = id.createEl("p", { cls: "erpg-xp" });
+  xp.createSpan({ cls: "erpg-num", text: `${prog.xp} / ${prog.xpProximo} XP` });
+  xp.createSpan({ text: `faltam ${Math.max(0, prog.xpProximo - prog.xp)} para ${destino}` });
 
-  const p = prog.partes;
-  const origemXP = `De onde vem o XP — notas ${p.notas} · tópicos ${p.topicos} · dias ${p.diario} · tempo ${p.estudo} · revisões ${p.revisao}`;
-  const xp = id.createDiv({ cls: "erpg-xp", attr: { title: origemXP } });
-  const xpCab = xp.createDiv({ cls: "erpg-xp-cab" });
-  xpCab.createSpan({ cls: "erpg-xp-rot", text: "XP" });
-  xpCab.createSpan({ cls: "erpg-xp-num", text: `${prog.xp} / ${prog.xpProximo}` });
-  barra(xp, (prog.xp - prog.xpNivel) / (prog.xpProximo - prog.xpNivel), "erpg-barra is-xp", "Experiência até o próximo nível");
-  xp.createDiv({ cls: "erpg-xp-falta", text: `faltam ${Math.max(0, prog.xpProximo - prog.xp)} XP para o nível ${prog.nivel + 1}` });
-
-  // Atributos como a tela de status de um RPG: ícone num bloco colorido, número grande, legenda.
-  // Valor zero fica "apagado", como item ainda não desbloqueado.
-  const st = id.createDiv({ cls: "erpg-atributos" });
-  const atributo = (ic: string, valor: string | number, rot: string, cor: string, zero: boolean, dica = `${valor} ${rot}`) => {
-    const a = st.createDiv({ cls: `erpg-atributo is-${cor}${zero ? " is-zero" : ""}`, attr: { title: dica } });
-    icone(a, ic, "erpg-ico erpg-atributo-ico");
-    const t = a.createDiv({ cls: "erpg-atributo-txt" });
-    t.createSpan({ cls: "erpg-atributo-val", text: String(valor) });
-    t.createSpan({ cls: "erpg-atributo-rot", text: rot });
-    return a;
+  // Números: valor zero fica apagado, como um LED desligado.
+  const st = sec.createDiv({ cls: "erpg-atributos" });
+  const atributo = (valor: string | number, rot: string, zero: boolean, dica = `${valor} ${rot}`) => {
+    const a = st.createDiv({ cls: `erpg-atributo${zero ? " is-zero" : ""}`, attr: { title: dica } });
+    a.createSpan({ cls: "erpg-atributo-val", text: String(valor) });
+    a.createSpan({ cls: "erpg-atributo-rot", text: rot });
   };
-  atributo("flame", prog.sequencia, prog.sequencia === 1 ? "dia seguido" : "dias seguidos", "chama", !prog.sequencia, `Sequência atual: ${prog.sequencia} · recorde: ${prog.maiorSequencia}`);
-  if (settings.metaSemanalMin > 0) {
-    const ok = prog.minutosSemana >= settings.metaSemanalMin;
-    const a = atributo("clock", `${prog.minutosSemana}/${settings.metaSemanalMin}`, "min na semana", ok ? "ok" : "meta", !prog.minutosSemana, `Meta semanal: ${prog.minutosSemana} de ${settings.metaSemanalMin} min · hoje ${prog.minutosHoje} min`);
-    barra(a, prog.minutosSemana / settings.metaSemanalMin, "erpg-barra is-meta", "Meta semanal de minutos");
-  }
-  atributo("pen-line", prog.contagemNivel.escrito, "escritas", "escrito", !prog.contagemNivel.escrito);
-  atributo("hammer", prog.contagemNivel.praticado, "praticadas", "praticado", !prog.contagemNivel.praticado);
-  atributo("folder-kanban", prog.contagemNivel.projeto, "em projeto", "projeto", !prog.contagemNivel.projeto);
+  atributo(prog.sequencia, prog.sequencia === 1 ? "dia seguido" : "dias seguidos", !prog.sequencia, `Sequência atual: ${prog.sequencia}. Recorde: ${prog.maiorSequencia}`);
+  atributo(prog.contagemNivel.escrito, "escritas", !prog.contagemNivel.escrito);
+  atributo(prog.contagemNivel.praticado, "praticadas", !prog.contagemNivel.praticado);
+  atributo(prog.contagemNivel.projeto, "em projeto", !prog.contagemNivel.projeto);
 
-  medalhas(sec, ctx);
-  sessao(sec.createDiv({ cls: "erpg-ficha-acao" }), ctx);
+  const lado = sec.createDiv({ cls: "erpg-ficha-lado" });
+  sessao(lado.createDiv({ cls: "erpg-ficha-acao" }), ctx);
+  medalhas(lado, ctx);
+  return ligarFaixa(faixa, fracao, { entrada, viva: ctx.acoes.sessaoInicio() !== null });
 }
 
 /** Botões da sessão de estudo: iniciar, ou o cronômetro rodando com encerrar/descartar. */
@@ -103,7 +97,7 @@ function sessao(acao: HTMLElement, ctx: Ctx) {
 }
 
 function descConquista(c: Conquista): string {
-  return `${c.nome} · ${RARIDADE[c.raridade]}\n${c.desc}\n${c.ok ? "✓ Conquistado" : `Progresso: ${c.atual}/${c.meta}`}`;
+  return `${c.nome} (${RARIDADE[c.raridade]})\n${c.desc}\n${c.ok ? "Conquistada" : `Progresso: ${c.atual} de ${c.meta}`}`;
 }
 
 /**
@@ -117,9 +111,9 @@ function medalhas(parent: HTMLElement, ctx: Ctx) {
   const rotulo = `Conquistas: ${ok} de ${total}${prox ? `. Próxima: ${prox.nome}, ${prox.atual} de ${prox.meta}` : ""}. Abrir a lista.`;
   const box = parent.createEl("button", { cls: "erpg-medalhas", attr: { "aria-label": rotulo, title: prox ? descConquista(prox) : "Todas as conquistas!" } });
   box.addEventListener("click", () => ctx.acoes.abrirConquistas());
-  const m = box.createDiv({ cls: `erpg-medalha is-${prox?.raridade ?? "lendario"}${prox ? "" : " is-ok"}` });
+  const m = box.createDiv({ cls: `erpg-medalha is-${prox?.raridade ?? "lts"}${prox ? "" : " is-ok"}` });
   m.style.setProperty("--p", `${prox ? Math.round((prox.atual / prox.meta) * 100) : 100}%`);
-  icone(m, prox?.icone ?? "crown");
+  icone(m, prox?.icone ?? "radio-tower");
   const info = box.createDiv({ cls: "erpg-medalhas-info" });
   if (prox) {
     const linha = info.createDiv({ cls: "erpg-linha" });
@@ -133,15 +127,13 @@ function medalhas(parent: HTMLElement, ctx: Ctx) {
 
 /** A conquista não obtida mais perto da meta (empate: a de raridade mais baixa, que é mais fácil). */
 function proximaConquista(cs: Conquista[]): Conquista | undefined {
-  const ordem = ["comum", "raro", "epico", "lendario"];
-  return cs.filter((c) => !c.ok).sort((a, b) => b.atual / b.meta - a.atual / a.meta || ordem.indexOf(a.raridade) - ordem.indexOf(b.raridade))[0];
+  return cs.filter((c) => !c.ok).sort((a, b) => b.atual / b.meta - a.atual / a.meta || RARIDADES.indexOf(a.raridade) - RARIDADES.indexOf(b.raridade))[0];
 }
 
 /** Lista completa das conquistas, por raridade (usada na janela de conquistas). */
 export function listaConquistas(parent: HTMLElement, ctx: Ctx) {
-  const ordem = ["comum", "raro", "epico", "lendario"] as const;
   const grade = parent.createDiv({ cls: "erpg-conquistas" });
-  for (const r of ordem) {
+  for (const r of RARIDADES) {
     for (const c of ctx.conquistas.filter((x) => x.raridade === r)) {
       const card = grade.createDiv({ cls: `erpg-conquista is-${c.raridade}${c.ok ? " is-ok" : ""}` });
       const m = card.createDiv({ cls: `erpg-medalha is-${c.raridade}${c.ok ? " is-ok" : ""}` });
@@ -154,7 +146,7 @@ export function listaConquistas(parent: HTMLElement, ctx: Ctx) {
       info.createDiv({ cls: "erpg-meta", text: c.desc });
       const linha = info.createDiv({ cls: "erpg-linha" });
       barra(linha, c.atual / c.meta, "erpg-barra", `Progresso de ${c.nome}`);
-      linha.createSpan({ cls: `erpg-num${c.ok ? " is-ouro" : ""}`, text: c.ok ? "✓" : `${c.atual}/${c.meta}` });
+      linha.createSpan({ cls: `erpg-num${c.ok ? " is-ouro" : ""}`, text: c.ok ? "feito" : `${c.atual}/${c.meta}` });
     }
   }
 }
@@ -178,19 +170,37 @@ export function proximos(root: HTMLElement, ctx: Ctx) {
     nome.addEventListener("click", () => { ctx.estado.trilha = t.caminho; ctx.acoes.redesenhar(); });
     barra(cab, todos.length ? feitos / todos.length : 0, "erpg-barra", `Progresso em ${t.nome}`);
     cab.createSpan({ cls: "erpg-num", text: `${feitos}/${todos.length}` });
-    const prox = proximoTopico(t);
-    if (prox) topico(bloco, ctx, t.caminho, prox.topico, prox.regiao);
-    else vazio(bloco, "Trilha completa! 🏆");
+    const passos = proximosPassos(t);
+    for (const x of passos) topico(bloco, ctx, t.caminho, x.topico, x.regiao);
+    if (todos.length && feitos === todos.length) vazio(bloco, "Trilha completa.");
+    else if (t.livre) escolherSecao(bloco, ctx, t, passos.length > 0);
   }
 }
 
-/** Primeiro tópico não feito da trilha, na ordem em que aparece (regiões # e ##). */
-function proximoTopico(t: Trilha) {
-  for (const r of t.regioes) {
-    const tp = r.topicos.find((x) => !x.feito);
-    if (tp) return { regiao: r.nome, topico: tp };
+/**
+ * Trilha livre: não existe "a próxima" até você escolher uma seção (uma linguagem, um app).
+ * A escolha fica na própria nota da trilha, na propriedade `foco`.
+ */
+function escolherSecao(parent: HTMLElement, ctx: Ctx, t: Trilha, comecou: boolean) {
+  const pendentes = t.regioes.filter((r) => r.topicos.some((x) => !x.feito));
+  const foco = pendentes.find((r) => r.nome === t.foco);
+  if (foco) {
+    if (pendentes.length > 1) botao(parent.createDiv({ cls: "erpg-acoes" }), "Trocar o foco", () => ctx.acoes.focar(t, null), { icone: "shuffle", variante: "discreto", pequeno: true });
+    return;
   }
-  return null;
+  // Sem explicação na tela, pra a trilha de baixo não sumir: ela vai pro leitor de tela.
+  const rotulo = comecou ? `${t.nome}: focar em uma seção só` : `${t.nome}, sem ordem obrigatória: escolha por onde começar`;
+  // Seções embaixo de um título `#` (ex.: os níveis da Oficina) ficam numa fila por título.
+  const filas = new Map<string, HTMLElement>();
+  const filaDe = (grupo: string) => {
+    const pronta = filas.get(grupo);
+    if (pronta) return pronta;
+    if (grupo) parent.createDiv({ cls: "erpg-rotulo", text: grupo });
+    const nova = parent.createDiv({ cls: "erpg-acoes", attr: { role: "group", "aria-label": grupo ? `${rotulo}. ${grupo}` : rotulo } });
+    filas.set(grupo, nova);
+    return nova;
+  };
+  for (const r of pendentes) botao(filaDe(r.nivelTitulo === 2 ? r.grupo : ""), r.nome, () => ctx.acoes.focar(t, r.nome), { variante: "secundario", pequeno: true, titulo: r.desc || `Focar em ${r.nome}` });
 }
 
 // ---------------------------------------------------------------- Revisão espaçada (com as perguntas das notas)
@@ -250,7 +260,11 @@ export function revisao(root: HTMLElement, ctx: Ctx) {
       vazio(corpo, "Revisões de hoje feitas!", `Mais ${adiadas} ${adiadas === 1 ? "nota nova entra" : "notas novas entram"} nos próximos dias (${settings.novasPorDia} por dia, em Configurações).`);
       return;
     }
-    const prox = snap.notas.map((n) => infoRevisao(n, snap.hoje, settings.intervalos).proxima).filter((x): x is string => !!x).sort()[0];
+    if (settings.soEstudadas && !snap.notas.some(jaEstudada)) {
+      vazio(corpo, "Nada para revisar ainda.", "Estude um tópico e marque em Próximos passos: as perguntas dele aparecem aqui.");
+      return;
+    }
+    const prox = snap.notas.filter((n) => n.revisado).map((n) => infoRevisao(n, snap.hoje, settings.intervalos).proxima).filter((x): x is string => !!x).sort()[0];
     vazio(corpo, "Nada para revisar hoje.", prox ? `Próxima revisão ${relativo(prox, snap.hoje)}.` : undefined);
     return;
   }
@@ -294,7 +308,6 @@ export function revisao(root: HTMLElement, ctx: Ctx) {
       botao(corpo.createDiv({ cls: "erpg-acoes" }), "Abrir nota", (ev) => ctx.acoes.abrirNota(n.caminho, ev.ctrlKey || ev.metaKey), { icone: "external-link", pequeno: true, variante: "secundario" });
     }
 
-    ornamento(corpo);
     const caixaSeLembrar = aposLembrar({ caixa: n.caixa, revisado: n.revisado }, settings.intervalos);
     const dias = settings.intervalos[caixaSeLembrar] ?? "?";
     const fim = corpo.createDiv({ cls: "erpg-acoes erpg-veredito" });
@@ -327,27 +340,45 @@ export function revisao(root: HTMLElement, ctx: Ctx) {
   if (adiadas) lista.createDiv({ cls: "erpg-dica erpg-revisoes-fim", text: `+${adiadas} ${adiadas === 1 ? "nota nova entra" : "notas novas entram"} nos próximos dias (${settings.novasPorDia} por dia).` });
 }
 
-// ---------------------------------------------------------------- Atividade (calendário)
-export function cronica(root: HTMLElement, ctx: Ctx) {
-  const { snap, settings } = ctx;
-  const semanas = Math.max(4, Math.min(52, settings.semanasNoCalendario));
-  const corpo = painel(root, "calendar-days", "Atividade", `${snap.diario.size} ${snap.diario.size === 1 ? "dia" : "dias"} de estudo`, "is-cronica");
+// ---------------------------------------------------------------- Atividade
+const SEGMENTOS = 10;
+const DIAS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"];
 
-  // Começa na segunda-feira de (semanas-1) semanas atrás.
-  const inicio = addDias(snap.hoje, -diaDaSemana(snap.hoje) - (semanas - 1) * 7);
-  const grade = corpo.createDiv({ cls: "erpg-grade", attr: { style: `--semanas:${semanas}` } });
-  for (let k = 0; k < semanas * 7; k++) {
-    const dia = addDias(inicio, k);
-    const futuro = diffDias(snap.hoje, dia) > 0;
-    const d = snap.diario.get(dia);
+/** Um analisador de espectro: cada barra é uma semana, cada segmento um décimo da meta. Embaixo, os dias desta semana. */
+export function cronica(root: HTMLElement, ctx: Ctx) {
+  const { snap, prog, settings } = ctx;
+  const semanas = minutosPorSemana(snap, Math.max(4, Math.min(52, settings.semanasNoCalendario)));
+  const meta = settings.metaSemanalMin;
+  const corpo = painel(root, "audio-lines", "Atividade", meta > 0 ? `${prog.minutosSemana} de ${meta} min na semana` : `${prog.minutosSemana} min na semana`, "is-cronica");
+  // E se uma semana passou da meta? A escala cresce, pra barra não estourar o topo.
+  const teto = Math.max(meta, 60, ...semanas.map((w) => w.minutos));
+
+  const espectro = corpo.createDiv({ cls: "erpg-espectro", attr: { role: "img", "aria-label": `Minutos por semana nas últimas ${semanas.length} semanas` } });
+  semanas.forEach((w, i) => {
+    // Estudou um pouco? Pelo menos um segmento acende.
+    const acesos = w.minutos ? Math.max(1, Math.round((w.minutos / teto) * SEGMENTOS)) : 0;
+    const col = espectro.createDiv({ cls: `erpg-coluna${i === semanas.length - 1 ? " is-atual" : ""}`, attr: { title: `Semana de ${dataCurta(w.inicio)}: ${w.minutos} min` } });
+    col.style.setProperty("--n", String(acesos));
+  });
+  const eixo = corpo.createDiv({ cls: "erpg-eixo", attr: { "aria-hidden": "true" } });
+  eixo.createSpan({ text: dataCurta(semanas[0]!.inicio) });
+  eixo.createSpan({ text: "esta semana" });
+
+  const segunda = addDias(snap.hoje, -diaDaSemana(snap.hoje));
+  const semana = corpo.createDiv({ cls: "erpg-semana" });
+  DIAS.forEach((nome, k) => {
+    const dia = addDias(segunda, k);
+    const min = snap.diario.get(dia)?.minutos ?? 0;
     // Faixas configuráveis: cada faixa ultrapassada sobe um tom (até 3).
-    const lv = !d ? 0 : Math.min(3, 1 + settings.faixasCalendario.filter((f) => d.minutos >= f).length);
-    grade.createSpan({
-      cls: `erpg-dia is-n${futuro ? "x" : lv}${dia === snap.hoje ? " is-hoje" : ""}`,
-      attr: { title: `${dia}${d ? ` · ${d.minutos} min` : ""}` },
-    });
-  }
+    const lv = min ? Math.min(3, 1 + settings.faixasCalendario.filter((f) => min >= f).length) : 0;
+    const d = semana.createDiv({ cls: `erpg-dia is-n${lv}${dia === snap.hoje ? " is-hoje" : ""}`, attr: { title: `${dataCurta(dia)}: ${min} min` } });
+    d.createSpan({ cls: "erpg-led" });
+    d.createSpan({ text: nome });
+  });
 }
+
+/** "2026-11-09" → "09/11" */
+const dataCurta = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 
 // ---------------------------------------------------------------- Trilhas (mapa compacto)
 export function mapa(root: HTMLElement, ctx: Ctx) {
@@ -415,16 +446,16 @@ export function topico(parent: HTMLElement, ctx: Ctx, trilha: string, tp: Topico
   const corpo = card.createEl("button", { cls: "erpg-topico-corpo", attr: { "aria-label": tp.caminho ? `Abrir ${tp.label}` : `Criar a nota ${tp.label}` } });
   const nome = corpo.createDiv({ cls: "erpg-topico-nome", text: tp.label });
   if (!tp.caminho) nome.createSpan({ cls: "erpg-selo-novo", text: "sem nota" });
-  // Onde o tópico mora (na busca) vem logo abaixo do nome, não como rótulo em cima.
-  if (contexto) corpo.createDiv({ cls: "erpg-meta is-ouro", text: contexto });
   if (tp.desc) corpo.createDiv({ cls: "erpg-topico-desc", text: tp.desc });
   const nota = tp.caminho ? ctx.snap.notas.find((n) => n.caminho === tp.caminho) : undefined;
   if (nota) {
     // Rodapé do card: o nível da nota e, se a nota tiver, quanto tempo leva estudar e quanto leva só rever.
     const pe = corpo.createDiv({ cls: "erpg-topico-pe" });
+    if (contexto) pe.createSpan({ text: contexto });
     const imp = nota.importancia ?? tp.importancia;
     if (imp) pe.createSpan({ cls: `erpg-imp is-${imp}`, text: NOME_IMPORTANCIA[imp], attr: { title: `Importância ${NOME_IMPORTANCIA[imp]} pra primeira vaga` } });
-    pe.createSpan({ cls: `erpg-nivel is-${nota.nivel}`, text: NOME_NIVEL[nota.nivel] });
+    // "escrito" é o ponto de partida de toda nota: só aparece quando já passou dele.
+    if (nota.nivel !== "escrito") pe.createSpan({ text: NOME_NIVEL[nota.nivel] });
     const tempo = (cls: string, ic: string, texto: string, dica: string) => {
       const t = pe.createSpan({ cls, attr: { title: dica } });
       icone(t, ic);
@@ -433,8 +464,10 @@ export function topico(parent: HTMLElement, ctx: Ctx, trilha: string, tp: Topico
     if (nota.tempo) tempo("erpg-tempo", "timer", nota.tempo, `Estudar ${nota.label} do zero: ${nota.tempo}`);
     if (nota.tempoRever) tempo("erpg-tempo is-rever", "repeat", `rever ${nota.tempoRever}`, `Já estudou ${nota.label}? Pra rever: ${nota.tempoRever}`);
   } else if (tp.importancia) {
-    // Tópico ainda sem nota: a importância vem da própria linha da trilha.
-    corpo.createDiv({ cls: "erpg-topico-pe" }).createSpan({ cls: `erpg-imp is-${tp.importancia}`, text: NOME_IMPORTANCIA[tp.importancia] });
+    // Tópico ainda sem nota (ou projeto): a importância vem da própria linha da trilha.
+    const pe = corpo.createDiv({ cls: "erpg-topico-pe" });
+    if (contexto) pe.createSpan({ text: contexto });
+    pe.createSpan({ cls: `erpg-imp is-${tp.importancia}`, text: NOME_IMPORTANCIA[tp.importancia] });
   }
   corpo.addEventListener("click", (ev) => ctx.acoes.abrirNota(tp.caminho ?? tp.alvo, ev.ctrlKey || ev.metaKey));
 }

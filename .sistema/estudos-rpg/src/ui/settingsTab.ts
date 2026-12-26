@@ -1,9 +1,9 @@
-// Configurações → Estudos RPG. Tudo aqui é salvo em data.json do plugin
+// Configurações → Painel de Estudos. Tudo aqui é salvo em data.json do plugin
 // (e entra no backup do Configs).
 
 import { type App, PluginSettingTab, Setting } from "obsidian";
 import type EstudosRPG from "../main.ts";
-import { DEFAULT_SETTINGS, type XPConfig } from "../settings.ts";
+import { APARENCIAS, DEFAULT_SETTINGS, type Aparencia, type XPConfig } from "../settings.ts";
 
 export class AbaConfig extends PluginSettingTab {
   constructor(app: App, private plugin: EstudosRPG) {
@@ -20,6 +20,13 @@ export class AbaConfig extends PluginSettingTab {
     new Setting(el).setName("Abrir o painel ao iniciar").setDesc("Abre o Painel de estudo quando o Obsidian começa.")
       .addToggle((t) => t.setValue(s.abrirAoIniciar).onChange(async (v) => { s.abrirAoIniciar = v; await salvar(); }));
 
+    const nomes: Record<Aparencia, string> = { escuro: "Escuro", claro: "Claro", auto: "Igual ao Obsidian" };
+    new Setting(el).setName("Aparência do painel").setDesc("Só o painel muda; as notas seguem o tema do Obsidian.")
+      .addDropdown((d) => {
+        for (const a of APARENCIAS) d.addOption(a, nomes[a]);
+        d.setValue(s.aparencia).onChange(async (v) => { s.aparencia = v as Aparencia; await salvar(); });
+      });
+
     new Setting(el).setName("Pasta do diário").setDesc("Onde ficam as notas YYYY-MM-DD.md.")
       .addText((t) => t.setPlaceholder(DEFAULT_SETTINGS.pastaDiario).setValue(s.pastaDiario)
         .onChange(async (v) => { s.pastaDiario = v.trim() || DEFAULT_SETTINGS.pastaDiario; await salvar(); }));
@@ -32,15 +39,17 @@ export class AbaConfig extends PluginSettingTab {
       .addTextArea((t) => t.setValue(s.pastasIgnoradas.join("\n"))
         .onChange(async (v) => { s.pastasIgnoradas = v.split("\n").map((x) => x.trim()).filter(Boolean); await salvar(); }));
 
-    new Setting(el).setName("Revisão e calendário").setHeading();
+    new Setting(el).setName("Revisão e atividade").setHeading();
     new Setting(el).setName("Intervalos de revisão (dias)").setDesc("Um número por caixa, separados por vírgula. O primeiro é a caixa 0 (ignorado).")
       .addText((t) => t.setValue(s.intervalos.join(", ")).onChange(async (v) => {
         const nums = v.split(",").map((x) => Number(x.trim())).filter((n) => Number.isFinite(n) && n >= 0);
         if (nums.length >= 2) { s.intervalos = nums; await salvar(); }
       }));
+    new Setting(el).setName("Revisar só o que já estudei").setDesc("Uma nota entra na revisão quando o tópico dela é marcado na trilha. Desligado, todas entram.")
+      .addToggle((t) => t.setValue(s.soEstudadas).onChange(async (v) => { s.soEstudadas = v; await salvar(); }));
     this.numero(el, "Notas novas por dia na revisão (0 = sem limite)", s.novasPorDia, 0, 500, async (n) => { s.novasPorDia = n; await salvar(); });
-    this.numero(el, "Semanas no calendário de atividade", s.semanasNoCalendario, 4, 52, async (n) => { s.semanasNoCalendario = n; await salvar(); });
-    new Setting(el).setName("Faixas de cor do calendário (minutos)").setDesc("Separadas por vírgula. Ex.: 25, 50 → menos de 25, menos de 50, 50 ou mais.")
+    this.numero(el, "Semanas no gráfico de atividade", s.semanasNoCalendario, 4, 52, async (n) => { s.semanasNoCalendario = n; await salvar(); });
+    new Setting(el).setName("Faixas de brilho dos dias (minutos)").setDesc("Separadas por vírgula. Ex.: 25, 50 → menos de 25, menos de 50, 50 ou mais.")
       .addText((t) => t.setValue(s.faixasCalendario.join(", ")).onChange(async (v) => {
         const nums = v.split(",").map((x) => Number(x.trim())).filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
         if (nums.length) { s.faixasCalendario = nums; await salvar(); }

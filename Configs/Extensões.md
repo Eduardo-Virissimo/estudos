@@ -9,7 +9,7 @@ Os da loja: instale pelo link (ou em Configurações → Plugins da comunidade).
 | Plugin | ID | Versão | Ativo | No backup |
 |---|---|---|---|---|
 | [Editing Toolbar](https://obsidian.md/plugins?id=editing-toolbar) | `editing-toolbar` | 4.1.10 | sim | instalar pela loja |
-| Estudos RPG (feito por mim) | `estudos-rpg` | 1.0.0 | sim | completo |
+| Painel de Estudos (feito por mim) | `estudos-rpg` | 2.0.0 | sim | completo |
 | [Excalidraw](https://obsidian.md/plugins?id=obsidian-excalidraw-plugin) | `obsidian-excalidraw-plugin` | 2.29.0 | sim | instalar pela loja |
 | [Git](https://obsidian.md/plugins?id=obsidian-git) | `obsidian-git` | 2.41.1 | sim | instalar pela loja |
 | [Hider](https://obsidian.md/plugins?id=obsidian-hider) | `obsidian-hider` | 1.7.1 | sim | instalar pela loja |

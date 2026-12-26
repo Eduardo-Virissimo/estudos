@@ -23,7 +23,7 @@ export interface Topico {
   importancia: Importancia | null;
 }
 
-/** Uma seção de uma trilha (`# 1️⃣ Ferramentas`). No jogo: uma "região" do mapa. */
+/** Uma seção de uma trilha (`## Ferramentas`): um bloco no painel de trilhas. */
 export interface Regiao {
   nome: string;
   nivelTitulo: 1 | 2;
@@ -39,6 +39,12 @@ export interface Trilha {
   caminho: string;
   nome: string;
   regioes: Regiao[];
+  /** Posição nas abas (propriedade `ordem`); sem ela, a trilha vai pro fim, em ordem alfabética. */
+  ordem: number;
+  /** `sequencia: livre`: as seções não dependem umas das outras (ex.: uma por linguagem). */
+  livre: boolean;
+  /** Só em trilha livre: a seção escolhida como foco agora (propriedade `foco`), ou null. */
+  foco: string | null;
 }
 
 /** Uma nota de estudo: qualquer nota com a propriedade `nivel`. */
@@ -50,6 +56,10 @@ export interface NotaEstudo {
   revisado: string | null; // YYYY-MM-DD
   /** Região/trilha que aponta para esta nota (se alguma apontar). */
   area: string | null;
+  /** O tópico dela está marcado na trilha? null = nenhuma trilha aponta pra ela. */
+  marcada: boolean | null;
+  /** Posição na ordem das trilhas (notas fora delas vão pro fim). */
+  posicao: number;
   /** O "⏱️ Quanto tempo" da nota (ex.: "1h30"), ou null se ela não tiver. */
   tempo: string | null;
   /** O "🔁 Pra rever" da nota (ex.: "15 min"): o tempo de quem já estudou e só quer revisar. */

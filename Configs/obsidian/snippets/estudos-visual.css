@@ -1,482 +1,533 @@
 /* =====================================================================
-   Estudos · visual "caderno colorido" (só no tema claro)
-   Notas e interface do Obsidian.
+   Estudos · visual das notas e do Obsidian
 
-   Ideia: cada tipo de coisa tem a sua cor, sempre a mesma, pra você reconhecer de longe:
-     Por que isso importa  → índigo      Erro comum      → vermelho
-     Me teste (pergunta)   → violeta     Resposta        → verde
-     Pronto quando         → turquesa    Dica            → âmbar
-     Solução / Gabarito    → verde       Info            → azul
-     código inline         → rosa        bloco de código → painel escuro colorido
-   E cada caderno (pasta de topo) tem a sua cor de destaque: Programação índigo,
-   Inglês coral, Diário âmbar, Templates cinza. A nota pega a cor da pasta pelo atributo
-   data-erpg-caminho, que o plugin estudos-rpg põe em cada aba (sem o plugin, fica índigo).
+   O mesmo do painel e do perfil no GitHub: quase preto, branco quebrado e LEDs.
+   O que importa fica ACESO (branco), o resto fica APAGADO (cinza).
+   Só acerto e erro têm cor:
+     Erro comum           → vermelho apagado
+     Resposta, Gabarito   → verde apagado
+   O resto dos quadros se reconhece pelo ícone e pelo título.
 
-   Fontes: Plus Jakarta Sans nos títulos e na interface, Source Sans 3 no texto,
-   JetBrains Mono no código.
+   Fontes: Instrument Serif itálico no título da nota, Geist no resto, Geist Mono no código.
 
-   Pra ajustar: cores no bloco 1, cadernos no bloco 2, cores dos quadros no bloco 6.
+   Vale nos dois temas do Obsidian. O escuro é o padrão; no claro só muda a paleta.
+   Pra ajustar uma cor, mexa no bloco 1: o resto do arquivo só usa os nomes de lá.
    ===================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap");
 
 /* ---------- 1. Paleta ---------- */
+body.theme-dark {
+  --ev-fundo: #050507;
+  --ev-folha: #0b0b0e;
+  --ev-ficha: #15151a;
+  --ev-ficha-alta: #1c1c22;
+  --ev-fio: #1d1d22;
+  --ev-borda: #26262c;
+  --ev-linha: #2a2a31;
+  --ev-forte: #4a4a52;
+  --ev-aceso: #f4f4f1;
+  --ev-texto: #cfcfca;
+  --ev-texto-2: #a9a9a3;
+  --ev-texto-3: #8b8b84;
+  --ev-sobre-aceso: #0b0b0e;
+  --ev-led-apagado: #1a1a1f;
+  --ev-certo: #8fd3a0;   --ev-certo-fundo: #101a13;   --ev-certo-borda: #24402c;
+  --ev-errado: #f0948b;  --ev-errado-fundo: #1f1211;  --ev-errado-borda: #4a2623;
+  --ev-sombra: rgba(0, 0, 0, 0.6);
+  --ev-veu: rgba(244, 244, 241, 0.07);
+  --ev-selecao: rgba(244, 244, 241, 0.22);
+  --ev-marca: #3a3a42;
+
+  --ev-cod-fundo: #050507;
+  --ev-cod-texto: #cfcfca;
+  --ev-cod-palavra: #ffffff;
+  --ev-cod-string: #a9c4ae;
+  --ev-cod-funcao: #dfd3b8;
+  --ev-cod-prop: #b8c4d6;
+  --ev-cod-numero: #dcb39c;
+  --ev-cod-coment: #83837c;
+
+  --accent-h: 60; --accent-s: 12%; --accent-l: 95%;
+}
 body.theme-light {
-  --ev-papel: #fcfbf8;
-  --ev-papel-2: #f4f2ee;
-  --ev-papel-3: #ebe8e2;
-  --ev-folha: #ffffff;
-  --ev-tinta: #1d2433;
-  --ev-tinta-2: #4b5468;
-  --ev-apagado: #7a8194;
-  --ev-fio: #e6e3dc;
-  --ev-fio-2: #d4d0c6;
+  --ev-fundo: #e6e6e3;
+  --ev-folha: #f6f6f4;
+  --ev-ficha: #ffffff;
+  --ev-ficha-alta: #e4e4e0;
+  --ev-fio: #dededa;
+  --ev-borda: #d0d0cb;
+  --ev-linha: #cfcfca;
+  --ev-forte: #8d8d88;
+  --ev-aceso: #0b0b0b;
+  --ev-texto: #2e2e2c;
+  --ev-texto-2: #4c4c49;
+  --ev-texto-3: #686864;
+  --ev-sobre-aceso: #f6f6f4;
+  --ev-led-apagado: #dcdcd8;
+  --ev-certo: #17693a;   --ev-certo-fundo: #e4f1e8;   --ev-certo-borda: #b3d3be;
+  --ev-errado: #a82a20;  --ev-errado-fundo: #f8e7e5;  --ev-errado-borda: #e2bcb8;
+  --ev-sombra: rgba(11, 11, 11, 0.14);
+  --ev-veu: rgba(11, 11, 11, 0.06);
+  --ev-selecao: rgba(11, 11, 11, 0.16);
+  --ev-marca: #d9d9d4;
 
-  --ev-indigo: #4f46e5;   --ev-indigo-forte: #3730a3; --ev-indigo-campo: #c7c4fb; --ev-indigo-leve: #eef0ff;
-  --ev-coral: #e8590c;    --ev-coral-forte: #b4400a;  --ev-coral-campo: #ffc9a8;  --ev-coral-leve: #fff1e8;
-  --ev-ambar: #c27c0e;    --ev-ambar-forte: #8f5a06;  --ev-ambar-campo: #f5d98a;  --ev-ambar-leve: #fdf5dc;
-  --ev-ardosia: #64748b;  --ev-ardosia-forte: #334155; --ev-ardosia-campo: #cbd5e1; --ev-ardosia-leve: #f1f5f9;
-  --ev-verde: #16a34a;
-  --ev-vermelho: #dc2626;
-  --ev-rosa: #c2255c;     --ev-rosa-leve: #fff0f6;
-  --ev-marca-texto: #fff3a3;
+  --ev-cod-fundo: #ffffff;
+  --ev-cod-texto: #2e2e2c;
+  --ev-cod-palavra: #000000;
+  --ev-cod-string: #35603f;
+  --ev-cod-funcao: #6b551d;
+  --ev-cod-prop: #3c5273;
+  --ev-cod-numero: #8a4a25;
+  --ev-cod-coment: #6b6b66;
 
-  --ev-ui: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --ev-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --ev-mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  --accent-h: 60; --accent-s: 2%; --accent-l: 5%;
+}
 
-  /* Caderno padrão (nota fora de qualquer caderno) */
-  --caderno: var(--ev-indigo);
-  --caderno-forte: var(--ev-indigo-forte);
-  --caderno-campo: var(--ev-indigo-campo);
-  --caderno-leve: var(--ev-indigo-leve);
+/* ---------- 2. Variáveis do próprio Obsidian ----------
+   Daqui saem menus, abas, grafo, canvas, kanban, propriedades e janelas. */
+body:is(.theme-dark, .theme-light) {
+  --ev-ui: "Geist", "Segoe UI", system-ui, sans-serif;
+  --ev-titulo: "Instrument Serif", Georgia, serif;
+  --ev-mono: "Geist Mono", Consolas, ui-monospace, monospace;
+  /* Uma fileira de LEDs: máscara de quadradinhos em cima de qualquer cor */
+  --ev-leds: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 6px);
 
-  /* ---- Variáveis do próprio Obsidian ---- */
-  --accent-h: 243;
-  --accent-s: 75%;
-  --accent-l: 59%;
-  --color-accent: var(--ev-indigo);
-  --color-accent-1: var(--ev-indigo-forte);
-  --color-accent-2: var(--ev-indigo-forte);
+  --color-base-00: var(--ev-folha);
+  --color-base-05: var(--ev-folha);
+  --color-base-10: var(--ev-ficha);
+  --color-base-20: var(--ev-ficha);
+  --color-base-25: var(--ev-ficha-alta);
+  --color-base-30: var(--ev-borda);
+  --color-base-35: var(--ev-linha);
+  --color-base-40: var(--ev-forte);
+  --color-base-50: var(--ev-texto-3);
+  --color-base-60: var(--ev-texto-3);
+  --color-base-70: var(--ev-texto-2);
+  --color-base-100: var(--ev-texto);
 
-  --background-primary: var(--ev-papel);
-  --background-primary-alt: var(--ev-folha);
-  --background-secondary: var(--ev-papel-2);
-  --background-secondary-alt: var(--ev-papel-3);
-  --background-modifier-border: var(--ev-fio);
-  --background-modifier-border-hover: var(--ev-fio-2);
-  --background-modifier-border-focus: var(--ev-indigo);
-  --background-modifier-hover: rgba(29, 36, 51, 0.05);
-  --background-modifier-active-hover: rgba(79, 70, 229, 0.12);
-  --background-modifier-form-field: var(--ev-folha);
-  --background-modifier-form-field-highlighted: var(--ev-folha);
+  --color-accent: var(--ev-aceso);
+  --color-accent-1: var(--ev-aceso);
+  --color-accent-2: var(--ev-texto-2);
+  --color-red: var(--ev-errado);
+  --color-orange: var(--ev-errado);
+  --color-green: var(--ev-certo);
+  --color-yellow: var(--ev-texto-2);
+  --color-cyan: var(--ev-texto-2);
+  --color-blue: var(--ev-texto-2);
+  --color-purple: var(--ev-texto-2);
+  --color-pink: var(--ev-texto-2);
 
-  --text-normal: var(--ev-tinta);
-  --text-muted: var(--ev-tinta-2);
-  --text-faint: var(--ev-apagado);
-  --text-accent: var(--ev-indigo);
-  --text-accent-hover: var(--ev-indigo-forte);
-  --text-on-accent: var(--ev-folha);
-  --text-selection: rgba(199, 196, 251, 0.55);
-  --text-highlight-bg: var(--ev-marca-texto);
-  --text-highlight-bg-active: #ffe066;
-  --interactive-normal: var(--ev-folha);
-  --interactive-hover: var(--ev-papel-2);
-  --interactive-accent: var(--ev-indigo);
-  --interactive-accent-hover: var(--ev-indigo-forte);
-  --caret-color: var(--ev-indigo);
+  --background-primary: var(--ev-folha);
+  --background-primary-alt: var(--ev-ficha);
+  --background-secondary: var(--ev-fundo);
+  --background-secondary-alt: var(--ev-fundo);
+  --background-modifier-border: var(--ev-borda);
+  --background-modifier-border-hover: var(--ev-forte);
+  --background-modifier-border-focus: var(--ev-forte);
+  --background-modifier-hover: var(--ev-veu);
+  --background-modifier-active-hover: var(--ev-ficha-alta);
+  --background-modifier-form-field: var(--ev-ficha);
+  --background-modifier-form-field-highlighted: var(--ev-ficha-alta);
+  --background-modifier-error: var(--ev-errado-fundo);
+  --background-modifier-error-hover: var(--ev-errado-fundo);
+  --background-modifier-success: var(--ev-certo-fundo);
+  --background-modifier-message: var(--ev-ficha-alta);
 
-  --titlebar-background: var(--ev-papel-2);
-  --titlebar-background-focused: var(--ev-papel-2);
-  --tab-container-background: var(--ev-papel-2);
-  --ribbon-background: var(--ev-papel-2);
-  --status-bar-background: var(--ev-papel-2);
+  --text-normal: var(--ev-texto);
+  --text-muted: var(--ev-texto-2);
+  --text-faint: var(--ev-texto-3);
+  --text-accent: var(--ev-aceso);
+  --text-accent-hover: var(--ev-aceso);
+  --text-on-accent: var(--ev-sobre-aceso);
+  --text-on-accent-inverted: var(--ev-sobre-aceso);
+  --text-error: var(--ev-errado);
+  --text-warning: var(--ev-errado);
+  --text-success: var(--ev-certo);
+  --text-selection: var(--ev-selecao);
+  --text-highlight-bg: var(--ev-marca);
+  --text-highlight-bg-active: var(--ev-forte);
+  --interactive-normal: var(--ev-ficha);
+  --interactive-hover: var(--ev-ficha-alta);
+  --interactive-accent: var(--ev-aceso);
+  --interactive-accent-hover: var(--ev-texto);
+  --caret-color: var(--ev-aceso);
+  --icon-color: var(--ev-texto-2);
+  --icon-color-hover: var(--ev-aceso);
+  --icon-color-active: var(--ev-aceso);
+  --icon-color-focused: var(--ev-aceso);
+
+  --titlebar-background: var(--ev-fundo);
+  --titlebar-background-focused: var(--ev-fundo);
+  --titlebar-text-color-focused: var(--ev-texto-2);
+  --tab-container-background: var(--ev-fundo);
+  --tab-outline-color: var(--ev-borda);
+  --ribbon-background: var(--ev-fundo);
+  --ribbon-background-collapsed: var(--ev-fundo);
+  --status-bar-background: var(--ev-fundo);
   --status-bar-border-color: var(--ev-fio);
+  --status-bar-text-color: var(--ev-texto-3);
   --divider-color: var(--ev-fio);
-  --scrollbar-thumb-bg: var(--ev-fio-2);
-  --scrollbar-active-thumb-bg: var(--ev-apagado);
+  --divider-color-hover: var(--ev-forte);
+  --modal-background: var(--ev-folha);
+  --modal-border-color: var(--ev-borda);
+  --prompt-border-color: var(--ev-borda);
+  --menu-background: var(--ev-ficha);
+  --menu-border-color: var(--ev-borda);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: var(--ev-linha);
+  --scrollbar-active-thumb-bg: var(--ev-forte);
+
+  --nav-item-color: var(--ev-texto-2);
+  --nav-item-color-hover: var(--ev-aceso);
+  --nav-item-color-active: var(--ev-aceso);
+  --nav-item-background-hover: var(--ev-veu);
+  --nav-item-background-active: var(--ev-ficha-alta);
+  --nav-indentation-guide-color: var(--ev-fio);
+  --indentation-guide-color: var(--ev-borda);
+  --indentation-guide-color-active: var(--ev-forte);
+
+  --graph-node: var(--ev-texto-3);
+  --graph-node-focused: var(--ev-aceso);
+  --graph-node-unresolved: var(--ev-forte);
+  --graph-node-tag: var(--ev-texto-2);
+  --graph-node-attachment: var(--ev-forte);
+  --graph-line: var(--ev-linha);
+  --graph-text: var(--ev-texto-2);
+  --canvas-background: var(--ev-folha);
+  --canvas-dot-pattern: var(--ev-borda);
 
   --font-interface-theme: var(--ev-ui);
-  --font-text-theme: var(--ev-texto);
+  --font-text-theme: var(--ev-ui);
   --font-monospace-theme: var(--ev-mono);
-  --font-text-size: 17.5px;
+  --font-text-size: 16.5px;
   --line-height-normal: 1.7;
   --file-line-width: 100%; /* texto na largura da aba; a margem dos lados vem de --ev-margem (bloco 4) */
   --p-spacing: 1.1rem;
-  --bold-weight: 700;
-  --bold-color: var(--ev-tinta);
-  --italic-color: var(--ev-tinta-2);
+  --bold-weight: 600;
+  --bold-color: var(--ev-aceso);
+  --italic-color: var(--ev-texto-2);
 
-  --radius-s: 6px;
-  --radius-m: 8px;
-  --radius-l: 12px;
-  --radius-xl: 16px;
-  --shadow-s: 0 1px 2px rgba(29, 36, 51, 0.06), 0 2px 8px rgba(29, 36, 51, 0.05);
-  --shadow-l: 0 4px 10px rgba(29, 36, 51, 0.06), 0 16px 40px rgba(29, 36, 51, 0.12);
+  --radius-s: 5px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --radius-xl: 10px;
+  --shadow-s: none;
+  --shadow-l: 0 16px 40px var(--ev-sombra);
 
-  --inline-title-font: var(--ev-ui);
-  --inline-title-size: 2.6em;
-  --inline-title-weight: 800;
+  --inline-title-font: var(--ev-titulo);
+  --inline-title-size: 3.1em;
+  --inline-title-weight: 400;
+  --inline-title-style: italic;
   --inline-title-line-height: 1.08;
-  --inline-title-color: var(--ev-tinta);
-  --h1-font: var(--ev-ui); --h2-font: var(--ev-ui); --h3-font: var(--ev-ui);
+  --inline-title-color: var(--ev-aceso);
+  --h1-font: var(--ev-titulo);
+  --h2-font: var(--ev-ui); --h3-font: var(--ev-ui);
   --h4-font: var(--ev-ui); --h5-font: var(--ev-ui); --h6-font: var(--ev-ui);
-  --h1-size: 2.6em; --h2-size: 1.6em; --h3-size: 1.22em; --h4-size: 1em; --h5-size: 0.9em; --h6-size: 0.85em;
-  --h1-weight: 800; --h2-weight: 800; --h3-weight: 700; --h4-weight: 700; --h5-weight: 700; --h6-weight: 700;
-  --h1-line-height: 1.08; --h2-line-height: 1.2; --h3-line-height: 1.3;
-  --h1-color: var(--ev-tinta); --h2-color: var(--ev-tinta); --h3-color: var(--caderno-forte);
-  --h4-color: var(--ev-tinta-2); --h5-color: var(--ev-tinta-2); --h6-color: var(--ev-tinta-2);
+  --h1-size: 3.1em; --h2-size: 1.6em; --h3-size: 1.22em; --h4-size: 1.05em; --h5-size: 1em; --h6-size: 1em;
+  --h1-weight: 400; --h2-weight: 600; --h3-weight: 600; --h4-weight: 600; --h5-weight: 600; --h6-weight: 600;
+  --h1-style: italic;
+  --h1-line-height: 1.08; --h2-line-height: 1.25; --h3-line-height: 1.35;
+  --h1-color: var(--ev-aceso); --h2-color: var(--ev-aceso); --h3-color: var(--ev-aceso);
+  --h4-color: var(--ev-texto); --h5-color: var(--ev-texto-2); --h6-color: var(--ev-texto-2);
 
-  --link-color: var(--caderno);
-  --link-color-hover: var(--caderno-forte);
-  --link-external-color: #1c7ed6;
-  --link-external-color-hover: #1864ab;
-  --link-unresolved-color: var(--ev-apagado);
+  --link-color: var(--ev-aceso);
+  --link-color-hover: var(--ev-aceso);
+  --link-external-color: var(--ev-aceso);
+  --link-external-color-hover: var(--ev-aceso);
+  --link-unresolved-color: var(--ev-texto-3);
   --link-unresolved-opacity: 1;
-  --link-unresolved-decoration-color: var(--ev-fio-2);
+  --link-unresolved-decoration-color: var(--ev-forte);
 
-  /* Bloco de código: painel escuro com sintaxe colorida */
-  --code-background: #1e1e2e;
-  --code-normal: #cdd6f4;
+  --code-background: var(--ev-cod-fundo);
+  --code-normal: var(--ev-cod-texto);
   --code-size: 0.86em;
-  --code-radius: 10px;
-  --code-comment: #8b90a8;
-  --code-keyword: #cba6f7;
-  --code-string: #a6e3a1;
-  --code-function: #89b4fa;
-  --code-property: #f9e2af;
-  --code-value: #fab387;
-  --code-tag: #f38ba8;
-  --code-operator: #89dceb;
-  --code-punctuation: #a6adc8;
-  --code-important: #f38ba8;
+  --code-radius: 8px;
+  --code-border-color: var(--ev-borda);
+  --code-comment: var(--ev-cod-coment);
+  --code-keyword: var(--ev-cod-palavra);
+  --code-string: var(--ev-cod-string);
+  --code-function: var(--ev-cod-funcao);
+  --code-property: var(--ev-cod-prop);
+  --code-value: var(--ev-cod-numero);
+  --code-tag: var(--ev-cod-palavra);
+  --code-operator: var(--ev-texto-2);
+  --code-punctuation: var(--ev-texto-2);
+  --code-important: var(--ev-cod-numero);
 
-  --blockquote-border-thickness: 4px;
-  --blockquote-border-color: var(--caderno-campo);
-  --blockquote-color: var(--ev-tinta-2);
-  --hr-color: var(--caderno-campo);
-  --hr-thickness: 3px;
-  --table-border-color: var(--ev-fio);
-  --table-header-background: var(--caderno-leve);
-  --table-header-color: var(--caderno-forte);
-  --list-marker-color: var(--caderno);
-  --checkbox-radius: 5px;
-  --checkbox-color: var(--caderno);
-  --checkbox-color-hover: var(--caderno-forte);
-  --checkbox-border-color: var(--ev-fio-2);
-  --checkbox-marker-color: var(--ev-folha);
-  --checklist-done-color: var(--ev-apagado);
-  --tag-background: var(--caderno-leve);
-  --tag-background-hover: var(--caderno-campo);
-  --tag-color: var(--caderno-forte);
-  --tag-radius: 999px;
-  --tag-weight: 600;
-  --callout-radius: 12px;
+  --blockquote-border-thickness: 0;
+  --blockquote-color: var(--ev-texto-2);
+  --hr-color: var(--ev-forte);
+  --table-border-color: var(--ev-borda);
+  --table-header-background: var(--ev-ficha);
+  --table-header-color: var(--ev-aceso);
+  --table-row-background-hover: var(--ev-veu);
+  --list-marker-color: var(--ev-texto-3);
+  --list-marker-color-hover: var(--ev-aceso);
+  --list-marker-color-collapsed: var(--ev-aceso);
+  --checkbox-radius: 3px;
+  --checkbox-color: var(--ev-aceso);
+  --checkbox-color-hover: var(--ev-texto);
+  --checkbox-border-color: var(--ev-forte);
+  --checkbox-border-color-hover: var(--ev-aceso);
+  --checkbox-marker-color: var(--ev-sobre-aceso);
+  --checklist-done-color: var(--ev-texto-3);
+  --tag-background: var(--ev-ficha);
+  --tag-background-hover: var(--ev-ficha-alta);
+  --tag-color: var(--ev-texto-2);
+  --tag-color-hover: var(--ev-aceso);
+  --tag-border-color: var(--ev-borda);
+  --tag-border-width: 1px;
+  --tag-radius: 5px;
+  --tag-weight: 500;
+  --callout-radius: 8px;
   --callout-padding: 0.9rem 1.1rem 1rem;
-  --callout-title-weight: 700;
-}
-
-/* ---------- 2. Cadernos (pasta de topo → cor) ----------
-   Novo caderno? Copie um bloco e troque o caminho. A pasta ganha o quadrado da cor
-   na barra lateral; as notas dentro dela, a faixa no topo, os números das seções e os destaques. */
-body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="Programação"],
-body.theme-light .workspace-leaf-content[data-erpg-caminho^="Programação"] {
-  --caderno: var(--ev-indigo); --caderno-forte: var(--ev-indigo-forte); --caderno-campo: var(--ev-indigo-campo); --caderno-leve: var(--ev-indigo-leve);
-}
-body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="Inglês"],
-body.theme-light .workspace-leaf-content[data-erpg-caminho^="Inglês"] {
-  --caderno: var(--ev-coral); --caderno-forte: var(--ev-coral-forte); --caderno-campo: var(--ev-coral-campo); --caderno-leve: var(--ev-coral-leve);
-}
-body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="Diário"],
-body.theme-light .workspace-leaf-content[data-erpg-caminho^="Diário"] {
-  --caderno: var(--ev-ambar); --caderno-forte: var(--ev-ambar-forte); --caderno-campo: var(--ev-ambar-campo); --caderno-leve: var(--ev-ambar-leve);
-}
-body.theme-light :is(.nav-folder-title, .nav-file-title)[data-path^="Templates"],
-body.theme-light .workspace-leaf-content[data-erpg-caminho^="Templates"] {
-  --caderno: var(--ev-ardosia); --caderno-forte: var(--ev-ardosia-forte); --caderno-campo: var(--ev-ardosia-campo); --caderno-leve: var(--ev-ardosia-leve);
-}
-/* Só a pasta do caderno (não as subpastas) leva o quadrado e o nome em negrito */
-body.theme-light .nav-folder-title:is(
-  [data-path="Programação"],
-  [data-path="Inglês"],
-  [data-path="Diário"],
-  [data-path="Templates"]
-) {
-  --ev-quadrado: 11px;
-  margin-top: 0.35rem;
-  color: var(--ev-tinta);
-  font-weight: 800;
+  --callout-title-weight: 600;
+  --metadata-label-text-color: var(--ev-texto-3);
+  --metadata-input-text-color: var(--ev-texto);
 }
 
 /* ---------- 3. Interface ---------- */
-body.theme-light { -webkit-font-smoothing: antialiased; }
-body.theme-light ::selection { background: var(--text-selection); }
+body:is(.theme-dark, .theme-light) { -webkit-font-smoothing: antialiased; }
+body:is(.theme-dark, .theme-light) ::selection { background: var(--ev-selecao); }
 
-/* Barra lateral: árvore de arquivos */
-body.theme-light .nav-files-container { padding-top: 0.6rem; }
-body.theme-light :is(.nav-folder-title, .nav-file-title) { border-radius: 7px; font-size: 14px; }
-body.theme-light .nav-folder-title-content { display: inline-flex; align-items: center; gap: 0.55rem; }
-body.theme-light .nav-folder-title-content::before {
+/* Barra lateral. Cada pasta de topo tem um LED: aceso se a pasta está aberta. */
+body:is(.theme-dark, .theme-light) .nav-files-container { padding-top: 0.6rem; }
+body:is(.theme-dark, .theme-light) :is(.nav-folder-title, .nav-file-title) { border-radius: 5px; font-size: 14px; }
+body:is(.theme-dark, .theme-light) .nav-folder-title:not([data-path*="/"], [data-path="/"]) {
+  margin-top: 0.35rem;
+  color: var(--ev-aceso);
+  font-weight: 600;
+}
+body:is(.theme-dark, .theme-light) .nav-folder-title:not([data-path*="/"], [data-path="/"]) .nav-folder-title-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+body:is(.theme-dark, .theme-light) .nav-folder-title:not([data-path*="/"], [data-path="/"]) .nav-folder-title-content::before {
   content: "";
   flex: 0 0 auto;
-  width: var(--ev-quadrado, 0);
-  height: var(--ev-quadrado, 0);
-  border-radius: 3px;
-  background: var(--caderno);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ev-aceso);
 }
-body.theme-light .nav-file-title.is-active,
-body.theme-light .nav-folder-title.is-active {
-  background: var(--caderno-leve);
-  color: var(--caderno-forte);
-  font-weight: 700;
-}
-body.theme-light .nav-file-tag { background: none; color: var(--ev-apagado); font-weight: 700; }
+body:is(.theme-dark, .theme-light) .nav-folder.is-collapsed > .nav-folder-title:not([data-path*="/"], [data-path="/"]) .nav-folder-title-content::before { background: var(--ev-forte); }
+body:is(.theme-dark, .theme-light) :is(.nav-file-title, .nav-folder-title).is-active { background: var(--ev-ficha-alta); color: var(--ev-aceso); font-weight: 600; }
+body:is(.theme-dark, .theme-light) .nav-file-tag { background: none; color: var(--ev-texto-3); font-weight: 600; }
 
-/* Abas: a ativa ganha um traço colorido */
-body.theme-light .workspace-tab-header-container { border-bottom: 1px solid var(--ev-fio); }
-body.theme-light .workspace-tab-header { font-weight: 600; }
-body.theme-light .workspace-tab-header.is-active { box-shadow: inset 0 -3px 0 var(--ev-indigo); }
+/* Abas */
+body:is(.theme-dark, .theme-light) .workspace-tab-header-container { border-bottom: 1px solid var(--ev-fio); }
+body:is(.theme-dark, .theme-light) .workspace-tab-header { font-weight: 500; }
+body:is(.theme-dark, .theme-light) .workspace-tab-header.is-active { color: var(--ev-aceso); }
 
 /* Menus, janelas, paleta de comandos */
-body.theme-light :is(.menu, .modal, .prompt, .suggestion-container, .popover) { border: 1px solid var(--ev-fio); background: var(--ev-folha); border-radius: 12px; }
-body.theme-light .modal-title { font-weight: 800; }
-body.theme-light :is(.suggestion-item, .menu-item).is-selected { background: var(--ev-indigo-leve); }
-body.theme-light button.mod-cta { font-weight: 700; }
-body.theme-light .status-bar { border-top: 1px solid var(--ev-fio); font-variant-numeric: tabular-nums; }
+body:is(.theme-dark, .theme-light) :is(.menu, .modal, .prompt, .suggestion-container, .popover) { border: 1px solid var(--ev-borda); border-radius: 8px; }
+body:is(.theme-dark, .theme-light) .modal-title { color: var(--ev-aceso); font-weight: 600; }
+body:is(.theme-dark, .theme-light) :is(.suggestion-item, .menu-item).is-selected { background: var(--ev-ficha-alta); color: var(--ev-aceso); }
+body:is(.theme-dark, .theme-light) .status-bar { border-top: 1px solid var(--ev-fio); font-variant-numeric: tabular-nums; }
+/* Destaque aqui é branco: o que fica em cima dele precisa ser escuro */
+body:is(.theme-dark, .theme-light) .checkbox-container:not(.is-enabled) { background-color: var(--ev-linha); }
+body:is(.theme-dark, .theme-light) .checkbox-container.is-enabled::after { background-color: var(--ev-sobre-aceso); }
+body:is(.theme-dark, .theme-light) button.mod-cta { color: var(--ev-sobre-aceso); font-weight: 600; }
 
 /* ---------- 4. A nota ---------- */
-body.theme-light .workspace-leaf-content[data-type="markdown"] .view-content { position: relative; container: nota / inline-size; }
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content { position: relative; container: nota / inline-size; }
 
 /* Texto na largura da aba, com margem igual dos dois lados (5% da aba, entre 1.25rem e 4rem) */
-body.theme-light .workspace-leaf-content[data-type="markdown"] {
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] {
   --ev-margem: clamp(1.25rem, 5cqi, 4rem);
 }
-body.theme-light .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view .markdown-preview-sizer, .markdown-source-view.mod-cm6 .cm-sizer) {
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view .markdown-preview-sizer, .markdown-source-view.mod-cm6 .cm-sizer) {
   max-width: none;
   margin-inline: 0;
 }
-body.theme-light .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller) {
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-scroller) {
   padding-inline: var(--ev-margem);
 }
-/* Faixa colorida do caderno no alto da aba (fica parada enquanto você rola) */
-body.theme-light .workspace-leaf-content[data-type="markdown"] .view-content::before {
+/* Fileira de LEDs no alto da aba, que vai apagando (fica parada enquanto você rola) */
+body:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] .view-content::before {
   content: "";
   position: absolute;
   z-index: 3;
   top: 0;
   right: 0;
   left: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--caderno), var(--caderno-campo));
+  height: 4px;
+  background: linear-gradient(90deg, var(--ev-aceso), var(--ev-forte) 22%, var(--ev-led-apagado) 55%);
+  -webkit-mask: var(--ev-leds);
+  mask: var(--ev-leds);
   pointer-events: none;
 }
 
 /* Título. Se a nota já começa com "# Título", o título do arquivo some, pra não aparecer duas vezes. */
-body.theme-light :is(.inline-title, .markdown-rendered h1, .HyperMD-header-1) { letter-spacing: -0.03em; text-wrap: balance; }
-body.theme-light .markdown-rendered h1 { margin: 0.5em 0 0.4em; }
-body.theme-light .markdown-preview-sizer:has(> .el-h1) .inline-title,
-body.theme-light .cm-sizer:has(.HyperMD-header-1) > .inline-title { display: none; }
-body.theme-light .inline-title { margin-top: 0.5em; }
+body:is(.theme-dark, .theme-light) :is(.inline-title, .markdown-rendered h1, .HyperMD-header-1) { letter-spacing: -0.01em; text-wrap: balance; }
+body:is(.theme-dark, .theme-light) .markdown-rendered h1 { margin: 0.5em 0 0.35em; }
+body:is(.theme-dark, .theme-light) .markdown-preview-sizer:has(> .el-h1) .inline-title,
+body:is(.theme-dark, .theme-light) .cm-sizer:has(.HyperMD-header-1) > .inline-title { display: none; }
+body:is(.theme-dark, .theme-light) .inline-title { margin-top: 0.5em; }
 
-/* Seções (h2): número do plugin num selo colorido + traço do caderno embaixo */
-body.theme-light :is(.markdown-rendered h2, .HyperMD-header-2) { letter-spacing: -0.02em; text-wrap: balance; }
-body.theme-light .markdown-rendered h2 {
-  position: relative;
+/* Seções (h2): número do plugin num LED grande + fio embaixo */
+body:is(.theme-dark, .theme-light) :is(.markdown-rendered h2, .HyperMD-header-2) { letter-spacing: -0.02em; text-wrap: balance; }
+body:is(.theme-dark, .theme-light) .markdown-rendered h2 {
   margin-top: 2.3em;
   margin-bottom: 0.7em;
-  padding-bottom: 0.35em;
-  border-bottom: 2px solid var(--ev-fio);
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--ev-borda);
 }
-body.theme-light .markdown-rendered h2::after {
-  content: "";
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 3.5rem;
-  height: 2px;
-  background: var(--caderno);
-}
-/* No Live Preview o traço vem de um fundo (borda em linha do editor atrapalha a medição do CodeMirror) */
-body.theme-light .cm-line.HyperMD-header-2 {
+/* No Live Preview o fio vem de um fundo (borda em linha do editor atrapalha a medição do CodeMirror) */
+body:is(.theme-dark, .theme-light) .cm-line.HyperMD-header-2 {
   padding-top: 1.2em !important;
   padding-bottom: 0.3em !important;
-  background:
-    linear-gradient(var(--caderno), var(--caderno)) left bottom / 3.5rem 2px no-repeat,
-    linear-gradient(var(--ev-fio), var(--ev-fio)) left bottom / 100% 2px no-repeat;
+  background: linear-gradient(var(--ev-borda), var(--ev-borda)) left bottom / 100% 1px no-repeat;
 }
-body.theme-light .markdown-rendered h2[data-erpg-n]::before {
+body:is(.theme-dark, .theme-light) .markdown-rendered h2[data-erpg-n]::before {
   content: attr(data-erpg-n);
   display: inline-block;
-  margin-right: 0.55em;
-  padding: 0.12em 0.42em;
-  border-radius: 8px;
-  background: var(--caderno);
-  color: var(--ev-folha);
-  font-size: 0.72em;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  vertical-align: 0.14em;
+  margin-right: 0.65em;
+  padding: 0.14em 0.45em;
+  border-radius: 4px;
+  background: var(--ev-aceso);
+  color: var(--ev-sobre-aceso);
+  font-family: var(--ev-mono);
+  font-size: 0.66em;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: 0.18em;
 }
-body.theme-light .markdown-rendered h3 { margin-top: 1.8em; margin-bottom: 0.45em; }
-body.theme-light :is(.markdown-rendered :is(h4, h5, h6), .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6) { letter-spacing: 0.06em; text-transform: uppercase; }
+body:is(.theme-dark, .theme-light) .markdown-rendered h3 { margin-top: 1.8em; margin-bottom: 0.45em; letter-spacing: -0.01em; }
 
-/* Texto corrido: negrito com marca-texto suave na cor do caderno, pra os termos-chave saltarem */
-body.theme-light .markdown-rendered strong {
-  font-weight: 700;
-  background: linear-gradient(transparent 62%, var(--caderno-leve) 62%);
-  padding: 0 0.06em;
+/* Texto corrido: o negrito acende */
+body:is(.theme-dark, .theme-light) .cm-content .cm-strong { color: var(--ev-aceso); font-weight: 600; }
+body:is(.theme-dark, .theme-light) .markdown-rendered a:not(.tag) { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+body:is(.theme-dark, .theme-light) .markdown-rendered a:not(.tag, .is-unresolved) { text-decoration-color: var(--ev-texto-3); }
+body:is(.theme-dark, .theme-light) .markdown-rendered a:not(.tag):hover { text-decoration-color: currentColor; }
+body:is(.theme-dark, .theme-light) :is(.markdown-rendered mark, .cm-highlight) { padding: 0.05em 0.2em; border-radius: 3px; color: var(--ev-aceso); }
+
+/* Listas */
+body:is(.theme-dark, .theme-light) .markdown-rendered ol > li::marker { color: var(--ev-texto-2); font-family: var(--ev-mono); font-size: 0.92em; }
+body:is(.theme-dark, .theme-light) .list-bullet::after { width: 5px; height: 5px; border-radius: 1px; background-color: var(--ev-texto-3); }
+
+/* Linha horizontal: seis LEDs */
+body:is(.theme-dark, .theme-light) .markdown-rendered hr {
+  width: 34px;
+  height: 4px;
+  margin: 2.4rem 0;
+  border: 0;
+  background: linear-gradient(90deg, var(--ev-aceso), var(--ev-forte));
+  -webkit-mask: var(--ev-leds);
+  mask: var(--ev-leds);
 }
-body.theme-light .cm-content .cm-strong { font-weight: 700; }
-body.theme-light .markdown-rendered :is(h1, h2, h3, h4, th, .callout-title) strong { background: none; padding: 0; }
-body.theme-light .markdown-rendered em { color: var(--ev-tinta-2); }
-body.theme-light .markdown-rendered a:not(.tag) { text-decoration-thickness: 1.5px; text-underline-offset: 3px; font-weight: 600; }
-body.theme-light .markdown-rendered a.internal-link { text-decoration-color: var(--caderno-campo); }
-body.theme-light .markdown-rendered a.internal-link:hover { text-decoration-color: currentColor; }
-body.theme-light :is(.markdown-rendered mark, .cm-highlight) { padding: 0.05em 0.2em; border-radius: 4px; color: var(--ev-tinta); }
 
-/* Listas: marcador na cor do caderno */
-body.theme-light .markdown-rendered ul > li:not(.task-list-item)::marker { color: var(--caderno); }
-body.theme-light .markdown-rendered ol > li::marker { color: var(--caderno); font-family: var(--ev-ui); font-weight: 800; }
-body.theme-light .list-bullet::after { width: 6px; height: 6px; background-color: var(--caderno); }
-body.theme-light :is(.markdown-rendered li.is-checked, .HyperMD-task-line[data-task="x"]) { text-decoration-thickness: 1.5px; }
-
-/* Linha horizontal: traço curto e arredondado */
-body.theme-light .markdown-rendered hr { width: 4rem; margin: 2.2rem 0; border: 0; height: 3px; border-radius: 3px; background: var(--caderno-campo); }
-
-/* Código inline: rosa, pra não se confundir com link nem negrito */
-body.theme-light .markdown-rendered :not(pre) > code,
-body.theme-light .cm-s-obsidian span.cm-inline-code {
-  padding: 0.12em 0.4em;
-  border-radius: 5px;
-  background: var(--ev-rosa-leve);
-  color: var(--ev-rosa);
+/* Código inline: caixinha, pra não se confundir com link nem negrito */
+body:is(.theme-dark, .theme-light) .markdown-rendered :not(pre) > code,
+body:is(.theme-dark, .theme-light) .cm-s-obsidian span.cm-inline-code {
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+  background: var(--ev-ficha-alta);
+  color: var(--ev-aceso);
   font-size: 0.86em;
 }
 
-/* Bloco de código: painel escuro */
-body.theme-light .markdown-rendered pre {
+/* Bloco de código */
+body:is(.theme-dark, .theme-light) .markdown-rendered pre {
   padding: 1.05rem 1.2rem;
-  border-radius: 12px;
+  border: 1px solid var(--ev-borda);
+  border-radius: 8px;
   font-size: 13.5px;
   line-height: 1.65;
-  box-shadow: var(--shadow-s);
 }
-body.theme-light .markdown-rendered pre code { color: var(--code-normal); }
-body.theme-light .HyperMD-codeblock { font-size: 13.5px; color: var(--code-normal); }
-body.theme-light .markdown-rendered pre .token.comment,
-body.theme-light .cm-comment { font-style: italic; }
-body.theme-light .copy-code-button { font-family: var(--ev-ui); font-weight: 600; color: #a6adc8; background: transparent; }
-body.theme-light .copy-code-button:hover { color: #ffffff; }
+body:is(.theme-dark, .theme-light) .markdown-rendered pre code { color: var(--code-normal); }
+body:is(.theme-dark, .theme-light) .HyperMD-codeblock { font-size: 13.5px; color: var(--code-normal); }
+body:is(.theme-dark, .theme-light) .markdown-rendered pre .token:is(.keyword, .tag),
+body:is(.theme-dark, .theme-light) .HyperMD-codeblock :is(.cm-keyword, .cm-tag) { font-weight: 600; }
+body:is(.theme-dark, .theme-light) .markdown-rendered pre .token.comment,
+body:is(.theme-dark, .theme-light) .cm-comment { font-style: italic; }
+body:is(.theme-dark, .theme-light) .copy-code-button { font-family: var(--ev-ui); font-weight: 500; color: var(--ev-texto-3); background: transparent; }
+body:is(.theme-dark, .theme-light) .copy-code-button:hover { color: var(--ev-aceso); }
 
-/* Tabelas: cartão arredondado, cabeçalho na cor do caderno, linhas zebradas */
-body.theme-light .markdown-rendered table {
+/* Tabelas */
+body:is(.theme-dark, .theme-light) .markdown-rendered table {
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--ev-fio);
-  border-radius: 12px;
+  border: 1px solid var(--ev-borda);
+  border-radius: 8px;
   overflow: hidden;
   font-size: 0.93em;
-  background: var(--ev-folha);
 }
-body.theme-light .markdown-rendered :is(th, td) { padding: 0.55em 0.95em; border: 0; border-bottom: 1px solid var(--ev-fio); }
-body.theme-light .markdown-rendered tr:last-child td { border-bottom: 0; }
-body.theme-light .markdown-rendered tbody tr:nth-child(even) td { background: var(--ev-papel); }
-body.theme-light .markdown-rendered th {
-  background: var(--caderno-leve);
-  color: var(--caderno-forte);
-  font-family: var(--ev-ui);
-  font-size: 0.82em;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+body:is(.theme-dark, .theme-light) .markdown-rendered :is(th, td) { padding: 0.6em 0.95em; border: 0; border-bottom: 1px solid var(--ev-fio); }
+body:is(.theme-dark, .theme-light) .markdown-rendered tr:last-child td { border-bottom: 0; }
+body:is(.theme-dark, .theme-light) .markdown-rendered th {
+  border-bottom-color: var(--ev-borda);
+  background: var(--ev-ficha);
+  color: var(--ev-aceso);
+  font-weight: 600;
   text-align: left;
-  text-transform: uppercase;
 }
 
-/* Citação */
-body.theme-light .markdown-rendered blockquote { padding: 0.5rem 1rem; border-radius: 0 10px 10px 0; background: var(--ev-papel-2); }
-
-/* Tags */
-body.theme-light :is(.markdown-rendered a.tag, .cm-hashtag) { border: 0; font-family: var(--ev-ui); font-size: 0.8em; padding-inline: 0.7em; }
+/* Citação e tags */
+body:is(.theme-dark, .theme-light) .markdown-rendered blockquote { padding: 0.7rem 1.1rem; border: 1px solid var(--ev-fio); border-radius: 8px; }
+body:is(.theme-dark, .theme-light) :is(.markdown-rendered a.tag, .cm-hashtag) { font-size: 0.82em; }
 
 /* Notas embutidas */
-body.theme-light .markdown-embed { padding-left: 1rem; border-left: 3px solid var(--caderno-campo); }
+body:is(.theme-dark, .theme-light) .markdown-embed { padding: 0.4rem 1.1rem; border: 1px solid var(--ev-borda); border-radius: 8px; }
 
-/* ---------- 5. Faixa de meta da nota (o plugin põe embaixo do título, no modo leitura) ---------- */
-body.theme-light .erpg-meta-nota {
+/* ---------- 5. Faixa de meta da nota (o plugin põe embaixo do título, no modo leitura) ----------
+   Os três LEDs da importância são os mesmos do painel: alta acende os três. */
+body:is(.theme-dark, .theme-light) .erpg-meta-nota {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   margin: 0 0 1.6em;
-  color: var(--ev-tinta-2);
+  color: var(--ev-texto-2);
   font-family: var(--ev-ui);
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
-body.theme-light .erpg-meta-nota > span { padding: 0.28em 0.75em; border-radius: 999px; background: var(--ev-papel-2); }
-body.theme-light .erpg-meta-nota .erpg-imp { text-transform: uppercase; letter-spacing: 0.05em; }
-body.theme-light .erpg-meta-nota .erpg-imp.is-alta { background: var(--ev-vermelho); color: var(--ev-folha); }
-body.theme-light .erpg-meta-nota .erpg-imp.is-media { background: var(--ev-ambar-campo); color: var(--ev-ambar-forte); }
-body.theme-light .erpg-meta-nota .erpg-imp.is-baixa { background: var(--ev-papel-3); color: var(--ev-tinta-2); }
+body:is(.theme-dark, .theme-light) .erpg-meta-nota > span { padding: 0.25em 0.7em; border: 1px solid var(--ev-borda); border-radius: 5px; background: var(--ev-ficha); }
+body:is(.theme-dark, .theme-light) .erpg-meta-nota .erpg-imp::before { background: linear-gradient(90deg, var(--ev-aceso) var(--peso, 33%), var(--ev-forte) var(--peso, 33%)); }
+body:is(.theme-dark, .theme-light) .erpg-meta-nota .erpg-imp.is-alta { color: var(--ev-aceso); }
 
-/* ---------- 6. Quadros (callouts): cada tipo com a sua cor ----------
-   --callout-color é a cor do tipo (em r, g, b); o fundo é a mesma cor bem clarinha. */
-body.theme-light .callout[data-callout] { --callout-color: 100, 116, 139; --ev-fundo: #f6f7f9; }
-body.theme-light .callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) { --callout-color: 79, 70, 229; --ev-fundo: #f2f2ff; }
-body.theme-light .callout:is([data-callout="info"], [data-callout="note"]) { --callout-color: 28, 126, 214; --ev-fundo: #eef6fd; }
-body.theme-light .callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) { --callout-color: 124, 58, 237; --ev-fundo: #f7f3ff; }
-body.theme-light .callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) { --callout-color: 22, 140, 64; --ev-fundo: #effbf3; }
-body.theme-light .callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"]) { --callout-color: 220, 38, 38; --ev-fundo: #fff3f2; }
-body.theme-light .callout:is([data-callout="failure"], [data-callout="fail"], [data-callout="missing"], [data-callout="danger"], [data-callout="error"], [data-callout="bug"]) { --callout-color: 190, 18, 60; --ev-fundo: #fff1f4; }
-body.theme-light .callout[data-callout="todo"] { --callout-color: 13, 148, 136; --ev-fundo: #ecfaf8; }
-body.theme-light .callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) { --callout-color: 217, 119, 6; --ev-fundo: #fff8e8; }
-body.theme-light .callout:is([data-callout="example"], [data-callout="quote"], [data-callout="cite"]) { --callout-color: 100, 116, 139; --ev-fundo: #f6f7f9; }
-
-body.theme-light .callout {
-  border: 1px solid rgba(var(--callout-color), 0.18);
-  border-left: 4px solid rgb(var(--callout-color));
-  background: var(--ev-fundo);
+/* ---------- 6. Quadros (callouts) ---------- */
+body:is(.theme-dark, .theme-light) .callout {
+  --ev-q-fundo: var(--ev-ficha);
+  --ev-q-borda: var(--ev-borda);
+  --ev-q-titulo: var(--ev-aceso);
+  border: 1px solid var(--ev-q-borda);
+  background: var(--ev-q-fundo);
   mix-blend-mode: normal;
 }
-body.theme-light .callout-title { gap: 0.5rem; color: rgb(var(--callout-color)); }
-body.theme-light .callout-title-inner {
-  font-family: var(--ev-ui);
-  font-size: 0.8em;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+body:is(.theme-dark, .theme-light) .callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) {
+  --ev-q-fundo: var(--ev-certo-fundo);
+  --ev-q-borda: var(--ev-certo-borda);
+  --ev-q-titulo: var(--ev-certo);
 }
-body.theme-light .callout-icon .svg-icon { width: 16px; height: 16px; }
-body.theme-light .callout-content { font-size: 0.97em; }
-
-/* Pergunta (Me teste): o texto da pergunta vem no título, então ele se lê como frase */
-body.theme-light .callout:is([data-callout="question"], [data-callout="faq"], [data-callout="help"]) > .callout-title .callout-title-inner {
-  color: var(--ev-tinta);
-  font-size: 1em;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  text-transform: none;
+body:is(.theme-dark, .theme-light) .callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="attention"], [data-callout="failure"], [data-callout="fail"], [data-callout="missing"], [data-callout="danger"], [data-callout="error"], [data-callout="bug"]) {
+  --ev-q-fundo: var(--ev-errado-fundo);
+  --ev-q-borda: var(--ev-errado-borda);
+  --ev-q-titulo: var(--ev-errado);
 }
-body.theme-light .callout[data-callout="question"] { margin-block: 0.7rem; }
+body:is(.theme-dark, .theme-light) .callout-title { gap: 0.55rem; color: var(--ev-q-titulo); }
+body:is(.theme-dark, .theme-light) .callout-title .callout-icon { color: var(--ev-q-titulo); }
+body:is(.theme-dark, .theme-light) .callout-icon .svg-icon { width: 16px; height: 16px; color: inherit; }
+body:is(.theme-dark, .theme-light) .callout-title-inner { font-family: var(--ev-ui); font-size: 0.97em; font-weight: 600; }
+body:is(.theme-dark, .theme-light) .callout-content { font-size: 0.97em; }
+body:is(.theme-dark, .theme-light) .callout[data-callout="question"] { margin-block: 0.7rem; }
 
-/* Quadro dentro de quadro (a resposta dentro da pergunta) vira um cartão branco com a cor dele */
-body.theme-light .callout .callout {
-  margin: 0.8rem 0 0.1rem;
-  border: 1px solid rgba(var(--callout-color), 0.2);
-  border-left: 4px solid rgb(var(--callout-color));
-  background: var(--ev-folha);
-}
+/* Quadro dentro de quadro (a resposta dentro da pergunta) */
+body:is(.theme-dark, .theme-light) .callout .callout { margin: 0.8rem 0 0.1rem; }
 
-/* Alternativas de múltipla escolha: cada uma num cartãozinho */
-body.theme-light .callout[data-callout="question"] > .callout-content > ul { padding-left: 0; list-style: none; }
-body.theme-light .callout[data-callout="question"] > .callout-content > ul > li {
+/* Alternativas de múltipla escolha: cada uma na sua caixinha */
+body:is(.theme-dark, .theme-light) .callout[data-callout="question"] > .callout-content > ul { padding-left: 0; list-style: none; }
+body:is(.theme-dark, .theme-light) .callout[data-callout="question"] > .callout-content > ul > li {
   margin: 0.3rem 0;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid rgba(124, 58, 237, 0.18);
-  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--ev-borda);
+  border-radius: 6px;
   background: var(--ev-folha);
 }
-body.theme-light .callout[data-callout="question"] > .callout-content > ul > li::marker { content: ""; }
+body:is(.theme-dark, .theme-light) .callout[data-callout="question"] > .callout-content > ul > li::marker { content: ""; }
 
 /* Código sem ligaduras: "=>" e "!==" aparecem como você digita, não como um símbolo só */
-body.theme-light :is(code, pre, .cm-inline-code, .HyperMD-codeblock, .cm-s-obsidian .HyperMD-codeblock span) { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+body:is(.theme-dark, .theme-light) :is(code, pre, .cm-inline-code, .HyperMD-codeblock, .cm-s-obsidian .HyperMD-codeblock span) { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

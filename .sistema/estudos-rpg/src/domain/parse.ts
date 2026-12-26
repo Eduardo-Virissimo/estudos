@@ -99,6 +99,13 @@ export function parseTrilha(texto: string, resolver: (alvo: string) => string | 
   return regioes.filter((r) => r.topicos.length > 0);
 }
 
+/** Propriedades opcionais da nota de trilha: `ordem`, `sequencia: livre` e `foco`. Valor estranho → padrão. */
+export function lerOpcoesTrilha(fm: Record<string, unknown>): { ordem: number; livre: boolean; foco: string | null } {
+  const ordem = typeof fm.ordem === "number" && Number.isFinite(fm.ordem) ? fm.ordem : Number.MAX_SAFE_INTEGER;
+  const foco = typeof fm.foco === "string" ? fm.foco.trim() : "";
+  return { ordem, livre: String(fm.sequencia ?? "").toLowerCase().trim() === "livre", foco: foco || null };
+}
+
 export interface PerguntaLida {
   pergunta: string;
   /** Pergunta aberta: a resposta. Múltipla escolha: a explicação (começa com `**b)**`). */

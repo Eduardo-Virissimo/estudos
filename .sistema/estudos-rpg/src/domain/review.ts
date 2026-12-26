@@ -4,6 +4,7 @@
 // Notas novas entram aos poucos (novasPorDia), para a fila não virar uma parede.
 
 import { addDias, diffDias } from "./dates.ts";
+import type { Nivel } from "./types.ts";
 
 export interface EstadoRevisao {
   caixa: number;
@@ -60,7 +61,16 @@ export function filaDoDia<T extends EstadoRevisao>(fila: T[], novasPorDia: numbe
   return { hoje, adiadas };
 }
 
-/** Ordena: nunca revisadas primeiro, depois as mais atrasadas. */
-export function ordenarFila<T extends InfoRevisao>(itens: T[]): T[] {
-  return [...itens].sort((a, b) => (a.proxima ?? "") < (b.proxima ?? "") ? -1 : (a.proxima ?? "") > (b.proxima ?? "") ? 1 : 0);
+/** Ordena: nunca revisadas primeiro (na ordem das trilhas), depois as mais atrasadas. */
+export function ordenarFila<T extends InfoRevisao & { n: { posicao: number } }>(itens: T[]): T[] {
+  return [...itens].sort((a, b) => (a.proxima ?? "") < (b.proxima ?? "") ? -1 : (a.proxima ?? "") > (b.proxima ?? "") ? 1 : a.n.posicao - b.n.posicao);
+}
+
+/**
+ * Já dá pra revisar? Revisar é lembrar do que se estudou: nota só escrita, com o tópico
+ * ainda desmarcado na trilha, espera. Entram as já revisadas, as praticadas, as marcadas
+ * e as que nenhuma trilha cita (não há o que marcar).
+ */
+export function jaEstudada(n: { revisado: string | null; nivel: Nivel; marcada: boolean | null }): boolean {
+  return !!n.revisado || n.nivel !== "escrito" || n.marcada !== false;
 }

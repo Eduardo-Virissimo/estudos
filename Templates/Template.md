@@ -15,7 +15,7 @@ revisado:
 # [Nome do tópico]
 
 %%
-COMO ESCREVER (este bloco some no modo leitura; o guia completo está em .sistema/conteudo/guia.md)
+COMO ESCREVER (este bloco some no modo leitura; confira com node .sistema/conteudo/validar.ts)
 - importancia: alta (usa toda semana ou cai em entrevista) · media (aparece com frequência) · baixa (saiba que existe).
 - tempo: estudar do zero, com a prática (ex.: 1h30) · revisao: rever quem já estudou (10 a 25 min).
 - Leitura (sem Pratique e Me teste), como TETO: alta até 15 min, media até 10, baixa até 6 (~150 palavras por minuto). Mais curto é melhor se o tema couber.
