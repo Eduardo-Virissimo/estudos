@@ -42,7 +42,7 @@ A regra que organiza o projeto: **toda mudança passa por uma função pura**. A
 - [ ] atalhos Ctrl+Z e Ctrl+Shift+Z
 - [ ] limite de cartões em *Fazendo*
 - [ ] exportar e importar o quadro em JSON
-- [ ] várias pessoas no mesmo quadro: vira outro projeto, o [[Quadro Kanban Colaborativo]] do Nível 3
+- [ ] várias pessoas no mesmo quadro, com as mudanças chegando na hora por [[WebSockets e SSE|WebSocket]]
 
 ## Etapas
 

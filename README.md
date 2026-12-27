@@ -11,7 +11,7 @@ _Um Roadmap em ordem, do primeiro terminal até IA, e áreas soltas pro que não
 | 💻 **Programação** | Roadmap em 8 estágios, do primeiro terminal até IA, mais Matemática, Soft Skills e Carreira em paralelo | [[Roadmap]] |
 | 🇺🇸 **Inglês** | Método, técnicas, níveis A1–A2, B1 e B2+ e inglês para programação (reuniões, entrevistas) | [[Inglês]] |
 | 🧬 **Linguagens** | As outras linguagens e os frameworks delas: Java, Spring Boot, PHP, Laravel e C. Sem ordem entre elas | [[Linguagens]] |
-| 🔧 **Oficina** | Projetos em três níveis, do primeiro app ao sistema com várias partes; três deles com uma nota por etapa | [[Oficina]] |
+| 🔧 **Oficina** | Projetos passo a passo, com uma nota por etapa, e os projetos que o Roadmap usa | [[Oficina]] |
 | 📓 **Diário** | Um dia por nota (`YYYY-MM-DD.md`): o que estudei e quanto tempo | botão *Iniciar sessão* do painel |
 | 🧩 **Templates** | Os modelos de nota, projeto, etapa e diário | [Template](Templates/Template.md) |
 | 🧰 **Configs** | Backup do Obsidian e do plugin, pra restaurar ao formatar o PC | [[Configs/README\|Configs]] |
